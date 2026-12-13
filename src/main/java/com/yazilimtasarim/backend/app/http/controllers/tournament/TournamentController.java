@@ -1,0 +1,43 @@
+package com.yazilimtasarim.backend.app.http.controllers.tournament;
+
+import com.yazilimtasarim.backend.app.http.requests.FormRequest;
+import com.yazilimtasarim.backend.app.http.requests.tournament.AssignRefereeRequest;
+import com.yazilimtasarim.backend.app.http.requests.tournament.TournamentRequest;
+import com.yazilimtasarim.backend.app.services.tournament.TournamentService;
+import org.springframework.stereotype.Component;
+import org.springframework.web.servlet.function.*;
+import static com.yazilimtasarim.backend.app.http.requests.FormRequest.id;
+import static com.yazilimtasarim.backend.app.security.middleware.Authenticate.user;
+import static org.springframework.web.servlet.function.ServerResponse.*;
+
+@Component
+public class TournamentController {
+    private final TournamentService tournaments;
+    private final FormRequest input;
+
+    public TournamentController(TournamentService tournaments, FormRequest input) {
+        this.tournaments = tournaments;
+        this.input = input;
+    }
+
+    public ServerResponse index(ServerRequest request) {
+        return ok().body(tournaments.list());
+    }
+
+    public ServerResponse show(ServerRequest request) {
+        return ok().body(tournaments.show(id(request)));
+    }
+
+    public ServerResponse store(ServerRequest request) {
+        return status(201).body(tournaments.create(user(request), input.read(request, TournamentRequest.class)));
+    }
+
+    public ServerResponse update(ServerRequest request) {
+        return ok().body(tournaments.update(user(request), id(request), input.read(request, TournamentRequest.class)));
+    }
+
+    public ServerResponse assign(ServerRequest request) {
+        var assignment = input.read(request, AssignRefereeRequest.class);
+        return ok().body(tournaments.assign(user(request), id(request), assignment.hakemId()));
+    }
+}
