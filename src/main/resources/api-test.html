@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatOps · API testi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#192e2a;background:#f5f7f5;font:15px/1.5 system-ui,sans-serif}
+header{background:#102f29;color:white}
+nav,main{max-width:1140px;margin:auto;padding:0 24px}
+nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+nav{min-height:76px}
+nav b{font-size:21px;letter-spacing:-.6px}
+.logo{font:32px Georgia;color:#b5f3c8}
+#identity{margin-left:auto;color:#b5f3c8;overflow-wrap:anywhere}
+main{padding-block:32px}
+h1{font-size:28px;letter-spacing:-.8px;margin:0 0 18px}
+h2{font-size:17px;margin:0}
+section{background:white;border:1px solid #dae2dd;border-radius:14px;padding:22px}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.columns section{min-width:0;display:flex;flex-direction:column;gap:16px}
+label{display:block;font-weight:550;font-size:13px;color:#425652;flex:1;min-width:125px}
+input,select,textarea,button{font:inherit;border-radius:7px;padding:10px 12px;min-height:43px}
+input,select,textarea{display:block;width:100%;margin-top:5px;color:#182f29;background:white;border:1px solid #c7d3cc}
+input:focus,select:focus,textarea:focus{outline:2px solid #26916f}
+button{background:#116247;color:white;border:none;font-weight:600;cursor:pointer}
+button:hover{background:#09432f}
+button:disabled{opacity:.5;cursor:wait}
+form{margin-top:14px;align-items:end!important}
+textarea,pre,code{font:13px/1.65 ui-monospace,monospace}
+textarea{resize:vertical;background:#fafcfa}
+pre{flex:1;background:#112d29;color:#d0f9d9;border-radius:9px;margin:0;padding:16px;min-height:200px;max-height:530px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+code{overflow-wrap:anywhere;color:#236b54}
+#status{margin-left:auto;font-weight:600;font-size:13px;color:#146045}
+#status.bad{color:#b32424}
+small{color:#576d65}
+details{margin-top:14px}
+summary{cursor:pointer;color:#116247;font-weight:600}
+#live{margin-top:18px}
+#live form{margin-bottom:12px}
+#events{min-height:90px;max-height:380px}
+#wsStatus{margin-left:auto}
+.secondary{color:#116247;background:#e2f2eb}
+.secondary:hover{background:#c7e6d8}
+[hidden]{display:none!important}
+@media(max-width:760px){.columns{grid-template-columns:1fr}nav,main{padding-inline:14px}section{padding:16px}nav{padding-block:12px}#identity{margin-left:0}form label{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header><nav><span class="logo" aria-hidden="true">♞</span><b>MatOps</b><span> / API testi</span>
+<span id="identity">Oturum kapalı</span><button id="logout" hidden>Çıkış yap</button></nav></header>
+<main>
+<h1>API isteklerini dene</h1>
+<section>
+<h2>Oturum</h2>
+<form id="auth" class="row">
+<label>İşlem<select id="mode"><option value="giris">Giriş yap</option><option value="kayit">Hesap oluştur</option></select></label>
+<label id="nameBox" hidden>Ad soyad<input id="fullName" maxlength="120" autocomplete="name"></label>
+<label>E-posta<input id="email" type="email" autocomplete="username" required></label>
+<label>Şifre<input id="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required></label>
+<label id="roleBox" hidden>Rol<select id="role"><option value="OYUNCU">Oyuncu</option><option value="ORGANIZATOR">Organizatör</option><option value="BAS_HAKEM">Baş hakem</option><option value="MASA_HAKEMI">Masa hakemi</option></select></label>
+<label id="eloBox" hidden>Elo<input type="number" id="elo" min="0"></label>
+<button>Devam et</button>
+</form>
+<details><summary>Mevcut bir token kullan</summary>
+<form class="row" id="tokenForm">
+<label>Bearer token<input id="manualToken" type="password" required autocomplete="off"></label>
+<button>Tokenı doğrula</button>
+</form>
+</details>
+</section>
+<div class="columns">
+<section>
+<h2>İstek</h2>
+<label>İşlem seç<select id="operation"></select></label>
+<code id="route"></code>
+<label id="idBox" hidden><span id="idLabel"></span><input type="number" id="resourceId" value="1" min="1" required></label>
+<label id="guardBox" hidden><span id="guardLabel"></span><input type="number" id="guard" min="1" required></label>
+<small id="roleHint" hidden></small>
+<label id="bodyBox">İstek gövdesi (JSON)<textarea id="payload" rows="9" spellcheck="false"></textarea></label>
+<small id="hint">Giriş yaptığında token isteklere otomatik eklenir.</small>
+<button id="send">İsteği gönder →</button>
+</section>
+<section>
+<div class="row"><h2>Yanıt</h2><span id="status" role="status">Bekliyor</span></div>
+<pre id="output">Yanıt burada görünecek.</pre>
+<small>Token yalnızca bu sekmenin belleğinde tutulur. Sayfa yenilendiğinde tekrar giriş yap.</small>
+</section>
+</div>
+<section id="live">
+<div class="row"><h2>Canlı olaylar</h2><span id="wsStatus" role="status">Bağlı değil</span></div>
+<small>Bir turnuvaya bağlan. Diğer sekmeden sonuç girildiğinde güncel puanlar burada görünür. İtirazları yalnızca atanmış hakemler görür.</small>
+<form class="row" id="subscribe">
+<label>Canlı turnuva ID<input id="liveId" type="number" min="1" value="1" required></label>
+<button>Bağlan</button>
+<button class="secondary" type="button" id="disconnect">Bağlantıyı kes</button>
+<button class="secondary" type="button" id="clear">Temizle</button>
+</form>
+<pre id="events">Henüz olay yok.</pre>
+</section>
+</main>
+<script>
+const el = id => document.getElementById(id);
+const example = {ad:'Bahar Kupası',tempo:'15+10',eslestirmeTuru:'HOLLANDA',turSayisi:5,minElo:1000,maxElo:2200};
+const operations = [
+ ['Servis durumu','GET','/durum'],
+ ['Profilim','GET','/ben'],
+ ['Turnuvaları listele','GET','/turnuvalar'],
+ ['Turnuva oluştur','POST','/turnuvalar',example],
+ ['Turnuvayı görüntüle','GET','/turnuvalar/{id}'],
+ ['Ayarları güncelle','PUT','/turnuvalar/{id}',example],
+ ['Hakem ata','POST','/turnuvalar/{id}/hakemler',{hakemId:2}],
+ ['Turnuvaya başvur','POST','/turnuvalar/{id}/kayitlar'],
+ ['Başvuruları listele','GET','/turnuvalar/{id}/kayitlar'],
+ ['Başvuruyu onayla','PATCH','/kayitlar/{id}',{onaylandi:true}],
+ ['Tur başlat','POST','/turnuvalar/{id}/turlar',null,'Baş hakem · İlk tur için 1 gir.','turNo'],
+ ['Puan durumu ve masalar','GET','/turnuvalar/{id}/durum'],
+ ['Tüm maçlar','GET','/turnuvalar/{id}/maclar'],
+ ['Sonuç gir','PUT','/maclar/{id}/sonuc',{sonuc:'BEYAZ',surum:0},'Masa hakemi · BEYAZ, SIYAH veya BERABERE. Maç listesindeki güncel sürümü gir.'],
+ ['Sonucu geri al','POST','/maclar/{id}/geri-al',null,'Masa hakemi · Güncel turdaki son girişi geri alır.','surum'],
+ ['Sonucu düzelt','PATCH','/maclar/{id}/sonuc',{sonuc:'BERABERE',surum:1},'Baş hakem · Maç listesindeki güncel sürümü gir.'],
+ ['Skor geçmişi','GET','/maclar/{id}/gecmis',null,'Atanmış hakemler'],
+ ['İtiraz kaydet','POST','/maclar/{id}/itirazlar',{aciklama:'Saat kontrolü talep edildi.'},'Masa hakemi'],
+ ['İtirazları listele','GET','/maclar/{id}/itirazlar',null,'Atanmış hakemler'],
+ ['Baş hakeme ilet','POST','/itirazlar/{id}/ilet',null,'Masa hakemi'],
+ ['Karar ver','PUT','/itirazlar/{id}/karar',{karar:'Saat kontrol edildi.'},'Açık itirazda masa hakemi, iletilen itirazda baş hakem'],
+ ['Turnuvayı bitir','POST','/turnuvalar/{id}/bitir',null,'Baş hakem · Tüm sonuçlar ve kararlar tamamlanmalı. Bitirilen turnuva yalnızca okunabilir.'],
+ ['PDF raporu indir','GET','/turnuvalar/{id}/rapor?format=pdf',null,'Turnuvanın organizatörü · Bitmiş turnuva'],
+ ['CSV raporu indir','GET','/turnuvalar/{id}/rapor?format=csv',null,'Turnuvanın organizatörü · Bitmiş turnuva']
+];
+let token = '';
+let socket;
+function disconnect() {
+  const previous = socket;
+  socket = null;
+  previous?.close();
+  el('wsStatus').textContent = 'Bağlı değil';
+}
+el('disconnect').onclick = disconnect;
+el('clear').onclick = ()=>el('events').textContent='';
+el('subscribe').onsubmit = event => {
+  event.preventDefault();
+  if (!token) {
+    el('wsStatus').textContent = 'Önce giriş yap.';
+    return;
+  }
+  disconnect();
+  const turnuvaId = Number(el('liveId').value);
+  const ws = new WebSocket((location.protocol==='https:'?'wss://':'ws://')+location.host+'/ws');
+  socket = ws;
+  el('wsStatus').textContent = 'Bağlanıyor…';
+  el('events').textContent = '';
+  ws.onopen = ()=> {
+    if (socket===ws) ws.send(JSON.stringify({turnuvaId,token}));
+  };
+  ws.onmessage = event => {
+    if (socket!==ws) return;
+    const data = JSON.parse(event.data);
+    el('wsStatus').textContent = 'Bağlı · Turnuva #'+turnuvaId;
+    const entry = new Date().toLocaleTimeString('tr-TR')+' · '+data.olay+'\n'+JSON.stringify(data,null,2);
+    el('events').textContent = (entry+'\n\n'+el('events').textContent).slice(0,120000);
+  };
+  ws.onclose = event => {
+    if (socket!==ws) return;
+    socket = null;
+    el('wsStatus').textContent = event.code===1008 ? 'Oturum veya turnuva yetkisi geçersiz.' : 'Bağlantı kapandı · '+event.code;
+  };
+};
+function session(data) {
+  disconnect();
+  el('events').textContent = 'Henüz olay yok.';
+  token = data?.token || '';
+  const user = data?.kullanici;
+  el('identity').textContent = user ? user.ad+' · '+user.rol+' #'+user.id : 'Oturum kapalı';
+  el('logout').hidden = !token;
+  el('hint').textContent = token ? 'Bearer token otomatik eklenecek.' : 'Giriş yaptığında token isteklere otomatik eklenir.';
+}
+function mode() {
+  const signup = el('mode').value === 'kayit';
+  el('nameBox').hidden = el('roleBox').hidden = !signup;
+  el('fullName').required = signup;
+  el('eloBox').hidden = !signup || el('role').value !== 'OYUNCU';
+  el('elo').required = !el('eloBox').hidden;
+  el('password').autocomplete = signup ? 'new-password' : 'current-password';
+}
+el('mode').onchange = el('role').onchange = mode;
+operations.forEach(([name,method],i)=>el('operation').add(new Option(method+'  ·  '+name,i)));
+function select() {
+  const [,method,path,body,hint,guard] = operations[el('operation').selectedIndex];
+  el('route').textContent = method+' /api'+path+(guard ? '?'+guard+'={değer}' : '');
+  el('roleHint').hidden = !hint;
+  el('roleHint').textContent = hint || '';
+  el('guardBox').hidden = !guard;
+  el('guardLabel').textContent = guard==='turNo' ? 'Başlatılacak tur numarası' : 'Güncel maç sürümü';
+  el('guard').value = '1';
+  el('idBox').hidden = !path.includes('{id}');
+  el('idLabel').textContent = ({kayitlar:'Başvuru ID',maclar:'Maç ID',itirazlar:'İtiraz ID'})[path.split('/')[1]] || 'Turnuva ID';
+  el('bodyBox').hidden = !body;
+  el('payload').value = body ? JSON.stringify(body,null,2) : '';
+}
+el('operation').onchange = select;
+select();
+async function send(method,path,body,manual) {
+  document.querySelectorAll('button').forEach(b=>b.disabled=true);
+  el('status').textContent='Gönderiliyor…';
+  const headers = {};
+  if (body) headers['Content-Type']='application/json';
+  if ((manual || token) && !['/giris','/kayit'].includes(path)) headers.Authorization='Bearer '+(manual || token);
+  try {
+    const res = await fetch('/api'+path,{method,headers,body});
+    let data = null;
+    if (res.ok && path.includes('/rapor?')) {
+      const file = await res.blob();
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(file);
+      link.download = 'matops-'+path.split('/')[2]+'.'+path.split('=')[1];
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+      data = {dosya:link.download,bayt:file.size};
+    } else if (res.status!==204) data = await res.json();
+    if (res.ok && manual) session({token:manual,kullanici:data});
+    if (res.ok && path==='/giris') session(data);
+    if (res.ok && path==='/kayit') {
+      el('mode').value='giris';
+      mode();
+    }
+    if ((res.ok && path==='/cikis') || res.status===401) session(null);
+    el('status').className = res.ok ? '' : 'bad';
+    el('status').textContent = 'HTTP '+res.status;
+    el('output').textContent = data ? JSON.stringify(data,(k,v)=>k==='token'?'••••••••':v,2) : 'Oturum kapatıldı.';
+    return res.ok;
+  } catch {
+    el('status').textContent='Bağlantı hatası';
+    el('output').textContent='API yanıtı alınamadı.';
+  } finally {
+    document.querySelectorAll('button').forEach(b=>b.disabled=false);
+  }
+}
+el('tokenForm').onsubmit = event => {
+  event.preventDefault();
+  const value = el('manualToken').value.trim().replace(/^Bearer\s+/i,'');
+  el('manualToken').value = '';
+  if (value) send('GET','/ben',undefined,value);
+};
+el('auth').onsubmit = async event => {
+  event.preventDefault();
+  const body = {email:el('email').value,sifre:el('password').value};
+  if (el('mode').value==='kayit') {
+    body.ad = el('fullName').value;
+    body.rol = el('role').value;
+    if (body.rol==='OYUNCU') body.elo=Number(el('elo').value);
+  }
+  if (await send('POST','/'+el('mode').value,JSON.stringify(body))) el('password').value='';
+};
+el('send').onclick = () => {
+  const [,method,path,body,,guard] = operations[el('operation').selectedIndex];
+  if (path.includes('{id}') && !el('resourceId').reportValidity()) return;
+  if (guard && !el('guard').reportValidity()) return;
+  const query = guard ? '?'+guard+'='+el('guard').value : '';
+  send(method,path.replace('{id}',el('resourceId').value)+query,body ? el('payload').value : undefined);
+};
+el('logout').onclick = ()=>send('POST','/cikis');
+</script>
+</body>
+</html>
