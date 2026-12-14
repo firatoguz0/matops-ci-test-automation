@@ -2,6 +2,8 @@
 
 MatOps, satranç turnuvalarını kayıt aşamasından sonuç raporuna kadar yöneten bir Spring Boot API'sidir. Tarayıcıdan denemek için `/api-test`, anlık puan ve itiraz bildirimleri için `/ws` kullanılır.
 
+**[Tasarım desenleri rehberi](docs/tasarim-desenleri.md)** · [Sınıf ve dosya haritası](docs/tasarim-desenleri.md#desenler) · [Maç sonucunun uçtan uca akışı](docs/tasarim-desenleri.md#sonuç-akışı)
+
 ## Çalıştırma
 
 ServBay MySQL açıkken proje kökünde aşağıdaki komutları çalıştır.
@@ -157,6 +159,8 @@ Her katmanda dosyalar ait oldukları modül adıyla gruplanır.
 Örneğin giriş isteği `routes/ApiRoutes.java` üzerinden `app/http/controllers/auth/AuthController.java` dosyasına gelir. Controller, `app/http/requests/auth/LoginRequest.java` kurallarıyla girdiyi doğrular ve `app/services/auth/AuthService.java` dosyasındaki giriş işlemini çağırır. Yanıt alanlarını `app/http/resources/auth/LoginResource.java` belirler.
 
 ## Tasarım desenleri
+
+[Ayrıntılı rehberde](docs/tasarim-desenleri.md) her desenin kaynak dosyalarını, kullanılan metotları ve davranışı sınayan testleri bulabilirsin.
 
 - **Strategy** ile `RoundService`, `services/pairing` altındaki Hollanda veya döner eşleştirme yöntemini seçer.
 - **State** ile `TournamentStatus` taslak işlemlerine, tur açmaya ve oyun işlemlerine izin verir veya bunları engeller.
