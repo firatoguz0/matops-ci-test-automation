@@ -13,4 +13,7 @@ target/
 .DS_Store
 .env
 /config/application-local.properties
+/config/matops-test.json
 *.log
+__pycache__/
+*.pyc
