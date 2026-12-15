@@ -3,94 +3,164 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MatOps · API testi</title>
+<title>MatOps · API konsolu</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;color:#192e2a;background:#f5f7f5;font:15px/1.5 system-ui,sans-serif}
-header{background:#102f29;color:white}
-nav,main{max-width:1140px;margin:auto;padding:0 24px}
+:root{--ink:#162f31;--muted:#54696a;--line:#d9e3e0;--green:#086749;--mint:#e4f5eb;--mono:13px/1.55 ui-monospace,monospace}
+body{margin:0;color:var(--ink);background:#f3f6f5;font:14px/1.5 system-ui,sans-serif}
+header{background:#102f2b;color:white}
+nav,main{max-width:1520px;margin:auto;padding:0 24px}
 nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-nav{min-height:76px}
+nav{min-height:64px;padding-block:10px}
 nav b{font-size:21px;letter-spacing:-.6px}
 .logo{font:32px Georgia;color:#b5f3c8}
 #identity{margin-left:auto;color:#b5f3c8;overflow-wrap:anywhere}
-main{padding-block:32px}
-h1{font-size:28px;letter-spacing:-.8px;margin:0 0 18px}
-h2{font-size:17px;margin:0}
-section{background:white;border:1px solid #dae2dd;border-radius:14px;padding:22px}
-.columns{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
-.columns section{min-width:0;display:flex;flex-direction:column;gap:16px}
-label{display:block;font-weight:550;font-size:13px;color:#425652;flex:1;min-width:125px}
-input,select,textarea,button{font:inherit;border-radius:7px;padding:10px 12px;min-height:43px}
-input,select,textarea{display:block;width:100%;margin-top:5px;color:#182f29;background:white;border:1px solid #c7d3cc}
-input:focus,select:focus,textarea:focus{outline:2px solid #26916f}
-button{background:#116247;color:white;border:none;font-weight:600;cursor:pointer}
+main{padding-block:18px}
+h1,h2,h3,p{margin:0}
+h1{font-size:21px;letter-spacing:-.5px}
+h2{font-size:16px}
+h3{font-size:12px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+section,aside{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.columns,.panels{display:grid;grid-template-columns:310px minmax(0,1fr);gap:16px;margin-top:16px;align-items:start}
+.panels{grid-template-columns:1fr 1fr}
+.stack{display:flex;flex-direction:column;gap:14px;min-width:0}
+aside{padding:14px 10px;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;scrollbar-width:thin}
+aside>.row,aside h3{padding:0 8px}
+aside h3{margin:18px 0 6px}
+label{display:block;font-weight:550;font-size:13px;color:#425652;flex:1;min-width:120px}
+input,select,textarea,button{font:inherit;border-radius:7px;padding:9px 11px;min-height:40px}
+input,select,textarea{display:block;width:100%;margin-top:5px;color:var(--ink);background:white;border:1px solid #bfceca}
+:focus-visible{outline:2px solid #26916f;outline-offset:1px}
+button{background:var(--green);color:white;border:none;font-weight:600;cursor:pointer}
 button:hover{background:#09432f}
 button:disabled{opacity:.5;cursor:wait}
-form{margin-top:14px;align-items:end!important}
-textarea,pre,code{font:13px/1.65 ui-monospace,monospace}
+form,.bottom{align-items:end!important}
+textarea,pre,code,.method{font:var(--mono)}
 textarea{resize:vertical;background:#fafcfa}
-pre{flex:1;background:#112d29;color:#d0f9d9;border-radius:9px;margin:0;padding:16px;min-height:200px;max-height:530px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
-code{overflow-wrap:anywhere;color:#236b54}
-#status{margin-left:auto;font-weight:600;font-size:13px;color:#146045}
-#status.bad{color:#b32424}
-small{color:#576d65}
-details{margin-top:14px}
-summary{cursor:pointer;color:#116247;font-weight:600}
-#live{margin-top:18px}
-#live form{margin-bottom:12px}
-#events{min-height:90px;max-height:380px}
-#wsStatus{margin-left:auto}
-.secondary{color:#116247;background:#e2f2eb}
+pre{background:#102e2c;color:#d0f9d9;border-radius:8px;margin:0;padding:15px;max-height:520px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+#output{min-height:145px}
+code{overflow-wrap:anywhere;color:#205e50}
+small,.muted{color:var(--muted);font-size:13px}
+details>summary{cursor:pointer;color:var(--green);font-weight:600}
+details[open]>summary{margin-bottom:10px}
+.secondary{color:var(--green);background:var(--mint)}
 .secondary:hover{background:#c7e6d8}
+#catalog button{display:block;text-align:left;width:100%;color:var(--ink);background:transparent;padding:8px}
+#catalog button:hover{background:#f3f7f5}
+#catalog button[aria-current]{background:var(--mint);box-shadow:inset 3px 0 var(--green)}
+#catalog code{display:block;font-size:11px;color:#536662;margin-top:3px}
+.method{font-weight:bold;font-size:12px;display:inline-block;width:48px;color:#036445}
+.POST{color:#235cad}.PUT{color:#9d5105}.PATCH,.WS{color:#7844a7}
+#route{background:#eff5f2;padding:10px;border-radius:6px;font-weight:bold}
+#status,#wsStatus,#count{margin-left:auto;font-weight:600;font-size:13px;color:var(--green)}
+#status.bad,#fileError{color:#a12929}
+#fileError:empty{display:none}
+#fields{display:grid;grid-template-columns:auto 1fr;margin:0;gap:7px 12px;align-items:baseline;font-size:13px}
+dt{font:var(--mono);color:#205e50}dd{margin:0;color:#45605b}
+#expected,#headers{white-space:pre-wrap;font-size:12px}
+#session{padding:14px 18px;gap:10px}
+#session .row>*{min-width:0}
+#demo select{margin:0}
+#demo{flex:1;max-width:510px}
+#demo label{flex:1}
+#demo input{margin:0}
+#demo .file{position:relative;cursor:pointer;flex:none;padding:9px 11px;border-radius:7px}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file:focus-within{outline:2px solid #26916f}
+#live{margin-top:16px}
 [hidden]{display:none!important}
-@media(max-width:760px){.columns{grid-template-columns:1fr}nav,main{padding-inline:14px}section{padding:16px}nav{padding-block:12px}#identity{margin-left:0}form label{flex-basis:100%}}
+@media(max-width:1120px){.panels{grid-template-columns:1fr}.columns{grid-template-columns:265px minmax(0,1fr)}}
+@media(max-width:780px){
+.columns{grid-template-columns:1fr}nav,main{padding-inline:12px}section{padding:14px}
+aside{position:static;max-height:295px}#identity{margin-left:0}
+#session .row>label,#demo,form label{flex-basis:100%}#session #demo .file{flex-basis:auto}
+#fields{grid-template-columns:1fr;gap:3px}dd{margin-bottom:5px}
+}
 </style>
 </head>
 <body>
-<header><nav><span class="logo" aria-hidden="true">♞</span><b>MatOps</b><span> / API testi</span>
-<span id="identity">Oturum kapalı</span><button id="logout" hidden>Çıkış yap</button></nav></header>
+<header><nav><span class="logo" aria-hidden="true">♞</span><b>MatOps</b><span> / API konsolu</span>
+<span id="identity">Oturum kapalı</span>
+<button id="copy" class="secondary" hidden>Tokenı kopyala</button>
+<button id="logout" class="secondary" hidden>Çıkış yap</button></nav></header>
 <main>
-<h1>API isteklerini dene</h1>
-<section>
+<section id="session" class="stack">
+<div class="row">
 <h2>Oturum</h2>
-<form id="auth" class="row">
-<label>İşlem<select id="mode"><option value="giris">Giriş yap</option><option value="kayit">Hesap oluştur</option></select></label>
-<label id="nameBox" hidden>Ad soyad<input id="fullName" maxlength="120" autocomplete="name"></label>
-<label>E-posta<input id="email" type="email" autocomplete="username" required></label>
-<label>Şifre<input id="password" type="password" minlength="8" maxlength="128" autocomplete="current-password" required></label>
-<label id="roleBox" hidden>Rol<select id="role"><option value="OYUNCU">Oyuncu</option><option value="ORGANIZATOR">Organizatör</option><option value="BAS_HAKEM">Baş hakem</option><option value="MASA_HAKEMI">Masa hakemi</option></select></label>
-<label id="eloBox" hidden>Elo<input type="number" id="elo" min="0"></label>
-<button>Devam et</button>
+<form id="developer" class="row" hidden>
+<label>Test rolü<select id="devRole"><option value="ORGANIZATOR">Organizatör</option><option value="BAS_HAKEM">Baş hakem</option><option value="MASA_HAKEMI">Masa hakemi</option><option value="OYUNCU">Oyuncu</option></select></label>
+<label>Seed hesabı<select id="devAccount"></select></label>
+<label>Örnek turnuva<select id="devTournament"></select></label>
+<button>Giriş yap ve test et</button>
 </form>
-<details><summary>Mevcut bir token kullan</summary>
+<button id="login" class="secondary">Giriş yap</button>
+<button id="register" class="secondary">Hesap oluştur</button>
+<form id="demo" class="row" hidden>
+<label class="file secondary">Test dosyası seç<input id="file" type="file" accept=".json" aria-label="Test dosyası seç"></label>
+<label hidden id="accountBox"><select aria-label="Test hesabı" id="account"></select></label>
+<button id="switch" hidden>Hesaba geç</button>
+<button type="button" id="forget" class="secondary" hidden>Dosyayı unut</button>
+</form>
+</div>
+<small id="localHint" hidden>Yerel hesaplar için config/matops-test.json dosyasını seç. Dosya bu sekmede okunur. Girişte yalnızca seçilen hesabın bilgileri kullanılır.</small>
+<small id="fileError" role="alert"></small>
+<details><summary>Bearer token ile giriş</summary>
 <form class="row" id="tokenForm">
-<label>Bearer token<input id="manualToken" type="password" required autocomplete="off"></label>
+<label>Token<input id="manualToken" type="password" required autocomplete="off"></label>
 <button>Tokenı doğrula</button>
 </form>
 </details>
 </section>
 <div class="columns">
-<section>
-<h2>İstek</h2>
-<label>İşlem seç<select id="operation"></select></label>
+<aside aria-label="İstekler">
+<div class="row"><h2>İstekler</h2><span id="count"></span></div>
+<label><input type="search" id="filter" placeholder="İşlem, yol veya metot ara" aria-label="İstek ara"></label>
+<label class="row" style="padding:8px"><input type="checkbox" id="showAll" style="width:auto;margin:0;min-height:0">Tüm rollere ait istekler</label>
+<div id="catalog"></div>
+</aside>
+<div>
+<section class="stack" id="editor">
+<h1 id="title"></h1>
 <code id="route"></code>
-<label id="idBox" hidden><span id="idLabel"></span><input type="number" id="resourceId" value="1" min="1" required></label>
-<label id="guardBox" hidden><span id="guardLabel"></span><input type="number" id="guard" min="1" required></label>
-<small id="roleHint" hidden></small>
-<label id="bodyBox">İstek gövdesi (JSON)<textarea id="payload" rows="9" spellcheck="false"></textarea></label>
-<small id="hint">Giriş yaptığında token isteklere otomatik eklenir.</small>
-<button id="send">İsteği gönder →</button>
+<p id="permission"></p>
+<small id="seedContext" role="status"></small>
+<div id="params" class="row">
+<label id="idBox"><span id="idLabel"></span><input type="number" id="resourceId" value="1" min="1" required></label>
+<label id="guardBox"><span id="guardLabel"></span><input type="number" id="guard" min="1" placeholder="İsteğe bağlı"></label>
+<label id="formatBox">format<select id="format"><option value="pdf">PDF</option><option value="csv">CSV</option></select></label>
+</div>
+<form id="auth" class="row" hidden>
+<label id="nameBox">Ad soyad<input id="fullName" maxlength="120" autocomplete="name"></label>
+<label>E-posta<input id="email" type="email" maxlength="254" autocomplete="username" required></label>
+<label>Şifre<input id="password" type="password" maxlength="128" autocomplete="current-password" required></label>
+<label id="roleBox">Rol<select id="role"><option value="OYUNCU">Oyuncu</option><option value="ORGANIZATOR">Organizatör</option><option value="BAS_HAKEM">Baş hakem</option><option value="MASA_HAKEMI">Masa hakemi</option></select></label>
+<label id="eloBox">Elo<input type="number" id="elo" min="0"></label>
+</form>
+<label id="bodyBox">İstek gövdesi (JSON)<textarea id="payload" rows="7" spellcheck="false"></textarea></label>
+<div class="row"><button id="send">İsteği gönder →</button><button class="secondary" id="reset">Örneği yükle</button><small id="hint"></small></div>
 </section>
-<section>
-<div class="row"><h2>Yanıt</h2><span id="status" role="status">Bekliyor</span></div>
-<pre id="output">Yanıt burada görünecek.</pre>
-<small>Token yalnızca bu sekmenin belleğinde tutulur. Sayfa yenilendiğinde tekrar giriş yap.</small>
+<div class="panels">
+<section class="stack">
+<h2>İstek alanları</h2>
+<dl id="fields"></dl>
+<h3>İstek başlıkları</h3>
+<code id="headers"></code>
+<div id="authExample"><h3>Örnek JSON</h3><pre id="example"></pre></div>
+<h3>Yanıt alanları</h3>
+<code id="expected"></code>
+<small>Hata yanıtı · status, message, errors</small>
+</section>
+<section class="stack">
+<div class="row"><h2>Son yanıt</h2><span id="status" role="status">Bekliyor</span></div>
+<code id="last"></code>
+<pre id="output">Henüz istek gönderilmedi.</pre>
+<details id="responseInfo"><summary>Yanıt başlıkları</summary><code id="responseHeaders"></code></details>
+<small>Token ve yerel hesaplar yalnızca bu sekmenin belleğinde tutulur. Sayfayı yenilediğinde tekrar giriş yap.</small>
 </section>
 </div>
-<section id="live">
-<div class="row"><h2>Canlı olaylar</h2><span id="wsStatus" role="status">Bağlı değil</span></div>
-<small>Bir turnuvaya bağlan. Diğer sekmeden sonuç girildiğinde güncel puanlar burada görünür. İtirazları yalnızca atanmış hakemler görür.</small>
+<section class="stack" id="live">
+<div class="row"><h2>Canlı olaylar · /ws</h2><span id="wsStatus" role="status">Bağlı değil</span></div>
+<small>Turnuva sahibi, atanmış hakemler ve başlangıç listesindeki oyuncular puanları görebilir. İtirazlar yalnızca atanmış hakemlere iletilir.</small>
 <form class="row" id="subscribe">
 <label>Canlı turnuva ID<input id="liveId" type="number" min="1" value="1" required></label>
 <button>Bağlan</button>
@@ -99,37 +169,197 @@ summary{cursor:pointer;color:#116247;font-weight:600}
 </form>
 <pre id="events">Henüz olay yok.</pre>
 </section>
+</div>
+</div>
 </main>
 <script>
 const el = id => document.getElementById(id);
+const everyone = 'Herkese açık';
+const signed = 'Giriş yapmış kullanıcı';
+const owner = 'Turnuva sahibi';
+const chief = 'Atanmış baş hakem';
+const arbiter = 'Atanmış masa hakemi';
+const view = 'Turnuva sahibi, atanmış hakemler ve başlangıç listesindeki oyuncular';
+const user = 'id, ad, email, rol, elo';
+const tournament = 'id, organizatorId, ad, tempo, eslestirmeTuru, turSayisi, minElo, maxElo, durum, basHakemId, masaHakemiIdleri[]';
+const registration = 'id, turnuvaId, oyuncuId, ad, elo, onaylandi';
+const game = 'id, turnuvaId, turNo, masaNo, beyazId, siyahId, sonuc, surum';
+const round = 'turnuvaId, durum, turNo, turSayisi\npuanDurumu[] · oyuncuId, ad, elo, baslangicSirasi, puan\nmaclar[] · '+game;
+const appeal = 'id, macId, hakemId, aciklama, durum, karar, kararVerenId';
 const example = {ad:'Bahar Kupası',tempo:'15+10',eslestirmeTuru:'HOLLANDA',turSayisi:5,minElo:1000,maxElo:2200};
-const operations = [
- ['Servis durumu','GET','/durum'],
- ['Profilim','GET','/ben'],
- ['Turnuvaları listele','GET','/turnuvalar'],
- ['Turnuva oluştur','POST','/turnuvalar',example],
- ['Turnuvayı görüntüle','GET','/turnuvalar/{id}'],
- ['Ayarları güncelle','PUT','/turnuvalar/{id}',example],
- ['Hakem ata','POST','/turnuvalar/{id}/hakemler',{hakemId:2}],
- ['Turnuvaya başvur','POST','/turnuvalar/{id}/kayitlar'],
- ['Başvuruları listele','GET','/turnuvalar/{id}/kayitlar'],
- ['Başvuruyu onayla','PATCH','/kayitlar/{id}',{onaylandi:true}],
- ['Tur başlat','POST','/turnuvalar/{id}/turlar',null,'Baş hakem · İlk tur için 1 gir.','turNo'],
- ['Puan durumu ve masalar','GET','/turnuvalar/{id}/durum'],
- ['Tüm maçlar','GET','/turnuvalar/{id}/maclar'],
- ['Sonuç gir','PUT','/maclar/{id}/sonuc',{sonuc:'BEYAZ',surum:0},'Masa hakemi · BEYAZ, SIYAH veya BERABERE. Maç listesindeki güncel sürümü gir.'],
- ['Sonucu geri al','POST','/maclar/{id}/geri-al',null,'Masa hakemi · Güncel turdaki son girişi geri alır.','surum'],
- ['Sonucu düzelt','PATCH','/maclar/{id}/sonuc',{sonuc:'BERABERE',surum:1},'Baş hakem · Maç listesindeki güncel sürümü gir.'],
- ['Skor geçmişi','GET','/maclar/{id}/gecmis',null,'Atanmış hakemler'],
- ['İtiraz kaydet','POST','/maclar/{id}/itirazlar',{aciklama:'Saat kontrolü talep edildi.'},'Masa hakemi'],
- ['İtirazları listele','GET','/maclar/{id}/itirazlar',null,'Atanmış hakemler'],
- ['Baş hakeme ilet','POST','/itirazlar/{id}/ilet',null,'Masa hakemi'],
- ['Karar ver','PUT','/itirazlar/{id}/karar',{karar:'Saat kontrol edildi.'},'Açık itirazda masa hakemi, iletilen itirazda baş hakem'],
- ['Turnuvayı bitir','POST','/turnuvalar/{id}/bitir',null,'Baş hakem · Tüm sonuçlar ve kararlar tamamlanmalı. Bitirilen turnuva yalnızca okunabilir.'],
- ['PDF raporu indir','GET','/turnuvalar/{id}/rapor?format=pdf',null,'Turnuvanın organizatörü · Bitmiş turnuva'],
- ['CSV raporu indir','GET','/turnuvalar/{id}/rapor?format=csv',null,'Turnuvanın organizatörü · Bitmiş turnuva']
-];
-let token = '';
+const credentials = {email:'ornek@example.test',sifre:'<parola>'};
+const operations = [];
+function add(group,name,method,path,permission,response,body,query) {
+  operations.push({group,name,method,path,permission,response,body,query});
+}
+add('Oturum','Servis durumu','GET','/api/durum',everyone,'durum, proje');
+add('Oturum','Hesap oluştur','POST','/api/kayit',everyone,user,{ad:'Ada',...credentials,rol:'OYUNCU',elo:1600});
+add('Oturum','Giriş yap','POST','/api/giris',everyone,'token (maskeli), expiresAt\nkullanici · '+user,credentials);
+add('Oturum','Profilim','GET','/api/ben',signed,user);
+add('Oturum','Çıkış yap','POST','/api/cikis',signed,'204 · Gövde yok');
+add('Turnuvalar','Turnuvaları listele','GET','/api/turnuvalar',signed,'Liste · '+tournament);
+add('Turnuvalar','Turnuva oluştur','POST','/api/turnuvalar','Organizatör',tournament,example);
+add('Turnuvalar','Turnuvayı görüntüle','GET','/api/turnuvalar/{id}',signed,tournament);
+add('Turnuvalar','Ayarları güncelle','PUT','/api/turnuvalar/{id}',owner+' · TASLAK',tournament,example);
+add('Turnuvalar','Hakem ata','POST','/api/turnuvalar/{id}/hakemler',owner+' · TASLAK',tournament,{hakemId:3});
+add('Başvurular','Turnuvaya başvur','POST','/api/turnuvalar/{id}/kayitlar','Oyuncu · TASLAK',registration);
+add('Başvurular','Başvuruları listele','GET','/api/turnuvalar/{id}/kayitlar',owner,'Liste · '+registration);
+add('Başvurular','Başvuruyu onayla','PATCH','/api/kayitlar/{id}',owner+' · TASLAK',registration,{onaylandi:true});
+add('Turlar','Tur başlat','POST','/api/turnuvalar/{id}/turlar',chief+' · Önceki maçların tamamı sonuçlanmalı',round,null,'turNo');
+add('Turlar','Puan durumu ve masalar','GET','/api/turnuvalar/{id}/durum',view,round);
+add('Turlar','Tüm maçlar','GET','/api/turnuvalar/{id}/maclar',view,'Liste · '+game);
+add('Turlar','Turnuvayı bitir','POST','/api/turnuvalar/{id}/bitir',chief+' · DEVAM · Tüm maçlar ve itirazlar sonuçlanmalı. Kapanış geri alınamaz.',round);
+add('Maçlar','Sonuç gir','PUT','/api/maclar/{id}/sonuc',arbiter+' · Güncel tur',game,{sonuc:'BEYAZ',surum:0});
+add('Maçlar','Sonucu geri al','POST','/api/maclar/{id}/geri-al',arbiter+' · Güncel turdaki son giriş',game,null,'surum');
+add('Maçlar','Sonucu düzelt','PATCH','/api/maclar/{id}/sonuc',chief+' · DEVAM',game,{sonuc:'BERABERE',surum:1});
+add('Maçlar','Skor geçmişi','GET','/api/maclar/{id}/gecmis','Atanmış hakemler','Liste · surum, hakemId, islem, eskiSonuc, yeniSonuc, zaman');
+add('İtirazlar','İtiraz kaydet','POST','/api/maclar/{id}/itirazlar',arbiter+' · Güncel tur',appeal,{aciklama:'Saat kontrolü talep edildi.'});
+add('İtirazlar','İtirazları listele','GET','/api/maclar/{id}/itirazlar','Atanmış hakemler','Liste · '+appeal);
+add('İtirazlar','Baş hakeme ilet','POST','/api/itirazlar/{id}/ilet',arbiter+' · Açık itiraz',appeal);
+add('İtirazlar','Karar ver','PUT','/api/itirazlar/{id}/karar','Açık itirazda masa hakemi, iletilen itirazda baş hakem',appeal,{karar:'Saat kontrol edildi.'});
+add('Raporlar','PDF / CSV indir','GET','/api/turnuvalar/{id}/rapor',owner+' · BITTI','Dosya · application/pdf veya text/csv',null,'format');
+add('Canlı yayın','Canlı olaylar','WS','/ws',view+' · İtirazlar yalnızca atanmış hakemlere iletilir.',
+    'olay, turnuvaId, durum, mac, itiraz\ndurum · '+round+'\nitiraz · '+appeal,{turnuvaId:1,token:'<oturum tokenı>'});
+
+const fields = {
+  email:'E-posta · Zorunlu, en çok 254 karakter',
+  rol:'Zorunlu · ORGANIZATOR, BAS_HAKEM, MASA_HAKEMI veya OYUNCU',
+  elo:'Tam sayı ≥ 0 · Yalnızca oyuncu için zorunlu, diğer rollerde gönderme',
+  tempo:'Metin · Zorunlu, en çok 60 karakter',
+  eslestirmeTuru:'Zorunlu · HOLLANDA veya DONER',
+  turSayisi:'Pozitif tam sayı · HOLLANDA için zorunlu. DONER için alanı kaldır veya null gönder',
+  minElo:'Tam sayı ≥ 0 · İsteğe bağlı, maxElo değerini aşamaz',
+  maxElo:'Tam sayı ≥ 0 · İsteğe bağlı',
+  hakemId:'Pozitif tam sayı · Baş hakemin veya masa hakeminin kullanıcı ID’si',
+  onaylandi:'Boolean · Zorunlu, yalnızca true',
+  sonuc:'Zorunlu · BEYAZ, SIYAH veya BERABERE',
+  aciklama:'Metin · Zorunlu, en çok 1000 karakter',
+  karar:'Metin · Zorunlu, en çok 1000 karakter',
+  turNo:'Sorgu · Sıradaki tur numarası, isteğe bağlı',
+  format:'Sorgu · pdf (varsayılan) veya csv',
+  turnuvaId:'Pozitif tam sayı · Turnuva ID’si',
+  token:'Geçerli oturum tokenı · Bağlanırken otomatik gönderilir'
+};
+let current, token = '', busy = false, activeUser = null, devData = null, contextVersion = 0;
+const roleAccess = {
+  'POST /api/turnuvalar':['ORGANIZATOR'],
+  'PUT /api/turnuvalar/{id}':['ORGANIZATOR'],
+  'POST /api/turnuvalar/{id}/hakemler':['ORGANIZATOR'],
+  'POST /api/turnuvalar/{id}/kayitlar':['OYUNCU'],
+  'GET /api/turnuvalar/{id}/kayitlar':['ORGANIZATOR'],
+  'PATCH /api/kayitlar/{id}':['ORGANIZATOR'],
+  'POST /api/turnuvalar/{id}/turlar':['BAS_HAKEM'],
+  'POST /api/turnuvalar/{id}/bitir':['BAS_HAKEM'],
+  'GET /api/turnuvalar/{id}/rapor':['ORGANIZATOR'],
+  'PUT /api/maclar/{id}/sonuc':['MASA_HAKEMI'],
+  'POST /api/maclar/{id}/geri-al':['MASA_HAKEMI'],
+  'PATCH /api/maclar/{id}/sonuc':['BAS_HAKEM'],
+  'GET /api/maclar/{id}/gecmis':['BAS_HAKEM','MASA_HAKEMI'],
+  'GET /api/maclar/{id}/itirazlar':['BAS_HAKEM','MASA_HAKEMI'],
+  'POST /api/maclar/{id}/itirazlar':['MASA_HAKEMI'],
+  'POST /api/itirazlar/{id}/ilet':['MASA_HAKEMI'],
+  'PUT /api/itirazlar/{id}/karar':['BAS_HAKEM','MASA_HAKEMI']
+};
+function allowed(op) {
+  const roles = roleAccess[op.method+' '+op.path];
+  return !activeUser || el('showAll').checked || !roles || roles.includes(activeUser.rol);
+}
+const signup = () => current.path === '/api/kayit';
+const auth = () => signup() || current.path === '/api/giris';
+const live = () => current.method === 'WS';
+function element(tag,text,cls) {
+  const item = document.createElement(tag);
+  item.textContent = text;
+  if (cls) item.className = cls;
+  return item;
+}
+function catalog() {
+  const query = el('filter').value.trim().toLocaleLowerCase('tr');
+  let group, count = 0;
+  el('catalog').replaceChildren();
+  for (const op of operations) {
+    if (!allowed(op)) continue;
+    if (![op.group,op.name,op.path,op.method].join(' ').toLocaleLowerCase('tr').includes(query)) continue;
+    if (op.group !== group) el('catalog').append(element('h3',group=op.group));
+    const button = element('button','');
+    button.append(element('span',op.method,'method '+op.method),op.name,element('code',op.path));
+    if (op === current) button.setAttribute('aria-current','true');
+    button.onclick = () => select(op,true);
+    el('catalog').append(button);
+    count++;
+  }
+  el('count').textContent = count+' işlem';
+  if (!count) el('catalog').append(element('p','İstek bulunamadı.'));
+}
+function path() {
+  const url = current.path.replace('{id}',el('resourceId').value);
+  const value = current.query === 'format' ? el('format').value : el('guard').value;
+  return url + (current.query && value ? '?'+current.query+'='+value : '');
+}
+function preview() {
+  const base = live() ? location.origin.replace(/^http/,'ws') : location.origin;
+  el('route').textContent = current.method+' '+base+path();
+  el('hint').textContent = live() ? 'Oturum tokenı ilk mesajla gönderilir.' :
+    current.permission === everyone ? 'Token gerekmez.' : token ? 'Bearer token otomatik eklenir.' : 'Bu işlem için giriş yapmalısın.';
+  const headers = [];
+  if (live()) headers.push('Upgrade: websocket');
+  else {
+    if (current.body) headers.push('Content-Type: application/json');
+    if (current.permission !== everyone) headers.push('Authorization: Bearer '+(token?'••••••••':'<token>'));
+  }
+  el('headers').textContent = headers.join('\n') || 'Özel başlık yok';
+}
+function field(name,info) {
+  el('fields').append(element('dt',name),element('dd',info));
+}
+function roleChanged() {
+  const player = signup() && el('role').value === 'OYUNCU';
+  el('eloBox').hidden = !player;
+  el('elo').required = player;
+}
+function select(op,scroll=false) {
+  if (busy) return;
+  current = op;
+  catalog();
+  const {name,path:url,permission,response,body,query,method} = op;
+  el('title').textContent = name;
+  el('permission').textContent = permission;
+  el('params').hidden = !url.includes('{id}');
+  const idLabel = ({kayitlar:'Başvuru',maclar:'Maç',itirazlar:'İtiraz'})[url.split('/')[2]] || 'Turnuva';
+  el('idLabel').textContent = idLabel+' ID';
+  if (devData && url.startsWith('/api/turnuvalar/')) el('resourceId').value=el('devTournament').value;
+  el('guardBox').hidden = !query || query==='format';
+  el('guardLabel').textContent = query==='turNo'?'Başlatılacak tur numarası':'Güncel maç sürümü';
+  el('guard').value = '1';
+  el('formatBox').hidden = query!=='format';
+  el('bodyBox').hidden = !body || auth() || live();
+  el('reset').hidden = el('bodyBox').hidden;
+  el('payload').value = el('bodyBox').hidden ? '' : JSON.stringify(body,null,2);
+  el('auth').hidden = !auth();
+  el('nameBox').hidden = el('roleBox').hidden = !signup();
+  el('fullName').required = signup();
+  el('password').value = '';
+  el('password').minLength = signup()?8:1;
+  el('password').autocomplete = signup()?'new-password':'current-password';
+  roleChanged();
+  el('authExample').hidden = !(auth() || live());
+  el('example').textContent = el('authExample').hidden?'':JSON.stringify(body,null,2);
+  el('expected').textContent = response;
+  el('send').textContent = live()?'Canlı bağlantıya git ↓':auth()?name:'İsteği gönder →';
+  el('fields').replaceChildren();
+  if (!el('params').hidden) field('{id}','Yol · '+idLabel+' ID, pozitif tam sayı');
+  if (query) field(query,query==='surum'?'Sorgu · Güncel sürüm, isteğe bağlı':fields[query]);
+  const rules = {...fields,
+    ad:'Metin · Zorunlu, en çok '+(signup()?120:150)+' karakter',
+    sifre:'Metin · Zorunlu, '+(signup()?'8–128':'1–128')+' karakter',
+    surum:'Tam sayı ≥ 0 · Güncel sürüm, '+(method==='PATCH'?'zorunlu':'isteğe bağlı')
+  };
+  for (const key of Object.keys(body || {})) field(key,rules[key]);
+  if (!body) field('Gövde','Yok');
+  preview();
+  hydrate(op);
+  if (scroll && (innerWidth<=780 || el('editor').getBoundingClientRect().top<0)) el('editor').scrollIntoView();
+}
 let socket;
 function disconnect() {
   const previous = socket;
@@ -167,100 +397,256 @@ el('subscribe').onsubmit = event => {
     el('wsStatus').textContent = event.code===1008 ? 'Oturum veya turnuva yetkisi geçersiz.' : 'Bağlantı kapandı · '+event.code;
   };
 };
-function session(data) {
+function session(value,user) {
   disconnect();
   el('events').textContent = 'Henüz olay yok.';
-  token = data?.token || '';
-  const user = data?.kullanici;
+  token = value;
+  activeUser = user || null;
   el('identity').textContent = user ? user.ad+' · '+user.rol+' #'+user.id : 'Oturum kapalı';
-  el('logout').hidden = !token;
-  el('hint').textContent = token ? 'Bearer token otomatik eklenecek.' : 'Giriş yaptığında token isteklere otomatik eklenir.';
+  el('copy').hidden = el('logout').hidden = !token;
+  preview();
+  catalog();
 }
-function mode() {
-  const signup = el('mode').value === 'kayit';
-  el('nameBox').hidden = el('roleBox').hidden = !signup;
-  el('fullName').required = signup;
-  el('eloBox').hidden = !signup || el('role').value !== 'OYUNCU';
-  el('elo').required = !el('eloBox').hidden;
-  el('password').autocomplete = signup ? 'new-password' : 'current-password';
+function showResponse(message,bad) {
+  el('status').className = bad ? 'bad' : '';
+  el('output').textContent = message;
 }
-el('mode').onchange = el('role').onchange = mode;
-operations.forEach(([name,method],i)=>el('operation').add(new Option(method+'  ·  '+name,i)));
-function select() {
-  const [,method,path,body,hint,guard] = operations[el('operation').selectedIndex];
-  el('route').textContent = method+' /api'+path+(guard ? '?'+guard+'={değer}' : '');
-  el('roleHint').hidden = !hint;
-  el('roleHint').textContent = hint || '';
-  el('guardBox').hidden = !guard;
-  el('guardLabel').textContent = guard==='turNo' ? 'Başlatılacak tur numarası' : 'Güncel maç sürümü';
-  el('guard').value = '1';
-  el('idBox').hidden = !path.includes('{id}');
-  el('idLabel').textContent = ({kayitlar:'Başvuru ID',maclar:'Maç ID',itirazlar:'İtiraz ID'})[path.split('/')[1]] || 'Turnuva ID';
-  el('bodyBox').hidden = !body;
-  el('payload').value = body ? JSON.stringify(body,null,2) : '';
+function download(file,route) {
+  const link = document.createElement('a');
+  link.href = URL.createObjectURL(file);
+  link.download = 'matops-'+route.split('/')[3]+'.'+route.split('=')[1];
+  link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  return {dosya:link.download,bayt:file.size};
 }
-el('operation').onchange = select;
-select();
-async function send(method,path,body,manual) {
-  document.querySelectorAll('button').forEach(b=>b.disabled=true);
-  el('status').textContent='Gönderiliyor…';
+async function send(method,url,body,manual) {
+  if (busy) return;
+  busy = true;
+  const start = performance.now();
   const headers = {};
-  if (body) headers['Content-Type']='application/json';
-  if ((manual || token) && !['/giris','/kayit'].includes(path)) headers.Authorization='Bearer '+(manual || token);
+  if (body !== undefined) headers['Content-Type']='application/json';
+  const publicRoute = ['/api/kayit','/api/giris','/api/durum','/api/dev/giris'].includes(url);
+  if (!publicRoute && (manual || token)) headers.Authorization='Bearer '+(manual || token);
+  const controls = document.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled)');
+  controls.forEach(item=>item.disabled=true);
+  el('status').textContent='Gönderiliyor…';
+  el('last').textContent = method+' '+url;
+  el('responseHeaders').textContent = '';
+  showResponse('',false);
   try {
-    const res = await fetch('/api'+path,{method,headers,body});
-    let data = null;
-    if (res.ok && path.includes('/rapor?')) {
-      const file = await res.blob();
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(file);
-      link.download = 'matops-'+path.split('/')[2]+'.'+path.split('=')[1];
-      link.click();
-      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
-      data = {dosya:link.download,bayt:file.size};
-    } else if (res.status!==204) data = await res.json();
-    if (res.ok && manual) session({token:manual,kullanici:data});
-    if (res.ok && path==='/giris') session(data);
-    if (res.ok && path==='/kayit') {
-      el('mode').value='giris';
-      mode();
+    const res = await fetch(url,{method,headers,body,cache:'no-store',redirect:'error'});
+    let data;
+    if (res.ok && url.includes('/rapor?')) data = download(await res.blob(),url);
+    else if (res.status!==204) {
+      const raw = await res.text();
+      try { data = JSON.parse(raw); } catch { data = raw; }
     }
-    if ((res.ok && path==='/cikis') || res.status===401) session(null);
-    el('status').className = res.ok ? '' : 'bad';
-    el('status').textContent = 'HTTP '+res.status;
-    el('output').textContent = data ? JSON.stringify(data,(k,v)=>k==='token'?'••••••••':v,2) : 'Oturum kapatıldı.';
+    if (res.ok && manual) session(manual,data);
+    if (res.ok && ['/api/giris','/api/dev/giris'].includes(url)) session(data.token,data.kullanici);
+    if ((res.ok && url==='/api/cikis') || (res.status===401 && !publicRoute && !manual)) session('',null);
+    el('status').textContent = 'HTTP '+res.status+' · '+Math.round(performance.now()-start)+' ms';
+    el('responseHeaders').textContent = Array.from(res.headers,([k,v])=>k+': '+v).join('\n');
+    showResponse(data===undefined?'Oturum kapatıldı.':JSON.stringify(data,(k,v)=>k==='token'?'••••••••':v,2),!res.ok);
     return res.ok;
   } catch {
     el('status').textContent='Bağlantı hatası';
-    el('output').textContent='API yanıtı alınamadı.';
+    showResponse('API yanıtı alınamadı.',true);
+    return false;
   } finally {
-    document.querySelectorAll('button').forEach(b=>b.disabled=false);
+    busy=false;
+    controls.forEach(item=>item.disabled=false);
+    if (!allowed(current)) select(operations.find(op=>op.path==='/api/ben'));
+    else hydrate(current);
   }
 }
+function openRoute(url) {
+  el('filter').value='';
+  select(operations.find(op=>op.path===url),true);
+}
+el('filter').oninput=catalog;
+el('showAll').onchange=()=>{
+  if (!allowed(current)) select(operations.find(op=>op.path==='/api/ben'));
+  else catalog();
+};
+el('login').onclick=()=>openRoute('/api/giris');
+el('register').onclick=()=>openRoute('/api/kayit');
+el('logout').onclick=()=>send('POST','/api/cikis');
+el('copy').onclick=async ()=>{
+  try {
+    await navigator.clipboard.writeText(token);
+    el('copy').textContent='Kopyalandı';
+  } catch {
+    el('copy').textContent='Panoya erişilemedi';
+  }
+  setTimeout(()=>el('copy').textContent='Tokenı kopyala',2000);
+};
+el('role').onchange=roleChanged;
+for (const id of ['resourceId','guard','format']) el(id).oninput=preview;
+el('reset').onclick=()=>el('payload').value=JSON.stringify(current.body,null,2);
 el('tokenForm').onsubmit = event => {
   event.preventDefault();
   const value = el('manualToken').value.trim().replace(/^Bearer\s+/i,'');
   el('manualToken').value = '';
-  if (value) send('GET','/ben',undefined,value);
+  if (value) send('GET','/api/ben',undefined,value);
 };
 el('auth').onsubmit = async event => {
   event.preventDefault();
   const body = {email:el('email').value,sifre:el('password').value};
-  if (el('mode').value==='kayit') {
+  const register = signup();
+  if (register) {
     body.ad = el('fullName').value;
     body.rol = el('role').value;
     if (body.rol==='OYUNCU') body.elo=Number(el('elo').value);
   }
-  if (await send('POST','/'+el('mode').value,JSON.stringify(body))) el('password').value='';
+  const ok = await send('POST',current.path,JSON.stringify(body));
+  el('password').value='';
+  if (ok && register) openRoute('/api/giris');
 };
 el('send').onclick = () => {
-  const [,method,path,body,,guard] = operations[el('operation').selectedIndex];
-  if (path.includes('{id}') && !el('resourceId').reportValidity()) return;
-  if (guard && !el('guard').reportValidity()) return;
-  const query = guard ? '?'+guard+'='+el('guard').value : '';
-  send(method,path.replace('{id}',el('resourceId').value)+query,body ? el('payload').value : undefined);
+  if (live()) {
+    el('live').scrollIntoView();
+    el('liveId').focus();
+    return;
+  }
+  if (auth()) return el('auth').requestSubmit();
+  if (!el('params').hidden && !el('resourceId').reportValidity()) return;
+  if (!el('guardBox').hidden && !el('guard').reportValidity()) return;
+  send(current.method,path(),current.body ? el('payload').value : undefined);
 };
-el('logout').onclick = ()=>send('POST','/cikis');
+
+// Yerel dosya bir API yolu üzerinden sunulmaz. Yalnızca seçilen hesabın giriş bilgileri gönderilir.
+if (['localhost','127.0.0.1','[::1]'].includes(location.hostname)) {
+  let localPassword = '';
+  el('demo').hidden = el('localHint').hidden = false;
+  function forget() {
+    localPassword = '';
+    el('account').replaceChildren();
+    el('file').value = '';
+    el('fileError').textContent = '';
+    el('switch').hidden = el('accountBox').hidden = el('forget').hidden = true;
+    el('localHint').hidden = false;
+  }
+  el('forget').onclick=forget;
+  el('file').onchange=async () => {
+    const file=el('file').files[0];
+    if (!file) return;
+    forget();
+    try {
+      if (file.size>32768) throw Error();
+      const data=JSON.parse(await file.text());
+      if (!/^[0-9a-f]{6}$/.test(data.grup) || typeof data.sifre!=='string' || !data.sifre ||
+          !Array.isArray(data.hesaplar) || !data.hesaplar.length ||
+          !data.hesaplar.every(u=>typeof u.email==='string' && u.email.endsWith('@'+data.grup+'.matops.test'))) throw Error();
+      for (const u of data.hesaplar) {
+        el('account').add(new Option(u.ad+' · #'+u.id+(u.elo?' · '+u.elo+' Elo':''),u.email));
+      }
+      localPassword = data.sifre;
+      el('switch').hidden = el('accountBox').hidden = el('forget').hidden = false;
+      el('localHint').hidden = true;
+    } catch {
+      el('fileError').textContent='Test dosyası okunamadı. config/matops-test.json dosyasını seç.';
+    }
+  };
+  el('demo').onsubmit=async event=>{
+    event.preventDefault();
+    if (!localPassword || !el('account').value) return;
+    el('fileError').textContent='';
+    const ok = await send('POST','/api/giris',JSON.stringify({email:el('account').value,sifre:localPassword}));
+    if (!ok) el('fileError').textContent='Hesap değiştirilemedi. Üst çubuktaki oturumu kontrol et.';
+  };
+}
+async function readApi(url, access=token) {
+  const r=await fetch(url,{headers:access?{Authorization:'Bearer '+access}:{},cache:'no-store'});
+  if (!r.ok) throw Error('HTTP '+r.status);
+  return r.json();
+}
+async function hydrate(op) {
+  const version=++contextVersion;
+  el('seedContext').textContent='';
+  if (!devData || !token || !el('devTournament').value) return;
+  const id=el('devTournament').value, access=token;
+  const valid=()=>version===contextVersion && current===op && token===access;
+  try {
+    const info=await readApi('/api/turnuvalar/'+id,access);
+    if (!valid()) return;
+    el('seedContext').textContent='Seed turnuva #'+id+' · '+info.ad+' · '+info.durum;
+    el('liveId').value=id;
+    if (op.query==='format') {
+      el('seedContext').textContent+=' · Rapor için bitmiş turnuvayı seç.';
+    }
+    if (op.path.endsWith('/hakemler')) {
+      const referee=devData.hesaplar.find(a=>a.rol==='MASA_HAKEMI');
+      if (referee) el('payload').value=JSON.stringify({hakemId:referee.id},null,2);
+    }
+    if (op.path.startsWith('/api/kayitlar/')) {
+      const entries=await readApi('/api/turnuvalar/'+id+'/kayitlar',access);
+      if (!valid()) return;
+      const entry=entries.find(e=>!e.onaylandi) || entries[0];
+      if (entry) el('resourceId').value=entry.id;
+    }
+    if (op.group==='Maçlar' || op.group==='İtirazlar' || op.query==='turNo') {
+      const state=await readApi('/api/turnuvalar/'+id+'/durum',access);
+      if (!valid()) return;
+      if (op.query==='turNo') el('guard').value=state.turNo+1;
+      const real=state.maclar.filter(g=>g.siyahId!==null);
+      const needsResult=op.path.endsWith('/geri-al') || op.method==='PATCH';
+      const match=real.find(g=>needsResult?g.sonuc!=='OYNANMADI':g.sonuc==='OYNANMADI') || real[0];
+      if (match && op.path.startsWith('/api/maclar/')) {
+        el('resourceId').value=match.id;
+        if (op.body && 'surum' in op.body)
+          el('payload').value=JSON.stringify({...op.body,surum:match.surum},null,2);
+        if (op.query==='surum') el('guard').value=match.surum;
+        el('seedContext').textContent+=' · Maç #'+match.id+' · '+match.sonuc+' · sürüm '+match.surum;
+      }
+      if (op.path.startsWith('/api/itirazlar/')) {
+        const all=await Promise.all(real.map(g=>readApi('/api/maclar/'+g.id+'/itirazlar',access)));
+        if (!valid()) return;
+        const entries=all.flat();
+        const entry=entries.find(a=>op.path.endsWith('/ilet')?a.durum==='ACIK':
+            a.durum===(activeUser.rol==='BAS_HAKEM'?'BAS_HAKEMDE':'ACIK'));
+        if (entry) el('resourceId').value=entry.id;
+        else el('seedContext').textContent+=' · Önce bu turnuvada uygun bir itiraz oluştur.';
+      }
+    }
+    if (valid()) preview();
+  } catch {
+    if (valid()) el('seedContext').textContent='Bu hesap için seed alanları yüklenemedi. ID alanını elle kullanabilirsin.';
+  }
+}
+function developerAccounts() {
+  el('devAccount').replaceChildren();
+  for (const u of devData.hesaplar.filter(u=>u.rol===el('devRole').value))
+    el('devAccount').add(new Option(u.ad+' · #'+u.id+(u.elo?' · '+u.elo+' Elo':''),String(u.id)));
+}
+async function developerLogin() {
+  if (!devData || busy) return;
+  const previous=token;
+  const ok=await send('POST','/api/dev/giris',JSON.stringify({kullaniciId:Number(el('devAccount').value)}));
+  if (ok) {
+    el('filter').value='';
+    select(operations.find(op=>op.path==='/api/ben'));
+    if (previous) {
+      try { await fetch('/api/cikis',{method:'POST',headers:{Authorization:'Bearer '+previous}}); } catch {}
+    }
+  }
+}
+el('devRole').onchange=()=>{developerAccounts();developerLogin();};
+el('devAccount').onchange=developerLogin;
+el('developer').onsubmit=e=>{e.preventDefault();developerLogin();};
+el('devTournament').onchange=()=>{disconnect();select(current);};
+async function initDeveloper() {
+  try {
+    devData=await readApi('/api/dev/hesaplar');
+    for (const t of devData.turnuvalar)
+      el('devTournament').add(new Option('#'+t.id+' · '+t.sistem,String(t.id)));
+    developerAccounts();
+    el('developer').hidden=false;
+    el('demo').hidden=el('localHint').hidden=true;
+    await developerLogin();
+  } catch { devData=null; }
+}
+select(operations[0]);
+initDeveloper();
 </script>
 </body>
 </html>

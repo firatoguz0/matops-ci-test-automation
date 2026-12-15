@@ -28,9 +28,39 @@ Maven Wrapper, Laravel'de Composer ile kurduğun bağımlılıkların Java karş
 
 Varsayılan MySQL adresi `localhost:3306`, veritabanı `yazilimtasarim_db`. Bağlantı ayarları `src/main/resources/application.properties` içinde. Yerel parola Git dışında tutulan `config/application-local.properties` dosyasından okunur. Başka ortamda `DB_URL`, `DB_USERNAME` ve `DB_PASSWORD` kullanılabilir. Uygulama ilk açılışta yetkisi varsa veritabanını oluşturur. `schema.sql` eksik tabloları ekler, Hibernate eşlemeleri doğrular. Mevcut tablolar silinmez.
 
+## Geliştirici konsolu ve yerel test hesapları
+
+[/](http://localhost:8080/) adresi geliştirici konsoluna yönlendirir. [/api-test](http://localhost:8080/api-test) sayfasının solunda HTTP işlemlerini ve WebSocket bağlantısını arayabilirsin. Bir işlemi seçtiğinde gerekli rolü, URL parametrelerini, JSON alanlarını, başlıkları ve yanıt alanlarını inceleyebilirsin. **Son yanıt** bölümü son gönderilen isteğin yolunu, HTTP durumunu ve süresini gösterir.
+
+Seed hesaplarıyla üstten rol seçerek giriş yapmak için uygulamayı `local` profiliyle başlat.
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=local
+# Paketlenmiş uygulama için
+"$JAVA_HOME/bin/java" -jar target/backend-0.0.1-SNAPSHOT.jar --spring.profiles.active=local
+```
+
+Seed dosyası hazırsa sayfa organizatör hesabıyla açılır. **Test rolü** seçimini değiştirmek ilgili seed hesabıyla gerçek bir oturum açar. **Seed hesabı** alanında oyuncular arasında geçiş yapabilirsin. **Örnek turnuva** seçimi isteklerdeki turnuva, maç ve sürüm alanlarını doldurur. Rol seçilince istek listesi o role göre süzülür. Bütün işlemleri incelemek için **Tüm rollere ait istekler** kutusunu işaretle. Turnuva durumları ve sunucudaki rol denetimleri her istekte geçerlidir.
+
+Kolay giriş, yalnızca `local` profilinde ve geri döngü bağlantılarında çalışan `GET /api/dev/hesaplar` ve `POST /api/dev/giris` yollarını kullanır. Hesap listesi parola içermez. Giriş, yerel seed dosyasındaki bilgilerle normal kimlik doğrulamasından geçer. Diğer profillerde bu iki yol kapalıdır.
+
+1. Yalnızca yerel geliştirme veritabanını kullanırken MatOps’u 8080 portunda çalıştır. Proje kökünde `python3 scripts/test-hesaplari.py` komutunu çalıştır. Bu işlem normal kayıt API’si üzerinden bir organizatör, bir baş hakem, bir masa hakemi ve sekiz oyuncu oluşturur. Ardından iki örnek turnuvayı hazırlar. Hesaplar ve turnuvalar veritabanında kalır. Yerel dosyayı korursan yeniden çalıştırma aynı kayıtları kullanır. Hazırlanmış turnuvalarda sonradan yaptığın işlemler korunur.
+2. `local` profili açıksa sayfada doğrudan rolünü ve hesabını seç. Profil açık değilse **Test dosyası seç** ile yerel `config/matops-test.json` dosyasını açabilirsin. Dosya hesapların ortak test parolasını içerir. Dosyayı paylaşma ve Git’e ekleme.
+3. Üst çubukta etkin kimliği ve rolü kontrol et. Dosya yöntemiyle giriş yapıyorsan **Hesaba geç** düğmesini kullan. **Dosyayı unut** yerel olarak seçilen dosyanın hesap listesini ve parolasını sekmeden temizler. **Çıkış yap** etkin tokenı iptal eder.
+4. Canlı bildirimleri denemek için ikinci sekmede farklı bir hesap kullan. Aynı sekmede hesap değiştirdiğinde önceki WebSocket bağlantısı kapanır. **Canlı olaylar** bölümünde turnuva ID’sini girerek tekrar bağlan.
+
+Seeder çıktısı turnuva ID’lerini ve kayıt sayılarını gösterir. Bu ID’ler yerel dosyanın `turnuvalar` alanında da tutulur. Hesapların tek başına oluşturulması turnuvaya hakem ataması sağlamaz. Örnek turnuvalarda atama ve oyuncu onayları seeder tarafından yapılır.
+
+| Örnek turnuva | Oyuncu ve onaylı başvuru | Turlar ve maçlar | Hazır işlemler |
+|---|---|---|---|
+| `MatOps Demo HOLLANDA …` | 8 | 2 tur, 8 maç. İlk turun tamamı ve ikinci turdaki 2 maç sonuçlanmış | Puan durumu, sonuç girişi, geri alma ve itiraz denemeleri için `DEVAM` durumunda |
+| `MatOps Demo DONER …` | 5 | 5 tur, 15 masa kaydı. 10 maç sonucu ve 5 BAY | `BITTI` durumunda. Organizatör CSV ve PDF sonuç raporu indirebilir |
+
+Eşleşmeler normal tur başlatma API’siyle oluşturulur. Hollanda ilk turunda 1–5, 2–6, 3–7 ve 4–8 kontrol edilir. Döner sistemde tüm oyuncu çiftleri, tekrar rakip bulunmaması, BAY sayısı ve iki rapor formatı doğrulanır.
+
 ## İlk deneme
 
-1. **Hesap oluştur** ile farklı e-posta adresleri kullanarak organizatör, baş hakem, masa hakemi ve oyuncu oluştur. Hakemlerin kullanıcı ID'lerini kaydet. Oyuncu için örneğin 1600 Elo gir. Parola 8–128 karakter olmalı.
+1. Yerel test hesaplarını kullan veya **Hesap oluştur** ile farklı e-posta adresleri kullanarak organizatör, baş hakem, masa hakemi ve oyuncu oluştur. Hakemlerin kullanıcı ID'lerini kaydet. Oyuncu için örneğin 1600 Elo gir. Parola 8–128 karakter olmalı.
 2. Organizatör olarak giriş yap ve **Turnuva oluştur** örneğini gönder. Dönen turnuva ID'sini kullanarak **Hakem ata** işlemini her hakem için tekrarla. Gövdedeki `hakemId` kullanıcı ID'sidir.
 3. Oyuncu olarak giriş yapıp **Turnuvaya başvur** işlemini seç. Turnuva ID'sini gir. Oyuncu ve Elo bilgileri oturumdan alınır.
 4. Organizatör hesabına dön. **Başvuruları listele** ile başvuru ID'sini bul. **Başvuruyu onayla** işleminde bu ID'yi kullan.
@@ -38,7 +68,7 @@ Varsayılan MySQL adresi `localhost:3306`, veritabanı `yazilimtasarim_db`. Bağ
 6. Masa hakemiyle **Sonuç gir** işlemini seç. Maç ID'sini, sonucu ve maçın güncel sürümünü gir. **Puan durumu ve masalar** ile güncel sıralamayı kontrol et. **Tüm maçlar** geçmiş turları da gösterir.
 7. **İtiraz kaydet** için maç ID'sini gir. Dönen itiraz ID'siyle **Baş hakeme ilet** işlemini yap. Baş hakem olarak **Karar ver** ile itirazı sonuçlandır.
 8. Baş hakem olarak **Turnuvayı bitir** işlemini çağır. Başlamış tüm maçlar ve itirazlar sonuçlanmış olmalı. Baş hakem planlanan son turdan önce de tamamlanan turda turnuvayı kapatabilir. Kapanış geri alınamaz.
-9. Organizatör hesabıyla **PDF raporu indir** ve **CSV raporu indir** işlemlerini dene. Raporlar oynanan ve planlanan tur sayılarını, son sıralamayı, puanları ve tüm maçları içerir. Oyuncu adlarının yanındaki numaralar başlangıç sırasıdır.
+9. Organizatör hesabıyla **PDF / CSV indir** işlemini seç. **format** alanında PDF ve CSV seçeneklerini ayrı ayrı dene. Raporlar oynanan ve planlanan tur sayılarını, son sıralamayı, puanları ve tüm maçları içerir. Oyuncu adlarının yanındaki numaralar başlangıç sırasıdır.
 
 Her oturumda token bellekte tutulur. Sayfayı yenilemek tarayıcıdaki kopyayı temizler. **Çıkış yap** sunucudaki tokenı iptal eder. API istemcisiyle çalışırken giriş yanıtındaki `token` değerini `Authorization: Bearer <token>` başlığıyla gönder. Token 12 saat geçerlidir.
 

@@ -11,6 +11,10 @@ import org.springframework.test.web.servlet.MockMvc;
 
 import java.util.*;
 import java.util.concurrent.*;
+import java.util.regex.Pattern;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.charset.StandardCharsets;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.request;
@@ -155,8 +159,23 @@ class MatOpsApiTest {
 
     @Test
     void testPage() throws Exception {
-        mvc.perform(request(HttpMethod.GET,"/api-test")).andExpect(status().isOk())
-                .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_HTML));
+        String html = mvc.perform(request(HttpMethod.GET,"/api-test")).andExpect(status().isOk())
+                .andExpect(content().contentTypeCompatibleWith(MediaType.TEXT_HTML))
+                .andReturn().getResponse().getContentAsString(StandardCharsets.UTF_8);
+        String routes = Files.readString(Path.of("src/main/java/com/yazilimtasarim/backend/routes/ApiRoutes.java"));
+        var expected = Pattern.compile("\\.(GET|POST|PUT|PATCH|DELETE)\\(\"(/api/[^\"]+)\"")
+                .matcher(routes).results().filter(m -> !m.group(2).startsWith("/api/dev/"))
+                .map(m -> m.group(1)+" "+m.group(2)).toList();
+        var visible = Pattern.compile("(?m)^add\\('[^']+','[^']+','(GET|POST|PUT|PATCH|DELETE)','(/api/[^']+)'")
+                .matcher(html).results().map(m -> m.group(1)+" "+m.group(2)).toList();
+        assertThat(visible).isNotEmpty().containsExactlyInAnyOrderElementsOf(expected);
+        assertThat(html).contains("'WS','/ws'", "İstek alanları", "Yanıt alanları", "Hesaba geç")
+                .doesNotContain("localStorage", "sessionStorage");
+        mvc.perform(request(HttpMethod.GET,"/config/matops-test.json")).andExpect(status().isNotFound());
+        mvc.perform(request(HttpMethod.GET,"/api/dev/hesaplar")).andExpect(status().isNotFound());
+        mvc.perform(request(HttpMethod.POST,"/api/dev/giris")).andExpect(status().isNotFound());
+        mvc.perform(request(HttpMethod.GET,"/")).andExpect(status().isTemporaryRedirect())
+                .andExpect(header().string("Location", "/api-test"));
     }
 
     private String setupTournament(String json, Account... players) throws Exception {

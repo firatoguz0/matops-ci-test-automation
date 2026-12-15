@@ -9,6 +9,8 @@ import com.yazilimtasarim.backend.app.http.controllers.tournament.TournamentCont
 import com.yazilimtasarim.backend.app.security.middleware.Authenticate;
 import com.yazilimtasarim.backend.app.services.live.TournamentSocket;
 import com.yazilimtasarim.backend.app.http.controllers.report.ReportController;
+import com.yazilimtasarim.backend.app.http.controllers.developer.DeveloperController;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.web.socket.config.annotation.*;
 import org.springframework.context.annotation.*;
@@ -39,7 +41,8 @@ public class ApiRoutes {
     @Bean
     RouterFunction<ServerResponse> routes(AuthController auth, TournamentController tournaments,
                                           RegistrationController registrations, MatchController matches,
-                                          AppealController appeals, ReportController reports, Authenticate authenticate) {
+                                          AppealController appeals, ReportController reports, Authenticate authenticate,
+                                          ObjectProvider<DeveloperController> developer) {
         var secured = route()
                 .GET("/api/ben", auth::profile)
                 .POST("/api/cikis", auth::logout)
@@ -71,13 +74,20 @@ public class ApiRoutes {
                 .filter(authenticate)
                 .build();
 
+        RouterFunction<ServerResponse> local = r -> Optional.empty();
+        if (developer.getIfAvailable() != null) {
+            var controller = developer.getObject();
+            local = route().GET("/api/dev/hesaplar", controller::accounts)
+                    .POST("/api/dev/giris", controller::login).build();
+        }
         var api = route()
+                .GET("/", r -> ServerResponse.temporaryRedirect(java.net.URI.create("/api-test")).build())
                 .GET("/api-test", r -> ok().contentType(MediaType.TEXT_HTML)
                         .body(new ClassPathResource("api-test.html")))
                 .GET("/api/durum", r -> ok().body(Map.of("durum", "AKTIF", "proje", "MatOps")))
                 .POST("/api/kayit", auth::register)
                 .POST("/api/giris", auth::login)
-                .add(secured).build();
+                .add(local).add(secured).build();
 
         return route().add(api)
                 .route(path("/api/**"), r -> unmatched(api, r))
