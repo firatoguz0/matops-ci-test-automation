@@ -7,7 +7,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 2 (dokümanlar) sürüyor. `00`, `01`, `02`, `08`, `10` taslakları yazıldı, onay bekliyor. Dal: `docs/pdd-temel`.
 
-**Sıradaki iş:** taslakların onayı, sonra adım 3 (unit ve integration aşamaları).
+**Buradan devam:** adım 3. Prompt hazır, çalıştırılmadı: `docs/prompts/03-test-asamalari.md`. Koda henüz dokunulmadı.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -29,7 +29,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`07`, `09`, `11`,
 | 0 | Proje kurulumu ve ilk pipeline | Her push'ta çalışan testler | Tamam (26.12.2026) |
 | 1 | Temel dokümanlar (`00`–`02`) | Gereksinimler ve kabul koşulları | Taslak, onay bekliyor |
 | 2 | Test planı (`08`) ve pipeline (`10`) | Test düzeni ve aşama kuralları | Taslak, onay bekliyor |
-| 3 | Unit ve integration aşamaları | Actions'ta birbirine bağlı iki kutu | – |
+| 3 | Build, unit ve integration aşamaları | Actions'ta birbirine bağlı üç kutu | Prompt hazır |
 | 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | – |
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | – |
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | – |

@@ -1,0 +1,82 @@
+# Prompt 03: Unit ve Integration Aşamaları (v1)
+
+**Durum:** Hazır, çalıştırılmadı.
+**Ekle:** `00-ai-working-rules.md`, `08-test-plan.md`, `10-cicd-pipeline.md`
+**Karşıladığı gereksinimler:** CI-02 (tamamı), CI-03 (sıra; gerçek MySQL adım 4'te), CI-08 (test raporları; ekran görüntüsü adım 6'da)
+
+## Amaç
+Bugün 25 testin hepsi tek kutuda çalışıyor. Bu adımın sonunda pipeline `Build → Unit Test → Integration Test` olur ve bir aşama kalırsa sonraki başlamaz.
+
+## Prompt
+```text
+Rolün: Java ve CI/CD bilen kıdemli geliştirici. Ekli dokümanlar bağlayıcıdır.
+
+Görev: Mevcut testleri seviyelerine ayır ve GitHub Actions'ta üç aşamada çalıştır.
+
+0. Başlangıç
+   - DURUM.md'yi oku. Çalışma dizini temiz mi bak, değilse dur ve sor.
+   - docs/pdd-temel dalından ci/test-asamalari dalını aç.
+   - Değişiklikten önce 25 testin geçtiğini gör.
+
+1. Etiketler (yalnız sınıfın üstüne @Tag ve gerekiyorsa import satırı)
+   - unit:        PairingTest, ReportTest
+   - integration: MatOpsApiTest, DeveloperApiTest, TournamentFlowTest,
+                  RestartUndoTest
+   - MatOpsApiTest ve DeveloperApiTest org.junit.jupiter.api.* kullanıyor,
+     onlara import ekleme.
+
+2. .github/workflows/ci.yml
+   - Üç iş: build, unit, integration.
+     Görünen adları: "Build", "Unit Test", "Integration Test".
+   - unit, build'e; integration, unit'e "needs" ile bağlı.
+   - build: testsiz paketler (-DskipTests package), jar'ı dosya olarak yükler.
+   - unit: -Dgroups=unit, integration: -Dgroups=integration.
+     Integration bu adımda H2 ile çalışır.
+   - Test işleri kalsa bile raporu yükler (if: always()) ve geçen/kalan
+     sayısını pipeline sayfasına tablo olarak yazar. Rapor için üçüncü
+     taraf action ekleme, kısa bir bash adımı yeter.
+   - Aynı commit için testler iki kez başlamasın: pull request bu reponun
+     kendi dalından geliyorsa push çalıştırması yeterlidir.
+   - Her işe makul bir süre sınırı koy (timeout-minutes).
+
+3. Doğrulama (bilgisayarda)
+   - Yalnız unit, yalnız integration ve hepsini ayrı ayrı çalıştır.
+   - Sayılar: unit 11, integration 14, toplam 25. Toplam tutmuyorsa
+     etiketsiz kalan test vardır, bul.
+
+4. Bitiş
+   - Yapılanı sade Türkçeyle anlat, ci.yml'i satır satır açıkla.
+   - İki commit at: test(...) etiketler için, ci(...) pipeline için.
+     Mesaj tek satırdır, altına başka satır ekleme.
+   - Push için onay iste. Onay gelirse Actions sonucunu kontrol et.
+
+5. Durdurma denemesi (push onayından sonra, ayrıca onay alarak)
+   - deneme/unit-hatasi dalında tek bir unit test beklentisini bilerek boz.
+   - Unit Test kırmızı, Integration Test "atlandı" görünmeli.
+   - Çalıştırma bağlantısını kaydet. Bu dal hiçbir yere birleştirilmez.
+
+Yapma:
+- Test gövdelerini, dosya yerlerini veya src/main altını değiştirme.
+- pom.xml'e paket ekleme.
+- MySQL, Docker, Selenium veya deploy ekleme; onların kendi adımları var.
+- main'e birleştirme veya upstream'e push yapma.
+```
+
+## Kabul kriterleri
+- [ ] Unit 11, integration 14, toplam 25 test geçiyor (bilgisayarda)
+- [ ] `src/main` ve `pom.xml` değişmedi
+- [ ] Test dosyalarındaki tek fark etiket ve `import` satırları
+- [ ] Actions'ta üç kutu sırayla ve yeşil
+- [ ] Raporlar pipeline sayfasından indirilebiliyor
+- [ ] Bir push tek çalıştırma başlatıyor
+- [ ] Unit test kalınca Integration Test başlamıyor (CI-02.1)
+
+## Sunumda sorulabilir
+- **Unit neden önce?** En hızlısı odur. Basit bir hata saniyeler içinde bulunur, yavaş testler boşuna çalışmaz.
+- **Bir aşama kalınca sonraki neden başlamıyor?** `needs` satırı yüzünden: iş, bağlı olduğu iş geçmeden başlamaz.
+- **Etiketsiz test yazılırsa ne olur?** Hiçbir aşamada çalışmaz. Bu yüzden toplam sayı kontrol edilir, adım 10'da bunu pipeline denetler.
+
+## Uygulama kaydı
+| Tarih | Sürüm | Araç/model | Sonuç | Commit |
+|---|---|---|---|---|
+| – | v1 | – | Henüz çalıştırılmadı | – |
