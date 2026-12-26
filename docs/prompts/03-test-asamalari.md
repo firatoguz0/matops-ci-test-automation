@@ -71,11 +71,6 @@ Yapma:
 - [ ] Bir push tek çalıştırma başlatıyor
 - [ ] Unit test kalınca Integration Test başlamıyor (CI-02.1)
 
-## Sunumda sorulabilir
-- **Unit neden önce?** En hızlısı odur. Basit bir hata saniyeler içinde bulunur, yavaş testler boşuna çalışmaz.
-- **Bir aşama kalınca sonraki neden başlamıyor?** `needs` satırı yüzünden: iş, bağlı olduğu iş geçmeden başlamaz.
-- **Etiketsiz test yazılırsa ne olur?** Hiçbir aşamada çalışmaz. Bu yüzden toplam sayı kontrol edilir, adım 10'da bunu pipeline denetler.
-
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
