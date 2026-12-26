@@ -1,6 +1,6 @@
 # Prompt 03: Unit ve Integration Aşamaları (v1)
 
-**Durum:** Bilgisayarda tamam (27.12.2026). Push, Actions kontrolü ve durdurma denemesi bekliyor.
+**Durum:** Actions'ta yeşil (27.12.2026). Durdurma denemesi bekliyor.
 **Ekle:** `00-ai-working-rules.md`, `08-test-plan.md`, `10-cicd-pipeline.md`
 **Karşıladığı gereksinimler:** CI-02 (tamamı), CI-03 (sıra; gerçek MySQL adım 4'te), CI-08 (test raporları; ekran görüntüsü adım 6'da)
 
@@ -66,15 +66,15 @@ Yapma:
 - [x] Unit 11, integration 14, toplam 25 test geçiyor (bilgisayarda)
 - [x] `src/main` ve `pom.xml` değişmedi
 - [x] Test dosyalarındaki tek fark etiket ve `import` satırları
-- [ ] Actions'ta üç kutu sırayla ve yeşil
-- [ ] Raporlar pipeline sayfasından indirilebiliyor
-- [ ] Bir push tek çalıştırma başlatıyor
+- [x] Actions'ta üç kutu sırayla ve yeşil
+- [x] Raporlar pipeline sayfasından indirilebiliyor
+- [x] Bir push tek çalıştırma başlatıyor (pull request açıkken henüz denenmedi)
 - [ ] Unit test kalınca Integration Test başlamıyor (CI-02.1)
 
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
-| 27.12.2026 | v1 | Claude Code / Opus 5.6 | Bilgisayarda unit 11, integration 14, toplam 25 geçti. Actions'ta henüz çalışmadı | `3827e31`, `0974dd8` |
+| 27.12.2026 | v1 | Claude Code / Opus 5.6 | Bilgisayarda unit 11, integration 14, toplam 25 geçti. [Actions'ta](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52015046218) üç aşama yeşil: 24, 22 ve 26 sn | `3827e31`, `0974dd8` |
 
 Prompt'a ek iki küçük karar:
 - Sonuç tablosunu iki aşama da kullandığı için sayım `scripts/test-ozeti.sh` dosyasına kondu.

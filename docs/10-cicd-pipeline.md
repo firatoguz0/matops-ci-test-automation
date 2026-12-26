@@ -37,7 +37,7 @@ Her kutu GitHub Actions'ta ayrı bir iştir (`job`). Bir iş `needs` ile önceki
 | Pull request | Evet | Hayır |
 | `main` dalına push veya birleştirme | Evet | Evet, hepsi geçerse |
 
-Bugünkü `ci.yml`, pull request'i olan bir dala push yapıldığında aynı testleri iki kez başlatır. Adım 3'te bu giderilir.
+Pull request bu reponun kendi dalından geliyorsa testler yalnız push ile çalışır, aynı commit iki kez denenmez.
 
 ## Veritabanı
 | Yer | Veritabanı |

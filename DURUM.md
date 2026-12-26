@@ -5,9 +5,9 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 **Son güncelleme:** 27.12.2026
 
 ## Neredeyiz
-Adım 3 bilgisayarda bitti: testler etiketlendi, pipeline `Build → Unit Test → Integration Test` oldu. Dal: `ci/test-asamalari` (`docs/pdd-temel` üzerinden açıldı), push edilmedi. `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
+Adım 3'te yalnız durdurma denemesi kaldı: testler etiketlendi, pipeline `Build → Unit Test → Integration Test` GitHub Actions'ta yeşil. Dal: `ci/test-asamalari` (`docs/pdd-temel` üzerinden açıldı), push edildi. `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** onayla push, Actions'ta üç aşamanın kontrolü, ardından ayrı onayla durdurma denemesi (`docs/prompts/03-test-asamalari.md`, madde 4 ve 5).
+**Buradan devam:** onayla durdurma denemesi (`docs/prompts/03-test-asamalari.md`, madde 5), sonra adım 4'ün prompt'u.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -29,7 +29,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`07`, `09`, `11`,
 | 0 | Proje kurulumu ve ilk pipeline | Her push'ta çalışan testler | Tamam (26.12.2026) |
 | 1 | Temel dokümanlar (`00`–`02`) | Gereksinimler ve kabul koşulları | Taslak, onay bekliyor |
 | 2 | Test planı (`08`) ve pipeline (`10`) | Test düzeni ve aşama kuralları | Taslak, onay bekliyor |
-| 3 | Build, unit ve integration aşamaları | Actions'ta birbirine bağlı üç kutu | Bilgisayarda tamam, push bekliyor |
+| 3 | Build, unit ve integration aşamaları | Actions'ta birbirine bağlı üç kutu | Actions'ta yeşil, durdurma denemesi bekliyor |
 | 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | – |
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | – |
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | – |
@@ -46,7 +46,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`07`, `09`, `11`,
 | E2E | 0 | – |
 | AI Agent | 0 | – |
 
-25/25 geçti: bilgisayarda etiketlerle (27.12.2026), GitHub Actions'ta eski tek aşamayla (26.12.2026).
+25/25 bilgisayarda geçti, GitHub Actions'ta iki test aşaması da yeşil (27.12.2026).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
@@ -67,6 +67,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itira
 - Test kodu seviye klasörlerinde ve gereksinim numarasıyla durur, MatOps'tan gelen testler yerinde kalır (öneri, `08`)
 - İki hedef birlikte karşılanır: AI Agent testinden geçip canlıya çıkan uygulama ve gösterilebilir tasarım desenleri. Ayrı gereksinim analizi belgesi yok (26.12.2026)
 - Mimari ve tasarım desenleri korunur, değişiklik önce sorulur (26.12.2026)
+- MatOps'tan gelen testler yeterli sayılmaz. Eksikler tamamlanır, gereken yerde `08`'deki listenin dışında da test yazılır (27.12.2026)
 
 ## Ortam
 - Proje yolu: `D:\oguzf\matops-ci-test-automation` (C sürücüsünde yer az, `D:\` ana dizinine yazılamıyor)
