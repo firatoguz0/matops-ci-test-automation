@@ -7,11 +7,13 @@ import com.yazilimtasarim.backend.app.models.tournament.*;
 import com.yazilimtasarim.backend.app.services.report.*;
 import org.apache.pdfbox.Loader;
 import org.apache.pdfbox.text.PDFTextStripper;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Tag("unit")
 class ReportTest {
     @Test
     void multiplePagesByesAndCsvQuoting() throws Exception {

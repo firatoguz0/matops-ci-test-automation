@@ -6,6 +6,7 @@ import com.yazilimtasarim.backend.app.repositories.auth.UserRepository;
 import com.yazilimtasarim.backend.app.repositories.match.MatchRepository;
 import com.yazilimtasarim.backend.app.services.tournament.TournamentFacade;
 import com.yazilimtasarim.backend.BackendApplication;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.WebApplicationType;
 import org.springframework.boot.builder.SpringApplicationBuilder;
@@ -15,6 +16,7 @@ import java.util.UUID;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+@Tag("integration")
 class RestartUndoTest {
     private ConfigurableApplicationContext open(String url) {
         return new SpringApplicationBuilder(BackendApplication.class).web(WebApplicationType.NONE)

@@ -4,6 +4,7 @@ import com.yazilimtasarim.backend.app.exceptions.ApiException;
 import com.yazilimtasarim.backend.app.models.match.*;
 import com.yazilimtasarim.backend.app.models.round.Seed;
 import com.yazilimtasarim.backend.app.services.pairing.*;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -11,6 +12,7 @@ import java.util.*;
 import java.util.stream.IntStream;
 import static org.assertj.core.api.Assertions.*;
 
+@Tag("unit")
 class PairingTest {
     private final PairingStrategy dutch = new DutchStrategy();
 
