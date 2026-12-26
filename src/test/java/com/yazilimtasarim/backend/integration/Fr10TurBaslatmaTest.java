@@ -48,4 +48,20 @@ class Fr10TurBaslatmaTest extends EntegrasyonTesti {
         assertThat(tur.kod()).isEqualTo(409);
         assertThat(turnuva.durum()).isEqualTo("TASLAK");
     }
+
+    @Test
+    @DisplayName("FR-10.7: Masa hakemi yoksa tur başlamaz, atanınca başlar")
+    void masaHakemiOlmadanBaslamaz() {
+        var turnuva = HazirTurnuva.kurulum(api).masaHakemsiz().oyuncu("Ada", 1600).oyuncu("Bora", 1500).kur();
+
+        var hakemsiz = turnuva.turBaslat();
+        String redSonrasi = turnuva.durum();
+        turnuva.hakemAta(turnuva.masaHakemi());
+        var hakemli = turnuva.turBaslat();
+
+        assertThat(hakemsiz.kod()).isEqualTo(409);
+        assertThat(hakemsiz.mesaj()).isEqualTo("Önce en az bir masa hakemi atayın.");
+        assertThat(redSonrasi).isEqualTo("TASLAK");
+        assertThat(hakemli.kod()).isEqualTo(201);
+    }
 }

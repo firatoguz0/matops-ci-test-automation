@@ -16,7 +16,7 @@ import static org.springframework.http.HttpStatus.UNPROCESSABLE_ENTITY;
 @Tag("FR-06")
 @DisplayName("FR-06 Hakem atama")
 class Fr06HakemAtamaTest {
-    private final Tournament turnuva = TestVerisi.hollanda(4);
+    private final Tournament turnuva = TestVerisi.hakemsizHollanda(4);
 
     @Test
     @DisplayName("FR-06.3: İkinci baş hakem atanamaz, ilk atanan kalır")

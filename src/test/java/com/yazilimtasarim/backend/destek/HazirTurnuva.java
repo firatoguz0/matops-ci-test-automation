@@ -8,16 +8,24 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-/** Hakemleri atanmış, oyuncuları onaylanmış taslak turnuva. API üzerinden kurulur. */
+/** Hakemleri atanmış, oyuncuları onaylanmış taslak turnuva. API üzerinden kurulur. masaHakemsiz() ile kurulursa masa hakemi atanmaz. */
 public record HazirTurnuva(ApiIstemcisi api, String yol, Hesap organizator, Hesap basHakem, Hesap masaHakemi,
                            List<Hesap> oyuncular) {
 
+    public JsonNode maclar() { return api.basarili("GET", yol + "/maclar", basHakem, null); }
+
     /** İlk maçı güncel haliyle okur. */
-    public JsonNode ilkMac() { return api.basarili("GET", yol + "/maclar", basHakem, null).get(0); }
+    public JsonNode ilkMac() { return maclar().get(0); }
 
     public String ilkMacYolu() { return "/maclar/" + ilkMac().get("id"); }
 
     public String durum() { return api.basarili("GET", yol, organizator, null).get("durum").asText(); }
+
+    public long id() { return Long.parseLong(yol.substring(yol.lastIndexOf('/') + 1)); }
+
+    public Yanit hakemAta(Hesap hakem) {
+        return api.gonder("POST", yol + "/hakemler", organizator, Map.of("hakemId", hakem.id()));
+    }
 
     public Yanit turBaslat() { return api.gonder("POST", yol + "/turlar", basHakem, null); }
 
@@ -36,7 +44,14 @@ public record HazirTurnuva(ApiIstemcisi api, String yol, Hesap organizator, Hesa
         private final ApiIstemcisi api;
         private final List<Map<String, Object>> oyuncular = new ArrayList<>();
 
+        private boolean masaHakemiAtansin = true;
+
         private Kurulum(ApiIstemcisi api) { this.api = api; }
+
+        public Kurulum masaHakemsiz() {
+            masaHakemiAtansin = false;
+            return this;
+        }
 
         public Kurulum oyuncu(String ad, int elo) {
             oyuncular.add(TestVerisi.kayit(ad, Role.OYUNCU, elo));
@@ -49,7 +64,7 @@ public record HazirTurnuva(ApiIstemcisi api, String yol, Hesap organizator, Hesa
             var masaHakemi = hesap(TestVerisi.kayit("Masa hakemi", Role.MASA_HAKEMI, null));
             var ayarlar = Map.of("ad", "Kış Kupası", "tempo", "15+10", "eslestirmeTuru", "HOLLANDA", "turSayisi", 2);
             String yol = "/turnuvalar/" + api.basarili("POST", "/turnuvalar", organizator, ayarlar).get("id");
-            for (var hakem : List.of(basHakem, masaHakemi)) {
+            for (var hakem : masaHakemiAtansin ? List.of(basHakem, masaHakemi) : List.of(basHakem)) {
                 api.basarili("POST", yol + "/hakemler", organizator, Map.of("hakemId", hakem.id()));
             }
             var hesaplar = oyuncular.stream().map(this::hesap).toList();

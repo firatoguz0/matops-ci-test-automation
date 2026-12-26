@@ -32,11 +32,19 @@ public final class TestVerisi {
         return kullanici;
     }
 
-    public static Tournament hollanda(int turSayisi) {
+    /** Masa hakemi atanmış, yani tur başlatmaya hazır turnuva. */
+    public static Tournament hollanda(int turSayisi) { return masaHakemiAta(hakemsizHollanda(turSayisi)); }
+
+    public static Tournament doner() {
+        return masaHakemiAta(new Tournament.Builder(1L).details("Lig", "15+10").format(Pairing.DONER, null).build());
+    }
+
+    public static Tournament hakemsizHollanda(int turSayisi) {
         return new Tournament.Builder(1L).details("Kış Kupası", "15+10").format(Pairing.HOLLANDA, turSayisi).build();
     }
 
-    public static Tournament doner() {
-        return new Tournament.Builder(1L).details("Lig", "15+10").format(Pairing.DONER, null).build();
+    private static Tournament masaHakemiAta(Tournament turnuva) {
+        turnuva.assign(kullanici(99, Role.MASA_HAKEMI));
+        return turnuva;
     }
 }

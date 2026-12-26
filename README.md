@@ -64,7 +64,7 @@ Eşleşmeler normal tur başlatma API’siyle oluşturulur. Hollanda ilk turunda
 2. Organizatör olarak giriş yap ve **Turnuva oluştur** örneğini gönder. Dönen turnuva ID'sini kullanarak **Hakem ata** işlemini her hakem için tekrarla. Gövdedeki `hakemId` kullanıcı ID'sidir.
 3. Oyuncu olarak giriş yapıp **Turnuvaya başvur** işlemini seç. Turnuva ID'sini gir. Oyuncu ve Elo bilgileri oturumdan alınır.
 4. Organizatör hesabına dön. **Başvuruları listele** ile başvuru ID'sini bul. **Başvuruyu onayla** işleminde bu ID'yi kullan.
-5. En az iki oyuncuyu onayla. Baş hakem hesabıyla **Tur başlat** işlemini seç. Turnuva ID'siyle birlikte ilk tur için 1 gir. Maç ID'lerini yanıttaki `maclar` alanından al.
+5. En az iki oyuncuyu onayla. En az bir masa hakeminin atanmış olduğunu kontrol et, yoksa tur 409 ile reddedilir. Baş hakem hesabıyla **Tur başlat** işlemini seç. Turnuva ID'siyle birlikte ilk tur için 1 gir. Maç ID'lerini yanıttaki `maclar` alanından al.
 6. Masa hakemiyle **Sonuç gir** işlemini seç. Maç ID'sini, sonucu ve maçın güncel sürümünü gir. **Puan durumu ve masalar** ile güncel sıralamayı kontrol et. **Tüm maçlar** geçmiş turları da gösterir.
 7. **İtiraz kaydet** için maç ID'sini gir. Dönen itiraz ID'siyle **Baş hakeme ilet** işlemini yap. Baş hakem olarak **Karar ver** ile itirazı sonuçlandır.
 8. Baş hakem olarak **Turnuvayı bitir** işlemini çağır. Başlamış tüm maçlar ve itirazlar sonuçlanmış olmalı. Baş hakem planlanan son turdan önce de tamamlanan turda turnuvayı kapatabilir. Kapanış geri alınamaz.
@@ -109,7 +109,7 @@ WebSocket istemcisi `ws://localhost:8080/ws` adresine bağlandıktan sonra ilk m
 | POST | `/api/turnuvalar/{id}/kayitlar` | Oyuncu, gövdesiz |
 | GET | `/api/turnuvalar/{id}/kayitlar` | Turnuva sahibi |
 | PATCH | `/api/kayitlar/{id}` | Turnuva sahibi, `{"onaylandi":true}` |
-| POST | `/api/turnuvalar/{id}/turlar?turNo=1` | Atanmış baş hakem, gövdesiz |
+| POST | `/api/turnuvalar/{id}/turlar?turNo=1` | Atanmış baş hakem, gövdesiz. En az bir masa hakemi atanmış olmalı |
 | GET | `/api/turnuvalar/{id}/durum` | Turnuva sahibi, atanmış hakemler ve başlangıç listesine giren oyuncular |
 | GET | `/api/turnuvalar/{id}/maclar` | Puan tablosuyla aynı yetkiler |
 | PUT | `/api/maclar/{id}/sonuc` | Atanmış masa hakemi, `{"sonuc":"BEYAZ","surum":0}` |

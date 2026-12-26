@@ -1,6 +1,7 @@
 package com.yazilimtasarim.backend.unit;
 
 import com.yazilimtasarim.backend.app.exceptions.ApiException;
+import com.yazilimtasarim.backend.app.models.tournament.TournamentStatus;
 import com.yazilimtasarim.backend.destek.TestVerisi;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -34,6 +35,16 @@ class Fr10TurKurallariTest {
 
         assertThatThrownBy(() -> turnuva.startRound(3, 4))
                 .isInstanceOf(ApiException.class).hasFieldOrPropertyWithValue("status", CONFLICT);
+    }
+
+    @Test
+    @DisplayName("FR-10.7: Masa hakemi atanmadan tur başlamaz, turnuva taslak kalır")
+    void masaHakemiOlmadanBaslamaz() {
+        var turnuva = TestVerisi.hakemsizHollanda(4);
+
+        assertThatThrownBy(() -> turnuva.startRound(1, 4))
+                .isInstanceOf(ApiException.class).hasFieldOrPropertyWithValue("status", CONFLICT);
+        assertThat(turnuva.getStatus()).isEqualTo(TournamentStatus.TASLAK);
     }
 
     @ParameterizedTest(name = "{0} oyuncu: {1} tur")

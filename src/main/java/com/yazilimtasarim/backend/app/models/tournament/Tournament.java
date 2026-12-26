@@ -93,10 +93,14 @@ public class Tournament {
     }
 
     public void startRound(int number, int players) {
-        status = status.startRound();
+        // Denetimler bitmeden durum değişmez, reddedilen turnuva TASLAK kalır.
+        var next = status.startRound();
+        // Tur başlayınca hakem atanamaz. Masa hakemi olmayan turnuvaya hiç sonuç girilemezdi.
+        if (arbiterIds.isEmpty()) throw ApiException.conflict("Önce en az bir masa hakemi atayın.");
         if (players < 2) throw ApiException.conflict("En az iki onaylı oyuncu gerekli.");
         if (pairing == Pairing.DONER) roundCount = players % 2 == 0 ? players - 1 : players;
         if (number > roundCount) throw ApiException.conflict("Planlanan tur sayısına ulaşıldı.");
+        status = next;
     }
 
     public void configure(String name, String tempo, Pairing pairing, Integer rounds, Integer min, Integer max) {
