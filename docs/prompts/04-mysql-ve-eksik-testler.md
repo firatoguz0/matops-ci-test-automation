@@ -1,6 +1,6 @@
 # Prompt 04: Gerçek MySQL ve Eksik Backend Testleri (v1)
 
-**Durum:** Onaylandı (27.12.2026). Bölüm A bilgisayarda hazır, Actions sonucu bekleniyor.
+**Durum:** Onaylandı (27.12.2026). Bölüm A tamam, sırada bölüm B.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `07-traceability.md`, `08-test-plan.md`, `10-cicd-pipeline.md`
 **Karşıladığı gereksinimler:** CI-03 (gerçek MySQL), `07`'deki "Tamamlanacak koşullar"
 
@@ -140,9 +140,9 @@ Yapma:
 
 ## Kabul kriterleri
 **A**
-- [ ] Actions'ta Integration Test MySQL 8.4 ile yeşil, `matops_users` satır sayısı 0'dan büyük
+- [x] Actions'ta Integration Test MySQL 8.4 ile yeşil, `matops_users` satır sayısı 0'dan büyük
 - [x] Bilgisayarda testler MySQL olmadan, H2 ile çalışmaya devam ediyor
-- [ ] `ci.yml`'de şifre yok, kullanımdan kalkma uyarısı görünmüyor
+- [x] `ci.yml`'de şifre yok, kullanımdan kalkma uyarısı görünmüyor
 
 **B**
 - [ ] `07`'deki eksiklerin hepsinin testi var (FR-06.1, FR-06.2, FR-09.1 bölüm C'de)
@@ -161,4 +161,4 @@ Yapma:
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
-| – | v1 | – | Henüz çalıştırılmadı | – |
+| 27.12.2026 | v1, bölüm A | Claude Code / Opus 5.6 | [Actions'ta](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52018577227) üç aşama yeşil, integration MySQL 8.4 ile 54 sn. `RestartUndoTest` kendi H2'siyle çalışır | `1fe515a`, `4bae531` |

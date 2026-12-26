@@ -7,7 +7,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 3 bitti: testler etiketlendi, pipeline `Build → Unit Test → Integration Test` GitHub Actions'ta yeşil, unit test kalınca durduğu da görüldü. Dal: `ci/test-asamalari` (`docs/pdd-temel` üzerinden açıldı), push edildi. `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A hazır; onayla push edilip MySQL sonucu Actions'ta görülecek, sonra bölüm B. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Sırada bölüm B: var olan özelliklerin eksik testleri. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -30,7 +30,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | 1 | Temel dokümanlar (`00`–`02`) | Gereksinimler ve kabul koşulları | Taslak, onay bekliyor |
 | 2 | Test planı (`08`) ve pipeline (`10`) | Test düzeni ve aşama kuralları | Taslak, onay bekliyor |
 | 3 | Build, unit ve integration aşamaları | Actions'ta birbirine bağlı üç kutu | Tamam (27.12.2026) |
-| 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | Sürüyor (bölüm A) |
+| 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | Sürüyor (A bitti, sırada B) |
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | – |
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | – |
 | 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | – |
@@ -42,7 +42,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | Seviye | Sayı | Not |
 |---|---|---|
 | Unit | 11 | `PairingTest` 10, `ReportTest` 1 |
-| Integration | 14 | H2 ile çalışıyor, MySQL'e geçecek |
+| Integration | 14 | Pipeline'da MySQL 8.4 (13 test), bilgisayarda H2 |
 | E2E | 0 | – |
 | AI Agent | 0 | – |
 
