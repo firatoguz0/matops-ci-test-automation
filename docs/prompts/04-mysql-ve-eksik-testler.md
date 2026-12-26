@@ -1,6 +1,6 @@
 # Prompt 04: Gerçek MySQL ve Eksik Backend Testleri (v1)
 
-**Durum:** Onaylandı (27.12.2026). Bölüm A tamam, sırada bölüm B.
+**Durum:** Onaylandı (27.12.2026). Bölüm A tamam. Bölüm B bilgisayarda tamam, Actions sonucu bekleniyor. Bölüm C'den önce `04b-uc-hata.md` yapılacak.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `07-traceability.md`, `08-test-plan.md`, `10-cicd-pipeline.md`
 **Karşıladığı gereksinimler:** CI-03 (gerçek MySQL), `07`'deki "Tamamlanacak koşullar"
 
@@ -145,9 +145,9 @@ Yapma:
 - [x] `ci.yml`'de şifre yok, kullanımdan kalkma uyarısı görünmüyor
 
 **B**
-- [ ] `07`'deki eksiklerin hepsinin testi var (FR-06.1, FR-06.2, FR-09.1 bölüm C'de)
-- [ ] Her yeni sınıfın, kural bozulunca kaldığı görüldü
-- [ ] `src/main` değişmedi
+- [x] `07`'deki eksiklerin hepsinin testi var (FR-06.1, FR-06.2, FR-09.1 bölüm C'de)
+- [x] Her yeni sınıfın, kural bozulunca kaldığı görüldü
+- [x] `src/main` değişmedi
 
 **C**
 - [ ] İki API'nin testleri önce kaldı, sonra geçti
@@ -162,3 +162,4 @@ Yapma:
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
 | 27.12.2026 | v1, bölüm A | Claude Code / Opus 5.6 | [Actions'ta](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52018577227) üç aşama yeşil, integration MySQL 8.4 ile 54 sn. `RestartUndoTest` kendi H2'siyle çalışır | `1fe515a`, `4bae531` |
+| 27.12.2026 | v1, bölüm B | Claude Code / Opus 5.6 | Bilgisayarda unit 41, integration 30, toplam 71 geçti. 14 yeni sınıfın hepsi, kuralı bozulunca kaldı. MySQL'de henüz çalışmadı | `3733c3d`, `6365e2c` |

@@ -30,8 +30,10 @@ src/test/java/com/yazilimtasarim/backend/
 │   ├── Fr02GirisTest
 │   └── TurnuvaAkisiTest     ← E2E-01
 ├── destek/                  ← ortak yardımcılar
-│   ├── TestVerisi           ← hazır kullanıcı ve turnuva
-│   └── ApiIstemcisi         ← istek gönderme
+│   ├── TestVerisi           ← kullanıcı bilgileri, unit testler için hazır nesneler
+│   ├── ApiIstemcisi         ← istek gönderme
+│   ├── HazirTurnuva         ← hakemleri ve oyuncuları hazır turnuva (Builder)
+│   └── EntegrasyonTesti     ← integration sınıflarının ortak Spring ayarı
 │
 └── MatOps'tan gelen 6 test dosyası (yerinde kalır)
 ```
@@ -45,17 +47,19 @@ src/test/java/com/yazilimtasarim/backend/
 @Tag("integration")
 @Tag("FR-01")
 @DisplayName("FR-01 Kayıt")
-class Fr01KayitTest {
+class Fr01KayitTest extends EntegrasyonTesti {
 
     @Test
-    @DisplayName("FR-01.2: Aynı e-postayla ikinci kayıt reddedilir")
+    @DisplayName("FR-01.2: Aynı e-postayla, büyük harfle bile, ikinci kayıt reddedilir")
     void ayniEpostaReddedilir() {
         // Hazırlık: bu e-postayla kayıtlı biri var
-        String eposta = TestVerisi.yeniEposta();
-        api.kayitOl(eposta, OYUNCU);
+        var ilk = TestVerisi.kayit("Ada", Role.OYUNCU, 1500);
+        api.basarili("POST", "/kayit", null, ilk);
+        var ikinci = TestVerisi.kayit("Bora", Role.OYUNCU, 1600);
+        ikinci.put("email", ilk.get("email").toString().toUpperCase(Locale.ROOT));
 
-        // İşlem: aynı e-posta büyük harfle gönderilir
-        var yanit = api.kayitOl(eposta.toUpperCase(Locale.ROOT), OYUNCU);
+        // İşlem
+        var yanit = api.gonder("POST", "/kayit", null, ikinci);
 
         // Kontrol
         assertThat(yanit.kod()).isEqualTo(409);
@@ -92,7 +96,7 @@ Son komut uygulamayı bellekteki H2 veritabanıyla açar, Docker veya MySQL iste
 - E-postalar `@example.test` ile biter ve her çalıştırmada farklıdır. Gerçek kişi bilgisi kullanılmaz.
 - Şifreler çalışırken üretilir, dosyaya yazılmaz.
 
-**Hazır turnuva** (`TestVerisi`): 1 organizatör, 1 baş hakem, 1 masa hakemi, 1800'den başlayıp 100'er azalan Elo'lu 4 oyuncu, 2 turlu Hollanda sistemi.
+**Hazır turnuva** (`HazirTurnuva`): 1 organizatör, 1 baş hakem, 1 masa hakemi, 2 turlu Hollanda sistemi. Oyuncuları test kendisi yazar, çünkü sonucu belirleyen onların adı ve Elo'sudur.
 
 ## Mevcut testlerin karşılığı
 MatOps'tan gelen 25 test `02`'deki koşullarla tek tek karşılaştırıldı (27.12.2026). Backend'de denenmesi gereken 56 koşulun 35'i tam denenmiş, 21'inin testi eksik veya yarım. Koşul koşul liste ve hangi testin neyi denediği [07](07-traceability.md)'dedir, burada tekrar edilmez.

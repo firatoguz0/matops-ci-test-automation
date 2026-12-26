@@ -2,67 +2,56 @@
 
 > Durum: **TASLAK**, onay bekliyor.
 
-Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son karşılaştırma: 27.12.2026, MatOps'tan gelen 25 test.
+Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 27.12.2026, adım 4 bölüm B.
 
-**Var:** koşul tam denenmiş. **Yarım:** bir kısmı denenmiş. **Unit yok:** integration'da var, `02`'nin istediği hızlı unit testi yok. **Yok:** test yok.
-
-| Özet | Sayı |
-|---|---|
-| Unit veya integration testi gereken koşul | 56 |
-| Var | 35 |
-| Yarım | 10 |
-| Unit yok | 4 |
-| Yok | 7 |
+| Özet | MatOps'tan gelen 25 testle | Bugün |
+|---|---|---|
+| Unit veya integration testi gereken koşul | 56 | 59 (üç yeni koşul eklendi) |
+| Testi tam olan | 35 | 55 |
+| Eksik veya yarım | 21 | 4 (yeni API'ler, bölüm C) |
 
 Yalnız arayüzde denenecek FR-03.1, FR-05.1 ve FR-15.1 bu sayıma girmez, adım 6 ve sonrasında yazılır.
 
 ## Tamamlanacak koşullar
-Bu tablo adım 4'ün iş listesidir (`prompts/04-mysql-ve-eksik-testler.md`).
-
-| Koşul | Durum | Bugün denenen | Eksik olan | Seviye |
-|---|---|---|---|---|
-| FR-01.2 | Yok | – | Aynı e-posta, büyük harfle | I |
-| FR-01.3 | Yarım | Boş gövde 422 | Kısa şifre (7 ve 8 karakter), hatalı alanın adı | I |
-| FR-01.4 | Yok | – | Elo'suz oyuncu, Elo'lu hakem | U |
-| FR-02.2 | Yarım | Yanlış şifre 401 | Kayıtsız e-posta, iki durumda aynı mesaj | I |
-| FR-02.4 | Yarım | Tokensız istek 401 | Süresi dolmuş token | I |
-| FR-04.2 | Unit yok | API'de 422 | Eşit alt ve üst sınır kabul edilir | U |
-| FR-04.3 | Yok | – | Hollanda ve döner sistemde tur sayısı | U |
-| FR-06.1, FR-06.2 | Yok | API de yok | Hakem listesi ve yetkisi | I |
-| FR-06.3 | Yarım | Aynı baş hakem ikinci kez | Farklı ikinci baş hakem, aynı masa hakemi | U |
-| FR-06.4 | Unit yok | API'de 422 | – | U |
-| FR-07.2 | Unit yok | API'de 1399, 1400, 1800, 1801 | Sınırsız turnuva | U |
-| FR-09.1 | Yok | API de yok | Oyuncunun başvuru durumu | I |
-| FR-10.1 | Yarım | Elo ve ad sırası | Türkçe harf sırası (Ç, Ş), aynı ad ve Elo'da ID sırası (BR-05) | I |
-| FR-10.3 | Yok | – | 0 ve 1 oyuncu; turnuva `TASLAK` kalır | U, I |
-| FR-10.6 | Unit yok | Döner sistemde 409 | Hollanda sisteminde son tur | U |
-| FR-12.2 | Yarım | Geçmiş tur 409 | Baş hakem düzeltmesini geri alma | I |
-| FR-13.2 | Yarım | Eski sürüm 409 | Sürümsüz düzeltme 422 | I |
-| FR-14.1 | Yarım | API'de galibiyet ve beraberlik | Dört sonucun puanı ayrı ayrı | U |
-| FR-17.1 | Yarım | 201 | Durumun `ACIK` olması | I |
-| FR-18.1 | Yarım | Türkçe harfler ve maç | Sıralamanın doğru yazılması | U |
-
-İş kurallarından ikisi de eksik:
-
-| Kural | Durum | Eksik olan | Seviye |
+| Koşul | Eksik olan | Seviye | Nerede yazılacak |
 |---|---|---|---|
-| BR-08 | Yarım | Döner sistemde çift oyuncu sayısı (4 oyuncu, 3 tur) | U |
-| BR-10 | Yok | İtiraz kararı maç sonucunu değiştirmez | I |
+| FR-06.1, FR-06.2 | Hakem listesi ve yetkisi (API de yok) | I | Adım 4, bölüm C |
+| FR-09.1, FR-09.2 | Oyuncunun başvuru durumu (API de yok) | I | Adım 4, bölüm C |
 
-## Testi olan koşullar
+## Yeni testler
+Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/` ve `integration/` klasörlerindedir. Her birinin denediği kural geçici olarak bozuldu ve testin kaldığı görüldü (27.12.2026).
+
+| Koşul | Test |
+|---|---|
+| FR-01.4 | `unit/Fr01KayitKurallariTest` |
+| FR-04.2, FR-04.3 | `unit/Fr04TurnuvaKurallariTest` |
+| FR-06.3, FR-06.4, BR-04 | `unit/Fr06HakemAtamaTest` |
+| FR-07.2 | `unit/Fr07EloSiniriTest` |
+| FR-10.3, FR-10.6, BR-08 | `unit/Fr10TurKurallariTest` |
+| FR-14.1 | `unit/Fr14PuanHesabiTest` |
+| FR-18.1 (sıralama) | `unit/Fr18RaporSiralamasiTest` |
+| FR-01.2, FR-01.3 | `integration/Fr01KayitTest` |
+| FR-02.2, FR-02.4 | `integration/Fr02OturumTest` |
+| FR-10.1 (Türkçe sıra, ID sırası), FR-10.3 | `integration/Fr10TurBaslatmaTest` |
+| FR-11.7 | `integration/Fr11SonucGirmeTest` |
+| FR-12.2 (baş hakem düzeltmesi) | `integration/Fr12GeriAlmaTest` |
+| FR-13.2 (sürümsüz), FR-13.3 | `integration/Fr13DuzeltmeTest` |
+| FR-17.1, BR-10 | `integration/Fr17ItirazTest` |
+
+## MatOps'tan gelen testler
 | Koşul | Test |
 |---|---|
 | FR-01.1, FR-02.1, FR-02.3 | `MatOpsApiTest.tokenRequiredAndRevocable` |
 | FR-03.2, FR-07.1, FR-07.3, FR-07.4, FR-08.1, FR-08.2 | `MatOpsApiTest.onlyOwnerCanAssignAndApprove` |
-| FR-04.1, FR-04.4, FR-04.5 | `MatOpsApiTest.inclusiveEloAndRollback` |
-| FR-05.2 | `MatOpsApiTest.malformedAndInvalidRequests` |
+| FR-04.1, FR-04.4, FR-04.5, FR-07.2 | `MatOpsApiTest.inclusiveEloAndRollback` |
+| FR-04.2, FR-05.2 | `MatOpsApiTest.malformedAndInvalidRequests` |
 | FR-10.2 | `PairingTest.dutchSplitsEightAndSwapsRepeatedOpponents` |
-| FR-10.4, FR-10.5, FR-11.2, FR-11.3, FR-11.4, FR-13.1, FR-14.2, FR-14.3 | `MatOpsApiTest.seedsScoresUndoCorrectionAndPermissions` |
+| FR-10.4, FR-10.5, FR-11.2, FR-11.3, FR-11.4, FR-12.2 (geçmiş tur), FR-13.1, FR-13.2 (eski sürüm), FR-14.2, FR-14.3 | `MatOpsApiTest.seedsScoresUndoCorrectionAndPermissions` |
 | FR-11.5 | `MatOpsApiTest.concurrentScoresOnlyCommitOnceAndImpossibleRoundRollsBack` |
-| FR-11.6 | `MatOpsApiTest.roundRobinByeAndLimit` |
+| FR-10.6, FR-11.6 | `MatOpsApiTest.roundRobinByeAndLimit` |
 | FR-12.1 | `MatOpsApiTest.seedsScoresUndoCorrectionAndPermissions`, `RestartUndoTest` |
 | FR-17.2, FR-17.3, FR-17.4 | `MatOpsApiTest.appealEscalationAndReadOnlyTournament` |
-| FR-11.1, FR-15.2, FR-16.1, FR-16.2, FR-16.3, FR-18.2, FR-18.3 | `TournamentFlowTest` |
+| FR-11.1, FR-15.2, FR-16.1, FR-16.2, FR-16.3, FR-18.1, FR-18.2, FR-18.3 | `TournamentFlowTest` |
 | BR-03 | `MatOpsApiTest.closedStatesRejectWrites` |
 | BR-06, BR-07 | `PairingTest` |
 
