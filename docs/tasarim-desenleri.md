@@ -112,7 +112,7 @@ Geçmiş `score_history` tablosunda saklanır. Uygulama yeniden başlatıldığ�
 | `StandingsChanged` | [LiveStandingsObserver.java](../src/main/java/com/yazilimtasarim/backend/app/observers/tournament/LiveStandingsObserver.java) | İlgili turnuvanın yetkili aboneleri |
 | `AppealChanged` | [RefereeObserver.java](../src/main/java/com/yazilimtasarim/backend/app/observers/tournament/RefereeObserver.java) | İlgili turnuvaya atanmış hakem aboneler |
 
-[TournamentSocket.java](../src/main/java/com/yazilimtasarim/backend/app/services/live/TournamentSocket.java#L65) gönderim sırasında turnuva kimliğini, hakem kısıtını ve tokenın hâlâ geçerli olduğunu kontrol eder. Laravel’deki **Event** ve **Listener** ayrımı da yayıncıyla dinleyiciyi bu şekilde ayırır.
+[TournamentSocket.java](../src/main/java/com/yazilimtasarim/backend/app/services/live/TournamentSocket.java#L89) gönderimi tek iş parçacıklı bir sıraya alır, böylece sonucu giren istek yayını beklemez. Gönderim sırasında turnuva kimliğini, hakem kısıtını ve tokenın hâlâ geçerli olduğunu kontrol eder. Laravel’deki **Event** ve **Listener** ayrımı da yayıncıyla dinleyiciyi bu şekilde ayırır.
 
 ## Singleton
 

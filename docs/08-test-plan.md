@@ -33,6 +33,7 @@ src/test/java/com/yazilimtasarim/backend/
 │   ├── TestVerisi           ← kullanıcı bilgileri, unit testler için hazır nesneler
 │   ├── ApiIstemcisi         ← istek gönderme
 │   ├── HazirTurnuva         ← hakemleri ve oyuncuları hazır turnuva (Builder)
+│   ├── CanliIzleyici        ← WebSocket ile canlı izleyen
 │   └── EntegrasyonTesti     ← integration sınıflarının ortak Spring ayarı
 │
 └── MatOps'tan gelen 6 test dosyası (yerinde kalır)

@@ -1,6 +1,6 @@
 # Prompt 04b: Üç Hatanın Düzeltilmesi (v1)
 
-**Durum:** Onay bekliyor, çalıştırılmadı.
+**Durum:** Onaylandı, bilgisayarda tamam (27.12.2026). Actions sonucu bekleniyor.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `07-traceability.md`, `08-test-plan.md`
 **Sıra:** Adım 4'ün B bölümünden sonra, C bölümünden önce.
 
@@ -75,12 +75,12 @@ Yapma:
 ```
 
 ## Kabul kriterleri
-- [ ] Üç hatanın testi de düzeltmeden önce kaldı, sonra geçti
+- [x] Üç hatanın testi de düzeltmeden önce kaldı, sonra geçti
 - [ ] 20 eşzamanlı istek 200 döndü, abone bağlı kaldı (H2 ve MySQL)
-- [ ] MatOps'tan gelen 25 test değişmeden geçiyor
+- [x] MatOps'tan gelen 25 test değişmeden geçiyor
 - [ ] Bütün aşamalar Actions'ta yeşil
 
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
-| – | v1 | – | Henüz çalıştırılmadı | – |
+| 27.12.2026 | v1 | Claude Code / Opus 5.6 | Bilgisayarda unit 44, integration 32, toplam 76 geçti. Eski kodda canlı yayın testi 500 aldı (havuz: 10 dolu, 14 bekleyen). Abonelik de kuyruktan geçirildi. MySQL'de henüz çalışmadı | `14fae53`, `5868240`, `8663614` |

@@ -7,7 +7,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 3 bitti: testler etiketlendi, pipeline `Build → Unit Test → Integration Test` GitHub Actions'ta yeşil, unit test kalınca durduğu da görüldü. Dal: `ci/test-asamalari` (`docs/pdd-temel` üzerinden açıldı), push edildi. `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Bölüm B bilgisayarda bitti, push bekliyor. Sırada üç hata: `docs/prompts/04b-uc-hata.md` onay bekliyor. Ardından bölüm C. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Bölüm B ve üç hatanın düzeltmesi (`docs/prompts/04b-uc-hata.md`) bilgisayarda bitti, push bekliyor. Ardından bölüm C: iki yeni API. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -30,7 +30,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | 1 | Temel dokümanlar (`00`–`02`) | Gereksinimler ve kabul koşulları | Taslak, onay bekliyor |
 | 2 | Test planı (`08`) ve pipeline (`10`) | Test düzeni ve aşama kuralları | Taslak, onay bekliyor |
 | 3 | Build, unit ve integration aşamaları | Actions'ta birbirine bağlı üç kutu | Tamam (27.12.2026) |
-| 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | Sürüyor (A ve B bitti; sırada 04b, sonra C) |
+| 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | Sürüyor (A, B ve 04b bitti; sırada C) |
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | – |
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | – |
 | 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | – |
@@ -41,12 +41,12 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 ## Test durumu
 | Seviye | Sayı | Not |
 |---|---|---|
-| Unit | 41 | MatOps'tan 11, yeni 30 |
-| Integration | 30 | MatOps'tan 14, yeni 16. Pipeline'da MySQL 8.4, bilgisayarda H2 |
+| Unit | 44 | MatOps'tan 11, yeni 33 |
+| Integration | 32 | MatOps'tan 14, yeni 18. Pipeline'da MySQL 8.4, bilgisayarda H2 |
 | E2E | 0 | – |
 | AI Agent | 0 | – |
 
-71/71 bilgisayarda geçti. Yeni 46 test GitHub Actions'ta henüz çalışmadı (27.12.2026).
+76/76 bilgisayarda geçti. Yeni 51 test GitHub Actions'ta henüz çalışmadı (27.12.2026).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
@@ -58,7 +58,6 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itira
 - [ ] Deploy platformu ve MySQL sağlayıcısı (`10`)
 
 ## Bilinen eksikler
-- [ ] Masa hakemi yokken tur başlıyor, canlı yayında bağlantı havuzu kilitleniyor, etiketsiz test atlanıyor (`04b`)
 - [ ] API'de hakem listesi (FR-06) ve oyuncunun kendi başvuru durumu (FR-09) yok
 
 ## Alınan kararlar

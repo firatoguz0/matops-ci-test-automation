@@ -2,12 +2,12 @@
 
 > Durum: **TASLAK**, onay bekliyor.
 
-Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 27.12.2026, adım 4 bölüm B.
+Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 27.12.2026, prompt 04b.
 
 | Özet | MatOps'tan gelen 25 testle | Bugün |
 |---|---|---|
-| Unit veya integration testi gereken koşul | 56 | 59 (üç yeni koşul eklendi) |
-| Testi tam olan | 35 | 55 |
+| Unit veya integration testi gereken koşul | 56 | 61 (beş yeni koşul eklendi) |
+| Testi tam olan | 35 | 57 |
 | Eksik veya yarım | 21 | 4 (yeni API'ler, bölüm C) |
 
 Yalnız arayüzde denenecek FR-03.1, FR-05.1 ve FR-15.1 bu sayıma girmez, adım 6 ve sonrasında yazılır.
@@ -19,7 +19,7 @@ Yalnız arayüzde denenecek FR-03.1, FR-05.1 ve FR-15.1 bu sayıma girmez, adım
 | FR-09.1, FR-09.2 | Oyuncunun başvuru durumu (API de yok) | I | Adım 4, bölüm C |
 
 ## Yeni testler
-Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/` ve `integration/` klasörlerindedir. Her birinin denediği kural geçici olarak bozuldu ve testin kaldığı görüldü (27.12.2026).
+Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/` ve `integration/` klasörlerindedir. Her sınıfın, denediği kural bozukken veya henüz yokken kaldığı görüldü (27.12.2026).
 
 | Koşul | Test |
 |---|---|
@@ -27,16 +27,18 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/` ve `inte
 | FR-04.2, FR-04.3 | `unit/Fr04TurnuvaKurallariTest` |
 | FR-06.3, FR-06.4, BR-04 | `unit/Fr06HakemAtamaTest` |
 | FR-07.2 | `unit/Fr07EloSiniriTest` |
-| FR-10.3, FR-10.6, BR-08 | `unit/Fr10TurKurallariTest` |
+| FR-10.3, FR-10.6, FR-10.7, BR-08 | `unit/Fr10TurKurallariTest` |
 | FR-14.1 | `unit/Fr14PuanHesabiTest` |
 | FR-18.1 (sıralama) | `unit/Fr18RaporSiralamasiTest` |
 | FR-01.2, FR-01.3 | `integration/Fr01KayitTest` |
 | FR-02.2, FR-02.4 | `integration/Fr02OturumTest` |
-| FR-10.1 (Türkçe sıra, ID sırası), FR-10.3 | `integration/Fr10TurBaslatmaTest` |
+| FR-10.1 (Türkçe sıra, ID sırası), FR-10.3, FR-10.7 | `integration/Fr10TurBaslatmaTest` |
 | FR-11.7 | `integration/Fr11SonucGirmeTest` |
 | FR-12.2 (baş hakem düzeltmesi) | `integration/Fr12GeriAlmaTest` |
 | FR-13.2 (sürümsüz), FR-13.3 | `integration/Fr13DuzeltmeTest` |
+| FR-15.3 | `integration/Fr15CanliYayinTest` |
 | FR-17.1, BR-10 | `integration/Fr17ItirazTest` |
+| CI-02.2 | `unit/EtiketDenetimiTest` |
 
 ## MatOps'tan gelen testler
 | Koşul | Test |
