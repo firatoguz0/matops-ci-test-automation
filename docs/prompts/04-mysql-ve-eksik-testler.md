@@ -1,6 +1,6 @@
 # Prompt 04: Gerçek MySQL ve Eksik Backend Testleri (v1)
 
-**Durum:** Onay bekliyor, çalıştırılmadı.
+**Durum:** Onaylandı (27.12.2026). Bölüm A bilgisayarda hazır, Actions sonucu bekleniyor.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `07-traceability.md`, `08-test-plan.md`, `10-cicd-pipeline.md`
 **Karşıladığı gereksinimler:** CI-03 (gerçek MySQL), `07`'deki "Tamamlanacak koşullar"
 
@@ -141,7 +141,7 @@ Yapma:
 ## Kabul kriterleri
 **A**
 - [ ] Actions'ta Integration Test MySQL 8.4 ile yeşil, `matops_users` satır sayısı 0'dan büyük
-- [ ] Bilgisayarda testler MySQL olmadan, H2 ile çalışmaya devam ediyor
+- [x] Bilgisayarda testler MySQL olmadan, H2 ile çalışmaya devam ediyor
 - [ ] `ci.yml`'de şifre yok, kullanımdan kalkma uyarısı görünmüyor
 
 **B**
