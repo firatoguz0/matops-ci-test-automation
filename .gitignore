@@ -1,0 +1,19 @@
+# Derleme ciktilari
+target/
+
+# IDE dosyalari
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# isletim sistemi ve ortam dosyalari
+.DS_Store
+.env
+/config/application-local.properties
+/config/matops-test.json
+*.log
+__pycache__/
+*.pyc
