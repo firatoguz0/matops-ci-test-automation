@@ -95,26 +95,7 @@ Son komut uygulamayı bellekteki H2 veritabanıyla açar, Docker veya MySQL iste
 **Hazır turnuva** (`TestVerisi`): 1 organizatör, 1 baş hakem, 1 masa hakemi, 1800'den başlayıp 100'er azalan Elo'lu 4 oyuncu, 2 turlu Hollanda sistemi.
 
 ## Mevcut testlerin karşılığı
-MatOps'tan gelen 25 test, `02`'deki koşullarla karşılaştırıldı (26.12.2026). Backend tarafında **eksik veya yarım** olanlar:
-
-| Koşul | Durum | Eksik olan | Seviye |
-|---|---|---|---|
-| FR-01.2 | Yok | Aynı e-posta | Integration |
-| FR-01.3 | Yarım | Kısa şifre | Integration |
-| FR-01.4 | Yok | Elo'suz oyuncu, Elo'lu hakem | Unit |
-| FR-02.2 | Yarım | Kayıtsız e-posta, iki durumda aynı mesaj | Integration |
-| FR-02.4 | Yarım | Süresi dolmuş token | Integration |
-| FR-04.3 | Yok | Hollanda ve döner sistemde tur sayısı | Unit |
-| FR-06.1, FR-06.2 | Yok | Hakem listesi (yeni API) | Integration |
-| FR-06.3 | Yarım | Aynı masa hakeminin ikinci ataması | Unit |
-| FR-09.1 | Yok | Başvuru durumu (yeni API) | Integration |
-| FR-10.3 | Yok | 2'den az oyuncu | Unit |
-| FR-12.2 | Yarım | Baş hakem düzeltmesini geri alma | Integration |
-| FR-13.2 | Yarım | Sürümsüz düzeltme | Integration |
-
-Aşağıdakiler integration seviyesinde denenmiş, hızlı geri bildirim için unit testi de eklenecek: FR-04.2, FR-06.4, FR-07.2, FR-14.1.
-
-Diğer koşulların backend testi vardır. Hangi testin hangi koşulu karşıladığı `07`'de tutulacak.
+MatOps'tan gelen 25 test `02`'deki koşullarla tek tek karşılaştırıldı (27.12.2026). Backend'de denenmesi gereken 56 koşulun 35'i tam denenmiş, 21'inin testi eksik veya yarım. Koşul koşul liste ve hangi testin neyi denediği [07](07-traceability.md)'dedir, burada tekrar edilmez.
 
 ## E2E testleri
 | Test | Koşullar |
