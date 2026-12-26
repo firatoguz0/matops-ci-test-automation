@@ -7,7 +7,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 3 bitti: testler etiketlendi, pipeline `Build → Unit Test → Integration Test` GitHub Actions'ta yeşil, unit test kalınca durduğu da görüldü. Dal: `ci/test-asamalari` (`docs/pdd-temel` üzerinden açıldı), push edildi. `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 4'ün prompt'u yazılacak. Önce 25 test `02`'deki koşullarla yeniden karşılaştırılır. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 4'ün prompt'u (`docs/prompts/04-mysql-ve-eksik-testler.md`) onay bekliyor, çalıştırılmadı. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -21,7 +21,7 @@ Hedef: 5-6 gün (karar 26.12.2026).
 | 31 Aralık | 9 ve 10 |
 | 1 Ocak | Yedek gün, sunum provası |
 
-Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`07`, `09`, `11`, `12`, modüller) ihtiyaç duyulduğu adımın başında yazılır.
+Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`, `12`, modüller) ihtiyaç duyulduğu adımın başında yazılır.
 
 ## Yol haritası
 | Adım | İş | Sonunda ne görürsün | Durum |
@@ -30,7 +30,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`07`, `09`, `11`,
 | 1 | Temel dokümanlar (`00`–`02`) | Gereksinimler ve kabul koşulları | Taslak, onay bekliyor |
 | 2 | Test planı (`08`) ve pipeline (`10`) | Test düzeni ve aşama kuralları | Taslak, onay bekliyor |
 | 3 | Build, unit ve integration aşamaları | Actions'ta birbirine bağlı üç kutu | Tamam (27.12.2026) |
-| 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | – |
+| 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | Prompt onay bekliyor |
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | – |
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | – |
 | 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | – |
@@ -58,7 +58,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itira
 - [ ] Deploy platformu ve MySQL sağlayıcısı (`10`)
 
 ## Bilinen eksikler
-- [ ] Aynı e-postayla ikinci kayıt (FR-01.2) ve süresi dolmuş token (FR-02.4) için test yok
+- [ ] Backend'de 21 koşulun ve 2 iş kuralının testi eksik veya yarım (`docs/07`, adım 4'te tamamlanacak)
 - [ ] `ci.yml`: `setup-java@v4` artık güncellenmiyor, action sürümleri adım 4'te yükseltilsin (öneri)
 - [ ] API'de hakem listesi (FR-06) ve oyuncunun kendi başvuru durumu (FR-09) yok
 
@@ -68,7 +68,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itira
 - Test kodu seviye klasörlerinde ve gereksinim numarasıyla durur, MatOps'tan gelen testler yerinde kalır (öneri, `08`)
 - İki hedef birlikte karşılanır: AI Agent testinden geçip canlıya çıkan uygulama ve gösterilebilir tasarım desenleri. Ayrı gereksinim analizi belgesi yok (26.12.2026)
 - Mimari ve tasarım desenleri korunur, değişiklik önce sorulur (26.12.2026)
-- MatOps'tan gelen testler yeterli sayılmaz. Eksikler tamamlanır, gereken yerde `08`'deki listenin dışında da test yazılır (27.12.2026)
+- MatOps'tan gelen testler yeterli sayılmaz. Eksikler tamamlanır, gereken yerde `08`'deki listenin dışında da test yazılır, güncel liste `07`'de (27.12.2026)
 
 ## Ortam
 - Proje yolu: `D:\oguzf\matops-ci-test-automation` (C sürücüsünde yer az, `D:\` ana dizinine yazılamıyor)
