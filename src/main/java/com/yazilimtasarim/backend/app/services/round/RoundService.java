@@ -21,13 +21,28 @@ public class RoundService {
     private final RoundRepository rounds;
     private final MatchRepository matches;
     private final RegistrationRepository registrations;
-    private final Map<Pairing, PairingStrategy> strategies = Map.of(
-            Pairing.DONER, new RoundRobinStrategy(), Pairing.HOLLANDA, new DutchStrategy());
+    private final Map<Pairing, PairingStrategy> strategies;
 
-    public RoundService(RoundRepository rounds, MatchRepository matches, RegistrationRepository registrations) {
+    public RoundService(RoundRepository rounds, MatchRepository matches, RegistrationRepository registrations,
+                        List<PairingStrategy> strategies) {
         this.rounds = rounds;
         this.matches = matches;
         this.registrations = registrations;
+        this.strategies = byType(strategies);
+    }
+
+    // Her yöntemin tam bir stratejisi olmalı. Yoksa hata tur başlarken değil, uygulama açılırken çıkar.
+    private static Map<Pairing, PairingStrategy> byType(List<PairingStrategy> strategies) {
+        var result = new EnumMap<Pairing, PairingStrategy>(Pairing.class);
+        for (var strategy : strategies) {
+            if (result.put(strategy.type(), strategy) != null) {
+                throw new IllegalStateException("Birden fazla eşleştirme stratejisi var: " + strategy.type());
+            }
+        }
+        for (var pairing : Pairing.values()) {
+            if (!result.containsKey(pairing)) throw new IllegalStateException("Eşleştirme stratejisi yok: " + pairing);
+        }
+        return result;
     }
 
     private List<Seed> approved(long id) {

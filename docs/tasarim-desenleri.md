@@ -10,7 +10,7 @@ Projede sekiz klasik GoF (Gang of Four) deseni ile iki kurumsal uygulama kalıb�
 
 | Desen | Kategori | MatOps’ta yanıtladığı soru | Kodda başlangıç noktası |
 |---|---|---|---|
-| [Strategy](#strategy) | Davranışsal | Rakipleri hangi yöntemle seçelim? | [RoundService.java](../src/main/java/com/yazilimtasarim/backend/app/services/round/RoundService.java#L57) |
+| [Strategy](#strategy) | Davranışsal | Rakipleri hangi yöntemle seçelim? | [RoundService.java](../src/main/java/com/yazilimtasarim/backend/app/services/round/RoundService.java#L72) |
 | [State](#state) | Davranışsal | Turnuvanın durumu bu işleme izin veriyor mu? | [TournamentStatus.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/TournamentStatus.java) |
 | [Command](#command) | Davranışsal | Hakemin girdiği sonucu nasıl geri alalım? | [EnterScoreCommand.java](../src/main/java/com/yazilimtasarim/backend/app/services/match/EnterScoreCommand.java) |
 | [Observer](#observer) | Davranışsal | Değişikliği hangi abonelere iletelim? | [LiveStandingsObserver.java](../src/main/java/com/yazilimtasarim/backend/app/observers/tournament/LiveStandingsObserver.java) |
@@ -23,7 +23,7 @@ Projede sekiz klasik GoF (Gang of Four) deseni ile iki kurumsal uygulama kalıb�
 
 ## Sonuç akışı
 
-Masa hakemi, sürümü `0` olan bir maçta beyazın kazandığını bildiriyor. [ApiRoutes.java](../src/main/java/com/yazilimtasarim/backend/routes/ApiRoutes.java#L62) bu isteği `MatchController.score()` metoduna yönlendirir.
+Masa hakemi, sürümü `0` olan bir maçta beyazın kazandığını bildiriyor. [ApiRoutes.java](../src/main/java/com/yazilimtasarim/backend/routes/ApiRoutes.java#L65) bu isteği `MatchController.score()` metoduna yönlendirir.
 
 ```http
 PUT /api/maclar/42/sonuc HTTP/1.1
@@ -53,6 +53,7 @@ sequenceDiagram
     P-->>O: StandingsChanged
     Note over O,W: Veritabanı işlemi başarıyla tamamlandıktan sonra
     O->>W: broadcast(...)
+    Note over W: Olay kuyruğa girer, ayrı iş parçacığı gönderir
     F-->>C: MatchResource
     C-->>H: 200 OK
 ```
@@ -66,7 +67,7 @@ sequenceDiagram
 
 ## Strategy
 
-**Eşleştirme yöntemini değiştirme.** [PairingStrategy.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/PairingStrategy.java) her algoritmanın uyguladığı `pair(seeds, history, round)` metodunu tanımlar. [RoundService.java](../src/main/java/com/yazilimtasarim/backend/app/services/round/RoundService.java#L24) turnuvanın `Pairing` değerini ilgili stratejiyle eşleştirir.
+**Eşleştirme yöntemini değiştirme.** [PairingStrategy.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/PairingStrategy.java) her algoritmanın uyguladığı `pair(seeds, history, round)` metodunu tanımlar. `type()` ise stratejinin hangi `Pairing` için olduğunu söyler. Stratejiler Spring bileşenidir. [RoundService.java](../src/main/java/com/yazilimtasarim/backend/app/services/round/RoundService.java#L35) onları liste olarak alır ve `Pairing` değerine göre eşler. Stratejisi olmayan veya iki stratejisi olan bir yöntem varsa uygulama açılmaz.
 
 ```java
 var boards = strategies.get(t.getPairing()).pair(seeds, history, number);
@@ -75,14 +76,21 @@ validate(seeds, boards, history);
 
 | Uygulama | Nasıl çalışır? |
 |---|---|
-| [DutchStrategy.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/DutchStrategy.java#L9) | Temel Hollanda yönteminde puan gruplarını ve başlangıç sırasını kullanır. Sekiz kişilik ilk turda 1–5, 2–6, 3–7 ve 4–8 eşleşmelerini dener. |
-| [RoundRobinStrategy.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/RoundRobinStrategy.java#L9) | Bir konumu sabit tutup kalanları her tur döndürür. Tek sayıda oyuncu varsa boş konumla eşleşen oyuncu BAY geçer. |
+| [DutchStrategy.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/DutchStrategy.java#L15) | Temel Hollanda yönteminde puan gruplarını ve başlangıç sırasını kullanır. Sekiz kişilik ilk turda 1–5, 2–6, 3–7 ve 4–8 eşleşmelerini dener. |
+| [RoundRobinStrategy.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/RoundRobinStrategy.java#L15) | Bir konumu sabit tutup kalanları her tur döndürür. Tek sayıda oyuncu varsa boş konumla eşleşen oyuncu BAY geçer. |
 
 İlk sıralama Elo azalan, eşitlikte Türkçe ad sırası ve ardından kullanıcı kimliği ile belirlenir. [History.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/History.java) önceki rakipleri ve BAY kayıtlarını izler. Her [Board.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/Board.java) bir masayı temsil eder. İki yöntemin de ürettiği masalar kayıt öncesi aynı kontrollerden geçer.
 
+Yönteme göre değişen küçük kurallar [Pairing.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Pairing.java) içindedir. `TournamentStatus` gibi her değer kendi davranışını tanımlar: `requireRounds()` gönderilen tur sayısını denetler, `roundCount()` toplam turu hesaplar, `label()` raporda görünen adı verir. Böylece başka sınıflarda "Hollanda mı, döner mi?" kontrolü kalmaz.
+
+**Yeni bir yöntem eklemek için:**
+1. `Pairing`'e yeni değeri ve üç davranışını ekle.
+2. `PairingStrategy`'yi uygulayan yeni bir `@Component` sınıfı yaz. `RoundService` değişmez.
+3. `schema.sql` içindeki `pairing` `CHECK` satırına yeni değeri ekle. Bugün yalnız `HOLLANDA` ve `DONER` kabul edilir.
+
 ## State
 
-**Duruma göre işlem izni.** [TournamentStatus.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/TournamentStatus.java) bir Java `enum` türüdür. Her durum kendi izin verdiği davranışları tanımlar. [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L95) geçişi `status = status.startRound()` ile mevcut duruma devreder.
+**Duruma göre işlem izni.** [TournamentStatus.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/TournamentStatus.java) bir Java `enum` türüdür. Her durum kendi izin verdiği davranışları tanımlar. [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L95) geçişi `status.startRound()` ile mevcut duruma devreder. Dönen yeni durum, masa hakemi, oyuncu ve tur sayısı denetimleri geçtikten sonra atanır. Reddedilen turnuva eski durumunda kalır.
 
 | Durum | İzin verilen işlemler | Örnek kural |
 |---|---|---|
@@ -112,7 +120,7 @@ Geçmiş `score_history` tablosunda saklanır. Uygulama yeniden başlatıldığ�
 | `StandingsChanged` | [LiveStandingsObserver.java](../src/main/java/com/yazilimtasarim/backend/app/observers/tournament/LiveStandingsObserver.java) | İlgili turnuvanın yetkili aboneleri |
 | `AppealChanged` | [RefereeObserver.java](../src/main/java/com/yazilimtasarim/backend/app/observers/tournament/RefereeObserver.java) | İlgili turnuvaya atanmış hakem aboneler |
 
-[TournamentSocket.java](../src/main/java/com/yazilimtasarim/backend/app/services/live/TournamentSocket.java#L89) gönderimi tek iş parçacıklı bir sıraya alır, böylece sonucu giren istek yayını beklemez. Gönderim sırasında turnuva kimliğini, hakem kısıtını ve tokenın hâlâ geçerli olduğunu kontrol eder. Laravel’deki **Event** ve **Listener** ayrımı da yayıncıyla dinleyiciyi bu şekilde ayırır.
+[TournamentSocket.java](../src/main/java/com/yazilimtasarim/backend/app/services/live/TournamentSocket.java#L89) gönderimi tek iş parçacıklı bir sıraya alır, böylece sonucu giren istek yayını beklemez. Yeni abonelik de aynı sıradan geçer, bu yüzden abone ilk tablodan sonra eski bir olay almaz. Gönderim sırasında turnuva kimliğini, hakem kısıtını ve tokenın hâlâ geçerli olduğunu kontrol eder. Laravel’deki **Event** ve **Listener** ayrımı da yayıncıyla dinleyiciyi bu şekilde ayırır.
 
 ## Singleton
 
@@ -152,7 +160,7 @@ Tournament tournament = new Tournament.Builder(actor.getId())
         .build();
 ```
 
-`build()` sırasında çağrılan [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L102) içindeki `configure()` Elo sınırlarını ve tur sayısını denetler. Örneğin minimum Elo değeri maksimumdan büyükse turnuva kaydedilmez.
+`build()` sırasında çağrılan [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L106) içindeki `configure()` Elo sınırlarını ve tur sayısını denetler. Örneğin minimum Elo değeri maksimumdan büyükse turnuva kaydedilmez.
 
 ## Facade
 
@@ -198,11 +206,13 @@ Laravel’deki statik `Facade` kullanımından farklı olarak burada controller,
 
 | Kontrol etmek istediğin davranış | İlgili test |
 |---|---|
-| İlk tur eşleşmeleri, BAY, tekrar rakip ve renk dengesi | [PairingTest.java](../src/test/java/com/yazilimtasarim/backend/pairing/PairingTest.java#L22) |
-| Kapalı durumlar, yetki, sonuç düzeltme ve eşzamanlı kayıtlar | [MatOpsApiTest.java](../src/test/java/com/yazilimtasarim/backend/MatOpsApiTest.java#L129) |
-| Uygulama yeniden başlatıldığında geri alma | [RestartUndoTest.java](../src/test/java/com/yazilimtasarim/backend/match/RestartUndoTest.java#L25) |
-| Özel WebSocket olayları ve uçtan uca turnuva akışı | [TournamentFlowTest.java](../src/test/java/com/yazilimtasarim/backend/delivery/TournamentFlowTest.java#L97) |
-| Çok sayfalı PDF, BAY gösterimi ve CSV alanlarının kaçış kuralları | [ReportTest.java](../src/test/java/com/yazilimtasarim/backend/report/ReportTest.java#L17) |
+| İlk tur eşleşmeleri, BAY, tekrar rakip ve renk dengesi | [PairingTest.java](../src/test/java/com/yazilimtasarim/backend/pairing/PairingTest.java#L24) |
+| Yönteme bağlı kurallar: tur sayısı ve görünen ad | [PairingKurallariTest.java](../src/test/java/com/yazilimtasarim/backend/unit/PairingKurallariTest.java) |
+| Eksik veya çift strateji varken uygulamanın açılmaması | [Fr10StratejiDenetimiTest.java](../src/test/java/com/yazilimtasarim/backend/unit/Fr10StratejiDenetimiTest.java) |
+| Kapalı durumlar, yetki, sonuç düzeltme ve eşzamanlı kayıtlar | [MatOpsApiTest.java](../src/test/java/com/yazilimtasarim/backend/MatOpsApiTest.java#L130) |
+| Uygulama yeniden başlatıldığında geri alma | [RestartUndoTest.java](../src/test/java/com/yazilimtasarim/backend/match/RestartUndoTest.java#L27) |
+| Özel WebSocket olayları ve uçtan uca turnuva akışı | [TournamentFlowTest.java](../src/test/java/com/yazilimtasarim/backend/delivery/TournamentFlowTest.java#L99) |
+| Çok sayfalı PDF, BAY gösterimi ve CSV alanlarının kaçış kuralları | [ReportTest.java](../src/test/java/com/yazilimtasarim/backend/report/ReportTest.java#L19) |
 
 Proje kökünde Java 17 ile tüm testleri çalıştırmak için `./mvnw test` komutunu kullan. Yalnızca eşleştirme ve geri alma örneklerini çalıştırmak için aşağıdaki komut yeterli.
 

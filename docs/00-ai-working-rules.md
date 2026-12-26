@@ -46,7 +46,7 @@ MatOps'un katman düzeni ve [tasarım desenleri](tasarim-desenleri.md) korunur. 
 
 | İhtiyaç | Uyulacak desen |
 |---|---|
-| Yeni eşleştirme yöntemi | Strategy: yeni bir `PairingStrategy` |
+| Yeni eşleştirme yöntemi | Strategy: yeni bir `Pairing` değeri ve `PairingStrategy` |
 | Turnuva durumuna bağlı izin | State: `TournamentStatus` |
 | Sonuç girme ve geri alma | Command: `EnterScoreCommand` |
 | Yeni canlı olay | Observer: `TournamentPublisher` ve bir dinleyici |

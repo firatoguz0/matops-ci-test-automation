@@ -2,9 +2,15 @@ package com.yazilimtasarim.backend.app.services.pairing;
 
 import com.yazilimtasarim.backend.app.models.round.Seed;
 import com.yazilimtasarim.backend.app.exceptions.ApiException;
+import com.yazilimtasarim.backend.app.models.tournament.Pairing;
+import org.springframework.stereotype.Component;
 import java.util.*;
 
+@Component
 public class RoundRobinStrategy implements PairingStrategy {
+    @Override
+    public Pairing type() { return Pairing.DONER; }
+
     @Override
     public List<Board> pair(List<Seed> seeds, History history, int round) {
         List<Long> ring = new ArrayList<>();

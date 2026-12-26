@@ -3,12 +3,11 @@ package com.yazilimtasarim.backend.app.services.report;
 import com.yazilimtasarim.backend.app.http.resources.round.StandingResource;
 import com.yazilimtasarim.backend.app.http.resources.tournament.TournamentResource;
 import com.yazilimtasarim.backend.app.models.match.Match;
-import com.yazilimtasarim.backend.app.models.tournament.Pairing;
 import java.util.*;
 
 public record ReportData(TournamentResource tournament, List<StandingResource> standings, List<Match> games) {
     public String format() {
-        return tournament.eslestirmeTuru() == Pairing.HOLLANDA ? "Temel Hollanda" : "Döner sistem";
+        return tournament.eslestirmeTuru().label();
     }
 
     public int roundsPlayed() { return games.get(games.size()-1).round(); }

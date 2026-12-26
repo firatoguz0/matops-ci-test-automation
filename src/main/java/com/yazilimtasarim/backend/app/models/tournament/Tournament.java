@@ -98,7 +98,7 @@ public class Tournament {
         // Tur başlayınca hakem atanamaz. Masa hakemi olmayan turnuvaya hiç sonuç girilemezdi.
         if (arbiterIds.isEmpty()) throw ApiException.conflict("Önce en az bir masa hakemi atayın.");
         if (players < 2) throw ApiException.conflict("En az iki onaylı oyuncu gerekli.");
-        if (pairing == Pairing.DONER) roundCount = players % 2 == 0 ? players - 1 : players;
+        roundCount = pairing.roundCount(roundCount, players);
         if (number > roundCount) throw ApiException.conflict("Planlanan tur sayısına ulaşıldı.");
         status = next;
     }
@@ -108,9 +108,7 @@ public class Tournament {
         if (min != null && max != null && min > max) {
             throw ApiException.invalid("minElo, maxElo değerini aşamaz.");
         }
-        if ((pairing == Pairing.HOLLANDA) != (rounds != null)) {
-            throw ApiException.invalid("Hollanda için turSayisi zorunludur. Döner sistemde otomatik hesaplanır.");
-        }
+        pairing.requireRounds(rounds);
         this.name = name.strip();
         this.tempo = tempo.strip();
         this.pairing = pairing;
