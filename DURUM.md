@@ -65,6 +65,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itira
 - Arayüz React + TypeScript (26.12.2026)
 - Ayrı prompt kayıt defteri yok, kayıt prompt dosyasının sonunda (26.12.2026)
 - Test kodu seviye klasörlerinde ve gereksinim numarasıyla durur, MatOps'tan gelen testler yerinde kalır (öneri, `08`)
+- İki hedef birlikte karşılanır: AI Agent testinden geçip canlıya çıkan uygulama ve gösterilebilir tasarım desenleri. Ayrı gereksinim analizi belgesi yok (26.12.2026)
 - Mimari ve tasarım desenleri korunur, değişiklik önce sorulur (26.12.2026)
 
 ## Ortam

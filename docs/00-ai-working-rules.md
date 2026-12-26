@@ -56,6 +56,10 @@ MatOps'un katman düzeni ve [tasarım desenleri](tasarim-desenleri.md) korunur. 
 | Tur, skor ve puan işlemleri | Facade: `TournamentFacade` |
 | Veritabanı sorgusu | Repository |
 | İstek ve yanıt alanları | DTO: `requests` ve `resources` |
+| AI Agent'ın yapay zekâ servisine bağlanması (yeni) | Adapter |
+| AI Agent'ın sonuç kontrolleri (yeni) | Strategy |
+| Selenium ekran sınıfları (yeni) | Page Object |
+| Test verisi hazırlama (yeni) | Builder |
 
 2. Şunlardan önce **nedeni anlatılır ve onay alınır:** mevcut sınıfı taşımak, silmek, yeniden adlandırmak veya bölmek; metot imzasını, API yanıtını, `schema.sql`'i ya da mevcut bir testi değiştirmek.
 3. Bir desen testi zorlaştırıyorsa desen bozulmaz, sorun kullanıcıya anlatılır.

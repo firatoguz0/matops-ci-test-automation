@@ -51,6 +51,7 @@ MatOps hazır bir uygulama olduğu için gereksinimler ikiye ayrılır:
 | E2E | Dört rolün ana iş akışı tarayıcıda baştan sona geçer |
 | AI Agent | Mevcut testlerde olmayan senaryolar üretir, çalıştırır ve okunur bir rapor yazar |
 | Deploy | Yayındaki sürümün son commit olduğu otomatik doğrulanır |
+| Tasarım desenleri | Mevcut desenler korunur. Her desen, çözdüğü sorun ve kullanıldığı sınıfla gösterilebilir |
 
 ## Sunum senaryosu
 1. Çalışan site ve son yeşil pipeline gösterilir.
