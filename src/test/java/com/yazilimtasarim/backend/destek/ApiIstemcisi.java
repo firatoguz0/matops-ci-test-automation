@@ -18,6 +18,9 @@ public class ApiIstemcisi {
         public boolean hataliAlan(String ad) { return govde.path("errors").has(ad); }
     }
 
+    // Sunucu veritabanı bağlantısını 30 saniye bekler. Daha uzun beklersek zaman aşımı yerine onun 500 yanıtını görürüz.
+    private static final Duration ISTEK_SURESI = Duration.ofSeconds(40);
+
     private final HttpClient istemci = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
     private final ObjectMapper json = new ObjectMapper();
     private final String adres;
@@ -27,7 +30,7 @@ public class ApiIstemcisi {
     /** Giriş yapmadan gönderilen isteklerde kim, gövdesiz isteklerde govde null olur. */
     public Yanit gonder(String yontem, String yol, Hesap kim, Object govde) {
         try {
-            var istek = HttpRequest.newBuilder(URI.create(adres + "/api" + yol)).timeout(Duration.ofSeconds(15));
+            var istek = HttpRequest.newBuilder(URI.create(adres + "/api" + yol)).timeout(ISTEK_SURESI);
             if (kim != null) istek.header("Authorization", "Bearer " + kim.token());
             if (govde != null) istek.header("Content-Type", "application/json");
             istek.method(yontem, govde == null ? HttpRequest.BodyPublishers.noBody()

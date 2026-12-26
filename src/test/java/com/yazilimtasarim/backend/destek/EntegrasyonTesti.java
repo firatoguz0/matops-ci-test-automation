@@ -12,4 +12,8 @@ public abstract class EntegrasyonTesti {
 
     @BeforeEach
     void istemciyiHazirla() { api = new ApiIstemcisi("http://127.0.0.1:" + port); }
+
+    protected CanliIzleyici izle(HazirTurnuva turnuva, ApiIstemcisi.Hesap kim) {
+        return new CanliIzleyici("ws://127.0.0.1:" + port + "/ws", turnuva.id(), kim.token());
+    }
 }

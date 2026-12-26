@@ -2,9 +2,11 @@ package com.yazilimtasarim.backend.app.services.live;
 
 import com.yazilimtasarim.backend.app.exceptions.ApiException;
 import com.yazilimtasarim.backend.app.models.auth.Role;
+import com.yazilimtasarim.backend.app.models.auth.User;
 import com.yazilimtasarim.backend.app.services.auth.TokenService;
 import com.yazilimtasarim.backend.app.services.tournament.TournamentFacade;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import jakarta.annotation.PreDestroy;
 import org.springframework.stereotype.Component;
 import org.springframework.web.socket.*;
 import org.springframework.web.socket.handler.ConcurrentWebSocketSessionDecorator;
@@ -13,6 +15,9 @@ import org.springframework.web.socket.handler.TextWebSocketHandler;
 import java.io.IOException;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 @Component
 public class TournamentSocket extends TextWebSocketHandler {
@@ -20,6 +25,9 @@ public class TournamentSocket extends TextWebSocketHandler {
     private record Client(WebSocketSession session, long tournamentId, String digest, boolean referee) {}
 
     private final Map<String, Client> clients = new ConcurrentHashMap<>();
+    // Abonelik ve gönderim tek sırada, istekten ayrı yürür. Sonuç giren istek, veritabanı
+    // bağlantısını bırakmadan ikinci bir bağlantı beklemez.
+    private final ExecutorService queue = Executors.newSingleThreadExecutor(r -> new Thread(r, "canli-yayin"));
     private final TokenService tokens;
     private final TournamentFacade tournaments;
     private final ObjectMapper json;
@@ -48,7 +56,23 @@ public class TournamentSocket extends TextWebSocketHandler {
                 return;
             }
             var user = tokens.authenticate("Bearer " + request.token());
+            queue.execute(() -> subscribe(session, request, user));
+        } catch (ApiException ex) {
+            close(session, CloseStatus.POLICY_VIOLATION);
+        } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
+            close(session, CloseStatus.BAD_DATA);
+        }
+    }
+
+    // Sırada bekleyen eski olaylar bu aboneliğin önünde kalır. Abone, ilk tablodan sonra eski bir olay almaz.
+    private void subscribe(WebSocketSession session, Subscribe request, User user) {
+        try {
+            if (clients.containsKey(session.getId())) {
+                close(session, CloseStatus.POLICY_VIOLATION);
+                return;
+            }
             var view = tournaments.standings(user, request.turnuvaId());
+            if (!session.isOpen()) return;
             boolean official = user.getRole() == Role.BAS_HAKEM || user.getRole() == Role.MASA_HAKEMI;
             var out = new ConcurrentWebSocketSessionDecorator(session, 5000, 1024 * 1024);
             var client = new Client(out, request.turnuvaId(), TokenService.digest(request.token()), official);
@@ -57,12 +81,16 @@ public class TournamentSocket extends TextWebSocketHandler {
                     "olay", "ABONE", "turnuvaId", request.turnuvaId(), "durum", view))));
         } catch (ApiException ex) {
             close(session, CloseStatus.POLICY_VIOLATION);
-        } catch (com.fasterxml.jackson.core.JsonProcessingException ex) {
-            close(session, CloseStatus.BAD_DATA);
+        } catch (IOException | RuntimeException ex) {
+            close(session, CloseStatus.SERVER_ERROR);
         }
     }
 
     public void broadcast(long id, Object event, boolean officialsOnly) {
+        queue.execute(() -> send(id, event, officialsOnly));
+    }
+
+    private void send(long id, Object event, boolean officialsOnly) {
         for (Client client : clients.values()) {
             if (client.tournamentId() != id || (officialsOnly && !client.referee())) continue;
             try {
@@ -75,6 +103,13 @@ public class TournamentSocket extends TextWebSocketHandler {
                 close(client.session(), CloseStatus.SERVER_ERROR);
             }
         }
+    }
+
+    // Uygulama kapanırken sıradaki olayların gönderilmesi için kısa bir süre tanır.
+    @PreDestroy
+    void stop() throws InterruptedException {
+        queue.shutdown();
+        if (!queue.awaitTermination(5, TimeUnit.SECONDS)) queue.shutdownNow();
     }
 
     private void close(WebSocketSession session, CloseStatus status) {
