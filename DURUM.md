@@ -5,16 +5,30 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 **Son güncelleme:** 26.12.2026
 
 ## Neredeyiz
-Adım 1 (temel dokümanlar) sürüyor. `00`, `01`, `02` taslakları yazıldı, onay bekliyor. Dal: `docs/pdd-temel`.
+Adım 2 (dokümanlar) sürüyor. `00`, `01`, `02`, `08`, `10` taslakları yazıldı, onay bekliyor. Dal: `docs/pdd-temel`.
 
-**Sıradaki iş:** taslakların onayı, sonra `03`–`12` arası dokümanlar.
+**Sıradaki iş:** taslakların onayı, sonra adım 3 (unit ve integration aşamaları).
+
+## Takvim
+Hedef: 5-6 gün (karar 26.12.2026).
+
+| Gün | Adımlar |
+|---|---|
+| 27 Aralık | 2, 3 ve 4 |
+| 28 Aralık | 5 ve 6 |
+| 29 Aralık | 7 |
+| 30 Aralık | 8 |
+| 31 Aralık | 9 ve 10 |
+| 1 Ocak | Yedek gün, sunum provası |
+
+Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`07`, `09`, `11`, `12`, modüller) ihtiyaç duyulduğu adımın başında yazılır.
 
 ## Yol haritası
 | Adım | İş | Sonunda ne görürsün | Durum |
 |---|---|---|---|
 | 0 | Proje kurulumu ve ilk pipeline | Her push'ta çalışan testler | Tamam (26.12.2026) |
-| 1 | Temel dokümanlar (`00`–`02`) | Gereksinimler ve kabul koşulları | Onay bekliyor |
-| 2 | Kalan dokümanlar ve prompt'lar | Test planı, pipeline ve agent tasarımı | – |
+| 1 | Temel dokümanlar (`00`–`02`) | Gereksinimler ve kabul koşulları | Taslak, onay bekliyor |
+| 2 | Test planı (`08`) ve pipeline (`10`) | Test düzeni ve aşama kuralları | Taslak, onay bekliyor |
 | 3 | Unit ve integration aşamaları | Actions'ta birbirine bağlı iki kutu | – |
 | 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | – |
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | – |
@@ -35,7 +49,7 @@ Adım 1 (temel dokümanlar) sürüyor. `00`, `01`, `02` taslakları yazıldı, o
 25/25 geçti: bilgisayarda ve GitHub Actions'ta (26.12.2026).
 
 ## Bekleyen kararlar
-Ayrıntısı `docs/02` "Açık sorular" bölümündedir. Aşağıdakiler öneridir, henüz onaylanmadı.
+Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
 - [ ] S-01: Kayıtta rol seçimi serbest kalsın
 - [ ] S-02: Sayfa yenilenince oturum açık kalsın
 - [ ] S-03: Başvuru reddetme kapsam dışı olsun
@@ -50,11 +64,12 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. Aşağıdakiler önerid
 ## Alınan kararlar
 - Arayüz React + TypeScript (26.12.2026)
 - Ayrı prompt kayıt defteri yok, kayıt prompt dosyasının sonunda (26.12.2026)
+- Test kodu seviye klasörlerinde ve gereksinim numarasıyla durur, MatOps'tan gelen testler yerinde kalır (öneri, `08`)
 - Mimari ve tasarım desenleri korunur, değişiklik önce sorulur (26.12.2026)
 
 ## Ortam
 - Proje yolu: `D:\oguzf\matops-ci-test-automation` (C sürücüsünde yer az, `D:\` ana dizinine yazılamıyor)
 - Maven kütüphaneleri: `D:\oguzf\maven-repo` (`%USERPROFILE%\.m2\settings.xml`)
 - JDK 21: `C:\Program Files\Java\jdk-21`. Her terminalde: `$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"`
-- Docker kurulu değil, adım 4'te gerekecek
+- Docker kurulu değil. Uygulama yerelde Docker'sız açılır: `.\mvnw.cmd spring-boot:test-run` (H2, 26.12.2026'da denendi). MySQL testleri pipeline'da çalışır
 - `origin`: firatoguz0/matops-ci-test-automation, `upstream`: ugurhss/MatOps (yalnız okunur)
