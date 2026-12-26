@@ -40,7 +40,7 @@ class PairingTest {
                 new Match(2,1,1,2,2,5L,Outcome.BEYAZ,1),
                 new Match(3,1,1,3,3,6L,Outcome.BEYAZ,1)));
         var boards = dutch.pair(seeds(6),history,2);
-        assertThat(boards).hasSize(3);
+        assertThat(boards).hasSize(4);
         assertThat(boards.stream().filter(b -> history.points(b.white()) != history.points(b.black())).count()).isOne();
         for (Board board : boards) assertThat(history.played(board.white(),board.black())).isFalse();
     }
