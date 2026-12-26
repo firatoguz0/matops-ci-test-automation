@@ -1,6 +1,6 @@
 # Prompt 03: Unit ve Integration Aşamaları (v1)
 
-**Durum:** Actions'ta yeşil (27.12.2026). Durdurma denemesi bekliyor.
+**Durum:** Tamam (27.12.2026).
 **Ekle:** `00-ai-working-rules.md`, `08-test-plan.md`, `10-cicd-pipeline.md`
 **Karşıladığı gereksinimler:** CI-02 (tamamı), CI-03 (sıra; gerçek MySQL adım 4'te), CI-08 (test raporları; ekran görüntüsü adım 6'da)
 
@@ -69,12 +69,13 @@ Yapma:
 - [x] Actions'ta üç kutu sırayla ve yeşil
 - [x] Raporlar pipeline sayfasından indirilebiliyor
 - [x] Bir push tek çalıştırma başlatıyor (pull request açıkken henüz denenmedi)
-- [ ] Unit test kalınca Integration Test başlamıyor (CI-02.1)
+- [x] Unit test kalınca Integration Test başlamıyor (CI-02.1)
 
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
 | 27.12.2026 | v1 | Claude Code / Opus 5.6 | Bilgisayarda unit 11, integration 14, toplam 25 geçti. [Actions'ta](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52015046218) üç aşama yeşil: 24, 22 ve 26 sn | `3827e31`, `0974dd8` |
+| 27.12.2026 | v1 | Claude Code / Opus 5.6 | [Durdurma denemesi](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52016352163): `PairingTest` 3 yerine 4 masa bekledi. Unit Test kaldı, Integration Test atlandı, unit raporu yine yüklendi | `0f6a2cb` (`deneme/unit-hatasi`, birleştirilmez) |
 
 Prompt'a ek iki küçük karar:
 - Sonuç tablosunu iki aşama da kullandığı için sayım `scripts/test-ozeti.sh` dosyasına kondu.

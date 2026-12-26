@@ -5,9 +5,9 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 **Son güncelleme:** 27.12.2026
 
 ## Neredeyiz
-Adım 3'te yalnız durdurma denemesi kaldı: testler etiketlendi, pipeline `Build → Unit Test → Integration Test` GitHub Actions'ta yeşil. Dal: `ci/test-asamalari` (`docs/pdd-temel` üzerinden açıldı), push edildi. `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
+Adım 3 bitti: testler etiketlendi, pipeline `Build → Unit Test → Integration Test` GitHub Actions'ta yeşil, unit test kalınca durduğu da görüldü. Dal: `ci/test-asamalari` (`docs/pdd-temel` üzerinden açıldı), push edildi. `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** onayla durdurma denemesi (`docs/prompts/03-test-asamalari.md`, madde 5), sonra adım 4'ün prompt'u.
+**Buradan devam:** adım 4'ün prompt'u yazılacak. Önce 25 test `02`'deki koşullarla yeniden karşılaştırılır. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -29,7 +29,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`07`, `09`, `11`,
 | 0 | Proje kurulumu ve ilk pipeline | Her push'ta çalışan testler | Tamam (26.12.2026) |
 | 1 | Temel dokümanlar (`00`–`02`) | Gereksinimler ve kabul koşulları | Taslak, onay bekliyor |
 | 2 | Test planı (`08`) ve pipeline (`10`) | Test düzeni ve aşama kuralları | Taslak, onay bekliyor |
-| 3 | Build, unit ve integration aşamaları | Actions'ta birbirine bağlı üç kutu | Actions'ta yeşil, durdurma denemesi bekliyor |
+| 3 | Build, unit ve integration aşamaları | Actions'ta birbirine bağlı üç kutu | Tamam (27.12.2026) |
 | 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | – |
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | – |
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | – |
@@ -59,6 +59,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itira
 
 ## Bilinen eksikler
 - [ ] Aynı e-postayla ikinci kayıt (FR-01.2) ve süresi dolmuş token (FR-02.4) için test yok
+- [ ] `ci.yml`: `setup-java@v4` artık güncellenmiyor, action sürümleri adım 4'te yükseltilsin (öneri)
 - [ ] API'de hakem listesi (FR-06) ve oyuncunun kendi başvuru durumu (FR-09) yok
 
 ## Alınan kararlar
