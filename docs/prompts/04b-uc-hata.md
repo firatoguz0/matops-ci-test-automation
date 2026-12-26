@@ -1,6 +1,6 @@
 # Prompt 04b: Üç Hatanın Düzeltilmesi (v1)
 
-**Durum:** Onaylandı, bilgisayarda tamam (27.12.2026). Actions sonucu bekleniyor.
+**Durum:** Tamam (27.12.2026).
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `07-traceability.md`, `08-test-plan.md`
 **Sıra:** Adım 4'ün B bölümünden sonra, C bölümünden önce.
 
@@ -76,11 +76,11 @@ Yapma:
 
 ## Kabul kriterleri
 - [x] Üç hatanın testi de düzeltmeden önce kaldı, sonra geçti
-- [ ] 20 eşzamanlı istek 200 döndü, abone bağlı kaldı (H2 ve MySQL)
+- [x] 20 eşzamanlı istek 200 döndü, abone bağlı kaldı (H2 ve MySQL)
 - [x] MatOps'tan gelen 25 test değişmeden geçiyor
-- [ ] Bütün aşamalar Actions'ta yeşil
+- [x] Bütün aşamalar Actions'ta yeşil
 
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
-| 27.12.2026 | v1 | Claude Code / Opus 5.6 | Bilgisayarda unit 44, integration 32, toplam 76 geçti. Eski kodda canlı yayın testi 500 aldı (havuz: 10 dolu, 14 bekleyen). Abonelik de kuyruktan geçirildi. MySQL'de henüz çalışmadı | `14fae53`, `5868240`, `8663614` |
+| 27.12.2026 | v1 | Claude Code / Opus 5.6 | Bilgisayarda unit 44, integration 32, toplam 76 geçti. Eski kodda canlı yayın testi 500 aldı (havuz: 10 dolu, 14 bekleyen). Abonelik de kuyruktan geçirildi. [Actions'ta](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52023128843) MySQL ile üç aşama yeşil | `14fae53`, `5868240`, `8663614` |
