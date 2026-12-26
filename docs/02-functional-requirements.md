@@ -111,6 +111,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-08.1 | Turnuva sahibi onaylar | Başvuru onaylı görünür | I, E |
 | FR-08.2 | Turnuva sahibi olmayan biri onaylar | 403 | I |
 | FR-09.1 | Oyuncu başvurduğu turnuvayı açar | "Onay bekliyor" veya "Onaylandı" | I, E |
+| FR-09.2 | Başvurmamış oyuncu durumunu ister / oyuncu olmayan biri ister | 404 / 403 | I |
 
 ### Kabul koşulları: tur, maç ve puan
 | Koşul | Durum | Beklenen | Seviye |
@@ -127,10 +128,12 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-11.4 | Aynı sonuç ikinci kez gönderilir | 200, geçmişe yeni kayıt eklenmez | I |
 | FR-11.5 | İki istek aynı maça aynı anda farklı sonuç girer | Biri 200, diğeri 409 | I |
 | FR-11.6 | BAY geçilen maça sonuç girilir | 409 | I |
+| FR-11.7 | Sonuç olarak `BAY` veya `OYNANMADI` gönderilir | 422, maç değişmez | I |
 | FR-12.1 | Masa hakemi güncel turdaki girişi geri alır | Maç `OYNANMADI` olur, puan geri düşer | I, E |
 | FR-12.2 | Geçmiş turdaki sonuç veya baş hakem düzeltmesi geri alınır | 409 | I |
 | FR-13.1 | Baş hakem geçmiş turdaki sonucu düzeltir | Puanlar yeniden hesaplanır, açılmış eşleşmeler değişmez | I |
 | FR-13.2 | Sürüm gönderilmez / eski sürüm gönderilir | 422 / 409 | I |
+| FR-13.3 | Sonucu girilmemiş maça düzeltme yapılır | 409 | I |
 | FR-14.1 | Galibiyet, BAY, beraberlik, yenilgi | 1 / 1 / 0,5 / 0 puan | U |
 | FR-14.2 | İki oyuncunun puanı eşit | Başlangıç sırası küçük olan üstte | I |
 | FR-14.3 | Turnuvada olmayan oyuncu puan durumunu ister | 403 | I |
