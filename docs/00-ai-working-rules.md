@@ -24,7 +24,6 @@ Kodu zaten var olan (**Mevcut**) özelliklerde 4. adım yoktur, eksik testi yaz�
 2. Bir prompt'ta yalnız o prompt'un kapsamı değişir.
 3. Belirsizlikte varsayım yapılmaz, soru yazılır.
 4. Gereksinim değişirse önce doküman, sonra test, sonra kod değişir.
-5. Kullanıcının önerisinden daha iyi bir yol varsa gerekçesiyle söylenir, kararı kullanıcı verir.
 
 ## Test kuralları
 1. Her test bir gereksinime bağlıdır: `@Tag("FR-11")` etiketi taşır, adı kabul koşuluyla başlar: `@DisplayName("FR-11.2: ...")`.
@@ -76,4 +75,4 @@ Kullanıcıya görünen metinler Türkçedir.
 - Arayüzde düğme gizlemek yetkilendirme sayılmaz, kural sunucuda da vardır.
 
 ## Kayıt
-Ayrı bir kayıt defteri yoktur. Adım bitince ilgili prompt dosyasının sonundaki **Uygulama kaydı** bölümüne şunlar yazılır: tarih, kullanılan araç/model, sonuç (test sayısı) ve commit. Ardından `07` ve `DURUM.md` güncellenir.
+Ayrı bir kayıt defteri yoktur. Adım bitince ilgili prompt dosyasının sonundaki **Uygulama kaydı** bölümüne şunlar yazılır: tarih, kullanılan araç/model, sonuç (test sayısı) ve commit. Ardından `DURUM.md` ve yazıldıysa `07` güncellenir.

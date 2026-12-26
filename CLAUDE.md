@@ -12,7 +12,7 @@ MatOps satranç turnuvası uygulaması üzerinde uçtan uca CI/CD ve test otomas
 
 ## Mimari ve desenler korunur
 Tasarım desenleri (`docs/tasarim-desenleri.md`) ve katman düzeni projenin parçasıdır: Strategy, State, Command, Observer, Singleton, Factory Method, Builder, Facade, Repository, DTO.
-- Şunları yapmadan önce **nedenini anlat ve onay al:** mevcut sınıfı taşımak, silmek, yeniden adlandırmak veya bölmek; metot imzasını, API yanıtını, `schema.sql`'i ya da mevcut bir testi değiştirmek.
+- Mevcut sınıfı, metot imzasını, API yanıtını, `schema.sql`'i veya testi değiştirmeden önce **nedenini anlat ve onay al** (tam liste: `docs/00`, "Mimari ve desenler").
 - Yeni kod mevcut desene uyar. Örneğin yeni rapor biçimi yeni bir `ReportCreator` alt sınıfı olur, `if` zinciri olmaz.
 
 ## Kullanıcıyla çalışma tarzı
@@ -24,11 +24,11 @@ Tasarım desenleri (`docs/tasarim-desenleri.md`) ve katman düzeni projenin par�
 
 ## Commit
 - Biçim: `tür(kapsam): Türkçe açıklama`. Türler: `feat`, `fix`, `test`, `docs`, `ci`, `build`, `refactor`.
+- Mesaj tek satırdır. Commit'e ve pull request'e Claude/AI imzası (`Co-Authored-By`, "Generated with" vb.) eklenmez.
 - Bir commit tek konu içerir. Testler geçmeden kod commit edilmez.
 - Push ve `main`'e birleştirme için onay al. `upstream` (asıl MatOps) reposuna hiçbir zaman push yapma.
 
 ## Her oturumda
 1. Önce `DURUM.md` ve `docs/00-ai-working-rules.md` dosyalarını oku.
 2. Yalnız yapılacak adımın prompt dosyasını (`docs/prompts/`) ve onun "Ekle:" satırındaki dokümanları oku.
-3. Adım bitince `DURUM.md`'yi ve prompt dosyasının "Uygulama kaydı" bölümünü güncelle.
-4. Gereksinim değişirse önce doküman, sonra test, sonra kod değişir.
+3. Adım bitince `DURUM.md`'yi ve prompt dosyasının "Uygulama kaydı" bölümünü güncelle. `DURUM.md`'de eski metnin üstüne yaz, dosyayı uzatma.
