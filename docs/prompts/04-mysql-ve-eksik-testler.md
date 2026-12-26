@@ -1,6 +1,6 @@
 # Prompt 04: Gerçek MySQL ve Eksik Backend Testleri (v1)
 
-**Durum:** Onaylandı (27.12.2026). Bölüm A, B ve ara adım `04b-uc-hata.md` tamam. Bölüm C'den önce `04c-log-ve-strateji.md` yapılacak.
+**Durum:** Onaylandı (27.12.2026). Bölüm A, B ve ara adım `04b-uc-hata.md` ile `04c-log-ve-strateji.md` tamam. Sırada bölüm C.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `07-traceability.md`, `08-test-plan.md`, `10-cicd-pipeline.md`
 **Karşıladığı gereksinimler:** CI-03 (gerçek MySQL), `07`'deki "Tamamlanacak koşullar"
 

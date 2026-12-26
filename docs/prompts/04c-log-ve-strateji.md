@@ -1,6 +1,6 @@
 # Prompt 04c: Hata Logu ve Strategy Düzenlemesi (v1)
 
-**Durum:** Onaylandı (27.12.2026). İki iş de bilgisayarda tamam, Actions sonucu bekleniyor.
+**Durum:** Tamam (27.12.2026).
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `07-traceability.md`, `tasarim-desenleri.md`
 **Sıra:** 04b'den sonra, adım 4'ün C bölümünden önce. İki iş ayrı yapılır: iş 1 bitince durulur ve anlatılır, iş 2'ye onayla geçilir.
 
@@ -80,10 +80,10 @@ Yapma:
 - [x] Şifre ve token logda yok, denetim bilerek sızdırılınca kaldı
 - [x] Eksik veya çift strateji uygulamayı açtırmıyor
 - [x] Mevcut 76 test iki işten sonra da değişmeden geçiyor
-- [ ] Bütün aşamalar Actions'ta yeşil
+- [x] Bütün aşamalar Actions'ta yeşil
 
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
-| 27.12.2026 | v1, iş 1 | Claude Code / Opus 5.6 | Unit 47, integration 35, toplam 82 geçti. Loga bilerek şifre ve token yazdırılınca gizlilik testleri kaldı. MySQL'de henüz çalışmadı | `19a4f53` |
-| 27.12.2026 | v1, iş 2 | Claude Code / Opus 5.6 | Unit 58, integration 35, toplam 93 geçti. Sabitleme testi eski kodda da yeni kodda da geçti, kurallar bilerek bozulunca kaldı. Strateji denetimi yokken iki test kaldı. MySQL'de henüz çalışmadı | `refactor(strateji)` |
+| 27.12.2026 | v1, iş 1 | Claude Code / Opus 5.6 | Unit 47, integration 35, toplam 82 geçti. Loga bilerek şifre ve token yazdırılınca gizlilik testleri kaldı. [Actions'ta](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52025570729) MySQL ile yeşil | `19a4f53` |
+| 27.12.2026 | v1, iş 2 | Claude Code / Opus 5.6 | Unit 58, integration 35, toplam 93 geçti. Sabitleme testi eski kodda da yeni kodda da geçti, kurallar bilerek bozulunca kaldı. Strateji denetimi yokken iki test kaldı. [Actions'ta](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52025570729) MySQL ile yeşil | `dfb49a3` |
