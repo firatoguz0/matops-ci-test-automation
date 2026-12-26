@@ -1,0 +1,60 @@
+# Durum
+
+Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten adımın ayrıntısı kendi prompt dosyasındadır.
+
+**Son güncelleme:** 26.12.2026
+
+## Neredeyiz
+Adım 1 (temel dokümanlar) sürüyor. `00`, `01`, `02` taslakları yazıldı, onay bekliyor. Dal: `docs/pdd-temel`.
+
+**Sıradaki iş:** taslakların onayı, sonra `03`–`12` arası dokümanlar.
+
+## Yol haritası
+| Adım | İş | Sonunda ne görürsün | Durum |
+|---|---|---|---|
+| 0 | Proje kurulumu ve ilk pipeline | Her push'ta çalışan testler | Tamam (26.12.2026) |
+| 1 | Temel dokümanlar (`00`–`02`) | Gereksinimler ve kabul koşulları | Onay bekliyor |
+| 2 | Kalan dokümanlar ve prompt'lar | Test planı, pipeline ve agent tasarımı | – |
+| 3 | Unit ve integration aşamaları | Actions'ta birbirine bağlı iki kutu | – |
+| 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | – |
+| 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | – |
+| 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | – |
+| 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | – |
+| 8 | AI Test Agent | Senaryo üreten ve rapor yazan aşama | – |
+| 9 | P2 özellikler: itiraz, rapor, canlı puan, düzeltme | Tamamlanmış arayüz | – |
+| 10 | İzlenebilirlik denetimi, bağımsız inceleme, sunum provası | Teslime hazır proje | – |
+
+## Test durumu
+| Seviye | Sayı | Not |
+|---|---|---|
+| Unit | 11 | `PairingTest` 10, `ReportTest` 1 |
+| Integration | 14 | H2 ile çalışıyor, MySQL'e geçecek |
+| E2E | 0 | – |
+| AI Agent | 0 | – |
+
+25/25 geçti: bilgisayarda ve GitHub Actions'ta (26.12.2026).
+
+## Bekleyen kararlar
+Ayrıntısı `docs/02` "Açık sorular" bölümündedir. Aşağıdakiler öneridir, henüz onaylanmadı.
+- [ ] S-01: Kayıtta rol seçimi serbest kalsın
+- [ ] S-02: Sayfa yenilenince oturum açık kalsın
+- [ ] S-03: Başvuru reddetme kapsam dışı olsun
+- [ ] S-04: Ana adreste yeni arayüz açılsın
+- [ ] AI Agent için ücretsiz API mi, yerel model mi (`11`)
+- [ ] Deploy platformu ve MySQL sağlayıcısı (`10`)
+
+## Bilinen eksikler
+- [ ] Aynı e-postayla ikinci kayıt (FR-01.2) ve süresi dolmuş token (FR-02.4) için test yok
+- [ ] API'de hakem listesi (FR-06) ve oyuncunun kendi başvuru durumu (FR-09) yok
+
+## Alınan kararlar
+- Arayüz React + TypeScript (26.12.2026)
+- Ayrı prompt kayıt defteri yok, kayıt prompt dosyasının sonunda (26.12.2026)
+- Mimari ve tasarım desenleri korunur, değişiklik önce sorulur (26.12.2026)
+
+## Ortam
+- Proje yolu: `D:\oguzf\matops-ci-test-automation` (C sürücüsünde yer az, `D:\` ana dizinine yazılamıyor)
+- Maven kütüphaneleri: `D:\oguzf\maven-repo` (`%USERPROFILE%\.m2\settings.xml`)
+- JDK 21: `C:\Program Files\Java\jdk-21`. Her terminalde: `$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"`
+- Docker kurulu değil, adım 4'te gerekecek
+- `origin`: firatoguz0/matops-ci-test-automation, `upstream`: ugurhss/MatOps (yalnız okunur)
