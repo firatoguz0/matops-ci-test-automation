@@ -1,6 +1,6 @@
 # Prompt 03: Unit ve Integration Aşamaları (v1)
 
-**Durum:** Hazır, çalıştırılmadı.
+**Durum:** Bilgisayarda tamam (27.12.2026). Push, Actions kontrolü ve durdurma denemesi bekliyor.
 **Ekle:** `00-ai-working-rules.md`, `08-test-plan.md`, `10-cicd-pipeline.md`
 **Karşıladığı gereksinimler:** CI-02 (tamamı), CI-03 (sıra; gerçek MySQL adım 4'te), CI-08 (test raporları; ekran görüntüsü adım 6'da)
 
@@ -63,9 +63,9 @@ Yapma:
 ```
 
 ## Kabul kriterleri
-- [ ] Unit 11, integration 14, toplam 25 test geçiyor (bilgisayarda)
-- [ ] `src/main` ve `pom.xml` değişmedi
-- [ ] Test dosyalarındaki tek fark etiket ve `import` satırları
+- [x] Unit 11, integration 14, toplam 25 test geçiyor (bilgisayarda)
+- [x] `src/main` ve `pom.xml` değişmedi
+- [x] Test dosyalarındaki tek fark etiket ve `import` satırları
 - [ ] Actions'ta üç kutu sırayla ve yeşil
 - [ ] Raporlar pipeline sayfasından indirilebiliyor
 - [ ] Bir push tek çalıştırma başlatıyor
@@ -74,4 +74,8 @@ Yapma:
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
-| – | v1 | – | Henüz çalıştırılmadı | – |
+| 27.12.2026 | v1 | Claude Code / Opus 5.6 | Bilgisayarda unit 11, integration 14, toplam 25 geçti. Actions'ta henüz çalışmadı | `3827e31`, `0974dd8` |
+
+Prompt'a ek iki küçük karar:
+- Sonuç tablosunu iki aşama da kullandığı için sayım `scripts/test-ozeti.sh` dosyasına kondu.
+- `-DfailIfNoTests=true` eklendi: etiket yanlış yazılır ve hiç test çalışmazsa aşama yeşil görünmez, kalır (denendi).
