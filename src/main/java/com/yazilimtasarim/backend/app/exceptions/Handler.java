@@ -24,7 +24,8 @@ public class Handler implements HandlerFilterFunction<ServerResponse, ServerResp
         } catch (DataIntegrityViolationException e) {
             return error(HttpStatus.CONFLICT, "Kayıt mevcut verilerle çakışıyor.");
         } catch (Exception e) {
-            LoggerFactory.getLogger(Handler.class).error("API işlem hatası: {}", e.getClass().getName());
+            // Yalnız yol yazılır. Adresin soru işaretinden sonrası, başlıklar ve gövde gizli bilgi taşıyabilir.
+            LoggerFactory.getLogger(Handler.class).error("API işlem hatası: {} {}", request.method(), request.path(), e);
             return error(HttpStatus.INTERNAL_SERVER_ERROR, "İstek işlenemedi.");
         }
     }

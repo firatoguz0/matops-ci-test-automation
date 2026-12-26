@@ -201,6 +201,12 @@ AI Agent'ın beklenen sonuçları bu tablodan gelir.
 | NFR-03 | Testler sırası değişse de aynı sonucu verir | P1 |
 | NFR-04 | Arayüz 360 px genişlikten masaüstüne kadar kullanılabilir | P2 |
 | NFR-05 | Uygulama Docker ile tek komutla açılır | P2 |
+| NFR-06 | Beklenmeyen hata, nedeni bulunabilecek ayrıntıyla loglanır | P1 |
+
+| Koşul | Durum | Beklenen | Seviye |
+|---|---|---|---|
+| NFR-01.1 | Şifre ve token taşıyan istek işlenir veya 500 alır | İkisi de logda yok | U, I |
+| NFR-06.1 | İstek işlenirken beklenmeyen hata çıkar | Logda yöntem, yol ve yığın izi var. Yanıt 500 "İstek işlenemedi." | U, I |
 
 ## Açık sorular
 | No | Soru | Öneri |

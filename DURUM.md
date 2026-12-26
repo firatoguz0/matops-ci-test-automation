@@ -7,7 +7,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 3 bitti: testler etiketlendi, pipeline `Build → Unit Test → Integration Test` GitHub Actions'ta yeşil, unit test kalınca durduğu da görüldü. Dal: `ci/test-asamalari` (`docs/pdd-temel` üzerinden açıldı), push edildi. `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Bölüm B ve üç hatanın düzeltmesi (`docs/prompts/04b-uc-hata.md`) bitti, Actions'ta MySQL ile yeşil. Sırada hata logu ve Strategy düzenlemesi: `docs/prompts/04c-log-ve-strateji.md` onay bekliyor. Ardından bölüm C: iki yeni API. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Bölüm B ve üç hatanın düzeltmesi (`docs/prompts/04b-uc-hata.md`) bitti, Actions'ta MySQL ile yeşil. `docs/prompts/04c-log-ve-strateji.md` iş 1 (hata logu) bilgisayarda bitti, push edilmedi. Sırada iş 2: Strategy düzenlemesi. Ardından bölüm C: iki yeni API. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -30,7 +30,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | 1 | Temel dokümanlar (`00`–`02`) | Gereksinimler ve kabul koşulları | Taslak, onay bekliyor |
 | 2 | Test planı (`08`) ve pipeline (`10`) | Test düzeni ve aşama kuralları | Taslak, onay bekliyor |
 | 3 | Build, unit ve integration aşamaları | Actions'ta birbirine bağlı üç kutu | Tamam (27.12.2026) |
-| 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | Sürüyor (A, B ve 04b bitti; sırada 04c, sonra C) |
+| 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | Sürüyor (A, B, 04b ve 04c iş 1 bitti; sırada 04c iş 2, sonra C) |
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | – |
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | – |
 | 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | – |
@@ -41,12 +41,12 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 ## Test durumu
 | Seviye | Sayı | Not |
 |---|---|---|
-| Unit | 44 | MatOps'tan 11, yeni 33 |
-| Integration | 32 | MatOps'tan 14, yeni 18. Pipeline'da MySQL 8.4, bilgisayarda H2 |
+| Unit | 47 | MatOps'tan 11, yeni 36 |
+| Integration | 35 | MatOps'tan 14, yeni 21. Pipeline'da MySQL 8.4, bilgisayarda H2 |
 | E2E | 0 | – |
 | AI Agent | 0 | – |
 
-76/76 bilgisayarda geçti, GitHub Actions'ta iki test aşaması da yeşil (27.12.2026).
+82/82 bilgisayarda geçti. GitHub Actions'taki son yeşil çalışmada 76 test vardı (27.12.2026).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.

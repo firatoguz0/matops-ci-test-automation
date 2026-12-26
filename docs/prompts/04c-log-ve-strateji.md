@@ -1,6 +1,6 @@
 # Prompt 04c: Hata Logu ve Strategy Düzenlemesi (v1)
 
-**Durum:** Onay bekliyor, çalıştırılmadı.
+**Durum:** Onaylandı (27.12.2026). İş 1 bilgisayarda tamam, iş 2 onay bekliyor.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `07-traceability.md`, `tasarim-desenleri.md`
 **Sıra:** 04b'den sonra, adım 4'ün C bölümünden önce. İki iş ayrı yapılır: iş 1 bitince durulur ve anlatılır, iş 2'ye onayla geçilir.
 
@@ -76,8 +76,8 @@ Yapma:
 ```
 
 ## Kabul kriterleri
-- [ ] Log testi düzeltmeden önce kaldı, sonra geçti
-- [ ] Şifre ve token logda yok, denetim bilerek sızdırılınca kaldı
+- [x] Log testi düzeltmeden önce kaldı, sonra geçti
+- [x] Şifre ve token logda yok, denetim bilerek sızdırılınca kaldı
 - [ ] Eksik veya çift strateji uygulamayı açtırmıyor
 - [ ] Mevcut 76 test iki işten sonra da değişmeden geçiyor
 - [ ] Bütün aşamalar Actions'ta yeşil
@@ -85,4 +85,4 @@ Yapma:
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
-| – | v1 | – | Henüz çalıştırılmadı | – |
+| 27.12.2026 | v1, iş 1 | Claude Code / Opus 5.6 | Unit 47, integration 35, toplam 82 geçti. Loga bilerek şifre ve token yazdırılınca gizlilik testleri kaldı. MySQL'de henüz çalışmadı | `fix(log)` |
