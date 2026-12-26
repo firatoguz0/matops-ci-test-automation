@@ -27,6 +27,7 @@ Projenin ana bölümü.
 | Koşul | Durum | Beklenen |
 |---|---|---|
 | CI-02.1 | Bir unit test kalır | Integration, E2E, AI Agent ve Deploy başlamaz |
+| CI-02.2 | Seviye etiketi (`unit`, `integration`, `e2e`) olmayan test eklenir | Unit Test kalır, testin adı yazılır |
 | CI-03.1 | Bir integration test kalır | E2E, AI Agent ve Deploy başlamaz |
 | CI-04.1 | Bir E2E test kalır | AI Agent ve Deploy başlamaz, ekran görüntüsü raporda bulunur |
 | CI-05.1 | AI Agent kesin hata bulur (AI-04) | Deploy başlamaz |
@@ -122,6 +123,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-10.4 | Önceki turda sonuçsuz maç var | 409, tur açılmaz | I |
 | FR-10.5 | Atanmamış baş hakem veya organizatör başlatır | 403 | I |
 | FR-10.6 | Planlanan son turdan sonra tur açılır | 409 | U, I |
+| FR-10.7 | Masa hakemi atanmadan ilk tur başlatılır | 409, turnuva `TASLAK` kalır | U, I |
 | FR-11.1 | Atanmış masa hakemi sonuç girer | Sonuç kaydolur, puan durumu değişir | I, E |
 | FR-11.2 | Atanmamış hakem, baş hakem veya oyuncu bu yoldan sonuç girer | 403 | I |
 | FR-11.3 | Girilmiş sonucun yerine geri almadan farklı sonuç girilir | 409 | I |
@@ -139,6 +141,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-14.3 | Turnuvada olmayan oyuncu puan durumunu ister | 403 | I |
 | FR-15.1 | Hakem sonuç girer, oyuncu puan sayfası açık | Sayfa yenilenmeden puan değişir | E |
 | FR-15.2 | İtiraz açılır | Olay hakemlere gider, oyuncuya gitmez | I |
+| FR-15.3 | Canlı izleyen varken 20 maça aynı anda sonuç girilir | Hepsi 200, abone bağlı kalır ve 20 olayı alır | I |
 | FR-16.1 | Bütün sonuçlar girilmiş, açık itiraz yok | Durum `BITTI` | I, E |
 | FR-16.2 | Sonuçsuz maç veya açık itiraz var ya da hiç tur açılmamış | 409 | I |
 | FR-16.3 | Biten turnuvada sonuç, itiraz veya ayar değiştirilir | 409 | I |
@@ -160,14 +163,14 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | E2E-01 | Organizatör turnuva açar ve hakem atar → oyuncular başvurur → organizatör onaylar → baş hakem tur başlatır → masa hakemi sonuç girer → puan durumu değişir → baş hakem turnuvayı bitirir | E |
 
 ## İş kuralları
-Hepsi MatOps kodunda vardır.
+Hepsi MatOps kodundan gelir. BR-04'teki en az bir masa hakemi şartını biz ekledik (FR-10.7).
 
 | ID | Kural |
 |---|---|
 | BR-01 | Her hesabın tek rolü vardır ve kayıtta seçilir. Hakem rolü tek başına yetki vermez, turnuvaya atanmak gerekir |
 | BR-02 | Turnuva yalnız `TASLAK → DEVAM → BITTI` yönünde ilerler. İlk tur `DEVAM`'a geçirir, `BITTI` geri alınamaz |
 | BR-03 | Ayar, hakem atama, başvuru ve onay yalnız `TASLAK` durumunda yapılır |
-| BR-04 | Bir turnuvada tek baş hakem, birden çok masa hakemi olabilir |
+| BR-04 | Bir turnuvada tek baş hakem, birden çok masa hakemi olabilir. İlk tur için en az bir masa hakemi gerekir |
 | BR-05 | Başlangıç sırası: azalan Elo, sonra Türkçe ada göre, sonra kullanıcı ID'si |
 | BR-06 | Aynı iki oyuncu aynı turnuvada ikinci kez eşleşmez |
 | BR-07 | Oyuncu sayısı tekse her turda bir kişi BAY geçer. Kimse iki kez BAY geçmez |
