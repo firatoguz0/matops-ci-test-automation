@@ -30,6 +30,15 @@ public class RegistrationService {
                 .map(RegistrationResource::from).toList();
     }
 
+    /** Oyuncunun kendi başvurusu. Oyuncu istekten değil oturumdan alınır, başkasının başvurusu görülemez. */
+    @Transactional(readOnly = true)
+    public RegistrationResource mine(User actor, long tournamentId) {
+        actor.require(Role.OYUNCU);
+        tournaments.findOrFail(tournamentId);
+        return registrations.findByTournamentIdAndPlayerId(tournamentId, actor.getId())
+                .map(RegistrationResource::from).orElseThrow(() -> ApiException.missing("Başvuru"));
+    }
+
     public RegistrationResource apply(User actor, long tournamentId) {
         actor.require(Role.OYUNCU);
         Tournament tournament = tournaments.lockOrFail(tournamentId);

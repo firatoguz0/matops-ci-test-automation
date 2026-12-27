@@ -56,6 +56,7 @@ public class ApiRoutes {
 
                 .POST("/api/turnuvalar/{id}/kayitlar", registrations::store)
                 .GET("/api/turnuvalar/{id}/kayitlar", registrations::index)
+                .GET("/api/turnuvalar/{id}/kayitlar/ben", registrations::mine)
                 .PATCH("/api/kayitlar/{id}", registrations::approve)
 
                 .POST("/api/turnuvalar/{id}/turlar", matches::start)

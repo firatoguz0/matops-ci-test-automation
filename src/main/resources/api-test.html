@@ -205,6 +205,7 @@ add('Turnuvalar','Hakemleri listele','GET','/api/hakemler','Organizatör','Liste
 add('Turnuvalar','Hakem ata','POST','/api/turnuvalar/{id}/hakemler',owner+' · TASLAK',tournament,{hakemId:3});
 add('Başvurular','Turnuvaya başvur','POST','/api/turnuvalar/{id}/kayitlar','Oyuncu · TASLAK',registration);
 add('Başvurular','Başvuruları listele','GET','/api/turnuvalar/{id}/kayitlar',owner,'Liste · '+registration);
+add('Başvurular','Başvuru durumum','GET','/api/turnuvalar/{id}/kayitlar/ben','Oyuncu',registration);
 add('Başvurular','Başvuruyu onayla','PATCH','/api/kayitlar/{id}',owner+' · TASLAK',registration,{onaylandi:true});
 add('Turlar','Tur başlat','POST','/api/turnuvalar/{id}/turlar',chief+' · Önceki maçların tamamı sonuçlanmalı',round,null,'turNo');
 add('Turlar','Puan durumu ve masalar','GET','/api/turnuvalar/{id}/durum',view,round);
@@ -249,6 +250,7 @@ const roleAccess = {
   'POST /api/turnuvalar/{id}/hakemler':['ORGANIZATOR'],
   'POST /api/turnuvalar/{id}/kayitlar':['OYUNCU'],
   'GET /api/turnuvalar/{id}/kayitlar':['ORGANIZATOR'],
+  'GET /api/turnuvalar/{id}/kayitlar/ben':['OYUNCU'],
   'PATCH /api/kayitlar/{id}':['ORGANIZATOR'],
   'POST /api/turnuvalar/{id}/turlar':['BAS_HAKEM'],
   'POST /api/turnuvalar/{id}/bitir':['BAS_HAKEM'],

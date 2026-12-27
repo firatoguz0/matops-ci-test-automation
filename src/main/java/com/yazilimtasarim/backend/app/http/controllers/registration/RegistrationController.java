@@ -25,6 +25,10 @@ public class RegistrationController {
         return ok().body(registrations.list(user(request), id(request)));
     }
 
+    public ServerResponse mine(ServerRequest request) {
+        return ok().body(registrations.mine(user(request), id(request)));
+    }
+
     public ServerResponse store(ServerRequest request) {
         return status(201).body(registrations.apply(user(request), id(request)));
     }

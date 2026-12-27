@@ -8,4 +8,7 @@ public interface RegistrationRepository extends JpaRepository<Registration, Long
 
     @org.springframework.data.jpa.repository.EntityGraph(attributePaths = "player")
     java.util.List<Registration> findByTournamentIdOrderById(Long tournamentId);
+
+    @org.springframework.data.jpa.repository.EntityGraph(attributePaths = "player")
+    java.util.Optional<Registration> findByTournamentIdAndPlayerId(Long tournamentId, Long playerId);
 }

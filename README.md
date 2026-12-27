@@ -109,6 +109,7 @@ WebSocket istemcisi `ws://localhost:8080/ws` adresine bağlandıktan sonra ilk m
 | POST | `/api/turnuvalar/{id}/hakemler` | Turnuva sahibi, `{"hakemId":2}` |
 | POST | `/api/turnuvalar/{id}/kayitlar` | Oyuncu, gövdesiz |
 | GET | `/api/turnuvalar/{id}/kayitlar` | Turnuva sahibi |
+| GET | `/api/turnuvalar/{id}/kayitlar/ben` | Oyuncu, kendi başvurusu. `onaylandi` false ise onay bekliyor |
 | PATCH | `/api/kayitlar/{id}` | Turnuva sahibi, `{"onaylandi":true}` |
 | POST | `/api/turnuvalar/{id}/turlar?turNo=1` | Atanmış baş hakem, gövdesiz. En az bir masa hakemi atanmış olmalı |
 | GET | `/api/turnuvalar/{id}/durum` | Turnuva sahibi, atanmış hakemler ve başlangıç listesine giren oyuncular |
