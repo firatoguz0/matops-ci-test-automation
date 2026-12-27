@@ -7,7 +7,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 3 bitti: testler etiketlendi, pipeline `Build → Unit Test → Integration Test` GitHub Actions'ta yeşil, unit test kalınca durduğu da görüldü. Dal: `ci/test-asamalari` (`docs/pdd-temel` üzerinden açıldı), push edildi. `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Bölüm B ve üç hatanın düzeltmesi (`docs/prompts/04b-uc-hata.md`) bitti, Actions'ta MySQL ile yeşil. `docs/prompts/04c-log-ve-strateji.md` (hata logu ve Strategy düzenlemesi) bitti, Actions'ta MySQL ile yeşil. Bölüm C (hakem listesi ve başvuru durumu API'leri) bitti, Actions'ta MySQL ile yeşil. Buraya kadarki iş `main`'e birleştirildi (27.12.2026). Sırada adım 5 (`docs/prompts/05-docker-ve-deploy.md`), dal `ci/docker-deploy`: bölüm A (Docker paketi) ve B (Railway kurulumu, https://matops-production.up.railway.app) bitti. Bölüm C: `main`'e birleştirildi, Deploy yeşil, site açık. Kayıt, giriş ve kalıcı disk canlıda denendi. Adım 5 bitti, sırada adım 6: önce prompt'u yazılıp onaya sunulur. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Bölüm B ve üç hatanın düzeltmesi (`docs/prompts/04b-uc-hata.md`) bitti, Actions'ta MySQL ile yeşil. `docs/prompts/04c-log-ve-strateji.md` (hata logu ve Strategy düzenlemesi) bitti, Actions'ta MySQL ile yeşil. Bölüm C (hakem listesi ve başvuru durumu API'leri) bitti, Actions'ta MySQL ile yeşil. Buraya kadarki iş `main`'e birleştirildi (27.12.2026). Sırada adım 5 (`docs/prompts/05-docker-ve-deploy.md`), dal `ci/docker-deploy`: bölüm A (Docker paketi) ve B (Railway kurulumu, https://matops-production.up.railway.app) bitti. Bölüm C: `main`'e birleştirildi, Deploy yeşil, site açık. Kayıt, giriş ve kalıcı disk canlıda denendi. Adım 5 bitti, sırada adım 6 (`docs/prompts/06-giris-ve-ilk-selenium.md`): prompt yazıldı, **onay bekliyor**. Onaylanan görünüm: `docs/arayuz-taslagi.html`. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -61,7 +61,7 @@ Bilinen eksik yok.
 
 ## Alınan kararlar
 - Deploy: Railway, uygulama ve MySQL birlikte. Ücretsiz plan (27.12.2026)
-- Arayüz React + TypeScript (26.12.2026)
+- Arayüz React + TypeScript (26.12.2026). Görünüm: yeşil tonları ve satranç taşları, roller taşsız (28.12.2026)
 - Ayrı prompt kayıt defteri yok, kayıt prompt dosyasının sonunda (26.12.2026)
 - Test kodu seviye klasörlerinde ve gereksinim numarasıyla durur, MatOps'tan gelen testler yerinde kalır (öneri, `08`)
 - İki hedef birlikte karşılanır: AI Agent testinden geçip canlıya çıkan uygulama ve gösterilebilir tasarım desenleri. Ayrı gereksinim analizi belgesi yok (26.12.2026)
