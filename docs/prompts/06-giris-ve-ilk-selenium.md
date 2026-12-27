@@ -96,8 +96,9 @@ B. Testler ve ekranlar
    2. Önce testler:
       - destek/TarayiciTesti: tarayıcıyı ekransız açar ve kapatır. Adres
         matops.adres ile verilir, yoksa http://localhost:5173. Bilgisayarda
-        Edge, pipeline'da Chrome. Test kalırsa ekran görüntüsünü
-        target/e2e-goruntuleri/ içine kaydeder.
+        da pipeline'da da Chrome, her testte boş ve geçici bir profille.
+        Test kalırsa ekran görüntüsünü target/e2e-goruntuleri/ içine
+        kaydeder.
       - e2e/sayfalar: GirisSayfasi, KayitSayfasi, TurnuvalarSayfasi
         (Page Object).
       - e2e/Fr01KayitTest: FR-01.1, FR-01.3.
@@ -159,7 +160,6 @@ Yapma:
 ## Riskler
 | Risk | Önlem |
 |---|---|
-| Bilgisayarda Chrome yok | Yerelde Edge kullanılır, ikisi aynı motoru kullanır. Asıl kanıt pipeline'daki Chrome'dur |
 | E2E testleri bazen geçip bazen kalır | Sabit süre beklenmez, öğenin görünmesi beklenir. Her test kendi verisini kullanır |
 | İlk çalıştırmada tarayıcı sürücüsü indirilir | Selenium kendisi indirir, önbellek `D:` sürücüsüne alınır |
 | Pipeline uzar | E2E'de yalnız kullanıcı akışı denenir, kuralların ayrıntısı unit ve integration'da kalır |
