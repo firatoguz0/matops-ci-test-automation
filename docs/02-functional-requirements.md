@@ -32,7 +32,9 @@ Projenin ana bölümü.
 | CI-04.1 | Bir E2E test kalır | AI Agent ve Deploy başlamaz, ekran görüntüsü raporda bulunur |
 | CI-05.1 | AI Agent kesin hata bulur (AI-04) | Deploy başlamaz |
 | CI-06.1 | Pull request'te bütün testler geçer | Deploy yine çalışmaz |
+| CI-06.2 | Docker paketi canlıdaki ayarlarla ve 512 MB bellekle açılır | Yanıt verir, HTTPS arkasından gelen canlı yayın bağlantısı kabul edilir |
 | CI-07.1 | Yeni sürüm açılmaz veya eski sürüm yanıt verir | Deploy başarısız sayılır |
+| CI-07.2 | `/api/durum` istenir | Yanıtta çalışan paketin sürümü (`surum`) bulunur |
 
 ### AI Test Agent
 | ID | Gereksinim | Öncelik |
