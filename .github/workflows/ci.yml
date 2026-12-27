@@ -140,3 +140,51 @@ jobs:
         with:
           name: integration-raporu
           path: target/surefire-reports/
+
+  deploy:
+    name: Deploy
+    needs: integration
+    # Yalnız main'e gelen kod yayına çıkar. Diğer dallarda ve pull request'te "atlandı" görünür.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Aynı anda iki yayın yürümez. Başlamış yayın yarıda kesilmez, yenisi sırasını bekler.
+    concurrency:
+      group: deploy
+      cancel-in-progress: false
+    env:
+      SITE_ADRESI: ${{ vars.SITE_ADRESI }}
+    steps:
+      - uses: actions/checkout@v7
+      # Paket yeniden derlenmez: Build'in ürettiği, testlerden geçen jar gönderilir.
+      - name: Paketi indir
+        uses: actions/download-artifact@v8
+        with:
+          name: matops-jar
+          path: paket
+      - name: Docker paketinin dosyalarını hazırla
+        run: |
+          mv paket/*.jar paket/matops.jar
+          cp Dockerfile paket/
+      - name: Railway aracını kur
+        # Sürüm ve dosyanın özeti sabittir. İnen dosya farklıysa adım kalır.
+        env:
+          CLI_SURUM: 5.91.2
+          CLI_SHA256: 925961d6f8231cd9351165f8c7eb842675f971456fe4a062305555a231025e28
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL -o railway.tar.gz "https://github.com/railwayapp/cli/releases/download/v$CLI_SURUM/railway-v$CLI_SURUM-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$CLI_SHA256  railway.tar.gz" | sha256sum -c -
+          tar -xzf railway.tar.gz
+      - name: Paketi Railway'e gönder
+        # Anahtar yalnız bu adıma verilir.
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+          RAILWAY_SERVICE: ${{ vars.RAILWAY_SERVICE }}
+        run: |
+          "$RUNNER_TEMP/railway" up paket --path-as-root --service "$RAILWAY_SERVICE" --ci
+      - name: Yayındaki sürümü doğrula
+        run: bash scripts/surum-dogrula.sh "$SITE_ADRESI" "${GITHUB_SHA::7}"
+      - name: Yayın adresini sayfaya yaz
+        run: |
+          echo "Yayında: $SITE_ADRESI, sürüm ${GITHUB_SHA::7}" | tee -a "$GITHUB_STEP_SUMMARY"
