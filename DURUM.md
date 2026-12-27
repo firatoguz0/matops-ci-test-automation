@@ -60,7 +60,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itira
 Bilinen eksik yok.
 
 ## Alınan kararlar
-- Deploy: Railway, uygulama ve MySQL birlikte. Kart girilmez, ücretli plan yok (27.12.2026)
+- Deploy: Railway, uygulama ve MySQL birlikte. Ücretsiz plan (27.12.2026)
 - Arayüz React + TypeScript (26.12.2026)
 - Ayrı prompt kayıt defteri yok, kayıt prompt dosyasının sonunda (26.12.2026)
 - Test kodu seviye klasörlerinde ve gereksinim numarasıyla durur, MatOps'tan gelen testler yerinde kalır (öneri, `08`)

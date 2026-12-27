@@ -7,7 +7,7 @@
 ## Amaç
 Testlerden geçen paket, `main` dalında kendiliğinden internette yayına çıkar. Pipeline sitede gerçekten yeni sürümün çalıştığını kontrol eder. Bir test kalırsa site eski sürümle çalışmaya devam eder.
 
-Platform **Railway**'dir: uygulama ve MySQL aynı yerde. Kart girilmez, ücretli plan seçilmez (karar 27.12.2026).
+Platform **Railway**'dir: uygulama ve MySQL aynı yerde. Ücretsiz plan kullanılır (karar 27.12.2026).
 
 | Bölüm | İş | Kim |
 |---|---|---|
@@ -79,8 +79,7 @@ B. Railway (kullanıcı yapar, tek tek yaz ve bekle)
       bağlanan değişkenlerdir. GitHub'a yazılmaz.
    4. GitHub'a kullanıcı girer: RAILWAY_TOKEN (Secret, yalnız bu projenin
       anahtarı), servis adı ve site adresi (Variable).
-   Anahtarı sohbete yazdırma, isteme, dosyaya yazma. Kart isteyen bir ekran
-   çıkarsa DUR ve kullanıcıya söyle.
+   Anahtarı sohbete yazdırma, isteme, dosyaya yazma.
 
 C. Deploy aşaması
    1. ci.yml, deploy işi:
@@ -100,7 +99,7 @@ C. Deploy aşaması
    4. 10, 01, DURUM.md ve bu dosyanın kaydını güncelle. DUR ve anlat.
 
 Yapma:
-- Kart girme, ücretli plan veya ücretli servis önerme.
+- Ücretli plan veya ücretli servis önerme.
 - schema.sql'i, mevcut testleri veya /api/durum dışındaki yanıtları değiştirme.
 - Selenium, arayüz, AI Agent veya docker compose ekleme.
 - Canlı veritabanına test verisi basan otomatik adım ekleme.
@@ -115,7 +114,7 @@ Yapma:
 - [x] HTTPS arkasından gelen `/ws` bağlantısı kabul edildi
 
 **B**
-- [ ] Kart girilmedi, repoda ve loglarda anahtar yok
+- [ ] Repoda ve loglarda anahtar yok
 - [x] Canlı MySQL sürümü 8.4
 
 **C**

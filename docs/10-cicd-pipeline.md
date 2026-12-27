@@ -101,7 +101,7 @@ D-1 sunumda canlı gösterilir: hata ilk aşamada yakalandığı için sonuç en
 | 10 | Testi olmayan P1 gereksinimi denetimi (CI-09), durdurma denemeleri |
 
 ## Yayın platformu
-**Railway**, uygulama ve MySQL birlikte (karar 27.12.2026). Kart girilmez, ücretli plan kullanılmaz.
+**Railway**, uygulama ve MySQL birlikte (karar 27.12.2026). Ücretsiz plan kullanılır.
 
 Nedeni: canlıda da testlerdeki gibi gerçek MySQL çalışır, WebSocket ve pipeline'dan deploy desteklenir. Aiven ücretsiz MySQL'i 21.12.2026'da kapattı. TiDB Cloud MySQL değil, uyumlu bir üründür ve `CHECK` kuralları varsayılan olarak kapalıdır.
 
