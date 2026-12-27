@@ -7,7 +7,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 3 bitti: testler etiketlendi, pipeline `Build → Unit Test → Integration Test` GitHub Actions'ta yeşil, unit test kalınca durduğu da görüldü. Dal: `ci/test-asamalari` (`docs/pdd-temel` üzerinden açıldı), push edildi. `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Bölüm B ve üç hatanın düzeltmesi (`docs/prompts/04b-uc-hata.md`) bitti, Actions'ta MySQL ile yeşil. `docs/prompts/04c-log-ve-strateji.md` (hata logu ve Strategy düzenlemesi) bitti, Actions'ta MySQL ile yeşil. Bölüm C (hakem listesi ve başvuru durumu API'leri) bitti, Actions'ta MySQL ile yeşil. Buraya kadarki iş `main`'e birleştirildi (27.12.2026). Sırada adım 5 (`docs/prompts/05-docker-ve-deploy.md`), dal `ci/docker-deploy`: bölüm A bitti, Docker paketi Actions'ta yeşil. Sırada bölüm B: Railway hesabı ve ayarları, kullanıcı yapar. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Bölüm B ve üç hatanın düzeltmesi (`docs/prompts/04b-uc-hata.md`) bitti, Actions'ta MySQL ile yeşil. `docs/prompts/04c-log-ve-strateji.md` (hata logu ve Strategy düzenlemesi) bitti, Actions'ta MySQL ile yeşil. Bölüm C (hakem listesi ve başvuru durumu API'leri) bitti, Actions'ta MySQL ile yeşil. Buraya kadarki iş `main`'e birleştirildi (27.12.2026). Sırada adım 5 (`docs/prompts/05-docker-ve-deploy.md`), dal `ci/docker-deploy`: bölüm A (Docker paketi) ve B (Railway kurulumu, https://matops-production.up.railway.app) bitti. Bölüm C sürüyor: Deploy aşaması yazıldı, sırada dalda atlandığını görmek ve onayla `main`'e birleştirmek. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -31,7 +31,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | 2 | Test planı (`08`) ve pipeline (`10`) | Test düzeni ve aşama kuralları | Taslak, onay bekliyor |
 | 3 | Build, unit ve integration aşamaları | Actions'ta birbirine bağlı üç kutu | Tamam (27.12.2026) |
 | 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | Tamam (27.12.2026) |
-| 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | Sürüyor (A bitti, sırada B) |
+| 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | Sürüyor (A ve B bitti, C sürüyor) |
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | – |
 | 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | – |
 | 8 | AI Test Agent | Senaryo üreten ve rapor yazan aşama | – |

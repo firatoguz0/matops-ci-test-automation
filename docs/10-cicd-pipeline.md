@@ -46,7 +46,7 @@ Pull request bu reponun kendi dalından geliyorsa testler yalnız push ile çal�
 | Integration, kendi bilgisayarında | H2 (bellekte) |
 | Integration, pipeline'da | MySQL 8.4 |
 | E2E ve AI Agent, pipeline'da | MySQL 8.4 |
-| Canlı | MySQL |
+| Canlı | MySQL 8.4 |
 
 **Risk:** Mevcut testler bugüne kadar yalnız H2 ile çalıştı. MySQL'de ilk denemede farklılık çıkabilir. Çıkarsa bu, canlıda karşılaşacağımız bir hatayı erken bulduk demektir.
 
@@ -72,9 +72,11 @@ GitHub'da **Settings → Secrets and variables → Actions** bölümünde tutulu
 | İçerik | Kullanan aşama |
 |---|---|
 | Yapay zekâ servisinin anahtarı | AI Agent |
-| Yayın servisinin anahtarı veya bağlantısı | Deploy |
+| Railway proje anahtarı (`RAILWAY_TOKEN`) | Deploy |
 
-Canlı veritabanının bağlantı bilgisi pipeline'da değil, yayın servisinin kendi ayarlarında durur.
+Gizli olmayan iki ayar **Variables** sekmesindedir: `RAILWAY_SERVICE` (servis adı) ve `SITE_ADRESI`.
+
+Canlı veritabanının bağlantı bilgisi pipeline'da değil, Railway'in kendi ayarlarında durur.
 
 ## Durdurma denemeleri
 "Pipeline gerçekten duruyor mu?" sorusunun kanıtı. Her deneme ayrı bir dalda ve pull request'te yapılır, `main` bozulmaz. Çalıştırma bağlantıları `07`'ye yazılır.
