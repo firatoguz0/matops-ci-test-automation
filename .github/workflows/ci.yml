@@ -22,7 +22,8 @@ jobs:
           java-version: 21
           cache: maven
       - name: Derle ve paketle (testsiz)
-        run: ./mvnw -B -DskipTests package
+        # Commit numarası paketin içine yazılır, /api/durum bu numarayı verir.
+        run: ./mvnw -B -DskipTests -Dsurum="${GITHUB_SHA::7}" package
       - name: Paketi yükle
         uses: actions/upload-artifact@v7
         with:
@@ -100,6 +101,39 @@ jobs:
           kayit=$(sorgu "SELECT COUNT(*) FROM matops_test.matops_users")
           echo "Veritabanı: MySQL $surum, testlerin oluşturduğu kullanıcı: $kayit" | tee -a "$GITHUB_STEP_SUMMARY"
           test "$kayit" -gt 0
+      # Buradan sonrası testleri değil, yayına çıkacak paketi dener. E2E aşaması eklenince oraya taşınır.
+      - name: Paketi indir
+        uses: actions/download-artifact@v8
+        with:
+          name: matops-jar
+          path: paket
+      - name: Docker paketini hazırla
+        run: |
+          mv paket/*.jar paket/matops.jar
+          cp Dockerfile paket/
+          docker build -t matops paket
+      - name: Paketi canlıdaki gibi aç (MySQL, 512 MB bellek)
+        run: |
+          docker run -d --name matops --memory 512m --memory-swap 512m \
+            --add-host veritabani:host-gateway -p 8080:9090 -e PORT=9090 \
+            -e DB_URL="jdbc:mysql://veritabani:3306/matops_paket?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC" \
+            -e DB_USERNAME=root matops
+          bash scripts/surum-dogrula.sh http://localhost:8080 "${GITHUB_SHA::7}" 120
+      - name: Yanlış sürümün yakalandığını doğrula
+        run: |
+          if bash scripts/surum-dogrula.sh http://localhost:8080 yanlis 3; then
+            echo "Yanlış sürüm kabul edildi."
+            exit 1
+          fi
+      - name: Canlı yayının HTTPS arkasında çalıştığını doğrula
+        run: bash scripts/canli-yayin-dogrula.sh http://localhost:8080
+      - name: Paket sonucunu sayfaya yaz
+        run: |
+          bellek=$(docker stats --no-stream --format '{{.MemUsage}}' matops)
+          echo "Docker paketi: sürüm ${GITHUB_SHA::7} açıldı, bellek $bellek" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Paketin logunu göster
+        if: failure()
+        run: docker logs matops
       - name: Raporu yükle
         if: always()
         uses: actions/upload-artifact@v7
