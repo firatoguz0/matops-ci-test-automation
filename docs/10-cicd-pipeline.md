@@ -98,8 +98,12 @@ D-1 sunumda canlı gösterilir: hata ilk aşamada yakalandığı için sonuç en
 | 8 | AI Agent |
 | 10 | Testi olmayan P1 gereksinimi denetimi (CI-09), durdurma denemeleri |
 
+## Yayın platformu
+**Railway**, uygulama ve MySQL birlikte (karar 27.12.2026). Kart girilmez, ücretli plan kullanılmaz.
+
+Nedeni: canlıda da testlerdeki gibi gerçek MySQL çalışır, WebSocket ve pipeline'dan deploy desteklenir. Aiven ücretsiz MySQL'i 21.12.2026'da kapattı. TiDB Cloud MySQL değil, uyumlu bir üründür ve `CHECK` kuralları varsayılan olarak kapalıdır.
+
 ## Bekleyen kararlar
 | Karar | Ne zaman |
 |---|---|
-| Yayın platformu ve MySQL sağlayıcısı. Koşullar: ücretsiz plan, Docker desteği, WebSocket desteği, dışarıdan deploy tetikleme | Adım 5'ten önce, güncel koşullar araştırılarak |
 | Yapay zekâ servisi: ücretsiz API veya yerel model | Adım 8'den önce, `11` ile |
