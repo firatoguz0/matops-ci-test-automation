@@ -105,6 +105,7 @@ WebSocket istemcisi `ws://localhost:8080/ws` adresine bağlandıktan sonra ilk m
 | POST | `/api/turnuvalar` | Organizatör, aşağıdaki turnuva gövdesi |
 | GET | `/api/turnuvalar/{id}` | Giriş yapmış kullanıcı |
 | PUT | `/api/turnuvalar/{id}` | Turnuva sahibi, ayarların tamamı |
+| GET | `/api/hakemler` | Organizatör, hakemlerin ID, ad ve rolü |
 | POST | `/api/turnuvalar/{id}/hakemler` | Turnuva sahibi, `{"hakemId":2}` |
 | POST | `/api/turnuvalar/{id}/kayitlar` | Oyuncu, gövdesiz |
 | GET | `/api/turnuvalar/{id}/kayitlar` | Turnuva sahibi |

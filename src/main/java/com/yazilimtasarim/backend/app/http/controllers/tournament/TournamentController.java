@@ -36,6 +36,10 @@ public class TournamentController {
         return ok().body(tournaments.update(user(request), id(request), input.read(request, TournamentRequest.class)));
     }
 
+    public ServerResponse referees(ServerRequest request) {
+        return ok().body(tournaments.referees(user(request)));
+    }
+
     public ServerResponse assign(ServerRequest request) {
         var assignment = input.read(request, AssignRefereeRequest.class);
         return ok().body(tournaments.assign(user(request), id(request), assignment.hakemId()));

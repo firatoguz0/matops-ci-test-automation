@@ -47,6 +47,7 @@ public class ApiRoutes {
                 .GET("/api/ben", auth::profile)
                 .POST("/api/cikis", auth::logout)
 
+                .GET("/api/hakemler", tournaments::referees)
                 .GET("/api/turnuvalar", tournaments::index)
                 .POST("/api/turnuvalar", tournaments::store)
                 .GET("/api/turnuvalar/{id}", tournaments::show)

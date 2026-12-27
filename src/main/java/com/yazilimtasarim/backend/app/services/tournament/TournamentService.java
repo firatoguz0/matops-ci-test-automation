@@ -2,6 +2,7 @@ package com.yazilimtasarim.backend.app.services.tournament;
 
 import com.yazilimtasarim.backend.app.exceptions.ApiException;
 import com.yazilimtasarim.backend.app.http.requests.tournament.TournamentRequest;
+import com.yazilimtasarim.backend.app.http.resources.tournament.RefereeResource;
 import com.yazilimtasarim.backend.app.http.resources.tournament.TournamentResource;
 import com.yazilimtasarim.backend.app.models.auth.Role;
 import com.yazilimtasarim.backend.app.models.auth.User;
@@ -11,7 +12,10 @@ import com.yazilimtasarim.backend.app.repositories.registration.RegistrationRepo
 import com.yazilimtasarim.backend.app.repositories.tournament.TournamentRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.text.Collator;
+import java.util.Comparator;
 import java.util.List;
+import java.util.Locale;
 
 @Service
 @Transactional
@@ -60,6 +64,16 @@ public class TournamentService {
 
     private void configure(Tournament t, TournamentRequest r) {
         t.configure(r.ad(), r.tempo(), r.eslestirmeTuru(), r.turSayisi(), r.minElo(), r.maxElo());
+    }
+
+    /** Organizatörün atayabileceği hakemler. Sıralama Java'dadır, H2 ve MySQL Türkçe harfleri farklı sıralayabilir. */
+    @Transactional(readOnly = true)
+    public List<RefereeResource> referees(User actor) {
+        actor.require(Role.ORGANIZATOR);
+        var names = Collator.getInstance(Locale.forLanguageTag("tr-TR"));
+        return users.findByRoleIn(List.of(Role.BAS_HAKEM, Role.MASA_HAKEMI)).stream()
+                .sorted(Comparator.comparing(User::getName, names).thenComparing(User::getId))
+                .map(RefereeResource::from).toList();
     }
 
     public TournamentResource assign(User actor, long id, long refereeId) {
