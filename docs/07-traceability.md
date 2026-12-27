@@ -2,7 +2,7 @@
 
 > Durum: **TASLAK**, onay bekliyor.
 
-Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 27.12.2026, prompt 04 bölüm C.
+Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 27.12.2026, prompt 05 bölüm A.
 
 | Özet | MatOps'tan gelen 25 testle | Bugün |
 |---|---|---|
@@ -40,6 +40,8 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/` ve `inte
 | FR-15.3 | `integration/Fr15CanliYayinTest` |
 | FR-17.1, BR-10 | `integration/Fr17ItirazTest` |
 | CI-02.2 | `unit/EtiketDenetimiTest` |
+| CI-06.2 | `ci.yml`, Integration Test içindeki paket adımları |
+| CI-07.2 | `integration/Ci07SurumTest` |
 | NFR-01.1, NFR-06.1 | `unit/Nfr06HataLoguTest`, `integration/Nfr01GizliBilgiTest` |
 
 ## MatOps'tan gelen testler

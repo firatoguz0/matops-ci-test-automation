@@ -1,6 +1,6 @@
 # Prompt 05: Docker Paketi ve Deploy (v1)
 
-**Durum:** Onaylandı (27.12.2026). Bölüm A sürüyor.
+**Durum:** Onaylandı (27.12.2026). Bölüm A bilgisayarda tamam, Actions sonucu bekleniyor.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `10-cicd-pipeline.md`
 **Karşıladığı gereksinimler:** CI-06, CI-07
 
@@ -109,7 +109,7 @@ Yapma:
 
 ## Kabul kriterleri
 **A**
-- [ ] `Ci07SurumTest` önce kaldı, sonra geçti. Mevcut 100 test değişmeden geçiyor
+- [x] `Ci07SurumTest` önce kaldı, sonra geçti. Mevcut 100 test değişmeden geçiyor
 - [ ] Docker paketi Actions'ta 512 MB ile açıldı, doğru sürümü verdi
 - [ ] `surum-dogrula.sh` yanlış sürümde kaldı
 - [ ] HTTPS arkasından gelen `/ws` bağlantısı kabul edildi
@@ -134,3 +134,4 @@ Yapma:
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
+| 27.12.2026 | v1, bölüm A | Claude Code / Opus 5.6 | Bilgisayarda unit 58, integration 43, toplam 101 geçti. Gerçek jar H2 ile açıldı: vekil sunucu ayarı kapalıyken `/ws` 403, açıkken 101 verdi, yanlış sürüm yakalandı. Docker denemesi Actions'ta yapılacak | |

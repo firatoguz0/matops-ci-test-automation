@@ -7,7 +7,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 3 bitti: testler etiketlendi, pipeline `Build → Unit Test → Integration Test` GitHub Actions'ta yeşil, unit test kalınca durduğu da görüldü. Dal: `ci/test-asamalari` (`docs/pdd-temel` üzerinden açıldı), push edildi. `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Bölüm B ve üç hatanın düzeltmesi (`docs/prompts/04b-uc-hata.md`) bitti, Actions'ta MySQL ile yeşil. `docs/prompts/04c-log-ve-strateji.md` (hata logu ve Strategy düzenlemesi) bitti, Actions'ta MySQL ile yeşil. Bölüm C (hakem listesi ve başvuru durumu API'leri) bitti, Actions'ta MySQL ile yeşil. Buraya kadarki iş `main`'e birleştirildi (27.12.2026). Sırada adım 5 (`docs/prompts/05-docker-ve-deploy.md`), dal `ci/docker-deploy`: prompt onaylandı, bölüm A sürüyor. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Bölüm B ve üç hatanın düzeltmesi (`docs/prompts/04b-uc-hata.md`) bitti, Actions'ta MySQL ile yeşil. `docs/prompts/04c-log-ve-strateji.md` (hata logu ve Strategy düzenlemesi) bitti, Actions'ta MySQL ile yeşil. Bölüm C (hakem listesi ve başvuru durumu API'leri) bitti, Actions'ta MySQL ile yeşil. Buraya kadarki iş `main`'e birleştirildi (27.12.2026). Sırada adım 5 (`docs/prompts/05-docker-ve-deploy.md`), dal `ci/docker-deploy`: bölüm A bilgisayarda bitti, push edilmedi. Sırada push ve Docker denemesinin Actions sonucu, sonra bölüm B (Railway hesabı). 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -42,11 +42,11 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | Seviye | Sayı | Not |
 |---|---|---|
 | Unit | 58 | MatOps'tan 11, yeni 47 |
-| Integration | 42 | MatOps'tan 14, yeni 28. Pipeline'da MySQL 8.4, bilgisayarda H2 |
+| Integration | 43 | MatOps'tan 14, yeni 29. Pipeline'da MySQL 8.4, bilgisayarda H2 |
 | E2E | 0 | – |
 | AI Agent | 0 | – |
 
-100/100 bilgisayarda geçti, GitHub Actions'ta iki test aşaması da yeşil (27.12.2026).
+101/101 bilgisayarda geçti (27.12.2026). Actions'taki son yeşil sonuç adım 5'ten önceki 100 test içindir.
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
