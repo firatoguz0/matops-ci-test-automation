@@ -114,7 +114,7 @@ Yapma:
 - [x] HTTPS arkasından gelen `/ws` bağlantısı kabul edildi
 
 **B**
-- [ ] Repoda ve loglarda anahtar yok
+- [x] Repoda ve loglarda anahtar yok
 - [x] Canlı MySQL sürümü 8.4
 
 **C**
