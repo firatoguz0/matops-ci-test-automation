@@ -1,6 +1,6 @@
 # Prompt 05: Docker Paketi ve Deploy (v1)
 
-**Durum:** Onaylandı (27.12.2026). Bölüm A ve B tamam, bölüm C sürüyor.
+**Durum:** Onaylandı (27.12.2026). Bölüm A ve B tamam. C'de site yayında, kayıt ve giriş denemesi kaldı.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `10-cicd-pipeline.md`
 **Karşıladığı gereksinimler:** CI-06, CI-07
 
@@ -119,8 +119,8 @@ Yapma:
 - [x] Canlı MySQL sürümü 8.4
 
 **C**
-- [ ] Dalda Deploy atlandı, `main`'de çalıştı
-- [ ] Canlı `/api/durum` son commit'in numarasını veriyor
+- [x] Dalda Deploy atlandı, `main`'de çalıştı
+- [x] Canlı `/api/durum` son commit'in numarasını veriyor
 - [ ] Sitede kayıt, giriş ve canlı yayın çalışıyor, `/api/dev` kapalı
 
 ## Riskler
@@ -136,3 +136,4 @@ Yapma:
 |---|---|---|---|---|
 | 27.12.2026 | v1, bölüm A | Claude Code / Opus 5.6 | Bilgisayarda unit 58, integration 43, toplam 101 geçti. Gerçek jar H2 ile açıldı: vekil sunucu ayarı kapalıyken `/ws` 403, açıkken 101 verdi, yanlış sürüm yakalandı. [Actions'ta](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52147627308) Docker paketi MySQL 8.4 ve 512 MB ile açıldı, bütün denetimler yeşil | `cb11918`, `f35db00` |
 | 27.12.2026 | v1, bölüm B | Kullanıcı, adımlar Claude Code / Opus 5.6 | Railway'de `mysql` ve boş `matops` servisi kuruldu, site adresi alındı. Hazır MySQL şablonu 9 kurduğu için `mysql:8.4` Docker imajı, kalıcı disk ve küçük önbellekle eklendi. Veritabanı şifresi yalnız Railway'de, `matops` ona bağlantıyla ulaşıyor. GitHub'a `RAILWAY_TOKEN` (Secret), `RAILWAY_SERVICE` ve `SITE_ADRESI` (Variable) girildi | – |
+| 28.12.2026 | v1, bölüm C | Claude Code / Opus 5.6 | [Dalda](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52184643021) Deploy atlandı, [`main`'de](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52186097076) çalıştı: gönderim 52 sn, canlı sürüm `206672c`. Canlıda `/ws` kendi sitemizden 101, başka siteden 403, `/api/dev` yolları 404. Kayıt ve giriş kullanıcı tarafından denenecek | `125ea27` |
