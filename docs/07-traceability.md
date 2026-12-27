@@ -2,21 +2,18 @@
 
 > Durum: **TASLAK**, onay bekliyor.
 
-Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 27.12.2026, prompt 04c.
+Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 27.12.2026, prompt 04 bölüm C.
 
 | Özet | MatOps'tan gelen 25 testle | Bugün |
 |---|---|---|
 | Unit veya integration testi gereken koşul | 56 | 64 (sekiz yeni koşul eklendi) |
-| Testi tam olan | 35 | 60 |
-| Eksik veya yarım | 21 | 4 (yeni API'ler, bölüm C) |
+| Testi tam olan | 35 | 64 |
+| Eksik veya yarım | 21 | 0 |
 
 Yalnız arayüzde denenecek FR-03.1, FR-05.1 ve FR-15.1 bu sayıma girmez, adım 6 ve sonrasında yazılır.
 
 ## Tamamlanacak koşullar
-| Koşul | Eksik olan | Seviye | Nerede yazılacak |
-|---|---|---|---|
-| FR-06.1, FR-06.2 | Hakem listesi ve yetkisi (API de yok) | I | Adım 4, bölüm C |
-| FR-09.1, FR-09.2 | Oyuncunun başvuru durumu (API de yok) | I | Adım 4, bölüm C |
+Unit ve integration seviyesinde kalmadı. E2E koşulları adım 6 ve sonrasında yazılır.
 
 ## Yeni testler
 Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/` ve `integration/` klasörlerindedir. Her sınıfın, denediği kural bozukken veya henüz yokken kaldığı görüldü (27.12.2026).
@@ -34,6 +31,8 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/` ve `inte
 | FR-18.1 (sıralama) | `unit/Fr18RaporSiralamasiTest` |
 | FR-01.2, FR-01.3 | `integration/Fr01KayitTest` |
 | FR-02.2, FR-02.4 | `integration/Fr02OturumTest` |
+| FR-06.1, FR-06.2 | `integration/Fr06HakemListesiTest` |
+| FR-09.1, FR-09.2 | `integration/Fr09BasvuruDurumuTest` |
 | FR-10.1 (Türkçe sıra, ID sırası), FR-10.3, FR-10.7 | `integration/Fr10TurBaslatmaTest` |
 | FR-11.7 | `integration/Fr11SonucGirmeTest` |
 | FR-12.2 (baş hakem düzeltmesi) | `integration/Fr12GeriAlmaTest` |

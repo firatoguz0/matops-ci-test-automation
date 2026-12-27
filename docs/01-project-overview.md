@@ -24,8 +24,8 @@ Bir aşama başarısızsa sonraki aşamalar **başlamaz**, uygulama yayına çı
 | Aşama | Soru | Araç | Bugünkü durum |
 |---|---|---|---|
 | Code Commit | Değişiklik pipeline'ı başlattı mı? | Git, GitHub Actions | Var |
-| Unit Test | Tek bir kural doğru mu? | JUnit 5 | Testler var, ayrı aşama değil |
-| Integration Test | API, servis ve veritabanı birlikte çalışıyor mu? | JUnit 5, Spring Boot Test, MySQL | Testler var (H2 ile), ayrı aşama değil |
+| Unit Test | Tek bir kural doğru mu? | JUnit 5 | Var |
+| Integration Test | API, servis ve veritabanı birlikte çalışıyor mu? | JUnit 5, Spring Boot Test, MySQL | Var, pipeline'da MySQL ile |
 | E2E Test | Kullanıcı işini tarayıcıda bitirebiliyor mu? | Selenium, JUnit 5 | Yok |
 | AI Agent Test | Bizim düşünmediğimiz durum var mı? | LLM ve kendi yazacağımız agent | Yok |
 | Deploy | Doğru sürüm yayında ve çalışıyor mu? | Docker, barındırma servisi | Yok |
