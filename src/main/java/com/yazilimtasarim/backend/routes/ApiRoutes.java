@@ -11,6 +11,7 @@ import com.yazilimtasarim.backend.app.services.live.TournamentSocket;
 import com.yazilimtasarim.backend.app.http.controllers.report.ReportController;
 import com.yazilimtasarim.backend.app.http.controllers.developer.DeveloperController;
 import org.springframework.beans.factory.ObjectProvider;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnWebApplication;
 import org.springframework.web.socket.config.annotation.*;
 import org.springframework.context.annotation.*;
@@ -42,7 +43,8 @@ public class ApiRoutes {
     RouterFunction<ServerResponse> routes(AuthController auth, TournamentController tournaments,
                                           RegistrationController registrations, MatchController matches,
                                           AppealController appeals, ReportController reports, Authenticate authenticate,
-                                          ObjectProvider<DeveloperController> developer) {
+                                          ObjectProvider<DeveloperController> developer,
+                                          @Value("${matops.surum:yerel}") String version) {
         var secured = route()
                 .GET("/api/ben", auth::profile)
                 .POST("/api/cikis", auth::logout)
@@ -86,7 +88,7 @@ public class ApiRoutes {
                 .GET("/", r -> ServerResponse.temporaryRedirect(java.net.URI.create("/api-test")).build())
                 .GET("/api-test", r -> ok().contentType(MediaType.TEXT_HTML)
                         .body(new ClassPathResource("api-test.html")))
-                .GET("/api/durum", r -> ok().body(Map.of("durum", "AKTIF", "proje", "MatOps")))
+                .GET("/api/durum", r -> ok().body(Map.of("durum", "AKTIF", "proje", "MatOps", "surum", version)))
                 .POST("/api/kayit", auth::register)
                 .POST("/api/giris", auth::login)
                 .add(local).add(secured).build();

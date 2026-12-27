@@ -33,7 +33,8 @@ def credentials():
 
 
 def main():
-    if request("GET", "durum") != (200, {"durum": "AKTIF", "proje": "MatOps"}):
+    status, service = request("GET", "durum")
+    if status != 200 or (service.get("durum"), service.get("proje")) != ("AKTIF", "MatOps"):
         raise SystemExit("Yerel MatOps API doğrulanamadı.")
     key = credentials()
     accounts = [

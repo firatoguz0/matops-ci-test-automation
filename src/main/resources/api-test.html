@@ -192,7 +192,7 @@ const operations = [];
 function add(group,name,method,path,permission,response,body,query) {
   operations.push({group,name,method,path,permission,response,body,query});
 }
-add('Oturum','Servis durumu','GET','/api/durum',everyone,'durum, proje');
+add('Oturum','Servis durumu','GET','/api/durum',everyone,'durum, proje, surum');
 add('Oturum','Hesap oluştur','POST','/api/kayit',everyone,user,{ad:'Ada',...credentials,rol:'OYUNCU',elo:1600});
 add('Oturum','Giriş yap','POST','/api/giris',everyone,'token (maskeli), expiresAt\nkullanici · '+user,credentials);
 add('Oturum','Profilim','GET','/api/ben',signed,user);

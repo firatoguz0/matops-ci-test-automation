@@ -19,6 +19,8 @@
 
     <properties>
         <java.version>17</java.version>
+        <!-- Pipeline commit numarasını verir: -Dsurum=33abb7a -->
+        <surum>yerel</surum>
     </properties>
 
     <dependencies>

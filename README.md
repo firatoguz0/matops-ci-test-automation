@@ -96,7 +96,7 @@ WebSocket istemcisi `ws://localhost:8080/ws` adresine bağlandıktan sonra ilk m
 | Yöntem | Yol | Yetki ve gövde |
 |---|---|---|
 | GET | `/api-test` | Herkes, tarayıcı test sayfası |
-| GET | `/api/durum` | Herkes, servis durumu |
+| GET | `/api/durum` | Herkes, servis durumu ve çalışan sürüm |
 | POST | `/api/kayit` | Herkes, `ad`, `email`, `sifre`, `rol` ve yalnız oyuncuda `elo` |
 | POST | `/api/giris` | Herkes, `email` ve `sifre` |
 | GET | `/api/ben` | Oturum sahibi |
