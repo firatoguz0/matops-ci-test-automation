@@ -1,6 +1,6 @@
 # Prompt 05: Docker Paketi ve Deploy (v1)
 
-**Durum:** Onaylandı (27.12.2026). Bölüm A bilgisayarda tamam, Actions sonucu bekleniyor.
+**Durum:** Onaylandı (27.12.2026). Bölüm A tamam, sırada bölüm B.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `10-cicd-pipeline.md`
 **Karşıladığı gereksinimler:** CI-06, CI-07
 
@@ -110,9 +110,9 @@ Yapma:
 ## Kabul kriterleri
 **A**
 - [x] `Ci07SurumTest` önce kaldı, sonra geçti. Mevcut 100 test değişmeden geçiyor
-- [ ] Docker paketi Actions'ta 512 MB ile açıldı, doğru sürümü verdi
-- [ ] `surum-dogrula.sh` yanlış sürümde kaldı
-- [ ] HTTPS arkasından gelen `/ws` bağlantısı kabul edildi
+- [x] Docker paketi Actions'ta 512 MB ile açıldı, doğru sürümü verdi
+- [x] `surum-dogrula.sh` yanlış sürümde kaldı
+- [x] HTTPS arkasından gelen `/ws` bağlantısı kabul edildi
 
 **B**
 - [ ] Kart girilmedi, repoda ve loglarda anahtar yok
@@ -134,4 +134,4 @@ Yapma:
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
-| 27.12.2026 | v1, bölüm A | Claude Code / Opus 5.6 | Bilgisayarda unit 58, integration 43, toplam 101 geçti. Gerçek jar H2 ile açıldı: vekil sunucu ayarı kapalıyken `/ws` 403, açıkken 101 verdi, yanlış sürüm yakalandı. Docker denemesi Actions'ta yapılacak | |
+| 27.12.2026 | v1, bölüm A | Claude Code / Opus 5.6 | Bilgisayarda unit 58, integration 43, toplam 101 geçti. Gerçek jar H2 ile açıldı: vekil sunucu ayarı kapalıyken `/ws` 403, açıkken 101 verdi, yanlış sürüm yakalandı. [Actions'ta](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52147627308) Docker paketi MySQL 8.4 ve 512 MB ile açıldı, bütün denetimler yeşil | `cb11918`, `f35db00` |
