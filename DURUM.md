@@ -57,7 +57,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itira
 - [ ] AI Agent için ücretsiz API mi, yerel model mi (`11`)
 
 ## Bilinen eksikler
-- Railway'de `matops` servisinin sağlık kontrolü ayarının (`/api/durum`) uygulandığı doğrulanmadı.
+Bilinen eksik yok.
 
 ## Alınan kararlar
 - Deploy: Railway, uygulama ve MySQL birlikte. Kart girilmez, ücretli plan yok (27.12.2026)
