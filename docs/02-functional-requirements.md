@@ -65,7 +65,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-03 | Role göre menü ve işlemler | P1 | – | Yeni |
 | FR-04 | Turnuva oluşturma ve düzenleme | P1 | Mevcut | Yeni |
 | FR-05 | Turnuva listesi ve detayı | P1 | Mevcut | Yeni |
-| FR-06 | Hakemleri listeleme ve atama | P1 | Atama mevcut, liste **yeni** | Yeni |
+| FR-06 | Hakemleri listeleme, atama, çıkarma ve değiştirme | P1 | Atama mevcut, diğerleri **yeni** | Yeni |
 | FR-07 | Turnuvaya başvuru | P1 | Mevcut | Yeni |
 | FR-08 | Başvuru onaylama | P1 | Mevcut | Yeni |
 | FR-09 | Oyuncunun kendi başvuru durumunu görmesi | P2 | **Yeni** | Yeni |
@@ -111,6 +111,12 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-06.2 | Organizatör olmayan biri listeyi ister | 403 | I |
 | FR-06.3 | İkinci baş hakem veya aynı masa hakemi ikinci kez atanır | 409 | U |
 | FR-06.4 | Hakem olmayan biri atanır | 422 | U |
+| FR-06.5 | Turnuva sahibi, taslakta atanmış hakemi çıkarır | Görev boşalır, yerine başkası atanabilir | U, I, E |
+| FR-06.6 | Turnuva sürerken gelmeyen hakem, aynı roldeki başka hakemle değiştirilir | Yeni hakem işlem yapar, eskisi 403 alır. Eskisinin girdiği sonuç kalır | U, I, E |
+| FR-06.7 | Başlamış turnuvadan hakem çıkarılır / bitmiş turnuvada hakem değiştirilir | 409 | U, I |
+| FR-06.8 | Atanmamış hakem çıkarılır veya değiştirilir / yeni hakem başka roldedir / zaten atanmıştır | 404 / 422 / 409 | U |
+| FR-06.9 | Turnuva sahibi olmayan biri hakem çıkarır veya değiştirir | 403 | I |
+| FR-06.10 | Görevi biten hakem turnuvayı canlı izliyor | Canlı bağlantısı kesilir | I |
 | FR-07.1 | Oyuncu uygun turnuvaya başvurur | 201, onay bekliyor | I, E |
 | FR-07.2 | Elo tam sınırda / sınırın 1 dışında | 201 / 422 | U, I |
 | FR-07.3 | Aynı turnuvaya ikinci başvuru | 409 | I |
@@ -171,13 +177,13 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | E2E-01 | Organizatör turnuva açar ve hakem atar → oyuncular başvurur → organizatör onaylar → baş hakem tur başlatır → masa hakemi sonuç girer → puan durumu değişir → baş hakem turnuvayı bitirir | E |
 
 ## İş kuralları
-Hepsi MatOps kodundan gelir. BR-04'teki en az bir masa hakemi şartını biz ekledik (FR-10.7).
+Hepsi MatOps kodundan gelir. BR-04'teki en az bir masa hakemi şartını (FR-10.7) ve BR-03'teki hakem değiştirmeyi (FR-06.6) biz ekledik.
 
 | ID | Kural |
 |---|---|
 | BR-01 | Her hesabın tek rolü vardır ve kayıtta seçilir. Hakem rolü tek başına yetki vermez, turnuvaya atanmak gerekir |
 | BR-02 | Turnuva yalnız `TASLAK → DEVAM → BITTI` yönünde ilerler. İlk tur `DEVAM`'a geçirir, `BITTI` geri alınamaz |
-| BR-03 | Ayar, hakem atama, başvuru ve onay yalnız `TASLAK` durumunda yapılır |
+| BR-03 | Ayar, hakem atama ve çıkarma, başvuru ve onay yalnız `TASLAK` durumunda yapılır. Atanmış hakem `DEVAM` durumunda da değiştirilebilir |
 | BR-04 | Bir turnuvada tek baş hakem, birden çok masa hakemi olabilir. İlk tur için en az bir masa hakemi gerekir |
 | BR-05 | Başlangıç sırası: azalan Elo, sonra Türkçe ada göre, sonra kullanıcı ID'si |
 | BR-06 | Aynı iki oyuncu aynı turnuvada ikinci kez eşleşmez |
