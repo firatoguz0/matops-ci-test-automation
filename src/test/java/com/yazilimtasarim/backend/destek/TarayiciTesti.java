@@ -50,7 +50,9 @@ public abstract class TarayiciTesti {
     }
 
     /** Hazırlık adımı: API ile kayıt olmuş bir oyuncu. */
-    protected Kullanici kayitliOyuncu(String ad) { return kaydet(TestVerisi.kayit(ad, Role.OYUNCU, 1500)); }
+    protected Kullanici kayitliOyuncu(String ad) { return kayitliOyuncu(ad, 1500); }
+
+    protected Kullanici kayitliOyuncu(String ad, int elo) { return kaydet(TestVerisi.kayit(ad, Role.OYUNCU, elo)); }
 
     /** Hazırlık adımı: API ile kayıt olmuş, oyuncu dışında bir rol. */
     protected Kullanici kayitli(String ad, Role rol) { return kaydet(TestVerisi.kayit(ad, rol, null)); }
@@ -63,7 +65,7 @@ public abstract class TarayiciTesti {
                 Map.of("ad", ad, "tempo", "15+10", "eslestirmeTuru", "HOLLANDA", "turSayisi", 3));
     }
 
-    /** Listede başka testlerin turnuvaları da vardır. Test kendi turnuvasını bu adla bulur. */
+    /** Listelerde başka testlerin turnuvaları ve hakemleri de vardır. Test kendininkini bu adla bulur. */
     protected static String benzersiz(String ad) { return ad + " " + UUID.randomUUID().toString().substring(0, 8); }
 
     private Kullanici kaydet(Map<String, Object> kayit) {

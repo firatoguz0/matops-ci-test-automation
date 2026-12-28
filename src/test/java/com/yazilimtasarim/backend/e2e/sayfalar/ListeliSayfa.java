@@ -2,6 +2,7 @@ package com.yazilimtasarim.backend.e2e.sayfalar;
 
 import java.time.Duration;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.ui.WebDriverWait;
@@ -13,7 +14,8 @@ abstract class ListeliSayfa extends Sayfa {
     protected ListeliSayfa(WebDriver tarayici) { super(tarayici); }
 
     protected WebElement satir(String testId, String yazi) {
-        return new WebDriverWait(tarayici, EN_COK)
+        // Satırlar okunurken ekran yenilenebilir, o zaman yeniden bakılır.
+        return new WebDriverWait(tarayici, EN_COK).ignoring(StaleElementReferenceException.class)
                 .withMessage("Ekranda görünmedi: " + testId + " içinde \"" + yazi + "\"")
                 .until(t -> t.findElements(By.cssSelector("[data-testid='" + testId + "']")).stream()
                         .filter(satir -> satir.getText().contains(yazi)).findFirst().orElse(null));
