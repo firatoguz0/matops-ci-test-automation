@@ -2,12 +2,12 @@
 
 Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten adımın ayrıntısı kendi prompt dosyasındadır.
 
-**Son güncelleme:** 28.12.2026
+**Son güncelleme:** 29.12.2026
 
 ## Neredeyiz
 Adım 0 ve 3-6 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil, yeni arayüz canlıda: https://matops-production.up.railway.app (sürüm `49a737d`, 28.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 7, ana akış ekranları ve E2E-01. Önce `docs/prompts/07-...` prompt'u yazılıp onaya sunulur, onaydan sonra `main`'den yeni dal açılır. Onaylanan görünüm: `docs/arayuz-taslagi.html`. Koşul ve test listesi `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 7, `feat/ana-akis` dalı (henüz push edilmedi). Prompt: `docs/prompts/07-ana-akis-ve-e2e-01.md`. Bölüm A bitti: turnuva kartları, detay, oluşturma ve düzenleme. Sırada bölüm B var: hakem atama, başvuru, onay. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -33,7 +33,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | Tamam (27.12.2026) |
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | Tamam (28.12.2026) |
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | Tamam (28.12.2026) |
-| 7 | Ana akış ekranları ve E2E-01. Prompt'a eklenecek: listede dolu turnuva kartları, role göre boş liste mesajı | Turnuva baştan sona tarayıcıda | – |
+| 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | Bölüm A tamam (29.12.2026) |
 | 8 | AI Test Agent | Senaryo üreten ve rapor yazan aşama | – |
 | 9 | P2 özellikler: itiraz, rapor, canlı puan, düzeltme | Tamamlanmış arayüz | – |
 | 10 | İzlenebilirlik denetimi, bağımsız inceleme, sunum provası | Teslime hazır proje | – |
@@ -43,10 +43,10 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 |---|---|---|
 | Unit | 58 | MatOps'tan 11, yeni 47 |
 | Integration | 43 | MatOps'tan 14, yeni 29. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 7 | Kayıt ve giriş. Bilgisayarda ve pipeline'da geçti |
+| E2E | 15 | Bilgisayarda geçti. Pipeline'da ilk 7'si denendi, yeni 8'i adım 7 bölüm D'de denenecek |
 | AI Agent | 0 | – |
 
-Unit ve integration: 101/101 bilgisayarda geçti (28.12.2026), GitHub Actions'ta üç test aşaması da yeşil (28.12.2026).
+Unit ve integration: 101/101 bilgisayarda geçti (29.12.2026), GitHub Actions'ta üç test aşaması da yeşil (28.12.2026).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
@@ -74,5 +74,5 @@ Bilinen eksik yok.
 - JDK 21: `C:\Program Files\Java\jdk-21`. Her terminalde: `$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"`
 - Docker kurulu değil. Uygulama yerelde Docker'sız açılır: `.\mvnw.cmd spring-boot:test-run` (H2, 26.12.2026'da denendi). MySQL testleri pipeline'da çalışır
 - Arayüz: backend açıkken `frontend` klasöründe `npm run dev`, adres http://localhost:5173. npm önbelleği için: `$env:npm_config_cache = "D:\oguzf\npm-cache"`
-- E2E: uygulama açıkken `.\mvnw.cmd test -Pe2e`. Chrome sürücüsünün önbelleği için: `$env:SE_CACHE_PATH = "D:\oguzf\selenium-cache"`
+- E2E: uygulama açıkken `.\mvnw.cmd test -Pe2e`. Chrome'u ekranda izlemek için `"-Dmatops.tarayici=gorunur"` eklenir. Chrome sürücüsünün önbelleği için: `$env:SE_CACHE_PATH = "D:\oguzf\selenium-cache"`
 - `origin`: firatoguz0/matops-ci-test-automation, `upstream`: ugurhss/MatOps (yalnız okunur)
