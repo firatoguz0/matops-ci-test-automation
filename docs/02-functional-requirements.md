@@ -103,8 +103,10 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-04.3 | Hollanda sisteminde tur sayısı yok veya döner sistemde tur sayısı var | 422 | U |
 | FR-04.4 | Başka bir organizatör düzenler | 403 | I |
 | FR-04.5 | Yeni Elo aralığı mevcut bir başvuruyu dışarıda bırakır | 409, eski ayar korunur | I |
-| FR-05.1 | Hiç turnuva yok | Liste yerine boş durum mesajı | E |
+| FR-04.6 | Organizatör taslak turnuvasının ayarını değiştirir | Detayda yeni ayar görünür | E |
+| FR-05.1 | Hiç turnuva yok | Liste yerine role göre boş durum mesajı | E |
 | FR-05.2 | Olmayan turnuva açılır | 404, arayüzde anlaşılır mesaj | I |
+| FR-05.3 | Turnuva detayı açıkken sayfa yenilenir | Aynı turnuva açılır | E |
 | FR-06.1 | Organizatör hakem listesini açar | Yalnız hakemler; ad, ID ve rol görünür, e-posta görünmez | I |
 | FR-06.2 | Organizatör olmayan biri listeyi ister | 403 | I |
 | FR-06.3 | İkinci baş hakem veya aynı masa hakemi ikinci kez atanır | 409 | U |
@@ -150,6 +152,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-16.1 | Bütün sonuçlar girilmiş, açık itiraz yok | Durum `BITTI` | I, E |
 | FR-16.2 | Sonuçsuz maç veya açık itiraz var ya da hiç tur açılmamış | 409 | I |
 | FR-16.3 | Biten turnuvada sonuç, itiraz veya ayar değiştirilir | 409 | I |
+| FR-16.4 | Baş hakem "Turnuvayı bitir"e basar, sonra vazgeçer | Turnuva devam eder | E |
 
 ### Kabul koşulları: itiraz ve rapor
 | Koşul | Durum | Beklenen | Seviye |
