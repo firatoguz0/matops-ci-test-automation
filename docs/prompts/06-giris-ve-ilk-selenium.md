@@ -1,6 +1,6 @@
 # Prompt 06: Giriş Ekranı ve İlk Selenium Testleri (v1)
 
-**Durum:** Onaylandı (28.12.2026). Bölüm A tamam, sırada bölüm B.
+**Durum:** Onaylandı (28.12.2026). Bölüm A ve B tamam, sırada bölüm C.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `08-test-plan.md`, `10-cicd-pipeline.md`, `arayuz-taslagi.html`
 **Karşıladığı gereksinimler:** FR-01, FR-02 (arayüz), FR-05'in liste kısmı, NFR-02, CI-04
 
@@ -116,7 +116,8 @@ B. Testler ve ekranlar
    4. Giriş ekranı: hatada sunucunun mesajını gösterir, e-posta kutuda
       kalır, şifre temizlenir. Gönderirken düğme ikinci kez basılamaz.
    5. Alan hataları (422) ilgili kutunun altında görünür ve ekran
-      okuyucuya bağlanır.
+      okuyucuya bağlanır. Hangi alanın hatalı olduğunu sunucu söyler,
+      Türkçe metni arayüz yazar.
    6. Liste ekranı: turnuvanın adı ve durumu; yükleniyor, boş ve hata
       durumları. Üst çubukta ad, rol ve Çıkış.
    7. API 401 dönerse oturum silinir, giriş ekranı açılır (FR-02.4).
@@ -151,9 +152,9 @@ Yapma:
 - [x] Paket açılınca `/` arayüzü, `/api-test` API sayfasını gösteriyor
 
 **B**
-- [ ] 6 E2E koşulu önce kaldı, sonra geçti
-- [ ] Bozulan giriş düğmesini E2E yakaladı ve ekran görüntüsü bıraktı
-- [ ] Ekranlar 360 px genişlikte ve klavyeyle kullanılabiliyor
+- [x] 6 E2E koşulu önce kaldı, sonra geçti
+- [x] Bozulan giriş düğmesini E2E yakaladı ve ekran görüntüsü bıraktı
+- [x] Ekranlar 360 px genişlikte ve klavyeyle kullanılabiliyor
 
 **C**
 - [ ] Actions'ta E2E aşaması yeşil, Deploy onu bekliyor
@@ -170,3 +171,5 @@ Yapma:
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
 | 28.12.2026 | v1, bölüm A | Claude Code / Opus 5.6 | Arayüz iskeleti kuruldu ve jar'a girdi. 101 test değişmeden geçti. Gerçek paket H2 ile açıldı: `/` arayüz, `/api-test` API sayfası, olmayan yol 404, `/ws` 101. 360 px'te taşma yok | `49aad06` |
+| 28.12.2026 | v1, bölüm B1 | Claude Code / Opus 5.6 | Selenium, `-Pe2e` profili ve 6 koşul için 7 E2E testi yazıldı. 7'si de beklenen nedenle kaldı: giriş formu yok. Eski 101 test geçti. Onayla iki satır düzeltildi: Vite `127.0.0.1` dinler, `ApiIstemcisi` HTTP/1.1 kullanır. Yoksa testler 5173'te kullanıcı hazırlayamıyordu | `070c254` |
+| 28.12.2026 | v1, bölüm B2 | Claude Code / Opus 5.6 | Kayıt, giriş ve liste ekranları yazıldı, 7 E2E testi geçti. Giriş düğmesi bozulunca `Fr02GirisTest`'in 5 testi kaldı ve ekran görüntüsü bıraktı, geri alındı. 360 px, klavye, hata durumu ve geçersiz oturum elle denendi. Denemede iki kusur bulunup düzeltildi: boş formda yalnız Elo hatası görünüyordu, çok hızlı iki basış kaydı iki kez gönderiyordu | `cc7f2c8` |

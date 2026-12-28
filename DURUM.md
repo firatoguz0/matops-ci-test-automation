@@ -7,7 +7,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 3 bitti: testler etiketlendi, pipeline `Build → Unit Test → Integration Test` GitHub Actions'ta yeşil, unit test kalınca durduğu da görüldü. Dal: `ci/test-asamalari` (`docs/pdd-temel` üzerinden açıldı), push edildi. `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Bölüm B ve üç hatanın düzeltmesi (`docs/prompts/04b-uc-hata.md`) bitti, Actions'ta MySQL ile yeşil. `docs/prompts/04c-log-ve-strateji.md` (hata logu ve Strategy düzenlemesi) bitti, Actions'ta MySQL ile yeşil. Bölüm C (hakem listesi ve başvuru durumu API'leri) bitti, Actions'ta MySQL ile yeşil. Buraya kadarki iş `main`'e birleştirildi (27.12.2026). Sırada adım 5 (`docs/prompts/05-docker-ve-deploy.md`), dal `ci/docker-deploy`: bölüm A (Docker paketi) ve B (Railway kurulumu, https://matops-production.up.railway.app) bitti. Bölüm C: `main`'e birleştirildi, Deploy yeşil, site açık. Kayıt, giriş ve kalıcı disk canlıda denendi. Adım 5 bitti, sırada adım 6 (`docs/prompts/06-giris-ve-ilk-selenium.md`): dal `feat/arayuz-giris`, bölüm A (arayüz iskeleti) bitti, sırada bölüm B: önce Selenium testleri, sonra kayıt ve giriş ekranları. Onaylanan görünüm: `docs/arayuz-taslagi.html`. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 4 (`docs/prompts/04-mysql-ve-eksik-testler.md`), dal `test/eksik-testler`. Bölüm A bitti, integration testleri Actions'ta MySQL ile yeşil. Bölüm B ve üç hatanın düzeltmesi (`docs/prompts/04b-uc-hata.md`) bitti, Actions'ta MySQL ile yeşil. `docs/prompts/04c-log-ve-strateji.md` (hata logu ve Strategy düzenlemesi) bitti, Actions'ta MySQL ile yeşil. Bölüm C (hakem listesi ve başvuru durumu API'leri) bitti, Actions'ta MySQL ile yeşil. Buraya kadarki iş `main`'e birleştirildi (27.12.2026). Sırada adım 5 (`docs/prompts/05-docker-ve-deploy.md`), dal `ci/docker-deploy`: bölüm A (Docker paketi) ve B (Railway kurulumu, https://matops-production.up.railway.app) bitti. Bölüm C: `main`'e birleştirildi, Deploy yeşil, site açık. Kayıt, giriş ve kalıcı disk canlıda denendi. Adım 5 bitti, sırada adım 6 (`docs/prompts/06-giris-ve-ilk-selenium.md`): dal `feat/arayuz-giris`, bölüm A (arayüz iskeleti) ve B (Selenium testleri; kayıt, giriş ve liste ekranları) bitti, dal push edilmedi. Sırada bölüm C: pipeline'da E2E aşaması. Onaylanan görünüm: `docs/arayuz-taslagi.html`. 25 testin karşılaştırması `docs/07`'de. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -32,7 +32,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | 3 | Build, unit ve integration aşamaları | Actions'ta birbirine bağlı üç kutu | Tamam (27.12.2026) |
 | 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | Tamam (27.12.2026) |
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | Tamam (28.12.2026) |
-| 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | Sürüyor (A bitti, sırada B) |
+| 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | Sürüyor (A ve B bitti, sırada C) |
 | 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | – |
 | 8 | AI Test Agent | Senaryo üreten ve rapor yazan aşama | – |
 | 9 | P2 özellikler: itiraz, rapor, canlı puan, düzeltme | Tamamlanmış arayüz | – |
@@ -43,10 +43,10 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 |---|---|---|
 | Unit | 58 | MatOps'tan 11, yeni 47 |
 | Integration | 43 | MatOps'tan 14, yeni 29. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 0 | – |
+| E2E | 7 | Kayıt ve giriş. Bilgisayarda geçti, pipeline'a bölüm C'de girecek |
 | AI Agent | 0 | – |
 
-101/101 bilgisayarda geçti, GitHub Actions'ta iki test aşaması da yeşil (27.12.2026).
+Unit ve integration: 101/101 bilgisayarda geçti (28.12.2026), GitHub Actions'ta iki test aşaması da yeşil (27.12.2026).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-01…S-04 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
@@ -74,4 +74,5 @@ Bilinen eksik yok.
 - JDK 21: `C:\Program Files\Java\jdk-21`. Her terminalde: `$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"`
 - Docker kurulu değil. Uygulama yerelde Docker'sız açılır: `.\mvnw.cmd spring-boot:test-run` (H2, 26.12.2026'da denendi). MySQL testleri pipeline'da çalışır
 - Arayüz: backend açıkken `frontend` klasöründe `npm run dev`, adres http://localhost:5173. npm önbelleği için: `$env:npm_config_cache = "D:\oguzf\npm-cache"`
+- E2E: uygulama açıkken `.\mvnw.cmd test -Pe2e`. Chrome sürücüsünün önbelleği için: `$env:SE_CACHE_PATH = "D:\oguzf\selenium-cache"`
 - `origin`: firatoguz0/matops-ci-test-automation, `upstream`: ugurhss/MatOps (yalnız okunur)
