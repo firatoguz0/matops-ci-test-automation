@@ -21,9 +21,22 @@ jobs:
           distribution: temurin
           java-version: 21
           cache: maven
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Arayüzü derle
+        # Sürümler package-lock.json'dan gelir. "build" önce tür denetimini yapar, tür hatası varsa kalır.
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
       - name: Derle ve paketle (testsiz)
         # Commit numarası paketin içine yazılır, /api/durum bu numarayı verir.
         run: ./mvnw -B -DskipTests -Dsurum="${GITHUB_SHA::7}" package
+      - name: Arayüzün pakete girdiğini doğrula
+        run: unzip -l target/*.jar | grep "static/index.html"
       - name: Paketi yükle
         uses: actions/upload-artifact@v7
         with:
@@ -101,7 +114,39 @@ jobs:
           kayit=$(sorgu "SELECT COUNT(*) FROM matops_test.matops_users")
           echo "Veritabanı: MySQL $surum, testlerin oluşturduğu kullanıcı: $kayit" | tee -a "$GITHUB_STEP_SUMMARY"
           test "$kayit" -gt 0
-      # Buradan sonrası testleri değil, yayına çıkacak paketi dener. E2E aşaması eklenince oraya taşınır.
+      - name: Raporu yükle
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: integration-raporu
+          path: target/surefire-reports/
+
+  e2e:
+    name: E2E Test
+    needs: integration
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Paketin kendi boş veritabanı. İş bitince silinir, bu yüzden şifresi yok.
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 24
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      # Yeniden derlenmez: Build'in ürettiği, yayına çıkacak paket denenir.
       - name: Paketi indir
         uses: actions/download-artifact@v8
         with:
@@ -127,6 +172,11 @@ jobs:
           fi
       - name: Canlı yayının HTTPS arkasında çalıştığını doğrula
         run: bash scripts/canli-yayin-dogrula.sh http://localhost:8080
+      - name: E2E testleri çalıştır (ekransız Chrome)
+        run: ./mvnw -B test -Pe2e -Dmatops.adres=http://localhost:8080 -DfailIfNoTests=true
+      - name: Sonucu sayfaya yaz
+        if: always()
+        run: bash scripts/test-ozeti.sh "E2E Test" >> "$GITHUB_STEP_SUMMARY"
       - name: Paket sonucunu sayfaya yaz
         run: |
           bellek=$(docker stats --no-stream --format '{{.MemUsage}}' matops)
@@ -134,16 +184,23 @@ jobs:
       - name: Paketin logunu göster
         if: failure()
         run: docker logs matops
+      - name: Ekran görüntülerini yükle
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: e2e-ekran-goruntuleri
+          path: target/e2e-goruntuleri/
+          if-no-files-found: ignore
       - name: Raporu yükle
         if: always()
         uses: actions/upload-artifact@v7
         with:
-          name: integration-raporu
+          name: e2e-raporu
           path: target/surefire-reports/
 
   deploy:
     name: Deploy
-    needs: integration
+    needs: e2e
     # Yalnız main'e gelen kod yayına çıkar. Diğer dallarda ve pull request'te "atlandı" görünür.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
