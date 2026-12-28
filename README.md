@@ -39,6 +39,14 @@ npm run dev
 
 [http://localhost:5173](http://localhost:5173) açılır. Kod değişince sayfa kendiliğinden yenilenir, API istekleri 8080'e iletilir. `npm run build` ile derlenen arayüz, `./mvnw package` sırasında jar'ın içine girer ve ana adreste açılır.
 
+Selenium testleri açık olan uygulamayı ekransız Chrome'da dener. Backend ve arayüz açıkken üçüncü bir terminalde:
+
+```bash
+./mvnw test -Pe2e
+```
+
+Varsayılan adres `http://localhost:5173`, başka adres için `-Dmatops.adres=...` eklenir. Kalan testin ekran görüntüsü `target/e2e-goruntuleri/` klasörüne yazılır.
+
 ## Geliştirici konsolu ve yerel test hesapları
 
 [/](http://localhost:8080/) adresi, pakette arayüz yoksa geliştirici konsoluna yönlendirir. [/api-test](http://localhost:8080/api-test) sayfasının solunda HTTP işlemlerini ve WebSocket bağlantısını arayabilirsin. Bir işlemi seçtiğinde gerekli rolü, URL parametrelerini, JSON alanlarını, başlıkları ve yanıt alanlarını inceleyebilirsin. **Son yanıt** bölümü son gönderilen isteğin yolunu, HTTP durumunu ve süresini gösterir.

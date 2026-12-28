@@ -90,6 +90,8 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-02.2 | Yanlış şifre veya kayıtsız e-posta | 401 "E-posta veya şifre hatalı." (hangisinin yanlış olduğu belli edilmez) | I, E |
 | FR-02.3 | Çıkıştan sonra eski token kullanılır | 401 | I |
 | FR-02.4 | Token olmadan veya süresi (12 saat) dolmuş tokenla istek | 401, arayüz girişe döner | I |
+| FR-02.5 | Giriş yapan kullanıcı sayfayı yeniler | Oturum açık kalır | E |
+| FR-02.6 | Kullanıcı çıkış yapar | Giriş ekranı gelir, yenileyince de liste açılmaz | E |
 | FR-03.1 | Oyuncu giriş yapar | "Turnuva oluştur" görünmez | E |
 | FR-03.2 | Oyuncu turnuva oluşturma isteğini doğrudan API'ye gönderir | 403 | I |
 

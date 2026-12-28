@@ -21,6 +21,8 @@
         <java.version>17</java.version>
         <!-- Pipeline commit numarasını verir: -Dsurum=33abb7a -->
         <surum>yerel</surum>
+        <!-- E2E testleri tarayıcı ve açık bir uygulama ister, bu yüzden yalnız -Pe2e ile çalışır. -->
+        <excludedGroups>e2e</excludedGroups>
     </properties>
 
     <dependencies>
@@ -81,6 +83,13 @@
             <artifactId>h2</artifactId>
             <scope>test</scope>
         </dependency>
+
+        <!-- E2E testlerinde tarayıcıyı yönetir. Sürümünü Spring Boot belirler. -->
+        <dependency>
+            <groupId>org.seleniumhq.selenium</groupId>
+            <artifactId>selenium-java</artifactId>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -112,6 +121,10 @@
                 <artifactId>maven-surefire-plugin</artifactId>
                 <configuration>
                     <argLine>-javaagent:${settings.localRepository}/org/mockito/mockito-core/${mockito.version}/mockito-core-${mockito.version}.jar</argLine>
+                    <environmentVariables>
+                        <!-- Selenium kullanım istatistiği göndermez. -->
+                        <SE_AVOID_STATS>true</SE_AVOID_STATS>
+                    </environmentVariables>
                 </configuration>
             </plugin>
             <plugin>
@@ -120,4 +133,15 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- Açık olan uygulamayı tarayıcıda dener: mvnw test -Pe2e -Dmatops.adres=http://localhost:5173 -->
+        <profile>
+            <id>e2e</id>
+            <properties>
+                <groups>e2e</groups>
+                <excludedGroups/>
+            </properties>
+        </profile>
+    </profiles>
 </project>

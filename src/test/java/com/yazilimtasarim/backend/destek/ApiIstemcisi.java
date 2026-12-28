@@ -21,7 +21,9 @@ public class ApiIstemcisi {
     // Sunucu veritabanı bağlantısını 30 saniye bekler. Daha uzun beklersek zaman aşımı yerine onun 500 yanıtını görürüz.
     private static final Duration ISTEK_SURESI = Duration.ofSeconds(40);
 
-    private final HttpClient istemci = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
+    // Java varsayılan olarak HTTP/2'ye geçmek ister, Vite bu isteği yanıtsız bırakır.
+    private final HttpClient istemci = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
+            .connectTimeout(Duration.ofSeconds(5)).build();
     private final ObjectMapper json = new ObjectMapper();
     private final String adres;
 
