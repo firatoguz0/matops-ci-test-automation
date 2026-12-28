@@ -1,4 +1,4 @@
-# Prompt 07: Ana Akış Ekranları ve E2E-01 (v1)
+# Prompt 07: Ana Akış Ekranları ve E2E-01 (v2)
 
 **Durum:** Onaylandı (29.12.2026). Bölüm A ve B tamam.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `08-test-plan.md`, `arayuz-taslagi.html`, prompt 06'nın "Tasarım kuralları" bölümü
@@ -11,12 +11,13 @@ Bir turnuva baştan sona tarayıcıda oynanır: açılır, hakem atanır, oyuncu
 |---|---|---|
 | A | Dolu turnuva kartları, detay ekranı, turnuva oluşturma ve düzenleme | Organizatör tarayıcıda turnuva açıyor |
 | B | Hakem atama, başvuru, onay | Oyuncu başvuruyor, organizatör onaylıyor |
+| B2 | Hakem çıkarma ve değiştirme (v2 ile eklendi) | Gelmeyen hakemin yerine başkası geçiyor |
 | C | Tur, maç, puan, geri alma, bitirme | E2E-01 baştan sona geçiyor |
 | D | Pipeline'da deneme, `main`'e birleştirme, dokümanlar | Yeni ekranlar canlıda |
 
 **Bu adımda yok (adım 9):** itiraz, rapor, canlı puan, baş hakem düzeltmesi, sonuç geçmişi, geçmiş turların maçları. Başkasının yaptığı değişiklik sayfa yenilenince görünür.
 
-**Backend değişmez.** Gereken bütün API yolları hazır.
+**Backend yalnız B2'de değişir.** Diğer bölümlerin API yolları hazır.
 
 **İş bir güne sığmazsa** önce düzenleme ekranı (FR-04.6) ertelenir. Ana akış ve testi kısılmaz.
 
@@ -37,6 +38,24 @@ Bir turnuva baştan sona tarayıcıda oynanır: açılır, hakem atanır, oyuncu
 | FR-05.3 (yeni) | Turnuva detayı açıkken sayfa yenilenir | Aynı turnuva açılır | E |
 | FR-16.4 (yeni) | Baş hakem "Turnuvayı bitir"e basar, sonra vazgeçer | Turnuva devam eder | E |
 
+## Bölüm B2: hakem çıkarma ve değiştirme (v2, onay 29.12.2026)
+**Neden:** Atanan hakem çıkarılamıyordu ve turnuva başlayınca hakem atanamıyordu. Masa hakemi gelmezse sonuç girilemez, baş hakem gelmezse yeni tur açılamazdı. Koşullar: FR-06.5 – FR-06.10.
+
+| İşlem | API yolu | Ne zaman |
+|---|---|---|
+| Çıkar | `DELETE /api/turnuvalar/{id}/hakemler/{hakemId}` | Taslakta |
+| Değiştir | `PUT /api/turnuvalar/{id}/hakemler/{hakemId}`, gövde `{"hakemId": yeni}` | Taslakta ve sürerken |
+
+Turnuva sürerken yalnız değiştirilir, böylece hiçbir an hakemsiz kalmaz.
+
+| Desen | Bu işteki yeri |
+|---|---|
+| State | Hakemin ne zaman değişebileceğini `TournamentStatus` söyler |
+| Observer | `TournamentPublisher` "hakem görevden alındı" olayını yayınlar, `RefereeObserver` canlı bağlantıyı kapattırır |
+| DTO, Repository | Mevcut `AssignRefereeRequest`, `TournamentResource` ve `lockOrFail` kullanılır |
+
+Değişen sınıflar: `ApiRoutes`, `FormRequest`, `TournamentController`, `TournamentService`, `Tournament`, `TournamentStatus`, `TournamentPublisher`, `RefereeObserver`, `TournamentSocket` ve `api-test.html`. Hepsi eklemedir. Mevcut metotların davranışı, API yanıtları, `schema.sql` ve mevcut testler değişmez. `HazirTurnuva` kurulumuna `organizator(hesap)` ve `ad(...)` da eklenir.
+
 ## Kim ne görür?
 | Rol | Taslak | Devam ediyor | Bitti |
 |---|---|---|---|
@@ -54,7 +73,7 @@ Boş liste mesajı "Henüz turnuva yok." ile başlar ve role göre devam eder:
 - **Hakemler:** Atandığınız turnuvalar burada görünür.
 
 ## Bu prompt onaylanınca izin verilen değişiklikler
-Yeni paket, dış font ve dış adresten dosya yok. `src/main`, `schema.sql`, `pom.xml`, `ci.yml` ve mevcut 108 test değişmez. Mevcut dosyalardan yalnız şunlar değişir:
+B2'nin kendi listesi yukarıdadır. Diğer bölümlerde: yeni paket, dış font ve dış adresten dosya yok. `src/main`, `schema.sql`, `pom.xml`, `ci.yml` ve mevcut 108 test değişmez. Mevcut dosyalardan yalnız şunlar değişir:
 
 1. **Arayüz:** `App`, `TurnuvalarEkrani`, `UstCubuk`, `turnuvalar.ts`, `hesap.ts` (çıkışta adres listeye döner), `metinler.ts`, `genel.css`.
 2. **`destek/HazirTurnuva`:** kurulum adımlarına `masaHakemi(hesap)` ve `basHakem(hesap)` eklenir. Ekrandan giriş yapacak hakemin şifresini testin bilmesi gerekir. Mevcut kullanım aynı kalır.
@@ -137,6 +156,7 @@ D. Pipeline
 - [x] **A:** Organizatör turnuva açıyor ve düzenliyor, oyuncu "Turnuva oluştur"u görmüyor
 - [x] **A:** Detay açıkken yenileyince aynı turnuva geliyor
 - [x] **B:** Hakem atama, başvuru ve onay ekrandan yapılıyor
+- [ ] **B2:** Gelmeyen hakem turnuva sürerken ekrandan değiştiriliyor
 - [ ] **C:** `TurnuvaAkisiTest` turnuvayı baştan sona oynuyor
 - [ ] **C:** Bozulan "Sonuç gir" düğmesini E2E yakaladı
 - [ ] **C:** Mevcut 101 unit ve integration testi ile 7 E2E testi değişmeden geçiyor
@@ -148,3 +168,4 @@ D. Pipeline
 |---|---|---|---|---|
 | 29.12.2026 | v1, bölüm A | Claude Code / Opus 5.6 | 8 yeni E2E testi yazıldı, 7'si ekranlar yokken beklenen nedenle kaldı. FR-03.1'in oyuncu testi düğme hiç yokken de geçtiği için yanına organizatör testi eklendi. Ekranlardan sonra 15 E2E testi ve mevcut 101 test geçti. 360 px, klavye, olmayan turnuva ve yetkisiz adresler elle denendi. Satırı yazısıyla bulan `ListeliSayfa` eklendi, mevcut `Sayfa` değişmedi | `e1a34e0` |
 | 29.12.2026 | v1, bölüm B | Claude Code / Opus 5.6 | `TurnuvaAkisiTest` hakem atama, 4 başvuru ve onayla uzadı, ekran yokken hakem seçiminde kaldı, sonra geçti. 15 E2E ve 101 unit ve integration testi geçti. Elo'su uygun olmayan oyuncu, çift basış, 360 px ve klavye elle denendi. Bulunan kusur: onaylarken turnuva başlamışsa hata mesajı kapanan listeyle birlikte kayboluyordu, mesaj sayfanın üstüne alındı | `b88a659` |
+| 29.12.2026 | v2, bölüm B2 | Claude Code / Opus 5.6 | 9 unit, 6 integration ve 2 E2E testi yazıldı. Unit ve integration testleri kod yokken beklenen nedenle kaldı (boş metot, 404). E2E testleri ekrandan sonra ilk kez çalıştırıldı. Sonra 67 unit, 49 integration ve 17 E2E testi geçti. Testler ayrı kopyada, 8090 portunda çalıştı. 360 px, klavye ve eski ekrandan çıkarma elle denendi | `ecd2a13` |
