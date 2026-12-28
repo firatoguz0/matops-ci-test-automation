@@ -15,15 +15,13 @@ export type TasTuru = keyof typeof CIZIMLER;
 interface Props {
   tur: TasTuru;
   boyut: number;
-  /** Beyaz veya siyah taş. Verilmezse taş yazı rengini alır. */
-  renk?: 'beyaz' | 'siyah';
 }
 
-/** Satranç taşı. Yalnız görseldir: yanında her zaman yazı bulunur. */
-export function Tas({ tur, boyut, renk }: Props) {
+/** Satranç taşı. Rengi yazı renginden alır. Yalnız görseldir: yanında her zaman yazı bulunur. */
+export function Tas({ tur, boyut }: Props) {
   return (
     <svg
-      className={renk ? `tas tas-${renk}` : 'tas'}
+      className={`tas tas-${tur}`}
       width={boyut}
       height={boyut}
       viewBox="0 0 40 40"

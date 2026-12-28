@@ -61,7 +61,7 @@ Bilinen eksik yok.
 
 ## Alınan kararlar
 - Deploy: Railway, uygulama ve MySQL birlikte. Ücretsiz plan (27.12.2026)
-- Arayüz React + TypeScript (26.12.2026). Görünüm: yeşil tonları ve satranç taşları, roller taşsız (28.12.2026)
+- Arayüz React + TypeScript (26.12.2026). Görünüm: yeşil tonları ve satranç taşları, logo ve vezir zümrüt, roller taşsız. Ahşap ve sarı denendi, seçilmedi (28.12.2026)
 - Ayrı prompt kayıt defteri yok, kayıt prompt dosyasının sonunda (26.12.2026)
 - Test kodu seviye klasörlerinde ve gereksinim numarasıyla durur, MatOps'tan gelen testler yerinde kalır (öneri, `08`)
 - İki hedef birlikte karşılanır: AI Agent testinden geçip canlıya çıkan uygulama ve gösterilebilir tasarım desenleri. Ayrı gereksinim analizi belgesi yok (26.12.2026)

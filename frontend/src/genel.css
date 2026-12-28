@@ -46,27 +46,7 @@ h1 {
 .logo .tas {
   width: 1.5em;
   height: 1.5em;
-  color: var(--nane);
-}
-
-/* Çizgi taşın dışında kalır, iki renk de her karede seçilir. */
-.tas-beyaz,
-.tas-siyah {
-  stroke-width: 2.5;
-  stroke-linejoin: round;
-  paint-order: stroke;
-  overflow: visible;
-}
-
-.tas-beyaz {
-  color: var(--kart);
-  stroke: var(--koyu-yesil);
-}
-
-.tas-siyah {
-  color: var(--koyu-yesil);
-  stroke: var(--kart);
-  stroke-width: 1.5;
+  color: var(--zumrut);
 }
 
 /* Giriş ve kayıt */
@@ -116,10 +96,16 @@ h1 {
   justify-content: center;
   aspect-ratio: 1;
   background: var(--tahta-koyu);
+  color: var(--acik-yesil);
 }
 
 .kare.acik {
   background: var(--tahta-acik);
+}
+
+/* Vezir, logodaki at ile aynı renktedir. */
+.kare .tas-vezir {
+  color: var(--zumrut);
 }
 
 /* Giriş yapılmış ekranlar */
@@ -142,7 +128,7 @@ h1 {
 }
 
 .ust-cubuk :focus-visible {
-  outline-color: var(--nane);
+  outline-color: var(--acik-yesil);
 }
 
 .dugme-sade {
