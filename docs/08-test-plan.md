@@ -26,7 +26,9 @@ src/test/java/com/yazilimtasarim/backend/
 ├── e2e/
 │   ├── sayfalar/            ← her ekran için bir sınıf
 │   │   ├── GirisSayfasi
-│   │   └── TurnuvaSayfasi
+│   │   ├── KayitSayfasi
+│   │   └── TurnuvalarSayfasi
+│   ├── Fr01KayitTest
 │   ├── Fr02GirisTest
 │   └── TurnuvaAkisiTest     ← E2E-01
 ├── destek/                  ← ortak yardımcılar
@@ -34,7 +36,8 @@ src/test/java/com/yazilimtasarim/backend/
 │   ├── ApiIstemcisi         ← istek gönderme
 │   ├── HazirTurnuva         ← hakemleri ve oyuncuları hazır turnuva (Builder)
 │   ├── CanliIzleyici        ← WebSocket ile canlı izleyen
-│   └── EntegrasyonTesti     ← integration sınıflarının ortak Spring ayarı
+│   ├── EntegrasyonTesti     ← integration sınıflarının ortak Spring ayarı
+│   └── TarayiciTesti       ← e2e sınıfları için Chrome ve ekran görüntüsü
 │
 └── MatOps'tan gelen 6 test dosyası (yerinde kalır)
 ```
@@ -87,7 +90,7 @@ Bir test 25 satırı geçiyorsa bölünür veya hazırlığı `destek/` içine t
 | Unit | `.\mvnw.cmd test "-Dgroups=unit"` |
 | Integration | `.\mvnw.cmd test "-Dgroups=integration"` |
 | Tek özellik | `.\mvnw.cmd test "-Dgroups=FR-01"` |
-| E2E (önce uygulama açılır) | `.\mvnw.cmd test "-Dgroups=e2e"` |
+| E2E (önce uygulama ve arayüz açılır) | `.\mvnw.cmd test -Pe2e` |
 | Uygulamayı yerelde açma | `.\mvnw.cmd spring-boot:test-run` |
 
 Son komut uygulamayı bellekteki H2 veritabanıyla açar, Docker veya MySQL istemez (26.12.2026'da denendi). Uygulama kapanınca veriler silinir. Etiketli komutlar etiketler eklendikten sonra (adım 3) çalışır.
@@ -106,7 +109,7 @@ MatOps'tan gelen 25 test `02`'deki koşullarla tek tek karşılaştırıldı (27
 | Test | Koşullar |
 |---|---|
 | `Fr01KayitTest` | FR-01.1, FR-01.3 |
-| `Fr02GirisTest` | FR-02.1, FR-02.2 |
+| `Fr02GirisTest` | FR-02.1, FR-02.2, FR-02.5, FR-02.6 |
 | `Fr03RolMenusuTest` | FR-03.1 |
 | `Fr05TurnuvaListesiTest` | FR-05.1 |
 | `Fr12GeriAlmaTest` | FR-12.1 |

@@ -2,7 +2,7 @@
 
 > Durum: **TASLAK**, onay bekliyor.
 
-Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 27.12.2026, prompt 05 bölüm A.
+Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 28.12.2026, prompt 06 bölüm C.
 
 | Özet | MatOps'tan gelen 25 testle | Bugün |
 |---|---|---|
@@ -10,13 +10,13 @@ Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son 
 | Testi tam olan | 35 | 64 |
 | Eksik veya yarım | 21 | 0 |
 
-Yalnız arayüzde denenecek FR-03.1, FR-05.1 ve FR-15.1 bu sayıma girmez, adım 6 ve sonrasında yazılır.
+Yalnız arayüzde denenen koşullar bu sayıma girmez. FR-02.5 ve FR-02.6 yazıldı, FR-03.1, FR-05.1 ve FR-15.1 adım 7 ve sonrasında yazılır.
 
 ## Tamamlanacak koşullar
-Unit ve integration seviyesinde kalmadı. E2E koşulları adım 6 ve sonrasında yazılır.
+Unit ve integration seviyesinde kalmadı. Kalan E2E koşulları adım 7 ve sonrasında yazılır.
 
 ## Yeni testler
-Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/` ve `integration/` klasörlerindedir. Her sınıfın, denediği kural bozukken veya henüz yokken kaldığı görüldü (27.12.2026).
+Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integration/` ve `e2e/` klasörlerindedir. Her sınıfın, denediği kural bozukken veya henüz yokken kaldığı görüldü (27.12.2026).
 
 | Koşul | Test |
 |---|---|
@@ -39,8 +39,10 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/` ve `inte
 | FR-13.2 (sürümsüz), FR-13.3 | `integration/Fr13DuzeltmeTest` |
 | FR-15.3 | `integration/Fr15CanliYayinTest` |
 | FR-17.1, BR-10 | `integration/Fr17ItirazTest` |
+| FR-01.1, FR-01.3 (ekran) | `e2e/Fr01KayitTest` |
+| FR-02.1, FR-02.2 (ekran), FR-02.5, FR-02.6 | `e2e/Fr02GirisTest` |
 | CI-02.2 | `unit/EtiketDenetimiTest` |
-| CI-06.2 | `ci.yml`, Integration Test içindeki paket adımları |
+| CI-06.2 | `ci.yml`, E2E Test içindeki paket adımları |
 | CI-07.1 | `ci.yml`, Deploy içindeki `surum-dogrula.sh` adımı |
 | CI-07.2 | `integration/Ci07SurumTest` |
 | NFR-01.1, NFR-06.1 | `unit/Nfr06HataLoguTest`, `integration/Nfr01GizliBilgiTest` |

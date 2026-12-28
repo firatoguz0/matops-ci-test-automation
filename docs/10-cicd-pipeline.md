@@ -24,7 +24,7 @@ Her kutu GitHub Actions'ta ayrı bir iştir (`job`). Bir iş `needs` ile önceki
 | **Build** | Arayüzü ve Java kodunu derler, tek paket yapar | Kod derlenmez | Derleme çıktısı |
 | **Unit** | `unit` etiketli testler | Bir test kalırsa | JUnit raporu |
 | **Integration** | `integration` etiketli testler, gerçek MySQL ile | Bir test kalırsa | JUnit raporu |
-| **E2E** | Paketi MySQL ile açar, `e2e` testlerini ekransız Chrome'da çalıştırır | Bir test kalırsa | JUnit raporu ve hata anının ekran görüntüsü |
+| **E2E** | Docker paketini MySQL ve 512 MB bellekle açar, sürümünü ve canlı yayın bağlantısını denetler, `e2e` testlerini ekransız Chrome'da çalıştırır | Paket açılmaz veya bir test kalırsa | JUnit raporu ve hata anının ekran görüntüsü |
 | **AI Agent** | Aynı paketi açar, agent'ı çalıştırır (`11`) | Kesin hata bulunursa (AI-04) | Türkçe agent raporu |
 | **Deploy** | Aynı paketi yayına alır, siteyi kontrol eder | Site açılmaz veya sürüm eskiyse | Yayın adresi ve sürüm |
 
