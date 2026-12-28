@@ -1,6 +1,6 @@
 # Prompt 06: Giriş Ekranı ve İlk Selenium Testleri (v1)
 
-**Durum:** Taslak, onay bekliyor.
+**Durum:** Onaylandı (28.12.2026). Bölüm A tamam, sırada bölüm B.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `08-test-plan.md`, `10-cicd-pipeline.md`, `arayuz-taslagi.html`
 **Karşıladığı gereksinimler:** FR-01, FR-02 (arayüz), FR-05'in liste kısmı, NFR-02, CI-04
 
@@ -145,8 +145,8 @@ Yapma:
 
 ## Kabul kriterleri
 **A**
-- [ ] Mevcut 101 test değişmeden geçiyor
-- [ ] Paket açılınca `/` arayüzü, `/api-test` API sayfasını gösteriyor
+- [x] Mevcut 101 test değişmeden geçiyor
+- [x] Paket açılınca `/` arayüzü, `/api-test` API sayfasını gösteriyor
 
 **B**
 - [ ] 6 E2E koşulu önce kaldı, sonra geçti
@@ -167,3 +167,4 @@ Yapma:
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
+| 28.12.2026 | v1, bölüm A | Claude Code / Opus 5.6 | Arayüz iskeleti kuruldu ve jar'a girdi. 101 test değişmeden geçti. Gerçek paket H2 ile açıldı: `/` arayüz, `/api-test` API sayfası, olmayan yol 404, `/ws` 101. 360 px'te taşma yok | `49aad06` |
