@@ -1,6 +1,6 @@
 # Prompt 07: Ana Akış Ekranları ve E2E-01 (v1)
 
-**Durum:** Onaylandı (29.12.2026). Bölüm A tamam.
+**Durum:** Onaylandı (29.12.2026). Bölüm A ve B tamam.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `08-test-plan.md`, `arayuz-taslagi.html`, prompt 06'nın "Tasarım kuralları" bölümü
 **Karşıladığı gereksinimler:** FR-03 – FR-12, FR-14 ve FR-16'nın arayüzü, E2E-01, NFR-02, NFR-04
 
@@ -136,7 +136,7 @@ D. Pipeline
 ## Kabul kriterleri
 - [x] **A:** Organizatör turnuva açıyor ve düzenliyor, oyuncu "Turnuva oluştur"u görmüyor
 - [x] **A:** Detay açıkken yenileyince aynı turnuva geliyor
-- [ ] **B:** Hakem atama, başvuru ve onay ekrandan yapılıyor
+- [x] **B:** Hakem atama, başvuru ve onay ekrandan yapılıyor
 - [ ] **C:** `TurnuvaAkisiTest` turnuvayı baştan sona oynuyor
 - [ ] **C:** Bozulan "Sonuç gir" düğmesini E2E yakaladı
 - [ ] **C:** Mevcut 101 unit ve integration testi ile 7 E2E testi değişmeden geçiyor
@@ -147,3 +147,4 @@ D. Pipeline
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
 | 29.12.2026 | v1, bölüm A | Claude Code / Opus 5.6 | 8 yeni E2E testi yazıldı, 7'si ekranlar yokken beklenen nedenle kaldı. FR-03.1'in oyuncu testi düğme hiç yokken de geçtiği için yanına organizatör testi eklendi. Ekranlardan sonra 15 E2E testi ve mevcut 101 test geçti. 360 px, klavye, olmayan turnuva ve yetkisiz adresler elle denendi. Satırı yazısıyla bulan `ListeliSayfa` eklendi, mevcut `Sayfa` değişmedi | `e1a34e0` |
+| 29.12.2026 | v1, bölüm B | Claude Code / Opus 5.6 | `TurnuvaAkisiTest` hakem atama, 4 başvuru ve onayla uzadı, ekran yokken hakem seçiminde kaldı, sonra geçti. 15 E2E ve 101 unit ve integration testi geçti. Elo'su uygun olmayan oyuncu, çift basış, 360 px ve klavye elle denendi. Bulunan kusur: onaylarken turnuva başlamışsa hata mesajı kapanan listeyle birlikte kayboluyordu, mesaj sayfanın üstüne alındı | `b88a659` |

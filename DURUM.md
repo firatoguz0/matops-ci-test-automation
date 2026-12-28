@@ -7,7 +7,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 0 ve 3-6 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil, yeni arayüz canlıda: https://matops-production.up.railway.app (sürüm `49a737d`, 28.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 7, `feat/ana-akis` dalı (henüz push edilmedi). Prompt: `docs/prompts/07-ana-akis-ve-e2e-01.md`. Bölüm A bitti: turnuva kartları, detay, oluşturma ve düzenleme. Sırada bölüm B var: hakem atama, başvuru, onay. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 7, `feat/ana-akis` dalı (henüz push edilmedi). Prompt: `docs/prompts/07-ana-akis-ve-e2e-01.md`. Bölüm A ve B bitti: turnuva kartları, detay, oluşturma, düzenleme, hakem atama, başvuru, onay. Sırada bölüm C var: tur, maç, puan, geri alma, bitirme. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -33,7 +33,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | Tamam (27.12.2026) |
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | Tamam (28.12.2026) |
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | Tamam (28.12.2026) |
-| 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | Bölüm A tamam (29.12.2026) |
+| 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | Bölüm A ve B tamam (29.12.2026) |
 | 8 | AI Test Agent | Senaryo üreten ve rapor yazan aşama | – |
 | 9 | P2 özellikler: itiraz, rapor, canlı puan, düzeltme | Tamamlanmış arayüz | – |
 | 10 | İzlenebilirlik denetimi, bağımsız inceleme, sunum provası | Teslime hazır proje | – |
