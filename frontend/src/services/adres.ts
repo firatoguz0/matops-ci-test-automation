@@ -1,0 +1,27 @@
+import { useSyncExternalStore } from 'react';
+
+/** Açık ekran adresin # işaretinden sonrasında durur. Yenileyince aynı ekran açılır, geri düğmesi çalışır. */
+export const LISTE_ADRESI = '#/';
+export const YENI_ADRESI = '#/yeni';
+export const turnuvaAdresi = (id: number) => `#/turnuva/${id}`;
+export const duzenlemeAdresi = (id: number) => `#/turnuva/${id}/duzenle`;
+
+export type Adres = { ekran: 'liste' | 'yeni' } | { ekran: 'turnuva' | 'duzenle'; id: number };
+
+/** Tanınmayan adres listeyi açar. */
+export function adresiCoz(adres: string): Adres {
+  if (adres === YENI_ADRESI) return { ekran: 'yeni' };
+  const parcalar = /^#\/turnuva\/([1-9]\d{0,14})(\/duzenle)?$/.exec(adres);
+  if (!parcalar) return { ekran: 'liste' };
+  return { ekran: parcalar[2] ? 'duzenle' : 'turnuva', id: Number(parcalar[1]) };
+}
+
+/** Bulunulan ekranın yerine yenisini açar. Geri düğmesi kaydedilmiş forma veya kapanmış oturuma dönmez. */
+export const adreseGec = (adres: string) => window.location.replace(adres);
+
+function izle(bildir: () => void) {
+  window.addEventListener('hashchange', bildir);
+  return () => window.removeEventListener('hashchange', bildir);
+}
+
+export const useAdres = () => adresiCoz(useSyncExternalStore(izle, () => window.location.hash));

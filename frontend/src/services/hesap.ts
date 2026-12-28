@@ -1,3 +1,4 @@
+import { adreseGec, LISTE_ADRESI } from './adres';
 import { istek } from './api';
 import { guncelOturum, oturumuKaydet, oturumuSil, type Oturum } from './oturum';
 
@@ -29,9 +30,10 @@ export async function girisYap(email: string, sifre: string): Promise<void> {
   oturumuKaydet({ token, kullanici });
 }
 
-/** Tarayıcıdaki oturum hemen silinir. Sunucuya ulaşılamazsa oradaki token en geç 12 saatte dolar. */
+/** Tarayıcıdaki oturum hemen silinir, sonraki kullanıcı listeden başlar. Sunucuya ulaşılamazsa oradaki token en geç 12 saatte dolar. */
 export async function cikisYap(): Promise<void> {
   const token = guncelOturum()?.token;
   oturumuSil();
+  adreseGec(LISTE_ADRESI);
   await istek<void>('POST', '/cikis', { token, kapanincaSurer: true }).catch(() => undefined);
 }

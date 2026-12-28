@@ -1,3 +1,4 @@
+import { LISTE_ADRESI } from '../services/adres';
 import { Logo } from './Logo';
 
 interface Props {
@@ -9,7 +10,9 @@ interface Props {
 export function UstCubuk({ ad, rol, cikis }: Props) {
   return (
     <header className="ust-cubuk">
-      <Logo />
+      <a href={LISTE_ADRESI} aria-label="MatOps, turnuva listesi">
+        <Logo />
+      </a>
       <span className="ust-cubuk-kisi">
         <span>
           <strong data-testid="kullanici-adi">{ad}</strong> · <span data-testid="kullanici-rolu">{rol}</span>

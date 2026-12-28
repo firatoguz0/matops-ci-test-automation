@@ -1,57 +1,45 @@
-import { useEffect, useState } from 'react';
 import { Durum } from '../components/Durum';
-import { UstCubuk } from '../components/UstCubuk';
-import { DURUM_ADLARI, ROL_ADLARI } from '../metinler';
-import { cikisYap, type Kullanici } from '../services/hesap';
+import { TurnuvaKarti } from '../components/TurnuvaKarti';
+import { useVeri } from '../components/useVeri';
+import { VeriBekleme } from '../components/VeriBekleme';
+import { BOS_LISTE_MESAJLARI } from '../metinler';
+import { YENI_ADRESI } from '../services/adres';
+import type { Kullanici } from '../services/hesap';
+import { gorevi, turnuvaAcabilir } from '../services/izinler';
 import { turnuvalariGetir, type Turnuva } from '../services/turnuvalar';
 
+/** Kullanıcının görevli olduğu turnuvalar önce, sonra yeniden eskiye. */
+function sirala(turnuvalar: Turnuva[], kullanici: Kullanici) {
+  const oncelik = (turnuva: Turnuva) => (gorevi(kullanici, turnuva) ? 0 : 1);
+  return turnuvalar.toSorted((a, b) => oncelik(a) - oncelik(b) || b.id - a.id);
+}
+
 export function TurnuvalarEkrani({ kullanici }: { kullanici: Kullanici }) {
-  const [turnuvalar, setTurnuvalar] = useState<Turnuva[] | null>(null);
-  const [hata, setHata] = useState<string | null>(null);
-  const [deneme, setDeneme] = useState(1);
-
-  useEffect(() => {
-    let gecerli = true;
-    turnuvalariGetir().then(
-      (liste) => gecerli && setTurnuvalar(liste),
-      (e: unknown) => gecerli && setHata(e instanceof Error ? e.message : 'Liste açılamadı.'),
-    );
-    return () => {
-      gecerli = false;
-    };
-  }, [deneme]);
-
-  function tekrarDene() {
-    setHata(null);
-    setDeneme(deneme + 1);
-  }
+  const veri = useVeri(turnuvalariGetir);
 
   return (
-    <>
-      <UstCubuk ad={kullanici.ad} rol={ROL_ADLARI[kullanici.rol]} cikis={cikisYap} />
-      <main className="sayfa" data-testid="turnuvalar">
+    <div className="bolum" data-testid="turnuvalar">
+      <div className="baslik">
         <h1>Turnuvalar</h1>
-        {hata ? (
-          <Durum tur="hata" mesaj={hata}>
-            <button type="button" className="dugme-ana" onClick={tekrarDene}>
-              Tekrar dene
-            </button>
-          </Durum>
-        ) : !turnuvalar ? (
-          <Durum tur="yukleniyor" mesaj="Turnuvalar yükleniyor…" />
-        ) : turnuvalar.length === 0 ? (
-          <Durum tur="bos" mesaj="Henüz turnuva yok." />
-        ) : (
-          <ul className="turnuva-listesi">
-            {turnuvalar.map((turnuva) => (
-              <li key={turnuva.id} data-testid="turnuva">
-                <span>{turnuva.ad}</span>
-                <span className="etiket">{DURUM_ADLARI[turnuva.durum]}</span>
-              </li>
-            ))}
-          </ul>
+        {turnuvaAcabilir(kullanici) && (
+          <a className="dugme-ana" href={YENI_ADRESI} data-testid="turnuva-olustur">
+            Turnuva oluştur
+          </a>
         )}
-      </main>
-    </>
+      </div>
+      {!veri.deger || veri.hata ? (
+        <VeriBekleme veri={veri} yukleniyor="Turnuvalar yükleniyor…" />
+      ) : veri.deger.length === 0 ? (
+        <Durum tur="bos" mesaj={BOS_LISTE_MESAJLARI[kullanici.rol]} />
+      ) : (
+        <ul className="turnuva-listesi">
+          {sirala(veri.deger, kullanici).map((turnuva) => (
+            <li key={turnuva.id}>
+              <TurnuvaKarti turnuva={turnuva} gorev={gorevi(kullanici, turnuva)} />
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
   );
 }
