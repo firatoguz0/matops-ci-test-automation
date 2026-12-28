@@ -49,12 +49,13 @@ Onaylanan görünüm: [arayuz-taslagi.html](../arayuz-taslagi.html), tarayıcıd
 | Açık yeşil | `#e4f5eb` | Sonuç kutusu, durum etiketi |
 | Zemin / kart | `#f3f6f5` / `#ffffff` | Sayfa ve kutular |
 | Yazı / ikincil yazı | `#162f31` / `#435859` | Metinler |
+| Tahta kareleri | `#cfe3d8` / `#5f9f88` | Giriş ekranındaki tahta |
 | Çizgi | `#6b837d` | Yazı kutusu ve seçilebilir öğe kenarı |
 | Kırmızı | `#a32d2d` | Yalnız hata |
 
 - Yazının zeminle kontrastı en az 4,5, düğme ve kutu kenarının en az 3 olur.
 - Her bölümde en çok bir ana düğme (dolu yeşil) bulunur.
-- Taşlar: logoda at, giriş ekranındaki tahtada birkaç taş, maçlarda isim yanında beyaz ve siyah piyon, tur göstergesinde piyon ve vezir, boş listede piyon, yüklenirken at, hatada devrik şah. Roller yalnız yazıdır.
+- Taşlar: logoda at, giriş ekranındaki tahtada beyaz ve siyah taşlar (beyaz at, siyah şah ve veziri çatala alır), maçlarda isim yanında beyaz ve siyah piyon, tur göstergesinde piyon ve vezir, boş listede piyon, yüklenirken at, hatada devrik şah. Roller yalnız yazıdır.
 - Taşlar kodun içinde SVG'dir. Taşın yanında her zaman yazı bulunur.
 - Dar ekranda yan yana bölümler alt alta gelir, 360 px'te taşma olmaz.
 

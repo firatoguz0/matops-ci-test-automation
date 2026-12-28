@@ -49,6 +49,26 @@ h1 {
   color: var(--nane);
 }
 
+/* Çizgi taşın dışında kalır, iki renk de her karede seçilir. */
+.tas-beyaz,
+.tas-siyah {
+  stroke-width: 2.5;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  overflow: visible;
+}
+
+.tas-beyaz {
+  color: var(--kart);
+  stroke: var(--koyu-yesil);
+}
+
+.tas-siyah {
+  color: var(--koyu-yesil);
+  stroke: var(--kart);
+  stroke-width: 1.5;
+}
+
 /* Giriş ve kayıt */
 .karsilama {
   display: grid;
@@ -96,7 +116,6 @@ h1 {
   justify-content: center;
   aspect-ratio: 1;
   background: var(--tahta-koyu);
-  color: var(--nane);
 }
 
 .kare.acik {
