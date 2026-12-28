@@ -1,10 +1,12 @@
 package com.yazilimtasarim.backend.destek;
 
 import com.yazilimtasarim.backend.app.models.auth.Role;
+import com.yazilimtasarim.backend.destek.ApiIstemcisi.Hesap;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Map;
+import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.extension.AfterEachCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -15,7 +17,10 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
 
-/** Her testte ekransız ve boş profilli yeni bir Chrome açar. Uygulamayı kendisi açmaz, çalışan uygulamaya bağlanır. */
+/**
+ * Her testte boş profilli yeni bir Chrome açar. Uygulamayı kendisi açmaz, çalışan uygulamaya bağlanır.
+ * Chrome ekransızdır. Testi izlemek için: -Dmatops.tarayici=gorunur
+ */
 public abstract class TarayiciTesti {
     private static final Path GORUNTULER = Path.of("target", "e2e-goruntuleri");
 
@@ -39,14 +44,31 @@ public abstract class TarayiciTesti {
     @BeforeEach
     void tarayiciyiAc() {
         // Profil verilmediği için Chrome geçici bir profil kullanır: testler birbirinin oturumunu görmez.
-        tarayici = new ChromeDriver(new ChromeOptions().addArguments("--headless=new", "--window-size=1280,900"));
+        var ayarlar = new ChromeOptions().addArguments("--window-size=1280,900");
+        if (!"gorunur".equals(System.getProperty("matops.tarayici"))) ayarlar.addArguments("--headless=new");
+        tarayici = new ChromeDriver(ayarlar);
     }
 
     /** Hazırlık adımı: API ile kayıt olmuş bir oyuncu. */
-    protected Kullanici kayitliOyuncu(String ad) {
-        Map<String, Object> kayit = TestVerisi.kayit(ad, Role.OYUNCU, 1500);
+    protected Kullanici kayitliOyuncu(String ad) { return kaydet(TestVerisi.kayit(ad, Role.OYUNCU, 1500)); }
+
+    /** Hazırlık adımı: API ile kayıt olmuş, oyuncu dışında bir rol. */
+    protected Kullanici kayitli(String ad, Role rol) { return kaydet(TestVerisi.kayit(ad, rol, null)); }
+
+    /** Hazırlık adımı: API ile açılmış, 3 turlu taslak turnuva. */
+    protected void turnuvaAc(Kullanici organizator, String ad) {
+        var giris = api.girisYap(organizator.eposta(), organizator.sifre()).govde();
+        var hesap = new Hesap(giris.path("kullanici").path("id").asLong(), giris.path("token").asText());
+        api.basarili("POST", "/turnuvalar", hesap,
+                Map.of("ad", ad, "tempo", "15+10", "eslestirmeTuru", "HOLLANDA", "turSayisi", 3));
+    }
+
+    /** Listede başka testlerin turnuvaları da vardır. Test kendi turnuvasını bu adla bulur. */
+    protected static String benzersiz(String ad) { return ad + " " + UUID.randomUUID().toString().substring(0, 8); }
+
+    private Kullanici kaydet(Map<String, Object> kayit) {
         api.basarili("POST", "/kayit", null, kayit);
-        return new Kullanici(ad, kayit.get("email").toString(), kayit.get("sifre").toString());
+        return new Kullanici(kayit.get("ad").toString(), kayit.get("email").toString(), kayit.get("sifre").toString());
     }
 
     private void goruntuKaydet(ExtensionContext test) throws IOException {
