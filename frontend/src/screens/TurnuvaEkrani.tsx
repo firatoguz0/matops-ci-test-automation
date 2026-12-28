@@ -3,13 +3,23 @@ import { BasvurumBolumu } from '../components/BasvurumBolumu';
 import { HakemlerBolumu } from '../components/HakemlerBolumu';
 import { IslemHatasi } from '../components/IslemHatasi';
 import { ListeyeDon } from '../components/ListeyeDon';
+import { TurBolumu } from '../components/TurBolumu';
+import { TurYonetimiBolumu } from '../components/TurYonetimiBolumu';
 import { useIslem } from '../components/useIslem';
 import { useVeri } from '../components/useVeri';
 import { VeriBekleme } from '../components/VeriBekleme';
 import { DURUM_ADLARI, eloMetni, ESLESTIRME_ADLARI, GOREV_ADLARI } from '../metinler';
 import { duzenlemeAdresi } from '../services/adres';
 import type { Kullanici } from '../services/hesap';
-import { basvuruDurumu, duzenleyebilir, gorevi, hakemAtayabilir, hakemDegistirebilir } from '../services/izinler';
+import {
+  basvuruDurumu,
+  duzenleyebilir,
+  gorevi,
+  hakemAtayabilir,
+  hakemDegistirebilir,
+  sonucGirebilir,
+  turlariYonetebilir,
+} from '../services/izinler';
 import { detayiGetir, type TurnuvaDetayi } from '../services/turnuvaDetayi';
 
 export function TurnuvaEkrani({ id, kullanici }: { id: number; kullanici: Kullanici }) {
@@ -32,7 +42,7 @@ interface DetayProps extends TurnuvaDetayi {
   yenile: () => Promise<void>;
 }
 
-function Detay({ turnuva, hakemler, basvurular, basvurum, kullanici, yenile }: DetayProps) {
+function Detay({ turnuva, hakemler, basvurular, basvurum, tur, kullanici, yenile }: DetayProps) {
   // Hata sayfanın üstünde durur. Bölümde dursaydı, yenilenince kapanan bölümle birlikte kaybolurdu.
   const islem = useIslem(yenile);
   const gorev = gorevi(kullanici, turnuva);
@@ -47,6 +57,11 @@ function Detay({ turnuva, hakemler, basvurular, basvurum, kullanici, yenile }: D
       </div>
       {islem.hata && <IslemHatasi mesaj={islem.hata} />}
       {gorev && <p className="ikincil">{GOREV_ADLARI[gorev]}</p>}
+      {gorev === 'MASA_HAKEMI' && turnuva.durum === 'TASLAK' && (
+        <p className="bilgi-kutusu">Baş hakem ilk turu başlatınca maçlar burada görünür, sonuçları siz girersiniz.</p>
+      )}
+      {turlariYonetebilir(kullanici, turnuva) && <TurYonetimiBolumu turnuva={turnuva} tur={tur} islem={islem} />}
+      {tur && <TurBolumu tur={tur} sonucGirebilir={sonucGirebilir(kullanici, turnuva)} islem={islem} />}
       <section className="kart" aria-label="Turnuva bilgileri">
         <dl className="bilgiler">
           <div>

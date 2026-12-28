@@ -1,0 +1,99 @@
+import { useEffect, useRef, useState } from 'react';
+import { SONUC_METINLERI } from '../metinler';
+import { sonucGir, sonucuGeriAl, type GirilenSonuc, type Mac } from '../services/maclar';
+import { Tas } from './Tas';
+import type { Islem } from './useIslem';
+
+interface Props {
+  mac: Mac;
+  beyaz: string;
+  /** BAY geçen oyuncuda null olur. */
+  siyah: string | null;
+  sonucGirebilir: boolean;
+  islem: Islem;
+}
+
+export function MacSatiri({ mac, beyaz, siyah, sonucGirebilir, islem: { calistir, suruyor } }: Props) {
+  const [aciliyor, setAciliyor] = useState(false);
+  const satir = useRef<HTMLLIElement>(null);
+  const islendi = useRef(false);
+  const oynanmadi = mac.sonuc === 'OYNANMADI';
+  const seceneklerAcik = aciliyor && oynanmadi && sonucGirebilir;
+
+  // Basılan düğme sonuç değişince kaybolur. Klavye kullanan aynı maçta kalsın diye odak satıra geçer.
+  useEffect(() => {
+    if (islendi.current && document.activeElement === document.body) satir.current?.focus();
+    islendi.current = false;
+  }, [mac.surum]);
+
+  function yap(is: () => Promise<Mac>) {
+    islendi.current = true;
+    setAciliyor(false);
+    void calistir(is);
+  }
+
+  const secenekler: { sonuc: GirilenSonuc; anlami: string }[] = [
+    { sonuc: 'BEYAZ', anlami: `${beyaz} kazandı` },
+    { sonuc: 'BERABERE', anlami: 'berabere' },
+    { sonuc: 'SIYAH', anlami: `${siyah} kazandı` },
+  ];
+
+  return (
+    <li ref={satir} tabIndex={-1} className="mac" data-testid="mac" aria-label={`Masa ${mac.masaNo}`}>
+      <span className="mac-beyaz">
+        <Tas tur="piyon" boyut={24} />
+        <span className="gizli-yazi">Beyaz: </span>
+        <span>{beyaz}</span>
+      </span>
+      <span className="mac-orta">
+        <span className={oynanmadi ? 'ikincil' : 'mac-sonucu'} data-testid="mac-sonucu">
+          {SONUC_METINLERI[mac.sonuc]}
+        </span>
+        {sonucGirebilir && oynanmadi && (
+          <button
+            type="button"
+            className="dugme-ana dugme-kucuk"
+            data-testid="sonuc-gir"
+            aria-expanded={seceneklerAcik}
+            disabled={suruyor}
+            onClick={() => setAciliyor(!aciliyor)}
+          >
+            {seceneklerAcik ? 'Vazgeç' : 'Sonuç gir'}
+          </button>
+        )}
+        {sonucGirebilir && !oynanmadi && siyah !== null && (
+          <button
+            type="button"
+            className="dugme-baglanti"
+            data-testid="geri-al"
+            disabled={suruyor}
+            onClick={() => yap(() => sonucuGeriAl(mac))}
+          >
+            Geri al
+          </button>
+        )}
+      </span>
+      <span className="mac-siyah">
+        {siyah !== null && <span className="gizli-yazi">Siyah: </span>}
+        <span>{siyah ?? 'BAY'}</span>
+        {siyah !== null && <Tas tur="piyon" boyut={24} />}
+      </span>
+      {seceneklerAcik && (
+        <div className="mac-secenekleri" data-testid="sonuc-secenekleri">
+          {secenekler.map(({ sonuc, anlami }) => (
+            <button
+              key={sonuc}
+              type="button"
+              className="dugme-ikincil"
+              aria-label={`${SONUC_METINLERI[sonuc]}, ${anlami}`}
+              disabled={suruyor}
+              onClick={() => yap(() => sonucGir(mac, sonuc))}
+            >
+              {SONUC_METINLERI[sonuc]}
+            </button>
+          ))}
+        </div>
+      )}
+    </li>
+  );
+}

@@ -505,6 +505,187 @@ a.dugme-ana,
   background: var(--acik-yesil);
 }
 
+/* Tur, maçlar ve puan durumu */
+.tur-duzeni {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.tur-gostergesi {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+}
+
+.tur-kareleri {
+  display: flex;
+  flex-wrap: wrap;
+  border: 1px solid var(--cizgi);
+  border-radius: 0.375rem;
+  overflow: hidden;
+}
+
+.tur-karesi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  color: var(--yazi-ikincil);
+}
+
+.tur-karesi:nth-child(even) {
+  background: var(--acik-yesil);
+}
+
+.tur-karesi.guncel {
+  background: var(--yesil);
+  color: var(--kart);
+}
+
+.maclar {
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mac {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 7rem minmax(0, 1fr);
+  border: 1px solid var(--cizgi);
+  border-radius: 0.5rem;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+}
+
+.mac-beyaz,
+.mac-siyah {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem;
+}
+
+/* Beyaz taş, beyaz zeminde kenar çizgisiyle görünür. */
+.mac-beyaz .tas {
+  color: var(--kart);
+  stroke: var(--yazi);
+  stroke-width: 1.8;
+}
+
+.mac-siyah {
+  justify-content: flex-end;
+  background: var(--koyu-yesil);
+  color: var(--kart);
+  text-align: right;
+}
+
+.mac-orta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  padding: 0.4rem 0.25rem;
+  background: var(--acik-yesil);
+  text-align: center;
+}
+
+/* Dar kartta sonuç, oyuncuların altına iner. Adlar bölünmeden sığar. */
+@container (max-width: 28rem) {
+  .mac {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mac-beyaz,
+  .mac-siyah {
+    gap: 0.25rem;
+    padding: 0.6rem 0.4rem;
+  }
+
+  .mac-orta {
+    grid-area: 2 / 1 / auto / -1;
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+}
+
+.mac-sonucu {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.mac-secenekleri {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  padding: 0.6rem;
+  border-top: 1px solid var(--cizgi);
+}
+
+.mac-secenekleri .dugme-ikincil {
+  padding: 0.6rem 0.25rem;
+}
+
+.dugme-kucuk {
+  padding: 0.3rem 0.6rem;
+}
+
+.puan-tablosu {
+  width: 100%;
+  border-collapse: collapse;
+  overflow-wrap: anywhere;
+}
+
+.puan-tablosu td {
+  padding: 0.25rem 0;
+}
+
+.puan-tablosu td:first-child {
+  width: 2.5rem;
+}
+
+.puan-tablosu .puan {
+  padding-left: 0.5rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.sira {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  width: fit-content;
+  height: 1.75rem;
+  background: var(--acik-yesil);
+  font-weight: 600;
+}
+
+tr:nth-child(odd) .sira {
+  background: var(--yesil);
+  color: var(--kart);
+}
+
+/* Ekranda görünmez, ekran okuyucu okur. */
+.gizli-yazi {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* Dar ekranda tahta kalkar, tanıtım yukarıda ince bir şerit olur. */
 @media (max-width: 760px) {
   .karsilama {
@@ -531,5 +712,9 @@ a.dugme-ana,
 
   .roller {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .tur-duzeni {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

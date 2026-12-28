@@ -34,6 +34,17 @@ export const hakemDegistirebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
 export const hakemAdlariniGorebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
   gorevi(kullanici, turnuva) === 'SAHIP';
 
+/** Maçları ve puanları turnuvanın görevlileri ve onaylı oyuncuları görür. Taslakta henüz maç yoktur. */
+export const maclariGorebilir = (kullanici: Kullanici, turnuva: Turnuva, basvurum: Basvuru | null) =>
+  turnuva.durum !== 'TASLAK' && (gorevi(kullanici, turnuva) !== null || basvurum?.onaylandi === true);
+
+/** Turu atanmış baş hakem başlatır, turnuvayı da o bitirir. */
+export const turlariYonetebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
+  gorevi(kullanici, turnuva) === 'BAS_HAKEM' && turnuva.durum !== 'BITTI';
+
+export const sonucGirebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
+  gorevi(kullanici, turnuva) === 'MASA_HAKEMI' && turnuva.durum === 'DEVAM';
+
 export type BasvuruDurumu = 'ONAYLANDI' | 'BEKLIYOR' | 'ONAYLANMADI' | 'BASVURABILIR' | 'ELO_UYGUN_DEGIL' | 'KAPANDI';
 
 /** Oyuncunun bu turnuvadaki durumu. Oyuncu olmayanlar başvuramaz, onlarda null döner. */

@@ -1,0 +1,108 @@
+import { useState } from 'react';
+import { turBaslat, turnuvayiBitir, type TurDurumu } from '../services/maclar';
+import type { Turnuva } from '../services/turnuvalar';
+import type { Islem } from './useIslem';
+
+interface Props {
+  turnuva: Turnuva;
+  /** Taslakta henüz tur yoktur. */
+  tur: TurDurumu | null;
+  islem: Islem;
+}
+
+/** Baş hakemin işleri: tur başlatma ve turnuvayı bitirme. */
+export function TurYonetimiBolumu({ turnuva, tur, islem }: Props) {
+  return (
+    <section className="kart bolum" aria-labelledby="tur-yonetimi-baslik">
+      <h2 id="tur-yonetimi-baslik">Tur yönetimi</h2>
+      {tur ? <SurenTurnuva turnuva={turnuva} tur={tur} islem={islem} /> : <IlkTur turnuva={turnuva} islem={islem} />}
+    </section>
+  );
+}
+
+function IlkTur({ turnuva, islem: { calistir, suruyor } }: Omit<Props, 'tur'>) {
+  const masaHakemiVar = turnuva.masaHakemiIdleri.length > 0;
+  return (
+    <>
+      <p>
+        {masaHakemiVar
+          ? 'Tur başlayınca başvuru ve hakem ataması kapanır.'
+          : 'İlk tur için en az bir masa hakemi gerekir. Organizatör atayınca turu başlatabilirsiniz.'}
+      </p>
+      <button
+        type="button"
+        className="dugme-ana dugme-tek"
+        data-testid="tur-baslat"
+        disabled={suruyor || !masaHakemiVar}
+        onClick={() => calistir(() => turBaslat(turnuva.id, 1))}
+      >
+        1. turu başlat
+      </button>
+    </>
+  );
+}
+
+function SurenTurnuva({ turnuva, tur, islem: { calistir, suruyor } }: Props & { tur: TurDurumu }) {
+  const [bitiriliyor, setBitiriliyor] = useState(false);
+  const { turNo, turSayisi } = tur;
+  const bekleyen = tur.maclar.filter((mac) => mac.sonuc === 'OYNANMADI').length;
+  const sonTur = turSayisi !== null && turNo >= turSayisi;
+  const kapali = suruyor || bekleyen > 0;
+
+  return (
+    <>
+      <p role="status" data-testid="tur-durumu">
+        {bekleyen > 0
+          ? `${bekleyen} maçın sonucu bekleniyor. Hepsi girilince ${sonTur ? 'turnuvayı bitirebilirsiniz' : 'sıradaki turu başlatabilirsiniz'}.`
+          : sonTur
+            ? 'Bütün turlar oynandı. Turnuvayı bitirebilirsiniz.'
+            : `${turNo}. turun bütün sonuçları girildi.`}
+      </p>
+      <div className="dugmeler">
+        {!sonTur && (
+          <button
+            type="button"
+            className="dugme-ana"
+            data-testid="tur-baslat"
+            disabled={kapali}
+            onClick={() => {
+              setBitiriliyor(false);
+              void calistir(() => turBaslat(turnuva.id, turNo + 1));
+            }}
+          >
+            {turNo + 1}. turu başlat
+          </button>
+        )}
+        {/* Tek düğmedir, yalnız yazısı değişir. Böylece klavye odağı kaybolmaz ve güvenli seçenekte durur. */}
+        <button
+          type="button"
+          className="dugme-ikincil"
+          data-testid={bitiriliyor ? 'bitirmekten-vazgec' : 'turnuvayi-bitir'}
+          aria-expanded={bitiriliyor}
+          disabled={kapali}
+          onClick={() => setBitiriliyor(!bitiriliyor)}
+        >
+          {bitiriliyor ? 'Vazgeç' : 'Turnuvayı bitir'}
+        </button>
+      </div>
+      {bitiriliyor && (
+        <div className="bilgi-kutusu bolum" role="alert">
+          <p data-testid="bitirme-uyarisi">
+            Oynanan tur: {turNo}
+            {turSayisi !== null && ` / ${turSayisi}`}. Bitince yeni tur açılamaz ve sonuçlar değiştirilemez. Bu işlem geri
+            alınamaz.
+          </p>
+          <button
+            type="button"
+            className="dugme-ana dugme-tek"
+            data-testid="bitirmeyi-onayla"
+            disabled={kapali}
+            onClick={() => calistir(() => turnuvayiBitir(turnuva.id))}
+          >
+            Evet, turnuvayı bitir
+          </button>
+        </div>
+      )}
+    </>
+  );
+}

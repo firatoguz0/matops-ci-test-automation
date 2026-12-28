@@ -1,5 +1,6 @@
 import type { Rol } from './services/hesap';
 import type { Gorev } from './services/izinler';
+import type { Sonuc } from './services/maclar';
 import type { EslestirmeTuru, Turnuva, TurnuvaDurumu } from './services/turnuvalar';
 
 export const ROL_ADLARI: Record<Rol, string> = {
@@ -25,6 +26,18 @@ export const GOREV_ADLARI: Record<Gorev, string> = {
   BAS_HAKEM: 'Bu turnuvada baş hakemsiniz',
   MASA_HAKEMI: 'Bu turnuvada masa hakemisiniz',
 };
+
+/** Soldaki beyazın, sağdaki siyahın puanıdır. */
+export const SONUC_METINLERI: Record<Sonuc, string> = {
+  BEYAZ: '1 – 0',
+  BERABERE: '½ – ½',
+  SIYAH: '0 – 1',
+  BAY: '1 puan',
+  OYNANMADI: 'Bekleniyor',
+};
+
+/** 1.5 yerine 1,5 yazar. */
+export const puanMetni = (puan: number) => puan.toLocaleString('tr-TR');
 
 const HAKEM_BOS_LISTE = 'Henüz turnuva yok. Atandığınız turnuvalar burada görünür.';
 
