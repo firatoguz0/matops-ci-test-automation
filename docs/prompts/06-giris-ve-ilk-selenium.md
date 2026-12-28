@@ -1,6 +1,6 @@
 # Prompt 06: Giriş Ekranı ve İlk Selenium Testleri (v1)
 
-**Durum:** Onaylandı (28.12.2026). Bölüm A ve B tamam. Bölüm C dalda yeşil, `main`'e birleştirme bekliyor.
+**Durum:** Onaylandı (28.12.2026). Tamamlandı.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `08-test-plan.md`, `10-cicd-pipeline.md`, `arayuz-taslagi.html`
 **Karşıladığı gereksinimler:** FR-01, FR-02 (arayüz), FR-05'in liste kısmı, NFR-02, CI-04
 
@@ -158,7 +158,7 @@ Yapma:
 
 **C**
 - [x] Actions'ta E2E aşaması yeşil, Deploy onu bekliyor
-- [ ] Canlı ana adreste yeni arayüz açılıyor
+- [x] Canlı ana adreste yeni arayüz açılıyor
 
 ## Riskler
 | Risk | Önlem |
@@ -174,3 +174,4 @@ Yapma:
 | 28.12.2026 | v1, bölüm B1 | Claude Code / Opus 5.6 | Selenium, `-Pe2e` profili ve 6 koşul için 7 E2E testi yazıldı. 7'si de beklenen nedenle kaldı: giriş formu yok. Eski 101 test geçti. Onayla iki satır düzeltildi: Vite `127.0.0.1` dinler, `ApiIstemcisi` HTTP/1.1 kullanır. Yoksa testler 5173'te kullanıcı hazırlayamıyordu | `070c254` |
 | 28.12.2026 | v1, bölüm B2 | Claude Code / Opus 5.6 | Kayıt, giriş ve liste ekranları yazıldı, 7 E2E testi geçti. Giriş düğmesi bozulunca `Fr02GirisTest`'in 5 testi kaldı ve ekran görüntüsü bıraktı, geri alındı. 360 px, klavye, hata durumu ve geçersiz oturum elle denendi. Denemede iki kusur bulunup düzeltildi: boş formda yalnız Elo hatası görünüyordu, çok hızlı iki basış kaydı iki kez gönderiyordu | `cc7f2c8` |
 | 28.12.2026 | v1, bölüm C (dal) | Claude Code / Opus 5.6 | Actions'ta Build, Unit, Integration ve E2E yeşil, Deploy atlandı. E2E aşaması Docker paketini MySQL ile açıp 85 saniyede bitti. [Çalıştırma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52359816589) | `4d7bf5d` |
+| 28.12.2026 | v1, bölüm C (`main`) | Claude Code / Opus 5.6 | `main`'e birleştirildi, beş aşama yeşil, 6 dakikada canlıya çıktı. Canlıda `/` yeni arayüzü, `/api-test` API sayfasını açıyor, olmayan yol 404, sürüm `49a737d`. [Çalıştırma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52363427487) | `49a737d` |
