@@ -28,9 +28,20 @@ Maven Wrapper, Laravel'de Composer ile kurduğun bağımlılıkların Java karş
 
 Varsayılan MySQL adresi `localhost:3306`, veritabanı `yazilimtasarim_db`. Bağlantı ayarları `src/main/resources/application.properties` içinde. Yerel parola Git dışında tutulan `config/application-local.properties` dosyasından okunur. Başka ortamda `DB_URL`, `DB_USERNAME` ve `DB_PASSWORD` kullanılabilir. Uygulama ilk açılışta yetkisi varsa veritabanını oluşturur. `schema.sql` eksik tabloları ekler, Hibernate eşlemeleri doğrular. Mevcut tablolar silinmez.
 
+## Arayüz
+Arayüz `frontend/` klasöründedir (React, TypeScript, Vite; Node.js 24). Geliştirirken backend açıkken ikinci bir terminalde:
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+[http://localhost:5173](http://localhost:5173) açılır. Kod değişince sayfa kendiliğinden yenilenir, API istekleri 8080'e iletilir. `npm run build` ile derlenen arayüz, `./mvnw package` sırasında jar'ın içine girer ve ana adreste açılır.
+
 ## Geliştirici konsolu ve yerel test hesapları
 
-[/](http://localhost:8080/) adresi geliştirici konsoluna yönlendirir. [/api-test](http://localhost:8080/api-test) sayfasının solunda HTTP işlemlerini ve WebSocket bağlantısını arayabilirsin. Bir işlemi seçtiğinde gerekli rolü, URL parametrelerini, JSON alanlarını, başlıkları ve yanıt alanlarını inceleyebilirsin. **Son yanıt** bölümü son gönderilen isteğin yolunu, HTTP durumunu ve süresini gösterir.
+[/](http://localhost:8080/) adresi, pakette arayüz yoksa geliştirici konsoluna yönlendirir. [/api-test](http://localhost:8080/api-test) sayfasının solunda HTTP işlemlerini ve WebSocket bağlantısını arayabilirsin. Bir işlemi seçtiğinde gerekli rolü, URL parametrelerini, JSON alanlarını, başlıkları ve yanıt alanlarını inceleyebilirsin. **Son yanıt** bölümü son gönderilen isteğin yolunu, HTTP durumunu ve süresini gösterir.
 
 Seed hesaplarıyla üstten rol seçerek giriş yapmak için uygulamayı `local` profiliyle başlat.
 
@@ -95,6 +106,7 @@ WebSocket istemcisi `ws://localhost:8080/ws` adresine bağlandıktan sonra ilk m
 
 | Yöntem | Yol | Yetki ve gövde |
 |---|---|---|
+| GET | `/` | Herkes, arayüz |
 | GET | `/api-test` | Herkes, tarayıcı test sayfası |
 | GET | `/api/durum` | Herkes, servis durumu ve çalışan sürüm |
 | POST | `/api/kayit` | Herkes, `ad`, `email`, `sifre`, `rol` ve yalnız oyuncuda `elo` |

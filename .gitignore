@@ -17,3 +17,7 @@ target/
 *.log
 __pycache__/
 *.pyc
+
+# Arayuz
+node_modules/
+/frontend/dist/

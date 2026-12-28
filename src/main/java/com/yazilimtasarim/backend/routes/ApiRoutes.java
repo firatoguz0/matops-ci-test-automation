@@ -85,7 +85,7 @@ public class ApiRoutes {
                     .POST("/api/dev/giris", controller::login).build();
         }
         var api = route()
-                .GET("/", r -> ServerResponse.temporaryRedirect(java.net.URI.create("/api-test")).build())
+                .GET("/", r -> home())
                 .GET("/api-test", r -> ok().contentType(MediaType.TEXT_HTML)
                         .body(new ClassPathResource("api-test.html")))
                 .GET("/api/durum", r -> ok().body(Map.of("durum", "AKTIF", "proje", "MatOps", "surum", version)))
@@ -97,6 +97,13 @@ public class ApiRoutes {
                 .route(path("/api/**"), r -> unmatched(api, r))
                 .filter(new Handler())
                 .build();
+    }
+
+    /** Pakette arayüz varsa onu, yoksa API sayfasını açar. Saklanmaz, yeni sürüm hemen görünür. */
+    private ServerResponse home() {
+        var page = new ClassPathResource("static/index.html");
+        if (!page.exists()) return ServerResponse.temporaryRedirect(java.net.URI.create("/api-test")).build();
+        return ok().contentType(MediaType.TEXT_HTML).cacheControl(CacheControl.noCache()).body(page);
     }
 
     private ServerResponse unmatched(RouterFunction<ServerResponse> api, ServerRequest request) {

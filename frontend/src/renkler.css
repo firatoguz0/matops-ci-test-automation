@@ -1,0 +1,17 @@
+/* Onaylanan renkler. Başka dosyada renk kodu yazılmaz, buradaki adlar kullanılır. */
+:root {
+  --koyu-yesil: #102f2b;
+  --yesil: #086749;
+  --yesil-basili: #064d37;
+  --acik-yesil: #e4f5eb;
+  --nane: #b5f3c8;
+  --tahta-acik: #1d4a42;
+  --tahta-koyu: #17403a;
+  --zemin: #f3f6f5;
+  --kart: #ffffff;
+  --yazi: #162f31;
+  --yazi-ikincil: #435859;
+  --cizgi: #6b837d;
+  --cizgi-ince: #d9e3e0;
+  --hata: #a32d2d;
+}
