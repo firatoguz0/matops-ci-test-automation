@@ -2,18 +2,18 @@
 
 > Durum: **TASLAK**, onay bekliyor.
 
-Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 28.12.2026, prompt 06 bölüm C.
+Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 29.12.2026, prompt 07.
 
 | Özet | MatOps'tan gelen 25 testle | Bugün |
 |---|---|---|
-| Unit veya integration testi gereken koşul | 56 | 64 (sekiz yeni koşul eklendi) |
-| Testi tam olan | 35 | 64 |
+| Unit veya integration testi gereken koşul | 56 | 70 (14 yeni koşul eklendi) |
+| Testi tam olan | 35 | 70 |
 | Eksik veya yarım | 21 | 0 |
 
-Yalnız arayüzde denenen koşullar bu sayıma girmez. FR-02.5 ve FR-02.6 yazıldı, FR-03.1, FR-05.1 ve FR-15.1 adım 7 ve sonrasında yazılır.
+E2E testi gereken 22 koşulun 21'i denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez.
 
 ## Tamamlanacak koşullar
-Unit ve integration seviyesinde kalmadı. Kalan E2E koşulları adım 7 ve sonrasında yazılır.
+Yalnız FR-15.1, adım 9'da `e2e/Fr15CanliPuanTest` ile.
 
 ## Yeni testler
 Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integration/` ve `e2e/` klasörlerindedir. Her sınıfın, denediği kural bozukken veya henüz yokken kaldığı görüldü (27.12.2026).
@@ -23,6 +23,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-01.4 | `unit/Fr01KayitKurallariTest` |
 | FR-04.2, FR-04.3 | `unit/Fr04TurnuvaKurallariTest` |
 | FR-06.3, FR-06.4, BR-04 | `unit/Fr06HakemAtamaTest` |
+| FR-06.5 – FR-06.8 | `unit/Fr06HakemDegistirmeTest` |
 | FR-07.2 | `unit/Fr07EloSiniriTest` |
 | FR-10.3, FR-10.6, FR-10.7, BR-08 | `unit/Fr10TurKurallariTest` |
 | FR-10.8 | `unit/Fr10StratejiDenetimiTest` |
@@ -32,6 +33,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-01.2, FR-01.3 | `integration/Fr01KayitTest` |
 | FR-02.2, FR-02.4 | `integration/Fr02OturumTest` |
 | FR-06.1, FR-06.2 | `integration/Fr06HakemListesiTest` |
+| FR-06.5 – FR-06.7, FR-06.9, FR-06.10 | `integration/Fr06HakemDegistirmeTest` |
 | FR-09.1, FR-09.2 | `integration/Fr09BasvuruDurumuTest` |
 | FR-10.1 (Türkçe sıra, ID sırası), FR-10.3, FR-10.7 | `integration/Fr10TurBaslatmaTest` |
 | FR-11.7 | `integration/Fr11SonucGirmeTest` |
@@ -41,6 +43,13 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-17.1, BR-10 | `integration/Fr17ItirazTest` |
 | FR-01.1, FR-01.3 (ekran) | `e2e/Fr01KayitTest` |
 | FR-02.1, FR-02.2 (ekran), FR-02.5, FR-02.6 | `e2e/Fr02GirisTest` |
+| FR-03.1 | `e2e/Fr03RolMenusuTest` |
+| FR-04.6 | `e2e/Fr04TurnuvaDuzenlemeTest` |
+| FR-05.1, FR-05.3 | `e2e/Fr05TurnuvaListesiTest` |
+| FR-06.5, FR-06.6 (ekran) | `e2e/Fr06HakemDegistirmeTest` |
+| FR-12.1 (ekran) | `e2e/Fr12GeriAlmaTest` |
+| FR-16.4 | `e2e/Fr16BitirmeTest` |
+| E2E-01: FR-04.1, FR-07.1, FR-08.1, FR-09.1, FR-10.1, FR-11.1, FR-16.1 (ekran) | `e2e/TurnuvaAkisiTest` |
 | CI-02.2 | `unit/EtiketDenetimiTest` |
 | CI-06.2 | `ci.yml`, E2E Test içindeki paket adımları |
 | CI-07.1 | `ci.yml`, Deploy içindeki `surum-dogrula.sh` adımı |

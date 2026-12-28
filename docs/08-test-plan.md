@@ -27,7 +27,9 @@ src/test/java/com/yazilimtasarim/backend/
 │   ├── sayfalar/            ← her ekran için bir sınıf
 │   │   ├── GirisSayfasi
 │   │   ├── KayitSayfasi
-│   │   └── TurnuvalarSayfasi
+│   │   ├── TurnuvalarSayfasi
+│   │   ├── TurnuvaFormuSayfasi
+│   │   └── TurnuvaSayfasi
 │   ├── Fr01KayitTest
 │   ├── Fr02GirisTest
 │   └── TurnuvaAkisiTest     ← E2E-01
@@ -111,14 +113,17 @@ MatOps'tan gelen 25 test `02`'deki koşullarla tek tek karşılaştırıldı (27
 | `Fr01KayitTest` | FR-01.1, FR-01.3 |
 | `Fr02GirisTest` | FR-02.1, FR-02.2, FR-02.5, FR-02.6 |
 | `Fr03RolMenusuTest` | FR-03.1 |
-| `Fr05TurnuvaListesiTest` | FR-05.1 |
+| `Fr04TurnuvaDuzenlemeTest` | FR-04.6 |
+| `Fr05TurnuvaListesiTest` | FR-05.1, FR-05.3 |
+| `Fr06HakemDegistirmeTest` | FR-06.5, FR-06.6 |
 | `Fr12GeriAlmaTest` | FR-12.1 |
-| `Fr15CanliPuanTest` | FR-15.1 |
+| `Fr15CanliPuanTest` (adım 9'da yazılacak) | FR-15.1 |
+| `Fr16BitirmeTest` | FR-16.4 |
 | `TurnuvaAkisiTest` | E2E-01 ile birlikte FR-04.1, FR-07.1, FR-08.1, FR-09.1, FR-10.1, FR-11.1, FR-16.1 |
 
-`TurnuvaAkisiTest` sunumun ana testidir. Dört rol sırayla giriş yapar ve turnuvayı baştan sona oynar. Hazırlığını da arayüzden yapar. Diğer E2E testleri hazırlığı API ile yapar, böylece hızlı kalır.
+`TurnuvaAkisiTest` sunumun ana testidir. Dört rol sırayla giriş yapar ve turnuvayı baştan sona oynar. Yalnız hesapları API ile açar, turnuvayla ilgili her iş ekrandan yapılır. Diğer E2E testleri bütün hazırlığı API ile yapar, böylece hızlı kalır.
 
-FR-05.1 boş bir listeye ihtiyaç duyar. Başka testler turnuva açtığı için bu testte liste yanıtı boş veritabanıyla açılan ayrı bir uygulamadan gelir veya koşul arayüz bileşen testine taşınır. Karar adım 7'de verilir.
+FR-05.1 boş bir listeye ihtiyaç duyar. Başka testler turnuva açtığı için bu test, tarayıcıda yalnız liste yanıtını boş liste ile değiştirir (karar K-2, prompt 07). Sunucunun boş liste döndürmesi burada denenmez.
 
 ## Test kalırsa ne yaparız?
 1. Raporda hangi koşulun kaldığına bakılır.
