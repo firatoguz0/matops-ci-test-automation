@@ -1,3 +1,4 @@
+import type { Basvuru } from './basvurular';
 import type { Kullanici } from './hesap';
 import type { Turnuva } from './turnuvalar';
 
@@ -20,3 +21,25 @@ export function gorevi(kullanici: Kullanici, turnuva: Turnuva): Gorev | null {
 /** Ayarlar yalnız taslakta ve yalnız sahibi tarafından değiştirilir (BR-03). */
 export const duzenleyebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
   gorevi(kullanici, turnuva) === 'SAHIP' && turnuva.durum === 'TASLAK';
+
+/** Hakem atama ve başvuru onayı da ayarlar gibi yalnız taslakta, sahibine açıktır (BR-03). */
+export const hakemAtayabilir = duzenleyebilir;
+export const basvurulariYonetebilir = duzenleyebilir;
+
+/** Sunucu hakem adlarını yalnız organizatöre verir. */
+export const hakemAdlariniGorebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
+  gorevi(kullanici, turnuva) === 'SAHIP';
+
+export type BasvuruDurumu = 'ONAYLANDI' | 'BEKLIYOR' | 'ONAYLANMADI' | 'BASVURABILIR' | 'ELO_UYGUN_DEGIL' | 'KAPANDI';
+
+/** Oyuncunun bu turnuvadaki durumu. Oyuncu olmayanlar başvuramaz, onlarda null döner. */
+export function basvuruDurumu(kullanici: Kullanici, turnuva: Turnuva, basvurum: Basvuru | null): BasvuruDurumu | null {
+  if (kullanici.rol !== 'OYUNCU') return null;
+  const taslak = turnuva.durum === 'TASLAK';
+  if (basvurum?.onaylandi) return 'ONAYLANDI';
+  if (basvurum) return taslak ? 'BEKLIYOR' : 'ONAYLANMADI';
+  if (!taslak) return 'KAPANDI';
+  const elo = kullanici.elo ?? 0;
+  const uygun = elo >= (turnuva.minElo ?? 0) && elo <= (turnuva.maxElo ?? Infinity);
+  return uygun ? 'BASVURABILIR' : 'ELO_UYGUN_DEGIL';
+}

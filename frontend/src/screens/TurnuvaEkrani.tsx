@@ -1,14 +1,19 @@
+import { BasvurularBolumu } from '../components/BasvurularBolumu';
+import { BasvurumBolumu } from '../components/BasvurumBolumu';
+import { HakemlerBolumu } from '../components/HakemlerBolumu';
+import { IslemHatasi } from '../components/IslemHatasi';
 import { ListeyeDon } from '../components/ListeyeDon';
+import { useIslem } from '../components/useIslem';
 import { useVeri } from '../components/useVeri';
 import { VeriBekleme } from '../components/VeriBekleme';
 import { DURUM_ADLARI, eloMetni, ESLESTIRME_ADLARI, GOREV_ADLARI } from '../metinler';
 import { duzenlemeAdresi } from '../services/adres';
 import type { Kullanici } from '../services/hesap';
-import { duzenleyebilir, gorevi } from '../services/izinler';
-import { turnuvayiGetir, type Turnuva } from '../services/turnuvalar';
+import { basvuruDurumu, duzenleyebilir, gorevi, hakemAtayabilir } from '../services/izinler';
+import { detayiGetir, type TurnuvaDetayi } from '../services/turnuvaDetayi';
 
 export function TurnuvaEkrani({ id, kullanici }: { id: number; kullanici: Kullanici }) {
-  const veri = useVeri(() => turnuvayiGetir(id));
+  const veri = useVeri(() => detayiGetir(id, kullanici));
 
   return (
     <>
@@ -16,14 +21,22 @@ export function TurnuvaEkrani({ id, kullanici }: { id: number; kullanici: Kullan
       {!veri.deger || veri.hata ? (
         <VeriBekleme veri={veri} yukleniyor="Turnuva yükleniyor…" />
       ) : (
-        <TurnuvaDetayi turnuva={veri.deger} kullanici={kullanici} />
+        <Detay {...veri.deger} kullanici={kullanici} yenile={veri.yenile} />
       )}
     </>
   );
 }
 
-function TurnuvaDetayi({ turnuva, kullanici }: { turnuva: Turnuva; kullanici: Kullanici }) {
+interface DetayProps extends TurnuvaDetayi {
+  kullanici: Kullanici;
+  yenile: () => Promise<void>;
+}
+
+function Detay({ turnuva, hakemler, basvurular, basvurum, kullanici, yenile }: DetayProps) {
+  // Hata sayfanın üstünde durur. Bölümde dursaydı, yenilenince kapanan bölümle birlikte kaybolurdu.
+  const islem = useIslem(yenile);
   const gorev = gorevi(kullanici, turnuva);
+  const basvuru = basvuruDurumu(kullanici, turnuva, basvurum);
   return (
     <div className="bolum" data-testid="turnuva-detayi">
       <div className="baslik">
@@ -32,6 +45,7 @@ function TurnuvaDetayi({ turnuva, kullanici }: { turnuva: Turnuva; kullanici: Ku
           {DURUM_ADLARI[turnuva.durum]}
         </span>
       </div>
+      {islem.hata && <IslemHatasi mesaj={islem.hata} />}
       {gorev && <p className="ikincil">{GOREV_ADLARI[gorev]}</p>}
       <section className="kart" aria-label="Turnuva bilgileri">
         <dl className="bilgiler">
@@ -58,6 +72,14 @@ function TurnuvaDetayi({ turnuva, kullanici }: { turnuva: Turnuva; kullanici: Ku
           </a>
         )}
       </section>
+      {basvuru && <BasvurumBolumu turnuva={turnuva} durum={basvuru} elo={kullanici.elo} islem={islem} />}
+      <HakemlerBolumu
+        turnuva={turnuva}
+        hakemler={hakemler}
+        atayabilir={hakemAtayabilir(kullanici, turnuva)}
+        islem={islem}
+      />
+      {basvurular && <BasvurularBolumu basvurular={basvurular} islem={islem} />}
     </div>
   );
 }

@@ -12,6 +12,8 @@ body {
 }
 
 h1,
+h2,
+h3,
 p {
   margin: 0;
 }
@@ -19,6 +21,15 @@ p {
 h1 {
   font-size: 1.75rem;
   line-height: 1.2;
+}
+
+h2 {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 1rem;
 }
 
 :focus-visible {
@@ -176,7 +187,8 @@ h1 {
   gap: 0.25rem;
 }
 
-.alan input {
+.alan input,
+.alan select {
   width: 100%;
   padding: 0.6rem 0.75rem;
   border: 1px solid var(--cizgi);
@@ -306,6 +318,12 @@ a.dugme-ana,
   cursor: pointer;
 }
 
+.dugme-ikincil:disabled {
+  border-color: var(--cizgi);
+  color: var(--yazi-ikincil);
+  cursor: not-allowed;
+}
+
 .dugmeler {
   display: flex;
   flex-wrap: wrap;
@@ -427,6 +445,49 @@ a.dugme-ana,
 
 .roller-iki {
   grid-template-columns: 1fr 1fr;
+}
+
+/* Hakem ve başvuru satırları */
+.satirlar {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.satirlar li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0;
+}
+
+.satirlar li + li {
+  border-top: 1px solid var(--cizgi-ince);
+}
+
+.satir-islemi {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.hakem-secimi {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.hakem-secimi .alan {
+  flex: 1;
+  min-width: 0;
+}
+
+.dugme-tek,
+.etiket-tek {
+  align-self: flex-start;
 }
 
 .etiket {

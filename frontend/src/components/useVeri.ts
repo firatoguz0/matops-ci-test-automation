@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ApiHatasi } from '../services/api';
 
 export interface Veri<T> {
   deger: T | null;
   hata: ApiHatasi | null;
-  yenile: () => void;
+  /** Yeni veri gelince biter. */
+  yenile: () => Promise<void>;
 }
 
 /**
@@ -14,22 +15,30 @@ export interface Veri<T> {
 export function useVeri<T>(getir: () => Promise<T>): Veri<T> {
   const [deger, setDeger] = useState<T | null>(null);
   const [hata, setHata] = useState<ApiHatasi | null>(null);
-  const [okuma, setOkuma] = useState(1);
+  // Yalnız son okumanın yanıtı kullanılır. Geç gelen eski yanıt yenisinin üstüne yazılmaz.
+  const sonOkuma = useRef(0);
+
+  async function oku() {
+    const okuma = ++sonOkuma.current;
+    try {
+      const yeni = await getir();
+      if (okuma === sonOkuma.current) setDeger(yeni);
+    } catch (e) {
+      if (okuma !== sonOkuma.current) return;
+      setHata(e instanceof ApiHatasi ? e : new ApiHatasi(0, 'Beklenmeyen bir hata oluştu.'));
+    }
+  }
 
   useEffect(() => {
-    let gecerli = true;
-    getir().then(
-      (yeni) => gecerli && setDeger(yeni),
-      (e: unknown) => gecerli && setHata(e instanceof ApiHatasi ? e : new ApiHatasi(0, 'Beklenmeyen bir hata oluştu.')),
-    );
+    void oku();
     return () => {
-      gecerli = false;
+      sonOkuma.current++;
     };
-  }, [okuma]);
+  }, []);
 
   function yenile() {
     setHata(null);
-    setOkuma((onceki) => onceki + 1);
+    return oku();
   }
 
   return { deger, hata, yenile };
