@@ -2,7 +2,6 @@ package com.yazilimtasarim.backend.e2e.sayfalar;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.WebElement;
 
 /** Turnuva detayı. */
 public class TurnuvaSayfasi extends ListeliSayfa {
@@ -38,12 +37,12 @@ public class TurnuvaSayfasi extends ListeliSayfa {
 
     /** Çıkarır ve hakem seçiminin yeniden açılmasını bekler. */
     public void basHakemiCikar(String ad) {
-        satirdakiDugme("atanmis-bas-hakem", ad, "bas-hakem-cikar").click();
+        satirdaki("atanmis-bas-hakem", ad, "bas-hakem-cikar").click();
         bekle("bas-hakem-ata");
     }
 
     public void masaHakeminiDegistir(String eski, String yeni) {
-        satirdakiDugme("atanmis-masa-hakemi", eski, "masa-hakemi-degistir").click();
+        satirdaki("atanmis-masa-hakemi", eski, "masa-hakemi-degistir").click();
         satir("yeni-masa-hakemi-secenegi", yeni).click();
         tikla("yeni-masa-hakemi-ata");
         satir("atanmis-masa-hakemi", yeni);
@@ -56,18 +55,59 @@ public class TurnuvaSayfasi extends ListeliSayfa {
 
     /** Başvuruyu onaylar. Düğme, sunucu onayı kaydedince yerini "Onaylandı" yazısına bırakır. */
     public void basvuruyuOnayla(String oyuncu) {
-        satirdakiDugme("basvuru", oyuncu, "basvuru-onayla").click();
+        satirdaki("basvuru", oyuncu, "basvuru-onayla").click();
     }
 
     public boolean onayliMi(String oyuncu) { return satir("onayli-basvuru", oyuncu).isDisplayed(); }
+
+    /** Sıradaki turu başlatır ve o turun maçlarının görünmesini bekler. */
+    public void turBaslat(int tur) {
+        tikla("tur-baslat");
+        satir("tur-basligi", tur + ". tur");
+    }
+
+    /** Oyuncunun güncel turdaki maçını, rengine bakmadan, onun galibiyetiyle sonuçlandırır. */
+    public void kazandir(String oyuncu) { sonucGir(oyuncu, oyuncu + " kazandı"); }
+
+    public void berabereBitir(String oyuncu) { sonucGir(oyuncu, "berabere"); }
+
+    /** Oyuncunun maçında yazan sonuç, örneğin "1 – 0". Oynanmamış maçta "Bekleniyor". */
+    public String sonuc(String oyuncu) { return satirdaki("mac", oyuncu, "mac-sonucu").getText(); }
+
+    /** Sonucu geri alır ve "Sonuç gir" düğmesinin geri gelmesini bekler. */
+    public void sonucuGeriAl(String oyuncu) {
+        satirdaki("mac", oyuncu, "geri-al").click();
+        satirdaki("mac", oyuncu, "sonuc-gir");
+    }
+
+    public String puan(String oyuncu) { return satirdaki("puan-satiri", oyuncu, "puan").getText(); }
+
+    /** Bitirmek ister, onaylamaz. Ekranda yazan uyarıyı döndürür. */
+    public String bitirmektenVazgec() {
+        tikla("turnuvayi-bitir");
+        String uyari = metin("bitirme-uyarisi");
+        tikla("bitirmekten-vazgec");
+        bekle("turnuvayi-bitir");
+        return uyari;
+    }
+
+    /** Onaylayarak bitirir ve durumun değişmesini bekler. */
+    public void bitir() {
+        tikla("turnuvayi-bitir");
+        tikla("bitirmeyi-onayla");
+        satir("detay-durum", "Bitti");
+    }
 
     public GirisSayfasi cikisYap() {
         tikla("cikis");
         return new GirisSayfasi(tarayici).acilmasiniBekle();
     }
 
-    private WebElement satirdakiDugme(String satirId, String yazi, String dugmeId) {
-        return satir(satirId, yazi).findElement(By.cssSelector("[data-testid='" + dugmeId + "']"));
+    private void sonucGir(String oyuncu, String secenek) {
+        satirdaki("mac", oyuncu, "sonuc-gir").click();
+        satirdaki("mac", oyuncu, "sonuc-secenekleri").findElements(By.tagName("button")).stream()
+                .filter(dugme -> dugme.getAccessibleName().contains(secenek)).findFirst().orElseThrow().click();
+        satirdaki("mac", oyuncu, "geri-al");
     }
 
     private void hakemAta(String gorev, String ad) {

@@ -17,6 +17,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Tag("FR-07")
 @Tag("FR-08")
 @Tag("FR-09")
+@Tag("FR-10")
+@Tag("FR-11")
+@Tag("FR-16")
 @DisplayName("E2E-01 Turnuva baştan sona")
 class TurnuvaAkisiTest extends TarayiciTesti {
     private final String turnuvaAdi = benzersiz("Kış Kupası");
@@ -58,6 +61,38 @@ class TurnuvaAkisiTest extends TarayiciTesti {
         // Oyuncu onaylandığını görür
         turnuva = turnuvayiAc(oyuncular.get(0));
         assertThat(turnuva.basvuruDurumu()).as("FR-09.1: oyuncunun gördüğü durum").isEqualTo("Onaylandı");
+        turnuva.cikisYap();
+
+        // 1. tur: Ada kazanır, Bora'nın maçı berabere biter
+        turnuva = turnuvayiAc(basHakem);
+        turnuva.turBaslat(1);
+        assertThat(turnuva.durum()).as("FR-10.1: ilk tur başlayınca durum").isEqualTo("Devam ediyor");
+        turnuva.cikisYap();
+        turnuva = turnuvayiAc(masaHakemi);
+        turnuva.kazandir("Ada");
+        turnuva.berabereBitir("Bora");
+        assertThat(turnuva.puan("Ada")).as("FR-11.1: 1. turda kazanan").isEqualTo("1");
+        assertThat(turnuva.puan("Bora")).as("FR-11.1: 1. turda berabere kalan").isEqualTo("0,5");
+        turnuva.cikisYap();
+
+        // 2. tur: puanlar birikir
+        turnuva = turnuvayiAc(basHakem);
+        turnuva.turBaslat(2);
+        turnuva.cikisYap();
+        turnuva = turnuvayiAc(masaHakemi);
+        turnuva.kazandir("Ada");
+        turnuva.berabereBitir("Cem");
+        assertThat(turnuva.puan("Ada")).as("FR-11.1: iki turu da kazanan").isEqualTo("2");
+        turnuva.cikisYap();
+
+        // Baş hakem turnuvayı bitirir, oyuncu sonucu görür
+        turnuva = turnuvayiAc(basHakem);
+        turnuva.bitir();
+        assertThat(turnuva.durum()).as("FR-16.1: bitirilen turnuvanın durumu").isEqualTo("Bitti");
+        turnuva.cikisYap();
+        turnuva = turnuvayiAc(oyuncular.get(0));
+        assertThat(turnuva.durum()).as("FR-16.1: oyuncunun gördüğü durum").isEqualTo("Bitti");
+        assertThat(turnuva.puan("Ada")).as("FR-16.1: oyuncunun gördüğü son puan").isEqualTo("2");
     }
 
     private TurnuvaSayfasi turnuvayiAc(Kullanici kisi) {

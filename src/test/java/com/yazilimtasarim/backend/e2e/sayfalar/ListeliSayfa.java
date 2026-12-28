@@ -20,4 +20,12 @@ abstract class ListeliSayfa extends Sayfa {
                 .until(t -> t.findElements(By.cssSelector("[data-testid='" + testId + "']")).stream()
                         .filter(satir -> satir.getText().contains(yazi)).findFirst().orElse(null));
     }
+
+    /** Satırın içindeki öğe: düğme, sonuç, puan. Satır yenilenip öğe görünene kadar beklenir. */
+    protected WebElement satirdaki(String satirId, String yazi, String ogeId) {
+        var secici = By.cssSelector("[data-testid='" + ogeId + "']");
+        return new WebDriverWait(tarayici, EN_COK).ignoring(StaleElementReferenceException.class)
+                .withMessage("Ekranda görünmedi: \"" + yazi + "\" satırında " + ogeId)
+                .until(t -> satir(satirId, yazi).findElements(secici).stream().findFirst().orElse(null));
+    }
 }
