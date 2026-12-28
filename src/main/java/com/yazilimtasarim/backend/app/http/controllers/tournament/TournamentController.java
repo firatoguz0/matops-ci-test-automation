@@ -44,4 +44,13 @@ public class TournamentController {
         var assignment = input.read(request, AssignRefereeRequest.class);
         return ok().body(tournaments.assign(user(request), id(request), assignment.hakemId()));
     }
+
+    public ServerResponse unassign(ServerRequest request) {
+        return ok().body(tournaments.unassign(user(request), id(request), id(request, "hakemId")));
+    }
+
+    public ServerResponse replace(ServerRequest request) {
+        var next = input.read(request, AssignRefereeRequest.class);
+        return ok().body(tournaments.replace(user(request), id(request), id(request, "hakemId"), next.hakemId()));
+    }
 }

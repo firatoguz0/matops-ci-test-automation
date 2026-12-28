@@ -41,9 +41,11 @@ public class FormRequest {
         }
     }
 
-    public static long id(ServerRequest request) {
+    public static long id(ServerRequest request) { return id(request, "id"); }
+
+    public static long id(ServerRequest request, String key) {
         try {
-            long value = Long.parseLong(request.pathVariable("id"));
+            long value = Long.parseLong(request.pathVariable(key));
             if (value > 0) return value;
         } catch (NumberFormatException ignored) {
             // Negatif değerler ve sayı olmayan girdiler aynı yanıtı alır.

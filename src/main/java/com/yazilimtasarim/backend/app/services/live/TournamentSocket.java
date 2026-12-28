@@ -22,7 +22,7 @@ import java.util.concurrent.TimeUnit;
 @Component
 public class TournamentSocket extends TextWebSocketHandler {
     private record Subscribe(long turnuvaId, String token) {}
-    private record Client(WebSocketSession session, long tournamentId, String digest, boolean referee) {}
+    private record Client(WebSocketSession session, long tournamentId, long userId, String digest, boolean referee) {}
 
     private final Map<String, Client> clients = new ConcurrentHashMap<>();
     // Abonelik ve gönderim tek sırada, istekten ayrı yürür. Sonuç giren istek, veritabanı
@@ -75,7 +75,7 @@ public class TournamentSocket extends TextWebSocketHandler {
             if (!session.isOpen()) return;
             boolean official = user.getRole() == Role.BAS_HAKEM || user.getRole() == Role.MASA_HAKEMI;
             var out = new ConcurrentWebSocketSessionDecorator(session, 5000, 1024 * 1024);
-            var client = new Client(out, request.turnuvaId(), TokenService.digest(request.token()), official);
+            var client = new Client(out, request.turnuvaId(), user.getId(), TokenService.digest(request.token()), official);
             clients.put(session.getId(), client);
             out.sendMessage(new TextMessage(json.writeValueAsString(Map.of(
                     "olay", "ABONE", "turnuvaId", request.turnuvaId(), "durum", view))));
@@ -88,6 +88,17 @@ public class TournamentSocket extends TextWebSocketHandler {
 
     public void broadcast(long id, Object event, boolean officialsOnly) {
         queue.execute(() -> send(id, event, officialsOnly));
+    }
+
+    /** Kullanıcının bu turnuvadaki canlı bağlantılarını keser. Aynı sıradan geçer, bekleyen abonelik de yakalanır. */
+    public void disconnect(long id, long userId) {
+        queue.execute(() -> {
+            for (Client client : clients.values()) {
+                if (client.tournamentId() == id && client.userId() == userId) {
+                    close(client.session(), CloseStatus.POLICY_VIOLATION);
+                }
+            }
+        });
     }
 
     private void send(long id, Object event, boolean officialsOnly) {

@@ -10,6 +10,7 @@ import org.springframework.stereotype.Component;
 public class TournamentPublisher {
     public record StandingsChanged(String olay, long turnuvaId, RoundResource durum, MatchResource mac) {}
     public record AppealChanged(String olay, long turnuvaId, AppealResource itiraz) {}
+    public record RefereeRemoved(long turnuvaId, long hakemId) {}
 
     private final ApplicationEventPublisher publisher;
 
@@ -27,5 +28,9 @@ public class TournamentPublisher {
 
     public void appeal(String type, long tournament, AppealResource appeal) {
         publisher.publishEvent(new AppealChanged(type, tournament, appeal));
+    }
+
+    public void refereeRemoved(long tournament, long referee) {
+        publisher.publishEvent(new RefereeRemoved(tournament, referee));
     }
 }

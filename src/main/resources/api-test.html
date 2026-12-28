@@ -50,7 +50,7 @@ details[open]>summary{margin-bottom:10px}
 #catalog button[aria-current]{background:var(--mint);box-shadow:inset 3px 0 var(--green)}
 #catalog code{display:block;font-size:11px;color:#536662;margin-top:3px}
 .method{font-weight:bold;font-size:12px;display:inline-block;width:48px;color:#036445}
-.POST{color:#235cad}.PUT{color:#9d5105}.PATCH,.WS{color:#7844a7}
+.POST{color:#235cad}.PUT{color:#9d5105}.PATCH,.WS{color:#7844a7}.DELETE{color:#a32d2d}
 #route{background:#eff5f2;padding:10px;border-radius:6px;font-weight:bold}
 #status,#wsStatus,#count{margin-left:auto;font-weight:600;font-size:13px;color:var(--green)}
 #status.bad,#fileError{color:#a12929}
@@ -126,6 +126,7 @@ aside{position:static;max-height:295px}#identity{margin-left:0}
 <small id="seedContext" role="status"></small>
 <div id="params" class="row">
 <label id="idBox"><span id="idLabel"></span><input type="number" id="resourceId" value="1" min="1" required></label>
+<label id="refereeBox"><span>Atanmış hakemin ID’si</span><input type="number" id="refereeId" value="1" min="1" required></label>
 <label id="guardBox"><span id="guardLabel"></span><input type="number" id="guard" min="1" placeholder="İsteğe bağlı"></label>
 <label id="formatBox">format<select id="format"><option value="pdf">PDF</option><option value="csv">CSV</option></select></label>
 </div>
@@ -203,6 +204,8 @@ add('Turnuvalar','Turnuvayı görüntüle','GET','/api/turnuvalar/{id}',signed,t
 add('Turnuvalar','Ayarları güncelle','PUT','/api/turnuvalar/{id}',owner+' · TASLAK',tournament,example);
 add('Turnuvalar','Hakemleri listele','GET','/api/hakemler','Organizatör','Liste · id, ad, rol');
 add('Turnuvalar','Hakem ata','POST','/api/turnuvalar/{id}/hakemler',owner+' · TASLAK',tournament,{hakemId:3});
+add('Turnuvalar','Hakemi değiştir','PUT','/api/turnuvalar/{id}/hakemler/{hakemId}',owner+' · TASLAK veya DEVAM · Yeni hakem aynı rolde olmalı',tournament,{hakemId:4});
+add('Turnuvalar','Hakemi çıkar','DELETE','/api/turnuvalar/{id}/hakemler/{hakemId}',owner+' · TASLAK',tournament);
 add('Başvurular','Turnuvaya başvur','POST','/api/turnuvalar/{id}/kayitlar','Oyuncu · TASLAK',registration);
 add('Başvurular','Başvuruları listele','GET','/api/turnuvalar/{id}/kayitlar',owner,'Liste · '+registration);
 add('Başvurular','Başvuru durumum','GET','/api/turnuvalar/{id}/kayitlar/ben','Oyuncu',registration);
@@ -248,6 +251,8 @@ const roleAccess = {
   'PUT /api/turnuvalar/{id}':['ORGANIZATOR'],
   'GET /api/hakemler':['ORGANIZATOR'],
   'POST /api/turnuvalar/{id}/hakemler':['ORGANIZATOR'],
+  'PUT /api/turnuvalar/{id}/hakemler/{hakemId}':['ORGANIZATOR'],
+  'DELETE /api/turnuvalar/{id}/hakemler/{hakemId}':['ORGANIZATOR'],
   'POST /api/turnuvalar/{id}/kayitlar':['OYUNCU'],
   'GET /api/turnuvalar/{id}/kayitlar':['ORGANIZATOR'],
   'GET /api/turnuvalar/{id}/kayitlar/ben':['OYUNCU'],
@@ -296,7 +301,7 @@ function catalog() {
   if (!count) el('catalog').append(element('p','İstek bulunamadı.'));
 }
 function path() {
-  const url = current.path.replace('{id}',el('resourceId').value);
+  const url = current.path.replace('{id}',el('resourceId').value).replace('{hakemId}',el('refereeId').value);
   const value = current.query === 'format' ? el('format').value : el('guard').value;
   return url + (current.query && value ? '?'+current.query+'='+value : '');
 }
@@ -332,6 +337,7 @@ function select(op,scroll=false) {
   const idLabel = ({kayitlar:'Başvuru',maclar:'Maç',itirazlar:'İtiraz'})[url.split('/')[2]] || 'Turnuva';
   el('idLabel').textContent = idLabel+' ID';
   if (devData && url.startsWith('/api/turnuvalar/')) el('resourceId').value=el('devTournament').value;
+  el('refereeBox').hidden = !url.includes('{hakemId}');
   el('guardBox').hidden = !query || query==='format';
   el('guardLabel').textContent = query==='turNo'?'Başlatılacak tur numarası':'Güncel maç sürümü';
   el('guard').value = '1';
@@ -352,6 +358,7 @@ function select(op,scroll=false) {
   el('send').textContent = live()?'Canlı bağlantıya git ↓':auth()?name:'İsteği gönder →';
   el('fields').replaceChildren();
   if (!el('params').hidden) field('{id}','Yol · '+idLabel+' ID, pozitif tam sayı');
+  if (!el('refereeBox').hidden) field('{hakemId}','Yol · Atanmış hakemin ID’si, pozitif tam sayı');
   if (query) field(query,query==='surum'?'Sorgu · Güncel sürüm, isteğe bağlı':fields[query]);
   const rules = {...fields,
     ad:'Metin · Zorunlu, en çok '+(signup()?120:150)+' karakter',
@@ -485,7 +492,7 @@ el('copy').onclick=async ()=>{
   setTimeout(()=>el('copy').textContent='Tokenı kopyala',2000);
 };
 el('role').onchange=roleChanged;
-for (const id of ['resourceId','guard','format']) el(id).oninput=preview;
+for (const id of ['resourceId','refereeId','guard','format']) el(id).oninput=preview;
 el('reset').onclick=()=>el('payload').value=JSON.stringify(current.body,null,2);
 el('tokenForm').onsubmit = event => {
   event.preventDefault();
@@ -514,6 +521,7 @@ el('send').onclick = () => {
   }
   if (auth()) return el('auth').requestSubmit();
   if (!el('params').hidden && !el('resourceId').reportValidity()) return;
+  if (!el('refereeBox').hidden && !el('refereeId').reportValidity()) return;
   if (!el('guardBox').hidden && !el('guard').reportValidity()) return;
   send(current.method,path(),current.body ? el('payload').value : undefined);
 };

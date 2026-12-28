@@ -55,6 +55,8 @@ public class ApiRoutes {
                 .GET("/api/turnuvalar/{id}", tournaments::show)
                 .PUT("/api/turnuvalar/{id}", tournaments::update)
                 .POST("/api/turnuvalar/{id}/hakemler", tournaments::assign)
+                .PUT("/api/turnuvalar/{id}/hakemler/{hakemId}", tournaments::replace)
+                .DELETE("/api/turnuvalar/{id}/hakemler/{hakemId}", tournaments::unassign)
 
                 .POST("/api/turnuvalar/{id}/kayitlar", registrations::store)
                 .GET("/api/turnuvalar/{id}/kayitlar", registrations::index)

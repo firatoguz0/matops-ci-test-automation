@@ -1,5 +1,6 @@
 package com.yazilimtasarim.backend.app.services.tournament;
 
+import com.yazilimtasarim.backend.app.events.tournament.TournamentPublisher;
 import com.yazilimtasarim.backend.app.exceptions.ApiException;
 import com.yazilimtasarim.backend.app.http.requests.tournament.TournamentRequest;
 import com.yazilimtasarim.backend.app.http.resources.tournament.RefereeResource;
@@ -23,12 +24,14 @@ public class TournamentService {
     private final TournamentRepository tournaments;
     private final RegistrationRepository registrations;
     private final UserRepository users;
+    private final TournamentPublisher events;
 
     public TournamentService(TournamentRepository tournaments, RegistrationRepository registrations,
-                             UserRepository users) {
+                             UserRepository users, TournamentPublisher events) {
         this.tournaments = tournaments;
         this.registrations = registrations;
         this.users = users;
+        this.events = events;
     }
 
     @Transactional(readOnly = true)
@@ -79,7 +82,27 @@ public class TournamentService {
     public TournamentResource assign(User actor, long id, long refereeId) {
         Tournament tournament = tournaments.lockOrFail(id);
         tournament.requireOwner(actor);
-        tournament.assign(users.findById(refereeId).orElseThrow(() -> ApiException.missing("Hakem")));
+        tournament.assign(referee(refereeId));
         return TournamentResource.from(tournament);
+    }
+
+    public TournamentResource unassign(User actor, long id, long refereeId) {
+        Tournament tournament = tournaments.lockOrFail(id);
+        tournament.requireOwner(actor);
+        tournament.unassign(refereeId);
+        events.refereeRemoved(id, refereeId);
+        return TournamentResource.from(tournament);
+    }
+
+    public TournamentResource replace(User actor, long id, long refereeId, long nextId) {
+        Tournament tournament = tournaments.lockOrFail(id);
+        tournament.requireOwner(actor);
+        tournament.replace(refereeId, referee(nextId));
+        events.refereeRemoved(id, refereeId);
+        return TournamentResource.from(tournament);
+    }
+
+    private User referee(long id) {
+        return users.findById(id).orElseThrow(() -> ApiException.missing("Hakem"));
     }
 }

@@ -23,7 +23,7 @@ Projede sekiz klasik GoF (Gang of Four) deseni ile iki kurumsal uygulama kalıb�
 
 ## Sonuç akışı
 
-Masa hakemi, sürümü `0` olan bir maçta beyazın kazandığını bildiriyor. [ApiRoutes.java](../src/main/java/com/yazilimtasarim/backend/routes/ApiRoutes.java#L65) bu isteği `MatchController.score()` metoduna yönlendirir.
+Masa hakemi, sürümü `0` olan bir maçta beyazın kazandığını bildiriyor. [ApiRoutes.java](../src/main/java/com/yazilimtasarim/backend/routes/ApiRoutes.java#L71) bu isteği `MatchController.score()` metoduna yönlendirir.
 
 ```http
 PUT /api/maclar/42/sonuc HTTP/1.1
@@ -94,9 +94,9 @@ Yönteme göre değişen küçük kurallar [Pairing.java](../src/main/java/com/y
 
 | Durum | İzin verilen işlemler | Örnek kural |
 |---|---|---|
-| `TASLAK` | Ayarları güncelleme, başvuru ve onay, ilk turu açma | İlk tur açılınca durum `DEVAM` olur. |
-| `DEVAM` | Sonuç girişi, itiraz işlemleri, yeni tur ve kapanış | `requireDraft()` ayar değişikliğini engeller. |
-| `BITTI` | Yetki kapsamında görüntüleme ve rapor indirme | `startRound()` yeni tur açılmasını engeller. |
+| `TASLAK` | Ayarları güncelleme, hakem atama, çıkarma ve değiştirme, başvuru ve onay, ilk turu açma | İlk tur açılınca durum `DEVAM` olur. |
+| `DEVAM` | Sonuç girişi, itiraz işlemleri, hakem değiştirme, yeni tur ve kapanış | `requireDraft()` ayar değişikliğini ve hakem çıkarmayı engeller. |
+| `BITTI` | Yetki kapsamında görüntüleme ve rapor indirme | `startRound()` yeni tur açılmasını, `requireRefereeChange()` hakem değişikliğini engeller. |
 
 Durum kontrolü tek başına yeterli değildir. Örneğin [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L51) kapanıştan önce baş hakem yetkisini, sonuç bekleyen maçları ve açık itirazları da kontrol eder.
 
@@ -119,6 +119,7 @@ Geçmiş `score_history` tablosunda saklanır. Uygulama yeniden başlatıldığ�
 |---|---|---|
 | `StandingsChanged` | [LiveStandingsObserver.java](../src/main/java/com/yazilimtasarim/backend/app/observers/tournament/LiveStandingsObserver.java) | İlgili turnuvanın yetkili aboneleri |
 | `AppealChanged` | [RefereeObserver.java](../src/main/java/com/yazilimtasarim/backend/app/observers/tournament/RefereeObserver.java) | İlgili turnuvaya atanmış hakem aboneler |
+| `RefereeRemoved` | [RefereeObserver.java](../src/main/java/com/yazilimtasarim/backend/app/observers/tournament/RefereeObserver.java) | Olay gönderilmez. Görevi biten hakemin canlı bağlantısı kapatılır |
 
 [TournamentSocket.java](../src/main/java/com/yazilimtasarim/backend/app/services/live/TournamentSocket.java#L89) gönderimi tek iş parçacıklı bir sıraya alır, böylece sonucu giren istek yayını beklemez. Yeni abonelik de aynı sıradan geçer, bu yüzden abone ilk tablodan sonra eski bir olay almaz. Gönderim sırasında turnuva kimliğini, hakem kısıtını ve tokenın hâlâ geçerli olduğunu kontrol eder. Laravel’deki **Event** ve **Listener** ayrımı da yayıncıyla dinleyiciyi bu şekilde ayırır.
 
@@ -150,7 +151,7 @@ public final File generate(ReportData data) throws IOException {
 
 ## Builder
 
-**Turnuvayı adım adım oluşturma.** [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L39) içindeki `Tournament.Builder` organizatör kimliğiyle başlar. [TournamentService.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentService.java#L40) diğer ayarları amaçlarına göre gruplar.
+**Turnuvayı adım adım oluşturma.** [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L39) içindeki `Tournament.Builder` organizatör kimliğiyle başlar. [TournamentService.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentService.java#L49) diğer ayarları amaçlarına göre gruplar.
 
 ```java
 Tournament tournament = new Tournament.Builder(actor.getId())
@@ -208,6 +209,7 @@ Laravel’deki statik `Facade` kullanımından farklı olarak burada controller,
 |---|---|
 | İlk tur eşleşmeleri, BAY, tekrar rakip ve renk dengesi | [PairingTest.java](../src/test/java/com/yazilimtasarim/backend/pairing/PairingTest.java#L24) |
 | Yönteme bağlı kurallar: tur sayısı ve görünen ad | [PairingKurallariTest.java](../src/test/java/com/yazilimtasarim/backend/unit/PairingKurallariTest.java) |
+| Hakem çıkarma ve değiştirme: hangi durumda, hangi rolle | [Fr06HakemDegistirmeTest.java](../src/test/java/com/yazilimtasarim/backend/unit/Fr06HakemDegistirmeTest.java) |
 | Eksik veya çift strateji varken uygulamanın açılmaması | [Fr10StratejiDenetimiTest.java](../src/test/java/com/yazilimtasarim/backend/unit/Fr10StratejiDenetimiTest.java) |
 | Kapalı durumlar, yetki, sonuç düzeltme ve eşzamanlı kayıtlar | [MatOpsApiTest.java](../src/test/java/com/yazilimtasarim/backend/MatOpsApiTest.java#L130) |
 | Uygulama yeniden başlatıldığında geri alma | [RestartUndoTest.java](../src/test/java/com/yazilimtasarim/backend/match/RestartUndoTest.java#L27) |

@@ -139,6 +139,33 @@ public class Tournament {
         }
     }
 
+    public void unassign(long refereeId) {
+        requireDraft();
+        if (isChief(refereeId)) chiefId = null;
+        else if (!arbiterIds.remove(refereeId)) throw ApiException.missing("Atanmış hakem");
+    }
+
+    /** Hakemin yerine aynı roldeki başka birini koyar. Görev hiç boş kalmaz, bu yüzden turnuva sürerken de yapılabilir. */
+    public void replace(long refereeId, User next) {
+        status.requireRefereeChange();
+        boolean chief = isChief(refereeId);
+        if (!chief && !arbiterIds.contains(refereeId)) throw ApiException.missing("Atanmış hakem");
+        if (next.getRole() != (chief ? Role.BAS_HAKEM : Role.MASA_HAKEMI)) {
+            throw ApiException.invalid("Yeni hakem aynı rolde olmalı.");
+        }
+        if (isChief(next.getId()) || arbiterIds.contains(next.getId())) {
+            throw ApiException.conflict("Seçilen hakem zaten atanmış.");
+        }
+        if (chief) {
+            chiefId = next.getId();
+        } else {
+            arbiterIds.remove(refereeId);
+            arbiterIds.add(next.getId());
+        }
+    }
+
+    private boolean isChief(long userId) { return chiefId != null && chiefId == userId; }
+
     public Long getId() { return id; }
     public Long getOrganizerId() { return organizerId; }
     public String getName() { return name; }

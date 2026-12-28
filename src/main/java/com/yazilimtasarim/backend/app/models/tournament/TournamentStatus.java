@@ -5,10 +5,13 @@ import com.yazilimtasarim.backend.app.exceptions.ApiException;
 public enum TournamentStatus {
     TASLAK {
         @Override public void requireDraft() {}
+        @Override public void requireRefereeChange() {}
         @Override public TournamentStatus startRound() { return DEVAM; }
     },
     DEVAM {
         @Override public void requirePlay() {}
+        // Gelmeyen hakem turnuva sürerken de değiştirilebilir (FR-06.6).
+        @Override public void requireRefereeChange() {}
         @Override public TournamentStatus startRound() { return DEVAM; }
         @Override public TournamentStatus finish() { return BITTI; }
     },
@@ -24,6 +27,10 @@ public enum TournamentStatus {
 
     public void requirePlay() {
         throw ApiException.conflict("Bu işlem yalnızca devam eden turnuvada yapılabilir.");
+    }
+
+    public void requireRefereeChange() {
+        throw ApiException.conflict("Biten turnuvada hakem değiştirilemez.");
     }
 
     public abstract TournamentStatus startRound();
