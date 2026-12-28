@@ -45,11 +45,29 @@ public record HazirTurnuva(ApiIstemcisi api, String yol, Hesap organizator, Hesa
         private final List<Map<String, Object>> oyuncular = new ArrayList<>();
 
         private boolean masaHakemiAtansin = true;
+        private String ad = "Kış Kupası";
+        private Hesap organizator, masaHakemi;
 
         private Kurulum(ApiIstemcisi api) { this.api = api; }
 
         public Kurulum masaHakemsiz() {
             masaHakemiAtansin = false;
+            return this;
+        }
+
+        public Kurulum ad(String ad) {
+            this.ad = ad;
+            return this;
+        }
+
+        /** Ekrandan giriş yapacak kişiyi test kendisi kaydeder, çünkü şifresini bilmesi gerekir. */
+        public Kurulum organizator(Hesap hesap) {
+            organizator = hesap;
+            return this;
+        }
+
+        public Kurulum masaHakemi(Hesap hesap) {
+            masaHakemi = hesap;
             return this;
         }
 
@@ -59,10 +77,10 @@ public record HazirTurnuva(ApiIstemcisi api, String yol, Hesap organizator, Hesa
         }
 
         public HazirTurnuva kur() {
-            var organizator = hesap(TestVerisi.kayit("Organizatör", Role.ORGANIZATOR, null));
+            if (organizator == null) organizator = hesap(TestVerisi.kayit("Organizatör", Role.ORGANIZATOR, null));
             var basHakem = hesap(TestVerisi.kayit("Baş hakem", Role.BAS_HAKEM, null));
-            var masaHakemi = hesap(TestVerisi.kayit("Masa hakemi", Role.MASA_HAKEMI, null));
-            var ayarlar = Map.of("ad", "Kış Kupası", "tempo", "15+10", "eslestirmeTuru", "HOLLANDA", "turSayisi", 2);
+            if (masaHakemi == null) masaHakemi = hesap(TestVerisi.kayit("Masa hakemi", Role.MASA_HAKEMI, null));
+            var ayarlar = Map.of("ad", ad, "tempo", "15+10", "eslestirmeTuru", "HOLLANDA", "turSayisi", 2);
             String yol = "/turnuvalar/" + api.basarili("POST", "/turnuvalar", organizator, ayarlar).get("id");
             for (var hakem : masaHakemiAtansin ? List.of(basHakem, masaHakemi) : List.of(basHakem)) {
                 api.basarili("POST", yol + "/hakemler", organizator, Map.of("hakemId", hakem.id()));

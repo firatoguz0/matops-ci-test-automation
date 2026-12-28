@@ -59,10 +59,14 @@ public abstract class TarayiciTesti {
 
     /** Hazırlık adımı: API ile açılmış, 3 turlu taslak turnuva. */
     protected void turnuvaAc(Kullanici organizator, String ad) {
-        var giris = api.girisYap(organizator.eposta(), organizator.sifre()).govde();
-        var hesap = new Hesap(giris.path("kullanici").path("id").asLong(), giris.path("token").asText());
-        api.basarili("POST", "/turnuvalar", hesap,
+        api.basarili("POST", "/turnuvalar", hesap(organizator),
                 Map.of("ad", ad, "tempo", "15+10", "eslestirmeTuru", "HOLLANDA", "turSayisi", 3));
+    }
+
+    /** Ekrandan giriş yapacak kişinin API hesabı. HazirTurnuva kurulumuna verilir. */
+    protected Hesap hesap(Kullanici kisi) {
+        var giris = api.girisYap(kisi.eposta(), kisi.sifre()).govde();
+        return new Hesap(giris.path("kullanici").path("id").asLong(), giris.path("token").asText());
     }
 
     /** Listelerde başka testlerin turnuvaları ve hakemleri de vardır. Test kendininkini bu adla bulur. */
