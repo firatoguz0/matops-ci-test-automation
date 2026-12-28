@@ -1,0 +1,148 @@
+# Prompt 07: Ana Akış Ekranları ve E2E-01 (v1)
+
+**Durum:** Onaylandı (29.12.2026).
+**Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `08-test-plan.md`, `arayuz-taslagi.html`, prompt 06'nın "Tasarım kuralları" bölümü
+**Karşıladığı gereksinimler:** FR-03 – FR-12, FR-14 ve FR-16'nın arayüzü, E2E-01, NFR-02, NFR-04
+
+## Amaç
+Bir turnuva baştan sona tarayıcıda oynanır: açılır, hakem atanır, oyuncular başvurur ve onaylanır, turlar oynanır, puanlar değişir, turnuva biter. Sunumun ana testi `TurnuvaAkisiTest` bunu dört rolle kendi kendine yapar.
+
+| Bölüm | İş | Sonunda ne görürsün |
+|---|---|---|
+| A | Dolu turnuva kartları, detay ekranı, turnuva oluşturma ve düzenleme | Organizatör tarayıcıda turnuva açıyor |
+| B | Hakem atama, başvuru, onay | Oyuncu başvuruyor, organizatör onaylıyor |
+| C | Tur, maç, puan, geri alma, bitirme | E2E-01 baştan sona geçiyor |
+| D | Pipeline'da deneme, `main`'e birleştirme, dokümanlar | Yeni ekranlar canlıda |
+
+**Bu adımda yok (adım 9):** itiraz, rapor, canlı puan, baş hakem düzeltmesi, sonuç geçmişi, geçmiş turların maçları. Başkasının yaptığı değişiklik sayfa yenilenince görünür.
+
+**Backend değişmez.** Gereken bütün API yolları hazır.
+
+**İş bir güne sığmazsa** önce düzenleme ekranı (FR-04.6) ertelenir. Ana akış ve testi kısılmaz.
+
+## Onayınla kesinleşecek kararlar
+| No | Karar | Neden |
+|---|---|---|
+| K-1 | Açık turnuva adreste durur: `/#/turnuva/12`. Yönlendirme paketi eklenmez | Yenileyince aynı turnuva açılır, tarayıcının geri düğmesi çalışır. `#` işaretli adres sunucuya gitmez, backend değişmez |
+| K-2 | FR-05.1 testi, tarayıcıda yalnız liste yanıtını boş liste ile değiştirir | Diğer testler turnuva açtığı için veritabanı boş kalmaz. Ayrı uygulama açmak pipeline'ı uzatır, bileşen testi yeni paket ister. Eksik yanı: sunucunun boş liste döndürmesini denemez, yalnız ekranı dener |
+| K-3 | E2E-01'de hesaplar API ile, turnuvayla ilgili her iş ekrandan yapılır | Kayıt ekranını `Fr01KayitTest` zaten dener. Yedi hesabı ekrandan açmak testi uzatır, yeni bir şey göstermez |
+| K-4 | E2E-01'de 4 oyuncu ve 2 tur vardır | İkinci turun başlaması ve puanların birikmesi de görünür. İki oyuncuyla ikinci tur açılamaz, aynı kişiler yeniden eşleşemez |
+| K-5 | "Turnuvayı bitir" önce onay ister | Geri alınamaz (BR-02). Sunucu, planlanan turlar oynanmadan da bitirmeye izin verir, yanlış basış turnuvayı yarıda keser |
+
+## Yeni ve değişen koşullar (`02`'ye işlenir)
+| Koşul | Durum | Beklenen | Seviye |
+|---|---|---|---|
+| FR-04.6 (yeni) | Organizatör taslak turnuvasının ayarını değiştirir | Detayda yeni ayar görünür | E |
+| FR-05.1 (değişir) | Hiç turnuva yok | Liste yerine **role göre** boş durum mesajı | E |
+| FR-05.3 (yeni) | Turnuva detayı açıkken sayfa yenilenir | Aynı turnuva açılır | E |
+| FR-16.4 (yeni) | Baş hakem "Turnuvayı bitir"e basar, sonra vazgeçer | Turnuva devam eder | E |
+
+## Kim ne görür?
+| Rol | Taslak | Devam ediyor | Bitti |
+|---|---|---|---|
+| Organizatör (sahibi) | Düzenle, hakem ata, başvuruları onayla | Maçlar ve puan durumu | Maçlar ve puan durumu |
+| Baş hakem (atanmış) | İlk turu başlat | Maçlar, puan durumu, sıradaki turu başlat, turnuvayı bitir | Maçlar ve puan durumu |
+| Masa hakemi (atanmış) | Bilgi yazısı | Maçlar, puan durumu, sonuç gir, geri al | Maçlar ve puan durumu |
+| Oyuncu | Başvur veya başvuru durumu | Onaylıysa maçlar ve puan durumu | Onaylıysa maçlar ve puan durumu |
+| Turnuvayla ilgisi olmayan | Yalnız turnuva bilgileri | Yalnız turnuva bilgileri | Yalnız turnuva bilgileri |
+
+"Turnuva oluştur" yalnız organizatörün liste ekranındadır.
+
+Boş liste mesajı "Henüz turnuva yok." ile başlar ve role göre devam eder:
+- **Organizatör:** İlk turnuvayı siz oluşturun.
+- **Oyuncu:** Bir turnuva açılınca buradan başvurabilirsiniz.
+- **Hakemler:** Atandığınız turnuvalar burada görünür.
+
+## Bu prompt onaylanınca izin verilen değişiklikler
+Yeni paket, dış font ve dış adresten dosya yok. `src/main`, `schema.sql`, `pom.xml`, `ci.yml` ve mevcut 108 test değişmez. Mevcut dosyalardan yalnız şunlar değişir:
+
+1. **Arayüz:** `App`, `TurnuvalarEkrani`, `UstCubuk`, `turnuvalar.ts`, `hesap.ts` (çıkışta adres listeye döner), `metinler.ts`, `genel.css`.
+2. **`destek/HazirTurnuva`:** kurulum adımlarına `masaHakemi(hesap)` ve `basHakem(hesap)` eklenir. Ekrandan giriş yapacak hakemin şifresini testin bilmesi gerekir. Mevcut kullanım aynı kalır.
+3. **`destek/TarayiciTesti`:** oyuncu dışındaki roller için hesap hazırlama ve `-Dmatops.tarayici=gorunur` seçeneği. Bu seçenekle Chrome ekranda açılır, sunumda test izlenebilir. Yazılmazsa bugünkü gibi ekransız çalışır.
+4. **`e2e/sayfalar/TurnuvalarSayfasi`:** karta tıklama, oluşturma ve boş durum. Mevcut metotlar kalır.
+
+## Prompt
+```text
+Rolün: React, TypeScript ve Selenium bilen kıdemli geliştirici. Ekli
+dokümanlar bağlayıcıdır. feat/ana-akis dalında çalış. Genel kurallar
+00'dadır, burada yalnız bu adıma özel olanlar yazar.
+
+Bütün bölümlerde:
+- TurnuvaAkisiTest her bölümde uzar: A'da turnuva açılır, B'de onaya
+  kadar gider, C'de biter. Her kontrol koşulun numarasını taşır
+  (as("FR-08.1: ...")), kalınca akışın neresi olduğu anlaşılır.
+- Kimin ne yapabileceği tek dosyada hesaplanır (services/izinler.ts).
+  Ekranlar rolü kendileri karşılaştırmaz.
+- Her işlemden sonra, işlem hata verse de, ekran sunucudan yeniden okunur.
+  Hatada sunucunun mesajı gösterilir. İstek sürerken düğme kapanır.
+- Her test turnuvasına benzersiz bir ad verir.
+
+A. Liste, detay, oluşturma
+   1. Koşulları 02'ye işle.
+   2. Testler: Fr03RolMenusuTest (FR-03.1), Fr04TurnuvaDuzenlemeTest
+      (FR-04.6), Fr05TurnuvaListesiTest (FR-05.1, FR-05.3),
+      TurnuvaAkisiTest'in ilk kısmı (FR-04.1). Sayfa sınıfları:
+      TurnuvaFormuSayfasi, TurnuvaSayfasi.
+   3. Adres: #/ liste, #/yeni form, #/turnuva/12 detay,
+      #/turnuva/12/duzenle form. Tanınmayan adres listeyi açar.
+   4. Kart: ad, durum, eşleştirme yöntemi, tur sayısı, tempo, Elo aralığı.
+      Kullanıcının sahibi olduğu veya hakemi olduğu turnuvalar önce, sonra
+      yeniden eskiye. Kartın tamamına tıklanır, klavyeyle de açılır.
+   5. Form: ad, tempo, eşleştirme yöntemi, tur sayısı, en düşük ve en
+      yüksek Elo. Tur sayısı yalnız Hollanda'da görünür ve gönderilir.
+      Oluşturma ve düzenleme aynı formu kullanır.
+   6. Eksik tur sayısı ile ters Elo aralığında sunucu alan adı vermez.
+      Bu iki hatayı form ilgili kutunun altında gösterir.
+   7. Olmayan turnuvada "Turnuva bulunamadı." ve listeye dönüş (FR-05.2).
+   DUR ve anlat.
+
+B. Hakem, başvuru, onay
+   1. TurnuvaAkisiTest'i FR-07.1, FR-08.1 ve FR-09.1 ile uzat.
+   2. Hakem atama: baş hakem ve masa hakemi için ayrı seçim. Satırda ad ve
+      ID görünür. Atanmış hakem listede yeniden çıkmaz.
+   3. Hakemlerin adını yalnız organizatör görebilir (API böyle). Diğer
+      roller "Baş hakem atandı", atanan hakemin kendisi "Bu turnuvada
+      görevlisiniz" görür.
+   4. Başvuru listesi: ad, Elo, durum, Onayla.
+   5. Elo'su aralık dışındaki oyuncu, Başvur düğmesi yerine nedeni görür.
+      Başvurmamış oyuncunun aldığı 404 hata değildir.
+   DUR ve anlat.
+
+C. Tur, maç, puan
+   1. Testler: TurnuvaAkisiTest'in sonu (FR-10.1, FR-11.1, FR-16.1),
+      Fr12GeriAlmaTest (FR-12.1), Fr16BitirmeTest (FR-16.4). Son ikisi
+      hazırlığını HazirTurnuva ile yapar.
+   2. Tur göstergesi, maç satırları ve puan tablosu onaylanan taslaktaki
+      gibi. Puanlar 1,5 biçiminde yazılır. BAY geçen oyuncuda rakip
+      yerine "BAY" yazar, düğme yoktur.
+   3. "Sonuç gir" üç seçenek açar: 1 – 0, ½ – ½, 0 – 1. Sonuç ve geri alma
+      isteği maçın sürümünü taşır. Arada başkası değiştirdiyse sunucu
+      reddeder, ekran yeni sonucu gösterir.
+   4. Baş hakem: sonuçsuz maç varken sıradaki tur başlatılamaz ve nedeni
+      yazar. İlk turda "Tur başlayınca başvuru ve hakem ataması kapanır"
+      notu görünür. Bitirme onayında kaç turun oynandığı yazar.
+   5. Yetkisi olmayan kullanıcı için maç ve puan isteği hiç gönderilmez.
+   6. Bütün testler geçsin. "Sonuç gir" düğmesini geçici olarak boz,
+      TurnuvaAkisiTest'in FR-11.1'de kaldığını gör, geri al.
+   7. Ekranları 360 px'te ve yalnız klavyeyle dene. DUR ve anlat.
+
+D. Pipeline
+   1. Push için onay iste. Dalda dört aşama yeşil, Deploy atlanmış olmalı.
+   2. main'e birleştirmek için yeniden onay iste. Canlıda ana adresi ve
+      sürümü kontrol et. Canlıya test verisi yazma.
+   3. 02, 07, 08, DURUM.md ve bu dosyanın kaydını güncelle. DUR ve anlat.
+```
+
+## Kabul kriterleri
+- [ ] **A:** Organizatör turnuva açıyor ve düzenliyor, oyuncu "Turnuva oluştur"u görmüyor
+- [ ] **A:** Detay açıkken yenileyince aynı turnuva geliyor
+- [ ] **B:** Hakem atama, başvuru ve onay ekrandan yapılıyor
+- [ ] **C:** `TurnuvaAkisiTest` turnuvayı baştan sona oynuyor
+- [ ] **C:** Bozulan "Sonuç gir" düğmesini E2E yakaladı
+- [ ] **C:** Mevcut 101 unit ve integration testi ile 7 E2E testi değişmeden geçiyor
+- [ ] **C:** Ekranlar 360 px'te ve klavyeyle kullanılabiliyor
+- [ ] **D:** Actions'ta bütün aşamalar yeşil, yeni ekranlar canlıda
+
+## Uygulama kaydı
+| Tarih | Sürüm | Araç/model | Sonuç | Commit |
+|---|---|---|---|---|
