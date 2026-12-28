@@ -13,3 +13,11 @@ export const hakemleriGetir = () => oturumluIstek<Hakem[]>('GET', '/hakemler');
 /** Hakem, kendi rolündeki göreve atanır. */
 export const hakemAta = (turnuvaId: number, hakemId: number) =>
   oturumluIstek<Turnuva>('POST', `/turnuvalar/${turnuvaId}/hakemler`, { hakemId });
+
+/** Yalnız taslakta yapılabilir. */
+export const hakemCikar = (turnuvaId: number, hakemId: number) =>
+  oturumluIstek<Turnuva>('DELETE', `/turnuvalar/${turnuvaId}/hakemler/${hakemId}`);
+
+/** Yeni hakem aynı rolde olmalıdır. Turnuva sürerken de yapılabilir. */
+export const hakemDegistir = (turnuvaId: number, eskiId: number, yeniId: number) =>
+  oturumluIstek<Turnuva>('PUT', `/turnuvalar/${turnuvaId}/hakemler/${eskiId}`, { hakemId: yeniId });

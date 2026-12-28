@@ -9,7 +9,7 @@ import { VeriBekleme } from '../components/VeriBekleme';
 import { DURUM_ADLARI, eloMetni, ESLESTIRME_ADLARI, GOREV_ADLARI } from '../metinler';
 import { duzenlemeAdresi } from '../services/adres';
 import type { Kullanici } from '../services/hesap';
-import { basvuruDurumu, duzenleyebilir, gorevi, hakemAtayabilir } from '../services/izinler';
+import { basvuruDurumu, duzenleyebilir, gorevi, hakemAtayabilir, hakemDegistirebilir } from '../services/izinler';
 import { detayiGetir, type TurnuvaDetayi } from '../services/turnuvaDetayi';
 
 export function TurnuvaEkrani({ id, kullanici }: { id: number; kullanici: Kullanici }) {
@@ -77,6 +77,7 @@ function Detay({ turnuva, hakemler, basvurular, basvurum, kullanici, yenile }: D
         turnuva={turnuva}
         hakemler={hakemler}
         atayabilir={hakemAtayabilir(kullanici, turnuva)}
+        degistirebilir={hakemDegistirebilir(kullanici, turnuva)}
         islem={islem}
       />
       {basvurular && <BasvurularBolumu basvurular={basvurular} islem={islem} />}
