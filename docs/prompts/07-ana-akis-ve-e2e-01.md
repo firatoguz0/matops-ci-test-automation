@@ -1,6 +1,6 @@
 # Prompt 07: Ana Akış Ekranları ve E2E-01 (v2)
 
-**Durum:** Onaylandı (29.12.2026). Bölüm A ve B tamam.
+**Durum:** Onaylandı (29.12.2026). Bölüm A, B, B2 ve C tamam.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `08-test-plan.md`, `arayuz-taslagi.html`, prompt 06'nın "Tasarım kuralları" bölümü
 **Karşıladığı gereksinimler:** FR-03 – FR-12, FR-14 ve FR-16'nın arayüzü, E2E-01, NFR-02, NFR-04
 
@@ -156,11 +156,11 @@ D. Pipeline
 - [x] **A:** Organizatör turnuva açıyor ve düzenliyor, oyuncu "Turnuva oluştur"u görmüyor
 - [x] **A:** Detay açıkken yenileyince aynı turnuva geliyor
 - [x] **B:** Hakem atama, başvuru ve onay ekrandan yapılıyor
-- [ ] **B2:** Gelmeyen hakem turnuva sürerken ekrandan değiştiriliyor
-- [ ] **C:** `TurnuvaAkisiTest` turnuvayı baştan sona oynuyor
-- [ ] **C:** Bozulan "Sonuç gir" düğmesini E2E yakaladı
-- [ ] **C:** Mevcut 101 unit ve integration testi ile 7 E2E testi değişmeden geçiyor
-- [ ] **C:** Ekranlar 360 px'te ve klavyeyle kullanılabiliyor
+- [x] **B2:** Gelmeyen hakem turnuva sürerken ekrandan değiştiriliyor
+- [x] **C:** `TurnuvaAkisiTest` turnuvayı baştan sona oynuyor
+- [x] **C:** Bozulan "Sonuç gir" düğmesini E2E yakaladı
+- [x] **C:** Mevcut 101 unit ve integration testi ile 7 E2E testi değişmeden geçiyor
+- [x] **C:** Ekranlar 360 px'te ve klavyeyle kullanılabiliyor
 - [ ] **D:** Actions'ta bütün aşamalar yeşil, yeni ekranlar canlıda
 
 ## Uygulama kaydı
@@ -169,3 +169,4 @@ D. Pipeline
 | 29.12.2026 | v1, bölüm A | Claude Code / Opus 5.6 | 8 yeni E2E testi yazıldı, 7'si ekranlar yokken beklenen nedenle kaldı. FR-03.1'in oyuncu testi düğme hiç yokken de geçtiği için yanına organizatör testi eklendi. Ekranlardan sonra 15 E2E testi ve mevcut 101 test geçti. 360 px, klavye, olmayan turnuva ve yetkisiz adresler elle denendi. Satırı yazısıyla bulan `ListeliSayfa` eklendi, mevcut `Sayfa` değişmedi | `e1a34e0` |
 | 29.12.2026 | v1, bölüm B | Claude Code / Opus 5.6 | `TurnuvaAkisiTest` hakem atama, 4 başvuru ve onayla uzadı, ekran yokken hakem seçiminde kaldı, sonra geçti. 15 E2E ve 101 unit ve integration testi geçti. Elo'su uygun olmayan oyuncu, çift basış, 360 px ve klavye elle denendi. Bulunan kusur: onaylarken turnuva başlamışsa hata mesajı kapanan listeyle birlikte kayboluyordu, mesaj sayfanın üstüne alındı | `b88a659` |
 | 29.12.2026 | v2, bölüm B2 | Claude Code / Opus 5.6 | 9 unit, 6 integration ve 2 E2E testi yazıldı. Unit ve integration testleri kod yokken beklenen nedenle kaldı (boş metot, 404). E2E testleri ekrandan sonra ilk kez çalıştırıldı. Sonra 67 unit, 49 integration ve 17 E2E testi geçti. Testler ayrı kopyada, 8090 portunda çalıştı. 360 px, klavye ve eski ekrandan çıkarma elle denendi | `ecd2a13` |
+| 29.12.2026 | v2, bölüm C | Claude Code / Opus 5.6 | `TurnuvaAkisiTest` iki tur ve bitirmeyle tamamlandı, `Fr12GeriAlmaTest` ve `Fr16BitirmeTest` yazıldı. Üçü de ekran yokken beklenen yerde kaldı, sonra 19 E2E, 67 unit ve 49 integration testi geçti. "Sonuç gir" düğmesi bir kopyada bozulunca ana test FR-11.1 adımında kaldı. BAY, klavye, 360 px, bayat ekran ve turnuvada olmayan oyuncu elle denendi. Bulunan kusur: uzun adlar dar kartta harf harf bölünüyordu, sonuç oyuncuların altına alındı | `e84386f` |
