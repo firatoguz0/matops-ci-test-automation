@@ -14,6 +14,7 @@ import com.yazilimtasarim.backend.app.repositories.tournament.TournamentReposito
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.text.Collator;
+import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
@@ -73,8 +74,21 @@ public class TournamentService {
     @Transactional(readOnly = true)
     public List<RefereeResource> referees(User actor) {
         actor.require(Role.ORGANIZATOR);
+        return sorted(users.findByRoleIn(List.of(Role.BAS_HAKEM, Role.MASA_HAKEMI)));
+    }
+
+    /** Turnuvanın atanmış hakemleri. Turnuva bilgileri gibi, giriş yapan herkese açıktır. */
+    @Transactional(readOnly = true)
+    public List<RefereeResource> assigned(long id) {
+        Tournament tournament = tournaments.findOrFail(id);
+        var ids = new ArrayList<>(tournament.getArbiterIds());
+        if (tournament.getChiefId() != null) ids.add(tournament.getChiefId());
+        return sorted(users.findAllById(ids));
+    }
+
+    private static List<RefereeResource> sorted(List<User> referees) {
         var names = Collator.getInstance(Locale.forLanguageTag("tr-TR"));
-        return users.findByRoleIn(List.of(Role.BAS_HAKEM, Role.MASA_HAKEMI)).stream()
+        return referees.stream()
                 .sorted(Comparator.comparing(User::getName, names).thenComparing(User::getId))
                 .map(RefereeResource::from).toList();
     }

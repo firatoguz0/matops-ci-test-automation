@@ -203,6 +203,7 @@ add('Turnuvalar','Turnuva oluştur','POST','/api/turnuvalar','Organizatör',tour
 add('Turnuvalar','Turnuvayı görüntüle','GET','/api/turnuvalar/{id}',signed,tournament);
 add('Turnuvalar','Ayarları güncelle','PUT','/api/turnuvalar/{id}',owner+' · TASLAK',tournament,example);
 add('Turnuvalar','Hakemleri listele','GET','/api/hakemler','Organizatör','Liste · id, ad, rol');
+add('Turnuvalar','Atanmış hakemler','GET','/api/turnuvalar/{id}/hakemler',signed,'Liste · id, ad, rol');
 add('Turnuvalar','Hakem ata','POST','/api/turnuvalar/{id}/hakemler',owner+' · TASLAK',tournament,{hakemId:3});
 add('Turnuvalar','Hakemi değiştir','PUT','/api/turnuvalar/{id}/hakemler/{hakemId}',owner+' · TASLAK veya DEVAM · Yeni hakem aynı rolde olmalı',tournament,{hakemId:4});
 add('Turnuvalar','Hakemi çıkar','DELETE','/api/turnuvalar/{id}/hakemler/{hakemId}',owner+' · TASLAK',tournament);
