@@ -114,12 +114,14 @@ MatOps'tan gelen 25 test `02`'deki koşullarla tek tek karşılaştırıldı (27
 | `Fr02GirisTest` | FR-02.1, FR-02.2, FR-02.5, FR-02.6 |
 | `Fr03RolMenusuTest` | FR-03.1 |
 | `Fr04TurnuvaDuzenlemeTest` | FR-04.6 |
+| `Fr04TurSayisiUyarisiTest` | FR-04.7 |
 | `Fr05TurnuvaListesiTest` | FR-05.1, FR-05.3 |
 | `Fr06HakemDegistirmeTest` | FR-06.5, FR-06.6 |
 | `Fr06HakemAdlariTest` | FR-06.11 |
 | `Fr12GeriAlmaTest` | FR-12.1 |
 | `Fr15CanliPuanTest` (adım 9'da yazılacak) | FR-15.1 |
 | `Fr16BitirmeTest` | FR-16.4 |
+| `Fr16EsitlikNotuTest` | FR-16.5 |
 | `TurnuvaAkisiTest` | E2E-01 ile birlikte FR-04.1, FR-07.1, FR-08.1, FR-09.1, FR-10.1, FR-11.1, FR-16.1 |
 
 `TurnuvaAkisiTest` sunumun ana testidir. Dört rol sırayla giriş yapar ve turnuvayı baştan sona oynar. Yalnız hesapları API ile açar, turnuvayla ilgili her iş ekrandan yapılır. Diğer E2E testleri bütün hazırlığı API ile yapar, böylece hızlı kalır.

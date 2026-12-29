@@ -104,6 +104,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-04.4 | Başka bir organizatör düzenler | 403 | I |
 | FR-04.5 | Yeni Elo aralığı mevcut bir başvuruyu dışarıda bırakır | 409, eski ayar korunur | I |
 | FR-04.6 | Organizatör taslak turnuvasının ayarını değiştirir | Detayda yeni ayar görünür | E |
+| FR-04.7 | Taslakta onaylı oyuncu sayısı tur sayısına uymuyor (Hollanda) | Organizatör öneriyi görür, turnuva yine de başlatılabilir | E |
 | FR-05.1 | Hiç turnuva yok | Liste yerine role göre boş durum mesajı | E |
 | FR-05.2 | Olmayan turnuva açılır | 404, arayüzde anlaşılır mesaj | I |
 | FR-05.3 | Turnuva detayı açıkken sayfa yenilenir | Aynı turnuva açılır | E |
@@ -160,6 +161,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-16.2 | Sonuçsuz maç veya açık itiraz var ya da hiç tur açılmamış | 409 | I |
 | FR-16.3 | Biten turnuvada sonuç, itiraz veya ayar değiştirilir | 409 | I |
 | FR-16.4 | Baş hakem "Turnuvayı bitir"e basar, sonra vazgeçer | Turnuva devam eder | E |
+| FR-16.5 | Biten turnuvada en yüksek puanda birden çok oyuncu var | Sıralamanın neye göre yapıldığı yazar (FR-14.2) | E |
 
 ### Kabul koşulları: itiraz ve rapor
 | Koşul | Durum | Beklenen | Seviye |

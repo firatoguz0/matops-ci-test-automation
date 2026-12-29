@@ -2,15 +2,15 @@
 
 > Durum: **TASLAK**, onay bekliyor.
 
-Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 29.12.2026, prompt 07.
+Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 30.12.2026, prompt 07.
 
 | Özet | MatOps'tan gelen 25 testle | Bugün |
 |---|---|---|
-| Unit veya integration testi gereken koşul | 56 | 70 (14 yeni koşul eklendi) |
-| Testi tam olan | 35 | 70 |
+| Unit veya integration testi gereken koşul | 56 | 71 (15 yeni koşul eklendi) |
+| Testi tam olan | 35 | 71 |
 | Eksik veya yarım | 21 | 0 |
 
-E2E testi gereken 22 koşulun 21'i denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez.
+E2E testi gereken 25 koşulun 24'ü denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez.
 
 ## Tamamlanacak koşullar
 Yalnız FR-15.1, adım 9'da `e2e/Fr15CanliPuanTest` ile.
@@ -46,11 +46,13 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-02.1, FR-02.2 (ekran), FR-02.5, FR-02.6 | `e2e/Fr02GirisTest` |
 | FR-03.1 | `e2e/Fr03RolMenusuTest` |
 | FR-04.6 | `e2e/Fr04TurnuvaDuzenlemeTest` |
+| FR-04.7 | `e2e/Fr04TurSayisiUyarisiTest` |
 | FR-05.1, FR-05.3 | `e2e/Fr05TurnuvaListesiTest` |
 | FR-06.5, FR-06.6 (ekran) | `e2e/Fr06HakemDegistirmeTest` |
 | FR-06.11 (ekran) | `e2e/Fr06HakemAdlariTest` |
 | FR-12.1 (ekran) | `e2e/Fr12GeriAlmaTest` |
 | FR-16.4 | `e2e/Fr16BitirmeTest` |
+| FR-16.5 | `e2e/Fr16EsitlikNotuTest` |
 | E2E-01: FR-04.1, FR-07.1, FR-08.1, FR-09.1, FR-10.1, FR-11.1, FR-16.1 (ekran) | `e2e/TurnuvaAkisiTest` |
 | CI-02.2 | `unit/EtiketDenetimiTest` |
 | CI-06.2 | `ci.yml`, E2E Test içindeki paket adımları |

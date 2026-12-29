@@ -70,6 +70,8 @@ Değişen sınıflar: `ApiRoutes`, `FormRequest`, `TournamentController`, `Tourn
 
 Puan durumunda çizgi veya çubuk yoktur. Taşlar bu ekranlarda da süstür, anlamı yazı taşır. **Koşul:** mevcut 19 E2E testi hiç değişmeden geçer.
 
+**Tur sayısı (FR-04.7):** Hollanda sisteminde tek birinci için en az log2(oyuncu) tur gerekir, yukarı yuvarlanır: 5-8 oyuncuya 3. En çok, çift sayıda oyuncunun bir eksiği, tek sayıda oyuncunun kendisi kadar tur oynanır. Tur sayısını gerçekte de organizatör belirlediği için ekran yalnız uyarır, engellemez.
+
 ## Kim ne görür?
 | Rol | Taslak | Devam ediyor | Bitti |
 |---|---|---|---|
@@ -188,3 +190,4 @@ D. Pipeline
 | 29.12.2026 | v2, bölüm D (ilk kısım) | Claude Code / Opus 5.6 | Dal push edildi. Build, Unit, Integration (MySQL 8.4) ve E2E yeşil, Deploy atlandı. `07` ve `08` güncellendi. `main`'e birleştirme ve canlı kontrol onay bekliyor | [çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52410097735) |
 | 30.12.2026 | v3, bölüm C2 | Claude Code / Opus 5.6 | Bütün ekranlar yeniden giydirildi, backend ve test dosyaları değişmedi. 19 E2E, 67 unit ve 49 integration testi geçti. 11 ekran görünümü 1280 ve 360 px'te taşmasız, en düşük yazı kontrastı bakılan liste ve turnuva ekranında 6,09. Klavye ve filtre denendi. Bulunan kusur: puan tablosunda "0,5" ikiye bölünüyordu, düzeltildi | `1b2060e` |
 | 30.12.2026 | v3, bölüm C2 (düzeltme) | Claude Code / Opus 5.6 | Fırat'ın isteğiyle maçlar yukarı alındı, hakem adları bütün rollere açıldı. 3 integration ve 1 E2E testi yazıldı, kod yokken beklenen nedenle kaldı (405, ekranda ad yok). Sonra 67 unit, 52 integration ve 20 E2E testi geçti. 7 görünüm 1280 ve 360 px'te taşmasız | `e8ec2ba`, `98cd63e` |
+| 30.12.2026 | v3, tur sayısı önerisi | Claude Code / Opus 5.6 | 4 E2E denemesi yazıldı, 3'ü ekran yokken beklenen nedenle kaldı. Dördüncüsü eşitlik yokken notun çıkmadığını dener, baştan geçer. Sonra 24 E2E, 67 unit ve 52 integration testi geçti. Backend değişmedi | `85e2cd8` |
