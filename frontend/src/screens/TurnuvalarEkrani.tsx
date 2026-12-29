@@ -1,11 +1,11 @@
-import { Durum } from '../components/Durum';
+import { useState } from 'react';
+import { DurumFiltresi, type Filtre } from '../components/DurumFiltresi';
+import { ListeKarsilamasi } from '../components/ListeKarsilamasi';
 import { TurnuvaKarti } from '../components/TurnuvaKarti';
 import { useVeri } from '../components/useVeri';
 import { VeriBekleme } from '../components/VeriBekleme';
-import { BOS_LISTE_MESAJLARI } from '../metinler';
-import { YENI_ADRESI } from '../services/adres';
 import type { Kullanici } from '../services/hesap';
-import { gorevi, turnuvaAcabilir } from '../services/izinler';
+import { gorevi } from '../services/izinler';
 import { turnuvalariGetir, type Turnuva } from '../services/turnuvalar';
 
 /** Kullanıcının görevli olduğu turnuvalar önce, sonra yeniden eskiye. */
@@ -16,29 +16,29 @@ function sirala(turnuvalar: Turnuva[], kullanici: Kullanici) {
 
 export function TurnuvalarEkrani({ kullanici }: { kullanici: Kullanici }) {
   const veri = useVeri(turnuvalariGetir);
+  const [filtre, setFiltre] = useState<Filtre>('TUMU');
+  const turnuvalar = veri.hata ? null : veri.deger;
 
   return (
     <div className="bolum" data-testid="turnuvalar">
-      <div className="baslik">
-        <h1>Turnuvalar</h1>
-        {turnuvaAcabilir(kullanici) && (
-          <a className="dugme-ana" href={YENI_ADRESI} data-testid="turnuva-olustur">
-            Turnuva oluştur
-          </a>
-        )}
-      </div>
-      {!veri.deger || veri.hata ? (
-        <VeriBekleme veri={veri} yukleniyor="Turnuvalar yükleniyor…" />
-      ) : veri.deger.length === 0 ? (
-        <Durum tur="bos" mesaj={BOS_LISTE_MESAJLARI[kullanici.rol]} />
-      ) : (
-        <ul className="turnuva-listesi">
-          {sirala(veri.deger, kullanici).map((turnuva) => (
-            <li key={turnuva.id}>
-              <TurnuvaKarti turnuva={turnuva} gorev={gorevi(kullanici, turnuva)} />
-            </li>
-          ))}
-        </ul>
+      <ListeKarsilamasi kullanici={kullanici} turnuvalar={turnuvalar} />
+      {!turnuvalar && <VeriBekleme veri={veri} yukleniyor="Turnuvalar yükleniyor…" />}
+      {turnuvalar && turnuvalar.length > 0 && (
+        <>
+          <div className="baslik">
+            <h2>Turnuvalar</h2>
+            <DurumFiltresi turnuvalar={turnuvalar} secili={filtre} sec={setFiltre} />
+          </div>
+          <ul className="turnuva-listesi">
+            {sirala(turnuvalar, kullanici)
+              .filter((turnuva) => filtre === 'TUMU' || turnuva.durum === filtre)
+              .map((turnuva) => (
+                <li key={turnuva.id}>
+                  <TurnuvaKarti turnuva={turnuva} gorev={gorevi(kullanici, turnuva)} />
+                </li>
+              ))}
+          </ul>
+        </>
       )}
     </div>
   );

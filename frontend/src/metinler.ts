@@ -1,3 +1,4 @@
+import type { TasTuru } from './components/Tas';
 import type { Rol } from './services/hesap';
 import type { Gorev } from './services/izinler';
 import type { Sonuc } from './services/maclar';
@@ -46,6 +47,36 @@ export const BOS_LISTE_MESAJLARI: Record<Rol, string> = {
   OYUNCU: 'Henüz turnuva yok. Bir turnuva açılınca buradan başvurabilirsiniz.',
   BAS_HAKEM: HAKEM_BOS_LISTE,
   MASA_HAKEMI: HAKEM_BOS_LISTE,
+};
+
+interface Adim {
+  tas: TasTuru;
+  baslik: string;
+  aciklama: string;
+}
+
+/** İlk kez giren kullanıcıya rolünün işini üç adımda anlatır. */
+export const BOS_LISTE_ADIMLARI: Record<Rol, Adim[]> = {
+  ORGANIZATOR: [
+    { tas: 'piyon', baslik: 'Turnuvayı oluşturun', aciklama: 'Adını, tempoyu ve eşleştirme yöntemini seçin.' },
+    { tas: 'kale', baslik: 'Hakemleri atayın', aciklama: 'Bir baş hakem ve en az bir masa hakemi gerekir.' },
+    { tas: 'vezir', baslik: 'Oyuncuları onaylayın', aciklama: 'Onayladığınız oyuncular ilk tura katılır.' },
+  ],
+  OYUNCU: [
+    { tas: 'piyon', baslik: 'Turnuvaya başvurun', aciklama: 'Elo puanınız turnuvanın aralığına uymalı.' },
+    { tas: 'kale', baslik: 'Onayı bekleyin', aciklama: 'Organizatör başvurunuzu onaylar.' },
+    { tas: 'vezir', baslik: 'Oynayın ve izleyin', aciklama: 'Maçınız ve puanınız turnuva ekranındadır.' },
+  ],
+  BAS_HAKEM: [
+    { tas: 'piyon', baslik: 'Atanmayı bekleyin', aciklama: 'Organizatör sizi turnuvaya baş hakem olarak atar.' },
+    { tas: 'kale', baslik: 'Turları başlatın', aciklama: 'Eşleşmeler kendiliğinden hazırlanır.' },
+    { tas: 'vezir', baslik: 'Turnuvayı bitirin', aciklama: 'Bütün sonuçlar girilince siz kapatırsınız.' },
+  ],
+  MASA_HAKEMI: [
+    { tas: 'piyon', baslik: 'Atanmayı bekleyin', aciklama: 'Organizatör sizi turnuvaya masa hakemi olarak atar.' },
+    { tas: 'kale', baslik: 'Sonuçları girin', aciklama: 'Tur başlayınca maçlar ekranınızda açılır.' },
+    { tas: 'vezir', baslik: 'Yanlışı geri alın', aciklama: 'Güncel turda girdiğiniz sonucu düzeltebilirsiniz.' },
+  ],
 };
 
 export const turMetni = ({ turSayisi }: Turnuva) => (turSayisi ? `${turSayisi} tur` : 'Tur sayısı oyuncu sayısına göre');

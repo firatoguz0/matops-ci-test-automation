@@ -1,7 +1,6 @@
 import { puanMetni } from '../metinler';
 import type { TurDurumu } from '../services/maclar';
 import { MacSatiri } from './MacSatiri';
-import { TurGostergesi } from './TurGostergesi';
 import type { Islem } from './useIslem';
 
 interface Props {
@@ -14,6 +13,7 @@ interface Props {
 export function TurBolumu({ tur, sonucGirebilir, islem }: Props) {
   // Maçlarda yalnız oyuncu ID'si gelir, adlar puan tablosundadır.
   const adlar = new Map(tur.puanDurumu.map((satir) => [satir.oyuncuId, satir.ad]));
+  const sonuclanan = tur.maclar.filter((mac) => mac.sonuc !== 'OYNANMADI').length;
   const adi = (oyuncuId: number) => adlar.get(oyuncuId) ?? `Oyuncu ${oyuncuId}`;
 
   return (
@@ -23,7 +23,12 @@ export function TurBolumu({ tur, sonucGirebilir, islem }: Props) {
           <h2 id="maclar-baslik" data-testid="tur-basligi">
             {tur.turNo}. tur maçları
           </h2>
-          {tur.turSayisi !== null && <TurGostergesi turNo={tur.turNo} turSayisi={tur.turSayisi} />}
+          <span className="ikincil">
+            {sonuclanan} / {tur.maclar.length} sonuçlandı
+          </span>
+        </div>
+        <div className="ilerleme" aria-hidden="true">
+          <span style={{ width: `${(sonuclanan / tur.maclar.length) * 100}%` }} />
         </div>
         <ul className="maclar">
           {tur.maclar.map((mac) => (

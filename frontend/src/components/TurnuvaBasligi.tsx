@@ -1,0 +1,53 @@
+import { DURUM_ADLARI, eloMetni, ESLESTIRME_ADLARI, GOREV_ADLARI } from '../metinler';
+import { duzenlemeAdresi } from '../services/adres';
+import type { Gorev } from '../services/izinler';
+import type { TurDurumu } from '../services/maclar';
+import type { Turnuva } from '../services/turnuvalar';
+import { KoyuBaslik } from './KoyuBaslik';
+import { TurGostergesi } from './TurGostergesi';
+
+interface Props {
+  turnuva: Turnuva;
+  tur: TurDurumu | null;
+  gorev: Gorev | null;
+  duzenlenebilir: boolean;
+}
+
+/** Turnuva ekranının üstü: ad, durum, ayarlar ve hangi turda olunduğu. */
+export function TurnuvaBasligi({ turnuva, tur, gorev, duzenlenebilir }: Props) {
+  return (
+    <KoyuBaslik>
+      <span className="etiket-parlak" data-testid="detay-durum">
+        {DURUM_ADLARI[turnuva.durum]}
+      </span>
+      <h1 data-testid="detay-ad">{turnuva.ad}</h1>
+      {gorev && <p className="gorev">{GOREV_ADLARI[gorev]}</p>}
+      <dl className="bilgiler">
+        <div>
+          <dt>Eşleştirme</dt>
+          <dd>{ESLESTIRME_ADLARI[turnuva.eslestirmeTuru]}</dd>
+        </div>
+        <div>
+          <dt>Tur sayısı</dt>
+          <dd data-testid="detay-tur-sayisi">{turnuva.turSayisi ?? 'Oyuncu sayısına göre'}</dd>
+        </div>
+        <div>
+          <dt>Tempo</dt>
+          <dd data-testid="detay-tempo">{turnuva.tempo}</dd>
+        </div>
+        <div>
+          <dt>Katılım</dt>
+          <dd>{eloMetni(turnuva)}</dd>
+        </div>
+      </dl>
+      {tur !== null && tur.turSayisi !== null && (
+        <TurGostergesi turNo={tur.turNo} turSayisi={tur.turSayisi} bitti={turnuva.durum === 'BITTI'} />
+      )}
+      {duzenlenebilir && (
+        <a className="dugme-parlak" href={duzenlemeAdresi(turnuva.id)} data-testid="turnuva-duzenle">
+          Ayarları düzenle
+        </a>
+      )}
+    </KoyuBaslik>
+  );
+}

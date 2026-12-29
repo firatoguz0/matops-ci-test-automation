@@ -3,20 +3,22 @@ import { Tas } from './Tas';
 interface Props {
   turNo: number;
   turSayisi: number;
+  bitti: boolean;
 }
 
-/** Tahta kareleri gibi dizilen turlar. Piyon bulunulan turda durur, son karede vezir vardır. */
-export function TurGostergesi({ turNo, turSayisi }: Props) {
+/** Turnuvanın nerede olduğunu gösteren çizgi. Son turun yerinde vezir vardır. */
+export function TurGostergesi({ turNo, turSayisi, bitti }: Props) {
   const turlar = Array.from({ length: turSayisi }, (_, sira) => sira + 1);
+  const gecti = (tur: number) => tur < turNo || (bitti && tur === turNo);
   return (
     <div className="tur-gostergesi">
-      <span className="ikincil">
+      <strong>
         Tur {turNo} / {turSayisi}
-      </span>
-      <div className="tur-kareleri" aria-hidden="true">
+      </strong>
+      <div className="tur-cizgisi" aria-hidden="true">
         {turlar.map((tur) => (
-          <span key={tur} className={tur === turNo ? 'tur-karesi guncel' : 'tur-karesi'}>
-            {tur === turSayisi ? <Tas tur="vezir" boyut={24} /> : tur === turNo ? <Tas tur="piyon" boyut={24} /> : tur}
+          <span key={tur} className={gecti(tur) ? 'tur gecti' : tur === turNo ? 'tur guncel' : 'tur'}>
+            {tur === turSayisi ? <Tas tur="vezir" boyut={24} /> : tur}
           </span>
         ))}
       </div>
