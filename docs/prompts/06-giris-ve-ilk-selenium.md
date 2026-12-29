@@ -40,7 +40,7 @@ Her bölümün sonunda durulur.
 Hazır tasarım kütüphanesi, sayfa yönlendirme paketi ve ayrı bir arayüz test aracı eklenmez. Bu adımdaki üç ekran için gerekmiyorlar.
 
 ## Tasarım kuralları (adım 7 ve 9'da da geçerli)
-Onaylanan görünüm: [arayuz-taslagi.html](../arayuz-taslagi.html), tarayıcıda açılır.
+Onaylanan görünüm: [arayuz-taslagi.html](../arayuz-taslagi.html), tarayıcıda açılır. Liste ve turnuva ekranında sonraki karar geçerlidir: prompt 07, bölüm C2.
 
 | Renk | Değer | Nerede |
 |---|---|---|

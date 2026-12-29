@@ -1,4 +1,4 @@
-# Prompt 07: Ana Akış Ekranları ve E2E-01 (v2)
+# Prompt 07: Ana Akış Ekranları ve E2E-01 (v3)
 
 **Durum:** Onaylandı (29.12.2026). Bölüm A, B, B2 ve C tamam.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `08-test-plan.md`, `arayuz-taslagi.html`, prompt 06'nın "Tasarım kuralları" bölümü
@@ -13,6 +13,7 @@ Bir turnuva baştan sona tarayıcıda oynanır: açılır, hakem atanır, oyuncu
 | B | Hakem atama, başvuru, onay | Oyuncu başvuruyor, organizatör onaylıyor |
 | B2 | Hakem çıkarma ve değiştirme (v2 ile eklendi) | Gelmeyen hakemin yerine başkası geçiyor |
 | C | Tur, maç, puan, geri alma, bitirme | E2E-01 baştan sona geçiyor |
+| C2 | Görünümün zenginleştirilmesi (v3 ile eklendi) | Ekranlar yeniden giydirildi, testler değişmedi |
 | D | Pipeline'da deneme, `main`'e birleştirme, dokümanlar | Yeni ekranlar canlıda |
 
 **Bu adımda yok (adım 9):** itiraz, rapor, canlı puan, baş hakem düzeltmesi, sonuç geçmişi, geçmiş turların maçları. Başkasının yaptığı değişiklik sayfa yenilenince görünür.
@@ -55,6 +56,18 @@ Turnuva sürerken yalnız değiştirilir, böylece hiçbir an hakemsiz kalmaz.
 | DTO, Repository | Mevcut `AssignRefereeRequest`, `TournamentResource` ve `lockOrFail` kullanılır |
 
 Değişen sınıflar: `ApiRoutes`, `FormRequest`, `TournamentController`, `TournamentService`, `Tournament`, `TournamentStatus`, `TournamentPublisher`, `RefereeObserver`, `TournamentSocket` ve `api-test.html`. Hepsi eklemedir. Mevcut metotların davranışı, API yanıtları, `schema.sql` ve mevcut testler değişmez. `HazirTurnuva` kurulumuna `organizator(hesap)` ve `ad(...)` da eklenir.
+
+## Bölüm C2: görünüm (v3, onay 30.12.2026)
+**Neden:** Akış çalışıyordu ama ekranlar çok sadeydi. Yeşil ve satranç çizgisi korunur, yalnız React bileşenleri ve CSS değişir.
+
+| Yer | Yeni görünüm |
+|---|---|
+| Turnuva listesi | Koyu karşılama alanı ve tahta, duruma göre filtre, duruma göre renkli ve taşlı kartlar |
+| Hiç turnuva yokken | Büyük logolu karşılama ve role göre üç adım. FR-05.1 mesajı aynı kalır |
+| Turnuva ekranı | Koyu başlıkta ayarlar ve tur çizgisi, ilk üç oyuncu, sonuçlanan maç çubuğu, bitince birinci vezirle görünür |
+| Bütün ekranlar | "Turnuvalar"a dönüş düğme gibi görünür, başlıklar ve adlar daha büyük |
+
+Puan durumunda çizgi veya çubuk yoktur. Taşlar bu ekranlarda da süstür, anlamı yazı taşır. **Koşul:** mevcut 19 E2E testi hiç değişmeden geçer.
 
 ## Kim ne görür?
 | Rol | Taslak | Devam ediyor | Bitti |
@@ -161,6 +174,7 @@ D. Pipeline
 - [x] **C:** Bozulan "Sonuç gir" düğmesini E2E yakaladı
 - [x] **C:** Mevcut 101 unit ve integration testi ile 7 E2E testi değişmeden geçiyor
 - [x] **C:** Ekranlar 360 px'te ve klavyeyle kullanılabiliyor
+- [x] **C2:** Görünüm değişti, 19 E2E testi değişmeden geçti
 - [ ] **D:** Actions'ta bütün aşamalar yeşil, yeni ekranlar canlıda
 
 ## Uygulama kaydı
@@ -171,3 +185,4 @@ D. Pipeline
 | 29.12.2026 | v2, bölüm B2 | Claude Code / Opus 5.6 | 9 unit, 6 integration ve 2 E2E testi yazıldı. Unit ve integration testleri kod yokken beklenen nedenle kaldı (boş metot, 404). E2E testleri ekrandan sonra ilk kez çalıştırıldı. Sonra 67 unit, 49 integration ve 17 E2E testi geçti. Testler ayrı kopyada, 8090 portunda çalıştı. 360 px, klavye ve eski ekrandan çıkarma elle denendi | `ecd2a13` |
 | 29.12.2026 | v2, bölüm C | Claude Code / Opus 5.6 | `TurnuvaAkisiTest` iki tur ve bitirmeyle tamamlandı, `Fr12GeriAlmaTest` ve `Fr16BitirmeTest` yazıldı. Üçü de ekran yokken beklenen yerde kaldı, sonra 19 E2E, 67 unit ve 49 integration testi geçti. "Sonuç gir" düğmesi bir kopyada bozulunca ana test FR-11.1 adımında kaldı. BAY, klavye, 360 px, bayat ekran ve turnuvada olmayan oyuncu elle denendi. Bulunan kusur: uzun adlar dar kartta harf harf bölünüyordu, sonuç oyuncuların altına alındı | `e84386f` |
 | 29.12.2026 | v2, bölüm D (ilk kısım) | Claude Code / Opus 5.6 | Dal push edildi. Build, Unit, Integration (MySQL 8.4) ve E2E yeşil, Deploy atlandı. `07` ve `08` güncellendi. `main`'e birleştirme ve canlı kontrol onay bekliyor | [çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52410097735) |
+| 30.12.2026 | v3, bölüm C2 | Claude Code / Opus 5.6 | Bütün ekranlar yeniden giydirildi, backend ve test dosyaları değişmedi. 19 E2E, 67 unit ve 49 integration testi geçti. 11 ekran görünümü 1280 ve 360 px'te taşmasız, en düşük yazı kontrastı bakılan liste ve turnuva ekranında 6,09. Klavye ve filtre denendi. Bulunan kusur: puan tablosunda "0,5" ikiye bölünüyordu, düzeltildi | `1b2060e` |

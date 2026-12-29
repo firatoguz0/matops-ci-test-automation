@@ -7,7 +7,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 0 ve 3-6 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil, yeni arayüz canlıda: https://matops-production.up.railway.app (sürüm `49a737d`, 28.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 7, `feat/ana-akis` dalı (push edildi, `main`'e birleştirilmedi). Prompt: `docs/prompts/07-ana-akis-ve-e2e-01.md`. Bölüm A, B, B2 ve C bitti: turnuva açılıştan bitişe kadar ekrandan oynanıyor. Bölüm D'de dal pipeline'dan geçti. Kalan: Fırat ekranı deneyecek, onaylarsa `main`'e birleştirilecek ve canlıdaki sürüm kontrol edilecek. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 7, `feat/ana-akis` dalı (push edildi, `main`'e birleştirilmedi). Prompt: `docs/prompts/07-ana-akis-ve-e2e-01.md`. Bölüm A, B, B2, C ve C2 bitti: turnuva açılıştan bitişe kadar ekrandan oynanıyor, görünüm zenginleştirildi (30.12.2026). Dal görünüm değişikliğinden önce pipeline'dan geçti, yeni commit'ler push edilmedi. Kalan: Fırat yeni görünümü deneyecek, onaylarsa push, `main`'e birleştirme ve canlıdaki sürümün kontrolü. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -46,7 +46,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | E2E | 19 | Bilgisayarda ve pipeline'da geçti |
 | AI Agent | 0 | – |
 
-Unit ve integration: 116/116 bilgisayarda geçti (29.12.2026), GitHub Actions'ta üç test aşaması da yeşil (29.12.2026, `135b2ce`).
+Unit ve integration: 116/116 bilgisayarda geçti (30.12.2026), GitHub Actions'ta üç test aşaması da yeşil (29.12.2026, `135b2ce`).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
@@ -62,7 +62,7 @@ Bilinen eksik yok.
 ## Alınan kararlar
 - Hakem taslakta çıkarılabilir, turnuva sürerken yalnız aynı roldeki biriyle değiştirilebilir (FR-06.5 – FR-06.10, 29.12.2026)
 - Deploy: Railway, uygulama ve MySQL birlikte. Ücretsiz plan (27.12.2026)
-- Arayüz React + TypeScript (26.12.2026). Görünüm: yeşil tonları ve satranç taşları, logo ve vezir zümrüt, roller taşsız. Ahşap ve sarı denendi, seçilmedi (28.12.2026)
+- Arayüz React + TypeScript (26.12.2026). Görünüm: yeşil tonları ve satranç taşları, logo ve vezir zümrüt, roller taşsız. Ahşap ve sarı denendi, seçilmedi (28.12.2026). Liste ve turnuva ekranı koyu başlıklı ve kartlı, puanlarda çizgi yok (30.12.2026)
 - Ayrı prompt kayıt defteri yok, kayıt prompt dosyasının sonunda (26.12.2026)
 - Test kodu seviye klasörlerinde ve gereksinim numarasıyla durur, MatOps'tan gelen testler yerinde kalır (öneri, `08`)
 - İki hedef birlikte karşılanır: AI Agent testinden geçip canlıya çıkan uygulama ve gösterilebilir tasarım desenleri. Ayrı gereksinim analizi belgesi yok (26.12.2026)
