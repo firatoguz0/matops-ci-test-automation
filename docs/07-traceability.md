@@ -6,8 +6,8 @@ Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son 
 
 | Özet | MatOps'tan gelen 25 testle | Bugün |
 |---|---|---|
-| Unit veya integration testi gereken koşul | 56 | 71 (15 yeni koşul eklendi) |
-| Testi tam olan | 35 | 71 |
+| Unit veya integration testi gereken koşul | 56 | 72 (16 yeni koşul eklendi) |
+| Testi tam olan | 35 | 72 |
 | Eksik veya yarım | 21 | 0 |
 
 E2E testi gereken 25 koşulun 24'ü denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez.
@@ -30,7 +30,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-04.3 (mesaj), BR-08, FR-18.1 (yöntem adı) | `unit/PairingKurallariTest` |
 | FR-14.1 | `unit/Fr14PuanHesabiTest` |
 | FR-18.1 (sıralama) | `unit/Fr18RaporSiralamasiTest` |
-| FR-01.2, FR-01.3 | `integration/Fr01KayitTest` |
+| FR-01.2, FR-01.3, FR-01.5 | `integration/Fr01KayitTest` |
 | FR-02.2, FR-02.4 | `integration/Fr02OturumTest` |
 | FR-06.1, FR-06.2 | `integration/Fr06HakemListesiTest` |
 | FR-06.11 | `integration/Fr06AtananHakemlerTest` |

@@ -86,6 +86,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-01.2 | Aynı e-posta, büyük/küçük harf farklı olsa da | 409 "Bu e-posta zaten kayıtlı." | I |
 | FR-01.3 | Şifre 8 karakterden kısa veya zorunlu alan boş | 422, hatalı alan belirtilir | I, E |
 | FR-01.4 | Oyuncu Elo göndermez veya hakem Elo gönderir | 422 | U |
+| FR-01.5 | Elo 0 veya 3500 / -1 veya 3501 | 201 / 422, hatalı alan belirtilir | I |
 | FR-02.1 | Doğru e-posta ve şifre | Turnuva listesi açılır | I, E |
 | FR-02.2 | Yanlış şifre veya kayıtsız e-posta | 401 "E-posta veya şifre hatalı." (hangisinin yanlış olduğu belli edilmez) | I, E |
 | FR-02.3 | Çıkıştan sonra eski token kullanılır | 401 | I |
