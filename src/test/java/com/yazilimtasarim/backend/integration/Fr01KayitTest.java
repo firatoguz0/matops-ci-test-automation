@@ -7,6 +7,8 @@ import java.util.Locale;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Tag("integration")
@@ -53,5 +55,24 @@ class Fr01KayitTest extends EntegrasyonTesti {
         assertThat(yanit.kod()).isEqualTo(422);
         assertThat(yanit.hataliAlan("ad")).isTrue();
         assertThat(yanit.hataliAlan("email")).isFalse();
+    }
+
+    @ParameterizedTest(name = "Elo {0}")
+    @ValueSource(ints = {0, 3500})
+    @DisplayName("FR-01.5: Elo sınırları dahildir, 0 ve 3500 kabul edilir")
+    void sinirdakiEloKabulEdilir(int elo) {
+        var yanit = api.gonder("POST", "/kayit", null, TestVerisi.kayit("Ada", Role.OYUNCU, elo));
+
+        assertThat(yanit.kod()).isEqualTo(201);
+    }
+
+    @ParameterizedTest(name = "Elo {0}")
+    @ValueSource(ints = {-1, 3501})
+    @DisplayName("FR-01.5: Elo sınırının 1 dışı reddedilir ve hatalı alan belirtilir")
+    void sinirDisiEloReddedilir(int elo) {
+        var yanit = api.gonder("POST", "/kayit", null, TestVerisi.kayit("Ada", Role.OYUNCU, elo));
+
+        assertThat(yanit.kod()).isEqualTo(422);
+        assertThat(yanit.hataliAlan("elo")).isTrue();
     }
 }

@@ -8,4 +8,4 @@ public record RegisterRequest(
         @Email @NotBlank @Size(max = 254) String email,
         @NotBlank @Size(min = 8, max = 128) String sifre,
         @NotNull Role rol,
-        @PositiveOrZero Integer elo) {}
+        @PositiveOrZero @Max(3500) Integer elo) {}

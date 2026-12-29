@@ -108,7 +108,7 @@ export const KAYIT_HATALARI = {
   ad: 'Adınızı yazın (en çok 120 karakter).',
   email: 'Geçerli bir e-posta adresi yazın.',
   sifre: 'Şifre 8 ile 128 karakter arasında olmalı.',
-  elo: 'Elo puanınızı tam sayı olarak yazın, örneğin 1500.',
+  elo: 'Elo puanınızı 0 ile 3500 arasında bir tam sayı olarak yazın, örneğin 1500.',
 };
 
 export const GIRIS_HATALARI = {
