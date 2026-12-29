@@ -117,6 +117,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-06.8 | Atanmamış hakem çıkarılır veya değiştirilir / yeni hakem başka roldedir / zaten atanmıştır | 404 / 422 / 409 | U |
 | FR-06.9 | Turnuva sahibi olmayan biri hakem çıkarır veya değiştirir | 403 | I |
 | FR-06.10 | Görevi biten hakem turnuvayı canlı izliyor | Canlı bağlantısı kesilir | I |
+| FR-06.11 | Giriş yapmış herhangi biri turnuvanın atanmış hakemlerini açar | Hakemlerin adı ve görevi görünür, e-posta görünmez | I, E |
 | FR-07.1 | Oyuncu uygun turnuvaya başvurur | 201, onay bekliyor | I, E |
 | FR-07.2 | Elo tam sınırda / sınırın 1 dışında | 201 / 422 | U, I |
 | FR-07.3 | Aynı turnuvaya ikinci başvuru | 409 | I |

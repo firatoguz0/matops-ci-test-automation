@@ -58,13 +58,14 @@ Turnuva sürerken yalnız değiştirilir, böylece hiçbir an hakemsiz kalmaz.
 Değişen sınıflar: `ApiRoutes`, `FormRequest`, `TournamentController`, `TournamentService`, `Tournament`, `TournamentStatus`, `TournamentPublisher`, `RefereeObserver`, `TournamentSocket` ve `api-test.html`. Hepsi eklemedir. Mevcut metotların davranışı, API yanıtları, `schema.sql` ve mevcut testler değişmez. `HazirTurnuva` kurulumuna `organizator(hesap)` ve `ad(...)` da eklenir.
 
 ## Bölüm C2: görünüm (v3, onay 30.12.2026)
-**Neden:** Akış çalışıyordu ama ekranlar çok sadeydi. Yeşil ve satranç çizgisi korunur, yalnız React bileşenleri ve CSS değişir.
+**Neden:** Akış çalışıyordu ama ekranlar çok sadeydi. Yeşil ve satranç çizgisi korunur, hakem adları dışında yalnız React bileşenleri ve CSS değişir.
 
 | Yer | Yeni görünüm |
 |---|---|
 | Turnuva listesi | Koyu karşılama alanı ve tahta, duruma göre filtre, duruma göre renkli ve taşlı kartlar |
 | Hiç turnuva yokken | Büyük logolu karşılama ve role göre üç adım. FR-05.1 mesajı aynı kalır |
-| Turnuva ekranı | Koyu başlıkta ayarlar ve tur çizgisi, ilk üç oyuncu, sonuçlanan maç çubuğu, bitince birinci vezirle görünür |
+| Turnuva ekranı | Koyu başlıkta ayarlar ve tur çizgisi, sonuçlanan maç çubuğu. Sürerken maçlar başlığın hemen altındadır, ilk üç oyuncu yalnız bitince görünür |
+| Hakemler | Bütün roller atanmış hakemleri adıyla görür (FR-06.11). Bunun için `GET /api/turnuvalar/{id}/hakemler` eklendi, mevcut yanıtlar değişmedi |
 | Bütün ekranlar | "Turnuvalar"a dönüş düğme gibi görünür, başlıklar ve adlar daha büyük |
 
 Puan durumunda çizgi veya çubuk yoktur. Taşlar bu ekranlarda da süstür, anlamı yazı taşır. **Koşul:** mevcut 19 E2E testi hiç değişmeden geçer.
@@ -186,3 +187,4 @@ D. Pipeline
 | 29.12.2026 | v2, bölüm C | Claude Code / Opus 5.6 | `TurnuvaAkisiTest` iki tur ve bitirmeyle tamamlandı, `Fr12GeriAlmaTest` ve `Fr16BitirmeTest` yazıldı. Üçü de ekran yokken beklenen yerde kaldı, sonra 19 E2E, 67 unit ve 49 integration testi geçti. "Sonuç gir" düğmesi bir kopyada bozulunca ana test FR-11.1 adımında kaldı. BAY, klavye, 360 px, bayat ekran ve turnuvada olmayan oyuncu elle denendi. Bulunan kusur: uzun adlar dar kartta harf harf bölünüyordu, sonuç oyuncuların altına alındı | `e84386f` |
 | 29.12.2026 | v2, bölüm D (ilk kısım) | Claude Code / Opus 5.6 | Dal push edildi. Build, Unit, Integration (MySQL 8.4) ve E2E yeşil, Deploy atlandı. `07` ve `08` güncellendi. `main`'e birleştirme ve canlı kontrol onay bekliyor | [çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52410097735) |
 | 30.12.2026 | v3, bölüm C2 | Claude Code / Opus 5.6 | Bütün ekranlar yeniden giydirildi, backend ve test dosyaları değişmedi. 19 E2E, 67 unit ve 49 integration testi geçti. 11 ekran görünümü 1280 ve 360 px'te taşmasız, en düşük yazı kontrastı bakılan liste ve turnuva ekranında 6,09. Klavye ve filtre denendi. Bulunan kusur: puan tablosunda "0,5" ikiye bölünüyordu, düzeltildi | `1b2060e` |
+| 30.12.2026 | v3, bölüm C2 (düzeltme) | Claude Code / Opus 5.6 | Fırat'ın isteğiyle maçlar yukarı alındı, hakem adları bütün rollere açıldı. 3 integration ve 1 E2E testi yazıldı, kod yokken beklenen nedenle kaldı (405, ekranda ad yok). Sonra 67 unit, 52 integration ve 20 E2E testi geçti. 7 görünüm 1280 ve 360 px'te taşmasız | `e8ec2ba`, `98cd63e` |

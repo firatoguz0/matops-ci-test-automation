@@ -42,11 +42,11 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | Seviye | Sayı | Not |
 |---|---|---|
 | Unit | 67 | MatOps'tan 11, yeni 56 |
-| Integration | 49 | MatOps'tan 14, yeni 35. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 19 | Bilgisayarda ve pipeline'da geçti |
+| Integration | 52 | MatOps'tan 14, yeni 38. Pipeline'da MySQL 8.4, bilgisayarda H2 |
+| E2E | 20 | Bilgisayarda geçti (30.12.2026). Pipeline'da geçen son sayı 19 |
 | AI Agent | 0 | – |
 
-Unit ve integration: 116/116 bilgisayarda geçti (30.12.2026), GitHub Actions'ta üç test aşaması da yeşil (29.12.2026, `135b2ce`).
+Unit ve integration: 119/119 bilgisayarda geçti (30.12.2026), GitHub Actions'ta üç test aşaması da son yeşil 29.12.2026, `135b2ce`.
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
@@ -60,7 +60,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 pr
 Bilinen eksik yok.
 
 ## Alınan kararlar
-- Hakem taslakta çıkarılabilir, turnuva sürerken yalnız aynı roldeki biriyle değiştirilebilir (FR-06.5 – FR-06.10, 29.12.2026)
+- Hakem taslakta çıkarılabilir, turnuva sürerken yalnız aynı roldeki biriyle değiştirilebilir (FR-06.5 – FR-06.10, 29.12.2026). Atanmış hakemlerin adını herkes görür (FR-06.11, 30.12.2026)
 - Deploy: Railway, uygulama ve MySQL birlikte. Ücretsiz plan (27.12.2026)
 - Arayüz React + TypeScript (26.12.2026). Görünüm: yeşil tonları ve satranç taşları, logo ve vezir zümrüt, roller taşsız. Ahşap ve sarı denendi, seçilmedi (28.12.2026). Liste ve turnuva ekranı koyu başlıklı ve kartlı, puanlarda çizgi yok (30.12.2026)
 - Ayrı prompt kayıt defteri yok, kayıt prompt dosyasının sonunda (26.12.2026)

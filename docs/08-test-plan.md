@@ -116,6 +116,7 @@ MatOps'tan gelen 25 test `02`'deki koşullarla tek tek karşılaştırıldı (27
 | `Fr04TurnuvaDuzenlemeTest` | FR-04.6 |
 | `Fr05TurnuvaListesiTest` | FR-05.1, FR-05.3 |
 | `Fr06HakemDegistirmeTest` | FR-06.5, FR-06.6 |
+| `Fr06HakemAdlariTest` | FR-06.11 |
 | `Fr12GeriAlmaTest` | FR-12.1 |
 | `Fr15CanliPuanTest` (adım 9'da yazılacak) | FR-15.1 |
 | `Fr16BitirmeTest` | FR-16.4 |
