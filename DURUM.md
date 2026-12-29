@@ -2,7 +2,7 @@
 
 Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten adımın ayrıntısı kendi prompt dosyasındadır.
 
-**Son güncelleme:** 29.12.2026
+**Son güncelleme:** 30.12.2026
 
 ## Neredeyiz
 Adım 0 ve 3-6 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil, yeni arayüz canlıda: https://matops-production.up.railway.app (sürüm `49a737d`, 28.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
@@ -74,6 +74,7 @@ Bilinen eksik yok.
 - Maven kütüphaneleri: `D:\oguzf\maven-repo` (`%USERPROFILE%\.m2\settings.xml`)
 - JDK 21: `C:\Program Files\Java\jdk-21`. Her terminalde: `$env:JAVA_HOME = "C:\Program Files\Java\jdk-21"`
 - Docker kurulu değil. Uygulama yerelde Docker'sız açılır: `.\mvnw.cmd spring-boot:test-run` (H2, 26.12.2026'da denendi). MySQL testleri pipeline'da çalışır
+- Yerel kayıtlar kalıcı olsun diye backend şu iki değişkenle açılır (testlerin çalışacağı pencerede verilmez): `$env:SPRING_DATASOURCE_URL = "jdbc:h2:file:D:/oguzf/matops-veri/matops;MODE=MySQL;WRITE_DELAY=0"`, `$env:SPRING_SQL_INIT_MODE = "always"`. Verilmezse veriler bellekte durur, kapanınca silinir (30.12.2026)
 - Arayüz: backend açıkken `frontend` klasöründe `npm run dev`, adres http://localhost:5173. npm önbelleği için: `$env:npm_config_cache = "D:\oguzf\npm-cache"`
 - E2E: uygulama açıkken `.\mvnw.cmd test -Pe2e`. Chrome'u ekranda izlemek için `"-Dmatops.tarayici=gorunur"` eklenir. Kendi verin karışmasın diye testler ayrı bir kopyada, başka portta çalıştırılır: `"-Dmatops.adres=http://127.0.0.1:8090"`. Chrome sürücüsünün önbelleği için: `$env:SE_CACHE_PATH = "D:\oguzf\selenium-cache"`
 - `origin`: firatoguz0/matops-ci-test-automation, `upstream`: ugurhss/MatOps (yalnız okunur)
