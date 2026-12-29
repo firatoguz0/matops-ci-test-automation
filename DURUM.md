@@ -35,7 +35,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | Tamam (28.12.2026) |
 | 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | Tamam (30.12.2026) |
 | 8 | AI Test Agent | Senaryo üreten ve rapor yazan aşama | – |
-| 9 | P2 özellikler: itiraz, rapor, canlı puan, düzeltme, profil sayfası, en son karanlık mod (plan: `docs/prompts/09`) | Tamamlanmış arayüz | – |
+| 9 | P2 özellikler: itiraz, rapor, canlı puan, düzeltme, profil sayfası (hesap silme dahil), en son karanlık mod (plan: `docs/prompts/09`) | Tamamlanmış arayüz | – |
 | 10 | İzlenebilirlik denetimi, bağımsız inceleme, sunum provası | Teslime hazır proje | – |
 
 ## Test durumu
