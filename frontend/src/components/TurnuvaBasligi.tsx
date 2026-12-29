@@ -17,11 +17,13 @@ interface Props {
 export function TurnuvaBasligi({ turnuva, tur, gorev, duzenlenebilir }: Props) {
   return (
     <KoyuBaslik>
-      <span className="etiket-parlak" data-testid="detay-durum">
-        {DURUM_ADLARI[turnuva.durum]}
-      </span>
+      <div className="baslik-ustu">
+        <span className="etiket-parlak" data-testid="detay-durum">
+          {DURUM_ADLARI[turnuva.durum]}
+        </span>
+        {gorev && <span className="gorev">{GOREV_ADLARI[gorev]}</span>}
+      </div>
       <h1 data-testid="detay-ad">{turnuva.ad}</h1>
-      {gorev && <p className="gorev">{GOREV_ADLARI[gorev]}</p>}
       <dl className="bilgiler">
         <div>
           <dt>Eşleştirme</dt>

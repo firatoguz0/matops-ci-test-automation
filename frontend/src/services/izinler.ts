@@ -30,10 +30,6 @@ export const basvurulariYonetebilir = duzenleyebilir;
 export const hakemDegistirebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
   gorevi(kullanici, turnuva) === 'SAHIP' && turnuva.durum !== 'BITTI';
 
-/** Sunucu hakem adlarını yalnız organizatöre verir. */
-export const hakemAdlariniGorebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
-  gorevi(kullanici, turnuva) === 'SAHIP';
-
 /** Maçları ve puanları turnuvanın görevlileri ve onaylı oyuncuları görür. Taslakta henüz maç yoktur. */
 export const maclariGorebilir = (kullanici: Kullanici, turnuva: Turnuva, basvurum: Basvuru | null) =>
   turnuva.durum !== 'TASLAK' && (gorevi(kullanici, turnuva) !== null || basvurum?.onaylandi === true);

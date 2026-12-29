@@ -5,8 +5,8 @@ import type { Islem } from './useIslem';
 
 interface Props {
   turnuva: Turnuva;
-  /** Adları yalnız turnuvanın sahibi görebilir, diğerlerinde null olur. */
-  hakemler: Hakem[] | null;
+  /** Atanmışlar. Hakem seçebilen kişide seçilebilecek diğer hakemler de bulunur. */
+  hakemler: Hakem[];
   /** Atama ve çıkarma yalnız taslakta, değiştirme turnuva sürerken de yapılır. */
   atayabilir: boolean;
   degistirebilir: boolean;
@@ -14,19 +14,6 @@ interface Props {
 }
 
 export function HakemlerBolumu({ turnuva, hakemler, atayabilir, degistirebilir, islem }: Props) {
-  const { basHakemId, masaHakemiIdleri } = turnuva;
-
-  if (!hakemler) {
-    const masa = masaHakemiIdleri.length;
-    return (
-      <section className="kart bolum" aria-labelledby="hakemler-baslik">
-        <h2 id="hakemler-baslik">Hakemler</h2>
-        <p>{basHakemId ? 'Baş hakem atandı.' : 'Baş hakem henüz atanmadı.'}</p>
-        <p>{masa > 0 ? `${masa} masa hakemi atandı.` : 'Masa hakemi henüz atanmadı.'}</p>
-      </section>
-    );
-  }
-
   const ortak = { turnuva, hakemler, atayabilir, degistirebilir, islem };
 
   return (
@@ -55,7 +42,6 @@ export function HakemlerBolumu({ turnuva, hakemler, atayabilir, degistirebilir, 
 type GorevAdi = 'bas-hakem' | 'masa-hakemi';
 
 interface GorevProps extends Props {
-  hakemler: Hakem[];
   ad: GorevAdi;
   rol: Hakem['rol'];
 }
@@ -82,9 +68,10 @@ function HakemGorevi({ turnuva, hakemler, atayabilir, degistirebilir, islem, ad,
         <ul className="satirlar">
           {atanmislar.map((hakem) => (
             <li key={hakem.id} data-testid={`atanmis-${ad}`}>
-              {/* Aynı adlı iki hakem ID ile ayırt edilir (FR-06.1). */}
               <span>
-                {hakem.ad} <span className="ikincil">(ID {hakem.id})</span>
+                <strong>{hakem.ad}</strong>
+                {/* Hakem seçen kişi aynı adlı iki hakemi ID ile ayırt eder (FR-06.1). */}
+                {degistirebilir && <span className="ikincil"> (ID {hakem.id})</span>}
               </span>
               <span className="satir-islemi">
                 {degistirebilir && (

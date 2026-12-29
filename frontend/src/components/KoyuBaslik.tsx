@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Tahta } from './Tahta';
 
-const DIZILIS = { 2: 'kale', 5: 'vezir', 11: 'at', 12: 'piyon' } as const;
+const DIZILIS = { 2: 'kale', 5: 'vezir', 11: 'at', 16: 'piyon' } as const;
 
 /** Sayfanın koyu yeşil üst alanı: solda içerik, sağda tahta. Tahta, alan ne kadar yüksekse o kadar görünür. */
 export function KoyuBaslik({ buyuk = false, children }: { buyuk?: boolean; children: ReactNode }) {

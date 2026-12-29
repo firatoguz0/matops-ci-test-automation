@@ -56,11 +56,11 @@ function Detay({ turnuva, hakemler, basvurular, basvurum, tur, kullanici, yenile
         duzenlenebilir={duzenleyebilir(kullanici, turnuva)}
       />
       {islem.hata && <IslemHatasi mesaj={islem.hata} />}
+      {tur && turnuva.durum === 'BITTI' && <OneCikanlar puanDurumu={tur.puanDurumu} />}
       {gorev === 'MASA_HAKEMI' && turnuva.durum === 'TASLAK' && (
         <p className="bilgi-kutusu">Baş hakem ilk turu başlatınca maçlar burada görünür, sonuçları siz girersiniz.</p>
       )}
       {turlariYonetebilir(kullanici, turnuva) && <TurYonetimiBolumu turnuva={turnuva} tur={tur} islem={islem} />}
-      {tur && <OneCikanlar puanDurumu={tur.puanDurumu} bitti={turnuva.durum === 'BITTI'} />}
       {tur && <TurBolumu tur={tur} sonucGirebilir={sonucGirebilir(kullanici, turnuva)} islem={islem} />}
       {basvuru && <BasvurumBolumu turnuva={turnuva} durum={basvuru} elo={kullanici.elo} islem={islem} />}
       <HakemlerBolumu

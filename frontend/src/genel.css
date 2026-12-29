@@ -598,8 +598,8 @@ tr:nth-child(odd) .sira {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 0.75rem;
-  padding: 1.75rem clamp(1.25rem, 3vw, 2rem);
+  gap: 0.5rem;
+  padding: 1.25rem clamp(1.25rem, 3vw, 2rem);
   font-size: 1.125rem;
   overflow-wrap: anywhere;
 }
@@ -655,6 +655,13 @@ tr:nth-child(odd) .sira {
   font-weight: 700;
 }
 
+.baslik-ustu {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+}
+
 .gorev {
   color: var(--acik-yesil);
   font-weight: 600;
@@ -663,13 +670,18 @@ tr:nth-child(odd) .sira {
 .bilgiler {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem 2rem;
+  gap: 0.25rem 1.5rem;
   margin: 0;
+  font-size: 1rem;
+}
+
+.bilgiler div {
+  display: flex;
+  gap: 0.4rem;
 }
 
 .bilgiler dt {
   color: var(--acik-yesil);
-  font-size: 1rem;
 }
 
 .bilgiler dd {

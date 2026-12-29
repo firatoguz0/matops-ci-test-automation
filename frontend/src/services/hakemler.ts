@@ -10,6 +10,10 @@ export interface Hakem {
 /** Kayıtlı bütün hakemler. Yalnız organizatör görebilir (FR-06.2). */
 export const hakemleriGetir = () => oturumluIstek<Hakem[]>('GET', '/hakemler');
 
+/** Turnuvaya atanmış hakemler. Giriş yapan herkes görebilir (FR-06.11). */
+export const atananHakemleriGetir = (turnuvaId: number) =>
+  oturumluIstek<Hakem[]>('GET', `/turnuvalar/${turnuvaId}/hakemler`);
+
 /** Hakem, kendi rolündeki göreve atanır. */
 export const hakemAta = (turnuvaId: number, hakemId: number) =>
   oturumluIstek<Turnuva>('POST', `/turnuvalar/${turnuvaId}/hakemler`, { hakemId });
