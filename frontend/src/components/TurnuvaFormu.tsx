@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ESLESTIRME_ADLARI, TURNUVA_HATALARI } from '../metinler';
+import { ESLESTIRME_ADLARI, TUR_ONERISI, TURNUVA_HATALARI } from '../metinler';
 import { ApiHatasi } from '../services/api';
 import type { EslestirmeTuru, TurnuvaAyarlari } from '../services/turnuvalar';
 import { Alan } from './Alan';
@@ -100,6 +100,7 @@ export function TurnuvaFormu({ baslik, kaydetYazisi, vazgecAdresi, ilk, kaydet }
           degisince={setTurSayisi}
           hataId="turnuva-hatasi-turSayisi"
           hata={alanHatasi('turSayisi', TURNUVA_HATALARI)}
+          ipucu={TUR_ONERISI}
         />
       ) : (
         <p className="ikincil">Herkes herkesle oynar. Tur sayısı, ilk tur başlarken oyuncu sayısından hesaplanır.</p>

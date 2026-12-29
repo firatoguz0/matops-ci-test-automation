@@ -1,14 +1,19 @@
+import { TUR_UYARILARI } from '../metinler';
 import { basvuruyuOnayla, type Basvuru } from '../services/basvurular';
+import { turSorunu } from '../services/turSayisi';
+import type { Turnuva } from '../services/turnuvalar';
 import type { Islem } from './useIslem';
 
 interface Props {
+  turnuva: Turnuva;
   basvurular: Basvuru[];
   islem: Islem;
 }
 
 /** Organizatörün onay listesi. */
-export function BasvurularBolumu({ basvurular, islem: { calistir, suruyor } }: Props) {
+export function BasvurularBolumu({ turnuva, basvurular, islem: { calistir, suruyor } }: Props) {
   const onayli = basvurular.filter((basvuru) => basvuru.onaylandi).length;
+  const sorun = turSorunu(turnuva, onayli);
 
   return (
     <section className="kart bolum" aria-labelledby="basvurular-baslik">
@@ -20,6 +25,11 @@ export function BasvurularBolumu({ basvurular, islem: { calistir, suruyor } }: P
           </span>
         )}
       </div>
+      {sorun && (
+        <p className="bilgi-kutusu" role="status" data-testid="tur-uyarisi">
+          {TUR_UYARILARI[sorun](onayli, turnuva.turSayisi)}
+        </p>
+      )}
       {basvurular.length === 0 ? (
         <p className="ikincil">Henüz başvuru yok. Oyuncular başvurunca burada onaylarsınız.</p>
       ) : (

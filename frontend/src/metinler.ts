@@ -1,4 +1,5 @@
 import type { TasTuru } from './components/Tas';
+import { enAzTur, enCokTur, type TurSorunu } from './services/turSayisi';
 import type { Rol } from './services/hesap';
 import type { Gorev } from './services/izinler';
 import type { Sonuc } from './services/maclar';
@@ -78,6 +79,18 @@ export const BOS_LISTE_ADIMLARI: Record<Rol, Adim[]> = {
     { tas: 'vezir', baslik: 'Yanlışı geri alın', aciklama: 'Güncel turda girdiğiniz sonucu düzeltebilirsiniz.' },
   ],
 };
+
+/** Onaylı oyuncu sayısına uymayan tur sayısında organizatörün gördüğü öneri. */
+export const TUR_UYARILARI: Record<TurSorunu, (oyuncu: number, turSayisi: number | null) => string> = {
+  AZ: (oyuncu, turSayisi) =>
+    `Onaylı ${oyuncu} oyuncu için en az ${enAzTur(oyuncu)} tur önerilir, bu turnuva ${turSayisi} turlu. ` +
+    'Daha az turda birden çok oyuncu bütün maçlarını kazanabilir.',
+  FAZLA: (oyuncu, turSayisi) =>
+    `Onaylı ${oyuncu} oyuncuyla en fazla ${enCokTur(oyuncu)} tur oynanabilir, bu turnuva ${turSayisi} turlu. ` +
+    'Başka oyuncu onaylamayacaksanız tur sayısını azaltın.',
+};
+
+export const TUR_ONERISI = 'Öneri: 3-4 oyuncuya 2, 5-8 oyuncuya 3, 9-16 oyuncuya 4, 17-32 oyuncuya 5 tur.';
 
 export const turMetni = ({ turSayisi }: Turnuva) => (turSayisi ? `${turSayisi} tur` : 'Tur sayısı oyuncu sayısına göre');
 

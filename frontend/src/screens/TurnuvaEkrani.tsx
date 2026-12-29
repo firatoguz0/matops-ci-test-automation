@@ -70,7 +70,7 @@ function Detay({ turnuva, hakemler, basvurular, basvurum, tur, kullanici, yenile
         degistirebilir={hakemDegistirebilir(kullanici, turnuva)}
         islem={islem}
       />
-      {basvurular && <BasvurularBolumu basvurular={basvurular} islem={islem} />}
+      {basvurular && <BasvurularBolumu turnuva={turnuva} basvurular={basvurular} islem={islem} />}
     </div>
   );
 }

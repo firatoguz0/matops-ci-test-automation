@@ -25,6 +25,14 @@ public class TurnuvaSayfasi extends ListeliSayfa {
         return new TurnuvaFormuSayfasi(tarayici).acilmasiniBekle();
     }
 
+    /** Organizatörün, tur sayısı onaylı oyuncu sayısına uymayınca gördüğü yazı. */
+    public String turUyarisi() { return metin("tur-uyarisi"); }
+
+    public boolean turUyarisiVarMi() { return varMi("tur-uyarisi"); }
+
+    /** Biten turnuvada birincinin puanına ulaşan başka oyuncu varsa çıkan açıklama. */
+    public boolean esitlikNotuVarMi() { return varMi("esitlik-notu"); }
+
     /** Hakemi atar ve adının hakemler arasında görünmesini bekler. */
     public void basHakemAta(String ad) { hakemAta("bas-hakem", ad); }
 
