@@ -1,6 +1,6 @@
 # Prompt 07: Ana Akış Ekranları ve E2E-01 (v3)
 
-**Durum:** Onaylandı (29.12.2026). Bölüm A, B, B2 ve C tamam.
+**Durum:** Onaylandı (29.12.2026). Bütün bölümler tamam (30.12.2026), yeni ekranlar canlıda.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `08-test-plan.md`, `arayuz-taslagi.html`, prompt 06'nın "Tasarım kuralları" bölümü
 **Karşıladığı gereksinimler:** FR-03 – FR-12, FR-14 ve FR-16'nın arayüzü, E2E-01, NFR-02, NFR-04
 
@@ -178,7 +178,7 @@ D. Pipeline
 - [x] **C:** Mevcut 101 unit ve integration testi ile 7 E2E testi değişmeden geçiyor
 - [x] **C:** Ekranlar 360 px'te ve klavyeyle kullanılabiliyor
 - [x] **C2:** Görünüm değişti, 19 E2E testi değişmeden geçti
-- [ ] **D:** Actions'ta bütün aşamalar yeşil, yeni ekranlar canlıda
+- [x] **D:** Actions'ta bütün aşamalar yeşil, yeni ekranlar canlıda
 
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
@@ -191,3 +191,4 @@ D. Pipeline
 | 30.12.2026 | v3, bölüm C2 | Claude Code / Opus 5.6 | Bütün ekranlar yeniden giydirildi, backend ve test dosyaları değişmedi. 19 E2E, 67 unit ve 49 integration testi geçti. 11 ekran görünümü 1280 ve 360 px'te taşmasız, en düşük yazı kontrastı bakılan liste ve turnuva ekranında 6,09. Klavye ve filtre denendi. Bulunan kusur: puan tablosunda "0,5" ikiye bölünüyordu, düzeltildi | `1b2060e` |
 | 30.12.2026 | v3, bölüm C2 (düzeltme) | Claude Code / Opus 5.6 | Fırat'ın isteğiyle maçlar yukarı alındı, hakem adları bütün rollere açıldı. 3 integration ve 1 E2E testi yazıldı, kod yokken beklenen nedenle kaldı (405, ekranda ad yok). Sonra 67 unit, 52 integration ve 20 E2E testi geçti. 7 görünüm 1280 ve 360 px'te taşmasız | `e8ec2ba`, `98cd63e` |
 | 30.12.2026 | v3, tur sayısı önerisi | Claude Code / Opus 5.6 | 4 E2E denemesi yazıldı, 3'ü ekran yokken beklenen nedenle kaldı. Dördüncüsü eşitlik yokken notun çıkmadığını dener, baştan geçer. Sonra 24 E2E, 67 unit ve 52 integration testi geçti. Backend değişmedi | `85e2cd8` |
+| 30.12.2026 | v3, bölüm D | Claude Code / Opus 5.6 | Dalın pipeline'ı yeşil çıktı, `main`'e düz birleştirildi. `main`'de Deploy dahil beş aşama yeşil. Canlı sürüm `6663b56` olarak doğrulandı | [çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/52634416534) |

@@ -5,9 +5,9 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 **Son güncelleme:** 30.12.2026
 
 ## Neredeyiz
-Adım 0 ve 3-6 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil, yeni arayüz canlıda: https://matops-production.up.railway.app (sürüm `49a737d`, 28.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
+Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `6663b56`, 30.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 7, `feat/ana-akis` dalı (push edildi, `main`'e birleştirilmedi). Prompt: `docs/prompts/07-ana-akis-ve-e2e-01.md`. Bölüm A, B, B2, C ve C2 bitti: turnuva açılıştan bitişe kadar ekrandan oynanıyor, görünüm zenginleştirildi (30.12.2026). Dal görünüm değişikliğinden önce pipeline'dan geçti, yeni commit'ler push edilmedi. Organizatör tur sayısı uymayınca uyarılıyor (FR-04.7). Kalan: Fırat yeni görünümü deneyecek, onaylarsa push, `main`'e birleştirme ve canlıdaki sürümün kontrolü. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 8, AI Test Agent. Önce ücretsiz API mi, yerel model mi kararı verilir, sonra `11` ve prompt 08 yazılır. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -33,7 +33,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 | 4 | Gerçek MySQL ve eksik backend testleri | Boşlukları kapanmış test paketi | Tamam (27.12.2026) |
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | Tamam (28.12.2026) |
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | Tamam (28.12.2026) |
-| 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | Kod ve pipeline tamam, `main`'e birleştirme onay bekliyor (29.12.2026) |
+| 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | Tamam (30.12.2026) |
 | 8 | AI Test Agent | Senaryo üreten ve rapor yazan aşama | – |
 | 9 | P2 özellikler: itiraz, rapor, canlı puan, düzeltme, profil sayfası, en son karanlık mod (plan: `docs/prompts/09`) | Tamamlanmış arayüz | – |
 | 10 | İzlenebilirlik denetimi, bağımsız inceleme, sunum provası | Teslime hazır proje | – |
@@ -43,10 +43,10 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 |---|---|---|
 | Unit | 67 | MatOps'tan 11, yeni 56 |
 | Integration | 52 | MatOps'tan 14, yeni 38. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 24 | Bilgisayarda geçti (30.12.2026). Pipeline'da geçen son sayı 19 |
+| E2E | 24 | Bilgisayarda ve pipeline'da geçti (30.12.2026) |
 | AI Agent | 0 | – |
 
-Unit ve integration: 119/119 bilgisayarda geçti (30.12.2026), GitHub Actions'ta üç test aşaması da son yeşil 29.12.2026, `135b2ce`.
+Unit ve integration: 119/119 bilgisayarda geçti (30.12.2026), GitHub Actions'ta üç test aşaması da yeşil (30.12.2026, `6663b56`).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
