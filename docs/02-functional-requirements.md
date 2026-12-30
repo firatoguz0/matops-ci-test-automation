@@ -107,6 +107,9 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-04.5 | Yeni Elo aralığı mevcut bir başvuruyu dışarıda bırakır | 409, eski ayar korunur | I |
 | FR-04.6 | Organizatör taslak turnuvasının ayarını değiştirir | Detayda yeni ayar görünür | E |
 | FR-04.7 | Taslakta onaylı oyuncu sayısı tur sayısına uymuyor (Hollanda) | Organizatör öneriyi görür, turnuva yine de başlatılabilir | E |
+| FR-04.8 | Organizatör bugünü veya ileri bir günü başlangıç tarihi seçer | Tarih kaydolur, listede ve turnuva sayfasında yazar. Tarihsiz eski turnuvada "Tarih belirtilmedi" yazar | U, I, E |
+| FR-04.9 | Geçmiş, 5 yıldan uzak veya anlamsız tarih gönderilir | 422 (tarih olmayan yazıda 400), eski tarih kalır | U, I |
+| FR-04.10 | Günü geçmiş taslağın başka bir ayarı değişir | Tarih aynı kalabilir, başka bir geçmiş tarih seçilemez | U |
 | FR-05.1 | Hiç turnuva yok | Liste yerine role göre boş durum mesajı | E |
 | FR-05.2 | Olmayan turnuva açılır | 404, arayüzde anlaşılır mesaj | I |
 | FR-05.3 | Turnuva detayı açıkken sayfa yenilenir | Aynı turnuva açılır | E |
@@ -144,6 +147,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-10.8 | Bir eşleştirme yönteminin stratejisi yok veya iki tane | Uygulama açılmaz, hata yöntemin adını yazar | U |
 | FR-10.9 | Tur başlar, maçlar listelenir | Her maçta masa numarası yazar. BAY geçen oyuncuda yazmaz | E |
 | FR-10.10 | Oyuncu sayısı tekken tur eşleştirilir | İki yöntemde de BAY son sıradadır, maçlar Masa 1'den başlar | U |
+| FR-10.11 | Başlangıç günü gelmeden ilk tur başlatılır | 409, turnuva `TASLAK` kalır. Baş hakem hangi gün başlatabileceğini görür. Gün Türkiye saatine göredir | U, I, E |
 | FR-11.1 | Atanmış masa hakemi sonuç girer | Sonuç kaydolur, puan durumu değişir | I, E |
 | FR-11.2 | Atanmamış hakem, baş hakem veya oyuncu bu yoldan sonuç girer | 403 | I |
 | FR-11.3 | Girilmiş sonucun yerine geri almadan farklı sonuç girilir | 409 | I |
@@ -193,7 +197,7 @@ Hepsi MatOps kodundan gelir. BR-04'teki en az bir masa hakemi şartını (FR-10.
 |---|---|
 | BR-01 | Her hesabın tek rolü vardır ve kayıtta seçilir. Hakem rolü tek başına yetki vermez, turnuvaya atanmak gerekir |
 | BR-02 | Turnuva yalnız `TASLAK → DEVAM → BITTI` yönünde ilerler. İlk tur `DEVAM`'a geçirir, `BITTI` geri alınamaz |
-| BR-03 | Ayar, hakem atama ve çıkarma, başvuru ve onay yalnız `TASLAK` durumunda yapılır. Atanmış hakem `DEVAM` durumunda da değiştirilebilir |
+| BR-03 | Ayar, tarih, hakem atama ve çıkarma, başvuru ve onay yalnız `TASLAK` durumunda yapılır. Atanmış hakem `DEVAM` durumunda da değiştirilebilir |
 | BR-04 | Bir turnuvada tek baş hakem, birden çok masa hakemi olabilir. İlk tur için en az bir masa hakemi gerekir |
 | BR-05 | Başlangıç sırası: azalan Elo, sonra Türkçe ada göre, sonra kullanıcı ID'si |
 | BR-06 | Aynı iki oyuncu aynı turnuvada ikinci kez eşleşmez |

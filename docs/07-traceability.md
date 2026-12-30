@@ -10,7 +10,7 @@ Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son 
 | Testi tam olan | 35 | 72 |
 | Eksik veya yarım | 21 | 0 |
 
-E2E testi gereken 30 koşulun 29'u denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez.
+E2E testi gereken 32 koşulun 31'i denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez.
 
 ## Tamamlanacak koşullar
 Yalnız FR-15.1, adım 9'da `e2e/Fr15CanliPuanTest` ile.
@@ -28,6 +28,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-10.3, FR-10.6, FR-10.7, BR-08 | `unit/Fr10TurKurallariTest` |
 | FR-10.8 | `unit/Fr10StratejiDenetimiTest` |
 | FR-10.10 | `unit/Fr10BaySirasiTest` |
+| FR-04.8, FR-04.9, FR-04.10, FR-10.11, BR-03 (tarih) | `unit/Fr04BaslangicTarihiKurallariTest` |
 | FR-04.3 (mesaj), BR-08, FR-18.1 (yöntem adı) | `unit/PairingKurallariTest` |
 | FR-14.1 | `unit/Fr14PuanHesabiTest` |
 | FR-18.1 (sıralama) | `unit/Fr18RaporSiralamasiTest` |
@@ -38,6 +39,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-06.5 – FR-06.7, FR-06.9, FR-06.10 | `integration/Fr06HakemDegistirmeTest` |
 | FR-09.1, FR-09.2 | `integration/Fr09BasvuruDurumuTest` |
 | FR-10.1 (Türkçe sıra, ID sırası), FR-10.3, FR-10.7 | `integration/Fr10TurBaslatmaTest` |
+| FR-04.8, FR-04.9, FR-10.11 | `integration/Fr04BaslangicTarihiTest` |
 | FR-11.7 | `integration/Fr11SonucGirmeTest` |
 | FR-12.2 (baş hakem düzeltmesi) | `integration/Fr12GeriAlmaTest` |
 | FR-13.2 (sürümsüz), FR-13.3 | `integration/Fr13DuzeltmeTest` |
@@ -48,6 +50,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-03.1 | `e2e/Fr03RolMenusuTest` |
 | FR-04.6 | `e2e/Fr04TurnuvaDuzenlemeTest` |
 | FR-04.7 | `e2e/Fr04TurSayisiUyarisiTest` |
+| FR-04.8, FR-10.11 (ekran) | `e2e/Fr04BaslangicTarihiTest` |
 | FR-05.1, FR-05.3 | `e2e/Fr05TurnuvaListesiTest` |
 | FR-05.4 | `e2e/Fr05TurnuvaAramaTest` |
 | FR-06.5, FR-06.6 (ekran) | `e2e/Fr06HakemDegistirmeTest` |

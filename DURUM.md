@@ -47,12 +47,12 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 ## Test durumu
 | Seviye | Sayı | Not |
 |---|---|---|
-| Unit | 72 | MatOps'tan 11, yeni 61 |
-| Integration | 56 | MatOps'tan 14, yeni 42. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 32 | Bilgisayarda geçti (31.12.2026). Pipeline'da geçen son sayı 30 |
+| Unit | 80 | MatOps'tan 11, yeni 69 |
+| Integration | 62 | MatOps'tan 14, yeni 48. Pipeline'da MySQL 8.4, bilgisayarda H2 |
+| E2E | 34 | Bilgisayarda geçti (31.12.2026). Pipeline'da geçen son sayı 30 |
 | AI Agent | 0 | – |
 
-Unit ve integration: 128/128 bilgisayarda geçti (31.12.2026). GitHub Actions'ta üç test aşaması da yeşil (30.12.2026, `c8d7a0d`), sonraki commit'ler henüz gönderilmedi.
+Unit ve integration: 142/142 bilgisayarda geçti (31.12.2026). GitHub Actions'ta üç test aşaması da yeşil (30.12.2026, `c8d7a0d`), sonraki commit'ler henüz gönderilmedi.
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
@@ -66,6 +66,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 pr
 Bilinen eksik yok.
 
 ## Alınan kararlar
+- Turnuvanın başlangıç tarihi vardır, saat yoktur. İlk tur o günden önce başlamaz, kendiliğinden de başlamaz; baş hakem başlatır (FR-04.8, FR-10.11, 31.12.2026). Tarih `tournament_dates` tablosundadır, böylece dolu veritabanları elle değiştirilmez
 - Hakem taslakta çıkarılabilir, turnuva sürerken yalnız aynı roldeki biriyle değiştirilebilir (FR-06.5 – FR-06.10, 29.12.2026). Atanmış hakemlerin adını herkes görür (FR-06.11, 30.12.2026)
 - Deploy: Railway, uygulama ve MySQL birlikte. Ücretsiz plan (27.12.2026)
 - Arayüz React + TypeScript (26.12.2026). Görünüm: yeşil tonları ve satranç taşları, logo ve vezir zümrüt, roller taşsız. Ahşap ve sarı denendi, seçilmedi (28.12.2026). Liste ve turnuva ekranı koyu başlıklı ve kartlı, puanlarda çizgi yok (30.12.2026)
