@@ -8,7 +8,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `0b527af`, 31.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
 **Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent`. Henüz kod yok.
-1. Model denemesi bitti (31.12.2026, metin `docs/prompts/08-deneme-metni.md`, senaryolar yerel uygulamada çalıştırıldı). Gemini `gemini-4-hydrogen`: 10 beklenen kodun 10'u doğru, 7 senaryo yeni, sınır geçildi. Groq `openai/gpt-oss-120b`: 5 senaryodan 1'i uygun, elendi. Kesinleşmesi için Gemini'nin günlük istek sınırına (AI Studio, Rate limits) bakılacak. Yedek `gemini-3.8-flash`.
+1. Model denemesi bitti (31.12.2026, metin `docs/prompts/08-deneme-metni.md`, senaryolar yerel uygulamada çalıştırıldı). `gemini-4-hydrogen` 7/10, `gemini-helium` 8/10, ikisinde de beklenen kodların hepsi doğru. Groq `openai/gpt-oss-120b` 5 senaryodan 1'i, elendi. Öneri: Hydrogen asıl, Helium yedek; `11` ile onaya sunulur. İkisinin sınırı ayrı ayrı günde 20, dakikada 5 istek. Pipeline başına en çok 2 istek planlanır.
 2. `11` (agent), `06` (yetki tablosu, AI-04.2 buna dayanır) ve prompt 08 yazılır, onaya sunulur.
 
 **Bilinenler:** Groq'un ücretsiz sınırı dakikada 8.000 jeton, düşünme de buna sayılır. Gemini'nin dakikalık jeton sınırı yalnız girdiyi sayar; ücretsiz planda gönderilen metin Google'ın ürünlerini geliştirmek için kullanılır, sayısal sınırlar AI Studio hesabında görünür (31.12.2026). Yedek Cloudflare. GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
@@ -60,7 +60,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 pr
 - [x] S-02: Sayfa yenilenince oturum açık kalsın
 - [ ] S-03: Başvuru reddetme kapsam dışı olsun
 - [x] S-04: Ana adreste yeni arayüz açılsın
-- [ ] AI Agent'ın servisi: ücretsiz API seçildi (30.12.2026). Gemini Hydrogen denemeyi geçti, günlük sınırına bakılınca kesinleşecek (`11`)
+- [ ] AI Agent'ın servisi: ücretsiz API seçildi (30.12.2026). Öneri Gemini Hydrogen, yedek Helium, ikisi de denemeyi geçti (`11` ile onaylanacak)
 
 ## Bilinen eksikler
 Bilinen eksik yok.
