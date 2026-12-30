@@ -39,7 +39,13 @@ export function MacSatiri({ mac, beyaz, siyah, sonucGirebilir, islem: { calistir
   ];
 
   return (
-    <li ref={satir} tabIndex={-1} className="mac" data-testid="mac" aria-label={`Masa ${mac.masaNo}`}>
+    <li ref={satir} tabIndex={-1} className="mac" data-testid="mac" aria-label={siyah === null ? 'BAY' : `Masa ${mac.masaNo}`}>
+      {/* BAY geçen oyuncu masaya oturmaz. */}
+      {siyah !== null && (
+        <span className="mac-masa" data-testid="masa-no">
+          Masa {mac.masaNo}
+        </span>
+      )}
       <span className="mac-beyaz">
         <Tas tur="piyon" boyut={24} />
         <span className="gizli-yazi">Beyaz: </span>

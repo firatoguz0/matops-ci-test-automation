@@ -461,6 +461,14 @@ a.dugme-ana,
   overflow-wrap: anywhere;
 }
 
+.mac-masa {
+  grid-column: 1 / -1;
+  padding: 0.2rem 0.6rem;
+  border-bottom: 1px solid var(--cizgi);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
 .mac-beyaz,
 .mac-siyah {
   display: flex;
@@ -507,7 +515,8 @@ a.dugme-ana,
   }
 
   .mac-orta {
-    grid-area: 2 / 1 / auto / -1;
+    order: 1;
+    grid-column: 1 / -1;
     flex-direction: row;
     gap: 0.75rem;
   }
@@ -519,6 +528,7 @@ a.dugme-ana,
 }
 
 .mac-secenekleri {
+  order: 2;
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: repeat(3, 1fr);

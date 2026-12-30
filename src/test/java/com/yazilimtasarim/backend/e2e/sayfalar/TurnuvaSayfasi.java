@@ -84,6 +84,15 @@ public class TurnuvaSayfasi extends ListeliSayfa {
     /** Oyuncunun maçında yazan sonuç, örneğin "1 – 0". Oynanmamış maçta "Bekleniyor". */
     public String sonuc(String oyuncu) { return satirdaki("mac", oyuncu, "mac-sonucu").getText(); }
 
+    /** Oyuncunun güncel turda oynadığı masa, örneğin "Masa 2". */
+    public String masa(String oyuncu) { return satirdaki("mac", oyuncu, "masa-no").getText(); }
+
+    /** Güncel turda ekranda yazan bütün masa numaraları. */
+    public List<String> masalar() {
+        bekle("masa-no");
+        return metinler("masa-no");
+    }
+
     /** Sonucu geri alır ve "Sonuç gir" düğmesinin geri gelmesini bekler. */
     public void sonucuGeriAl(String oyuncu) {
         satirdaki("mac", oyuncu, "geri-al").click();
