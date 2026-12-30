@@ -26,7 +26,7 @@ class Fr18RaporSiralamasiTest {
     void siralamaKorunur() throws Exception {
         // Puan durumu: Şule ikinci sıradan başladı ama kazandı, Çağrı altına düştü.
         var turnuva = new TournamentResource(1L, 2L, "Kış Kupası", "15+10", Pairing.HOLLANDA, 1,
-                null, null, TournamentStatus.BITTI, 3L, Set.of(4L));
+                null, null, TournamentStatus.BITTI, 3L, Set.of(4L), null);
         var puanDurumu = List.of(new StandingResource(20, "Şule", 1700, 2, 1.0),
                 new StandingResource(10, "Çağrı", 1800, 1, 0.0));
         var maclar = List.of(new Match(1, 1, 1, 1, 10, 20L, Outcome.SIYAH, 1));

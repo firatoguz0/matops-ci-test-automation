@@ -29,6 +29,8 @@ public class TurnuvalarSayfasi extends ListeliSayfa {
         return new TurnuvaSayfasi(tarayici).acilmasiniBekle();
     }
 
+    public String tarih(String ad) { return satirdaki("turnuva", ad, "turnuva-tarihi").getText(); }
+
     public void ara(String metin) { yaz("turnuva-ara", metin); }
 
     public void durumaGoreGoster(TournamentStatus durum) { tikla("filtre-" + durum); }

@@ -6,12 +6,21 @@ import com.yazilimtasarim.backend.app.models.auth.User;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.format.DateTimeFormatter;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 
 @Entity
 @Table(name = "tournaments")
+@SecondaryTable(name = "tournament_dates", pkJoinColumns = @PrimaryKeyJoinColumn(name = "tournament_id"))
 public class Tournament {
+    private static final DateTimeFormatter TURKISH_DATE =
+            DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.forLanguageTag("tr"));
+    private static final int MAX_YEARS_AHEAD = 5;
+
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private Long organizerId;
@@ -25,6 +34,9 @@ public class Tournament {
     @Enumerated(EnumType.STRING) @JdbcTypeCode(SqlTypes.VARCHAR)
     private TournamentStatus status = TournamentStatus.TASLAK;
     private Long chiefId;
+    /** Tarih eklenmeden önce açılmış turnuvalarda boştur. */
+    @Column(name = "starts_on", table = "tournament_dates")
+    private LocalDate startsOn;
     @ElementCollection
     @CollectionTable(name = "tournament_arbiters", joinColumns = @JoinColumn(name = "tournament_id"))
     @Column(name = "arbiter_id")
@@ -41,6 +53,7 @@ public class Tournament {
         private String name, tempo;
         private Pairing pairing;
         private Integer rounds, min, max;
+        private LocalDate startsOn, today;
 
         public Builder(Long owner) { this.owner = owner; }
         public Builder details(String name, String tempo) {
@@ -58,12 +71,18 @@ public class Tournament {
             this.max = max;
             return this;
         }
+        public Builder startsOn(LocalDate startsOn, LocalDate today) {
+            this.startsOn = startsOn;
+            this.today = today;
+            return this;
+        }
         public Tournament build() {
             if (owner == null || name == null || tempo == null || pairing == null) {
                 throw ApiException.invalid("Turnuva bilgileri eksik.");
             }
             Tournament result = new Tournament(owner);
             result.configure(name, tempo, pairing, rounds, min, max);
+            if (startsOn != null) result.schedule(startsOn, today);
             return result;
         }
     }
@@ -115,6 +134,27 @@ public class Tournament {
         roundCount = rounds;
         minElo = min;
         maxElo = max;
+    }
+
+    /** Turnuva günü Türkiye'ye göredir. Sunucu başka bir saat diliminde çalışabilir. */
+    public static LocalDate today() { return LocalDate.now(ZoneId.of("Europe/Istanbul")); }
+
+    /** Günü geçmiş bir taslağın diğer ayarları düzenlenebilsin diye, değişmeyen tarih denetlenmez. */
+    public void schedule(LocalDate date, LocalDate today) {
+        requireDraft();
+        if (date != null && !date.equals(startsOn)) {
+            if (date.isBefore(today)) throw ApiException.invalid("Başlangıç tarihi geçmişte olamaz.");
+            if (date.isAfter(today.plusYears(MAX_YEARS_AHEAD))) {
+                throw ApiException.invalid("Başlangıç tarihi en çok " + MAX_YEARS_AHEAD + " yıl sonrası olabilir.");
+            }
+        }
+        startsOn = date;
+    }
+
+    public void requireStartDay(LocalDate today) {
+        if (startsOn != null && today.isBefore(startsOn)) {
+            throw ApiException.conflict("Turnuva " + startsOn.format(TURKISH_DATE) + " tarihinden önce başlatılamaz.");
+        }
     }
 
     public void finish() {
@@ -175,6 +215,7 @@ public class Tournament {
     public Integer getMinElo() { return minElo; }
     public Integer getMaxElo() { return maxElo; }
     public TournamentStatus getStatus() { return status; }
+    public LocalDate getStartsOn() { return startsOn; }
     public Long getChiefId() { return chiefId; }
     public Set<Long> getArbiterIds() { return Set.copyOf(arbiterIds); }
 }

@@ -22,6 +22,8 @@ public class TurnuvaSayfasi extends ListeliSayfa {
 
     public String turSayisi() { return metin("detay-tur-sayisi"); }
 
+    public String tarih() { return metin("detay-tarih"); }
+
     public TurnuvaFormuSayfasi duzenle() {
         tikla("turnuva-duzenle");
         return new TurnuvaFormuSayfasi(tarayici).acilmasiniBekle();
@@ -69,6 +71,11 @@ public class TurnuvaSayfasi extends ListeliSayfa {
     }
 
     public boolean onayliMi(String oyuncu) { return satir("onayli-basvuru", oyuncu).isDisplayed(); }
+
+    /** Günü gelmemiş turnuvada baş hakemin gördüğü yazı. */
+    public String baslamaGunu() { return metin("baslama-gunu"); }
+
+    public boolean turBaslatilabilirMi() { return bekle("tur-baslat").isEnabled(); }
 
     /** Sıradaki turu başlatır ve o turun maçlarının görünmesini bekler. */
     public void turBaslat(int tur) {

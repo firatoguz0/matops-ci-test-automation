@@ -18,7 +18,7 @@ class ReportTest {
     @Test
     void multiplePagesByesAndCsvQuoting() throws Exception {
         var tournament = new TournamentResource(1L,2L,"Şehir, \"A\"","3+2", Pairing.DONER,
-                101,null,null,TournamentStatus.BITTI,3L,Set.of(4L));
+                101,null,null,TournamentStatus.BITTI,3L,Set.of(4L),null);
         var players = new ArrayList<StandingResource>();
         var games = new ArrayList<Match>();
         for (int i=1; i<=101; i++) {

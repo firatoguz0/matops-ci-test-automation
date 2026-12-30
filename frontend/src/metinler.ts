@@ -1,5 +1,6 @@
 import type { TasTuru } from './components/Tas';
 import { enAzTur, enCokTur, type TurSorunu } from './services/turSayisi';
+import { uzunTarih } from './services/tarih';
 import type { Rol } from './services/hesap';
 import type { Gorev } from './services/izinler';
 import type { Sonuc } from './services/maclar';
@@ -59,7 +60,7 @@ interface Adim {
 /** İlk kez giren kullanıcıya rolünün işini üç adımda anlatır. */
 export const BOS_LISTE_ADIMLARI: Record<Rol, Adim[]> = {
   ORGANIZATOR: [
-    { tas: 'piyon', baslik: 'Turnuvayı oluşturun', aciklama: 'Adını, tempoyu ve eşleştirme yöntemini seçin.' },
+    { tas: 'piyon', baslik: 'Turnuvayı oluşturun', aciklama: 'Adını, tarihini, tempoyu ve eşleştirme yöntemini seçin.' },
     { tas: 'kale', baslik: 'Hakemleri atayın', aciklama: 'Bir baş hakem ve en az bir masa hakemi gerekir.' },
     { tas: 'vezir', baslik: 'Oyuncuları onaylayın', aciklama: 'Onayladığınız oyuncular ilk tura katılır.' },
   ],
@@ -94,6 +95,9 @@ export const TUR_ONERISI = 'Öneri: 3-4 oyuncuya 2, 5-8 oyuncuya 3, 9-16 oyuncuy
 
 export const turMetni = ({ turSayisi }: Turnuva) => (turSayisi ? `${turSayisi} tur` : 'Tur sayısı oyuncu sayısına göre');
 
+export const tarihMetni = ({ baslangicTarihi }: Turnuva) =>
+  baslangicTarihi ? uzunTarih(baslangicTarihi) : 'Tarih belirtilmedi';
+
 export function eloMetni({ minElo, maxElo }: Turnuva) {
   if (minElo !== null && maxElo !== null) return `Elo ${minElo} – ${maxElo}`;
   if (minElo !== null) return `Elo en az ${minElo}`;
@@ -119,6 +123,7 @@ export const GIRIS_HATALARI = {
 export const TURNUVA_HATALARI = {
   ad: 'Turnuvanın adını yazın (en çok 150 karakter).',
   tempo: 'Tempoyu yazın, örneğin 15+10 (en çok 60 karakter).',
+  baslangicTarihi: 'Bugünü veya en çok 5 yıl sonrasını seçin.',
   turSayisi: 'Tur sayısını 1 veya daha büyük bir tam sayı olarak yazın.',
   minElo: 'Tam sayı yazın, örneğin 1200. Sınır yoksa boş bırakın.',
   maxElo: 'En düşük Elo’dan küçük olmayan bir tam sayı yazın. Sınır yoksa boş bırakın.',

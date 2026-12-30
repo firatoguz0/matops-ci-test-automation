@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ESLESTIRME_ADLARI, TUR_ONERISI, TURNUVA_HATALARI } from '../metinler';
 import { ApiHatasi } from '../services/api';
+import { bugun } from '../services/tarih';
 import type { EslestirmeTuru, TurnuvaAyarlari } from '../services/turnuvalar';
 import { Alan } from './Alan';
 import { useGonderim } from './useGonderim';
@@ -21,6 +22,7 @@ const tamSayi = (yazi: string) => /^\d{1,9}$/.test(yazi.trim());
 /** Turnuva oluşturma ve düzenlemenin ortak formu. */
 export function TurnuvaFormu({ baslik, kaydetYazisi, vazgecAdresi, ilk, kaydet }: Props) {
   const [ad, setAd] = useState(ilk?.ad ?? '');
+  const [tarih, setTarih] = useState(ilk?.baslangicTarihi ?? bugun());
   const [tempo, setTempo] = useState(ilk?.tempo ?? '');
   const [yontem, setYontem] = useState<EslestirmeTuru>(ilk?.eslestirmeTuru ?? 'HOLLANDA');
   const [turSayisi, setTurSayisi] = useState(ilk?.turSayisi?.toString() ?? '');
@@ -33,6 +35,8 @@ export function TurnuvaFormu({ baslik, kaydetYazisi, vazgecAdresi, ilk, kaydet }
   function eksikler() {
     const hatalar: Record<string, string> = {};
     if (!ad.trim()) hatalar.ad = '';
+    // Günü geçmiş taslağın diğer ayarları, tarihi değişmeden kaydedilebilir (FR-04.10).
+    if (!tarih || (tarih < bugun() && tarih !== ilk?.baslangicTarihi)) hatalar.baslangicTarihi = '';
     if (!tempo.trim()) hatalar.tempo = '';
     if (hollanda && !tamSayi(turSayisi)) hatalar.turSayisi = '';
     if (minElo.trim() && !tamSayi(minElo)) hatalar.minElo = '';
@@ -51,6 +55,7 @@ export function TurnuvaFormu({ baslik, kaydetYazisi, vazgecAdresi, ilk, kaydet }
       turSayisi: hollanda ? Number(turSayisi) : null,
       minElo: minElo.trim() ? Number(minElo) : null,
       maxElo: maxElo.trim() ? Number(maxElo) : null,
+      baslangicTarihi: tarih,
     });
   });
 
@@ -70,6 +75,17 @@ export function TurnuvaFormu({ baslik, kaydetYazisi, vazgecAdresi, ilk, kaydet }
         degisince={setAd}
         hataId="turnuva-hatasi-ad"
         hata={alanHatasi('ad', TURNUVA_HATALARI)}
+      />
+      <Alan
+        id="turnuva-tarih"
+        etiket="Başlangıç tarihi"
+        type="date"
+        min={bugun()}
+        deger={tarih}
+        degisince={setTarih}
+        hataId="turnuva-hatasi-baslangicTarihi"
+        hata={alanHatasi('baslangicTarihi', TURNUVA_HATALARI)}
+        ipucu="İlk tur bu günden önce başlatılamaz. Oyuncular o güne kadar başvurabilir."
       />
       <Alan
         id="turnuva-tempo"

@@ -67,6 +67,7 @@ public class RoundService {
         }
 
         var seeds = number == 1 ? approved(id) : rounds.seeds(id);
+        t.requireStartDay(Tournament.today());
         t.startRound(number, seeds.size());
         var history = new History(previous);
         var boards = strategies.get(t.getPairing()).pair(seeds, history, number);

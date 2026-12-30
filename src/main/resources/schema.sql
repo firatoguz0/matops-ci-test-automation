@@ -37,6 +37,13 @@ CREATE TABLE IF NOT EXISTS tournaments (
     CHECK (min_elo >= 0 AND max_elo >= 0 AND min_elo <= max_elo)
 );
 
+-- Tarih ayrı tablodadır. tournaments'a sütun eklenseydi, dolu veritabanlarını elle değiştirmek gerekirdi.
+CREATE TABLE IF NOT EXISTS tournament_dates (
+    tournament_id BIGINT PRIMARY KEY,
+    starts_on DATE NOT NULL,
+    FOREIGN KEY (tournament_id) REFERENCES tournaments(id)
+);
+
 CREATE TABLE IF NOT EXISTS tournament_arbiters (
     tournament_id BIGINT NOT NULL,
     arbiter_id BIGINT NOT NULL,

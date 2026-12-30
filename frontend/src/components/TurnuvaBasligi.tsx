@@ -1,4 +1,4 @@
-import { DURUM_ADLARI, eloMetni, ESLESTIRME_ADLARI, GOREV_ADLARI } from '../metinler';
+import { DURUM_ADLARI, eloMetni, ESLESTIRME_ADLARI, GOREV_ADLARI, tarihMetni } from '../metinler';
 import { duzenlemeAdresi } from '../services/adres';
 import type { Gorev } from '../services/izinler';
 import type { TurDurumu } from '../services/maclar';
@@ -25,6 +25,10 @@ export function TurnuvaBasligi({ turnuva, tur, gorev, duzenlenebilir }: Props) {
       </div>
       <h1 data-testid="detay-ad">{turnuva.ad}</h1>
       <dl className="bilgiler">
+        <div>
+          <dt>Başlangıç</dt>
+          <dd data-testid="detay-tarih">{tarihMetni(turnuva)}</dd>
+        </div>
         <div>
           <dt>Eşleştirme</dt>
           <dd>{ESLESTIRME_ADLARI[turnuva.eslestirmeTuru]}</dd>

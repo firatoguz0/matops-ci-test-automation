@@ -51,6 +51,7 @@ public class TournamentService {
                 .details(request.ad(), request.tempo())
                 .format(request.eslestirmeTuru(), request.turSayisi())
                 .elo(request.minElo(), request.maxElo())
+                .startsOn(request.baslangicTarihi(), Tournament.today())
                 .build();
         return TournamentResource.from(tournaments.save(tournament));
     }
@@ -68,6 +69,7 @@ public class TournamentService {
 
     private void configure(Tournament t, TournamentRequest r) {
         t.configure(r.ad(), r.tempo(), r.eslestirmeTuru(), r.turSayisi(), r.minElo(), r.maxElo());
+        t.schedule(r.baslangicTarihi(), Tournament.today());
     }
 
     /** Organizatörün atayabileceği hakemler. Sıralama Java'dadır, H2 ve MySQL Türkçe harfleri farklı sıralayabilir. */

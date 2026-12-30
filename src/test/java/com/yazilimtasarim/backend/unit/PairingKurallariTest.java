@@ -36,7 +36,7 @@ class PairingKurallariTest {
     @DisplayName("FR-18.1: Raporda yöntemin görünen adı yazar")
     void raporYontemAdiniYazar(Pairing yontem, String gorunenAd) throws Exception {
         var turnuva = new TournamentResource(1L, 2L, "Kış Kupası", "15+10", yontem, 1,
-                null, null, TournamentStatus.BITTI, 3L, Set.of(4L));
+                null, null, TournamentStatus.BITTI, 3L, Set.of(4L), null);
         var puanDurumu = List.of(new StandingResource(10, "Ada", 1800, 1, 1.0),
                 new StandingResource(20, "Bora", 1700, 2, 0.0));
         var maclar = List.of(new Match(1, 1, 1, 1, 10, 20L, Outcome.BEYAZ, 1));

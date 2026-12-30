@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { turBaslat, turnuvayiBitir, type TurDurumu } from '../services/maclar';
+import { bugun, uzunTarih } from '../services/tarih';
 import type { Turnuva } from '../services/turnuvalar';
 import type { Islem } from './useIslem';
 
@@ -22,8 +23,15 @@ export function TurYonetimiBolumu({ turnuva, tur, islem }: Props) {
 
 function IlkTur({ turnuva, islem: { calistir, suruyor } }: Omit<Props, 'tur'>) {
   const masaHakemiVar = turnuva.masaHakemiIdleri.length > 0;
+  const { baslangicTarihi } = turnuva;
+  const gunuGelmedi = baslangicTarihi !== null && baslangicTarihi > bugun();
   return (
     <>
+      {gunuGelmedi && (
+        <p data-testid="baslama-gunu">
+          Bu turnuva <strong>{uzunTarih(baslangicTarihi)}</strong> günü başlatılabilir.
+        </p>
+      )}
       <p>
         {masaHakemiVar
           ? 'Tur başlayınca başvuru ve hakem ataması kapanır.'
@@ -33,7 +41,7 @@ function IlkTur({ turnuva, islem: { calistir, suruyor } }: Omit<Props, 'tur'>) {
         type="button"
         className="dugme-ana dugme-tek"
         data-testid="tur-baslat"
-        disabled={suruyor || !masaHakemiVar}
+        disabled={suruyor || !masaHakemiVar || gunuGelmedi}
         onClick={() => calistir(() => turBaslat(turnuva.id, 1))}
       >
         1. turu başlat

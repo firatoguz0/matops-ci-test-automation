@@ -1,4 +1,4 @@
-import { DURUM_ADLARI, eloMetni, ESLESTIRME_ADLARI, GOREV_ADLARI, turMetni } from '../metinler';
+import { DURUM_ADLARI, eloMetni, ESLESTIRME_ADLARI, GOREV_ADLARI, tarihMetni, turMetni } from '../metinler';
 import { turnuvaAdresi } from '../services/adres';
 import type { Gorev } from '../services/izinler';
 import type { Turnuva, TurnuvaDurumu } from '../services/turnuvalar';
@@ -16,6 +16,7 @@ export function TurnuvaKarti({ turnuva, gorev }: { turnuva: Turnuva; gorev: Gore
       </span>
       <span className="turnuva-karti-ic">
         <strong data-testid="turnuva-adi">{turnuva.ad}</strong>
+        <span data-testid="turnuva-tarihi">{tarihMetni(turnuva)}</span>
         <span className="ikincil">
           {ESLESTIRME_ADLARI[turnuva.eslestirmeTuru]} · {turMetni(turnuva)}
         </span>

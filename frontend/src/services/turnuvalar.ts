@@ -12,6 +12,8 @@ export interface TurnuvaAyarlari {
   turSayisi: number | null;
   minElo: number | null;
   maxElo: number | null;
+  /** Gün, örneğin "2027-01-03". Tarih eklenmeden önce açılmış turnuvalarda boştur. */
+  baslangicTarihi: string | null;
 }
 
 export interface Turnuva extends TurnuvaAyarlari {
