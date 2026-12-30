@@ -2,16 +2,16 @@
 
 Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten adımın ayrıntısı kendi prompt dosyasındadır.
 
-**Son güncelleme:** 30.12.2026
+**Son güncelleme:** 31.12.2026
 
 ## Neredeyiz
 Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `0b527af`, 31.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
 **Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent`. Henüz kod yok.
-1. Groq hesabı açıldı, deneme metni hazır: `docs/prompts/08-deneme-metni.md` (31.12.2026). Fırat metni Playground'a yapıştırır, cevabı gönderir. 10 senaryodan en az 7'si kurallara uygunsa Groq kesinleşir, değilse aynı metin Gemini'de denenir.
+1. Deneme metni: `docs/prompts/08-deneme-metni.md`. Groq (`openai/gpt-oss-120b`) 31.12.2026'da denendi: iki kez düşünürken yarıda kesildi, kısa düşünme isteğiyle yazdığı 5 senaryodan yalnız 1'i uygundu. 7/10 sınırına ulaşamaz. Sırada aynı metni Google AI Studio'da ücretsiz bir Gemini modeliyle (`gemini-4-hydrogen`) denemek var, 7/10 sınırı aynı.
 2. `11` (agent), `06` (yetki tablosu, AI-04.2 buna dayanır) ve prompt 08 yazılır, onaya sunulur.
 
-**Öneri, henüz onaylanmadı:** Groq üzerinde `openai/gpt-oss-120b`. Ücretsiz sınır günde 100 istek ve 200.000 jeton, dakikada 8.000 jeton (30.12.2026, console.groq.com/docs/rate-limits). Metnimiz yaklaşık 5.600 jeton, bu yüzden parçalanır. Yedek Cloudflare (aynı model). GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
+**Bilinenler:** Groq'un ücretsiz sınırı dakikada 8.000 jeton, düşünme de buna sayılır. Gemini'nin dakikalık jeton sınırı yalnız girdiyi sayar; ücretsiz planda gönderilen metin Google'ın ürünlerini geliştirmek için kullanılır, sayısal sınırlar AI Studio hesabında görünür (31.12.2026). Yedek Cloudflare. GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
 
 `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
@@ -60,7 +60,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 pr
 - [x] S-02: Sayfa yenilenince oturum açık kalsın
 - [ ] S-03: Başvuru reddetme kapsam dışı olsun
 - [x] S-04: Ana adreste yeni arayüz açılsın
-- [ ] AI Agent'ın servisi: ücretsiz API seçildi (30.12.2026), Groq denemeden sonra kesinleşecek (`11`)
+- [ ] AI Agent'ın servisi: ücretsiz API seçildi (30.12.2026). Groq denemede yetersiz kaldı, Gemini denenecek (`11`)
 
 ## Bilinen eksikler
 Bilinen eksik yok.
