@@ -7,8 +7,8 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `0b527af`, 31.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 8, AI Test Agent. Henüz kod ve plan yok.
-1. Playground'a yapıştırılacak deneme metni hazırlanır. Fırat console.groq.com'da hesap açıp dener (kart isterse girmez). 10 senaryodan en az 7'si kurallara uygunsa Groq kesinleşir, değilse aynı metin Gemini'de denenir.
+**Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent`. Henüz kod yok.
+1. Groq hesabı açıldı, deneme metni hazır: `docs/prompts/08-deneme-metni.md` (31.12.2026). Fırat metni Playground'a yapıştırır, cevabı gönderir. 10 senaryodan en az 7'si kurallara uygunsa Groq kesinleşir, değilse aynı metin Gemini'de denenir.
 2. `11` (agent), `06` (yetki tablosu, AI-04.2 buna dayanır) ve prompt 08 yazılır, onaya sunulur.
 
 **Öneri, henüz onaylanmadı:** Groq üzerinde `openai/gpt-oss-120b`. Ücretsiz sınır günde 100 istek ve 200.000 jeton, dakikada 8.000 jeton (30.12.2026, console.groq.com/docs/rate-limits). Metnimiz yaklaşık 5.600 jeton, bu yüzden parçalanır. Yedek Cloudflare (aynı model). GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
