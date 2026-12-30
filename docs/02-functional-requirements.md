@@ -87,6 +87,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-01.3 | Şifre 8 karakterden kısa veya zorunlu alan boş | 422, hatalı alan belirtilir | I, E |
 | FR-01.4 | Oyuncu Elo göndermez veya hakem Elo gönderir | 422 | U |
 | FR-01.5 | Elo 0 veya 3500 / -1 veya 3501 | 201 / 422, hatalı alan belirtilir | I |
+| FR-01.6 | Kayıtta organizatör seçilir / başka rol seçilir | Ad kutusunda "Ad veya kurum adı" / "Ad soyad" yazar | E |
 | FR-02.1 | Doğru e-posta ve şifre | Turnuva listesi açılır | I, E |
 | FR-02.2 | Yanlış şifre veya kayıtsız e-posta | 401 "E-posta veya şifre hatalı." (hangisinin yanlış olduğu belli edilmez) | I, E |
 | FR-02.3 | Çıkıştan sonra eski token kullanılır | 401 | I |
@@ -109,6 +110,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-05.1 | Hiç turnuva yok | Liste yerine role göre boş durum mesajı | E |
 | FR-05.2 | Olmayan turnuva açılır | 404, arayüzde anlaşılır mesaj | I |
 | FR-05.3 | Turnuva detayı açıkken sayfa yenilenir | Aynı turnuva açılır | E |
+| FR-05.4 | Turnuva listesinde ad yazılır | Yalnız eşleşen turnuvalar görünür. Büyük harf ve Türkçe harf farkı aranmaz, durum filtresiyle birlikte çalışır. Eşleşme yoksa bunu söyler | E |
 | FR-06.1 | Organizatör hakem listesini açar | Yalnız hakemler; ad, ID ve rol görünür, e-posta görünmez | I |
 | FR-06.2 | Organizatör olmayan biri listeyi ister | 403 | I |
 | FR-06.3 | İkinci baş hakem veya aynı masa hakemi ikinci kez atanır | 409 | U |
@@ -155,6 +157,8 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-14.1 | Galibiyet, BAY, beraberlik, yenilgi | 1 / 1 / 0,5 / 0 puan | U |
 | FR-14.2 | İki oyuncunun puanı eşit | Başlangıç sırası küçük olan üstte | I |
 | FR-14.3 | Turnuvada olmayan oyuncu puan durumunu ister | 403 | I |
+| FR-14.4 | Puan durumunda oyuncu adı yazılır | Yalnız eşleşen oyuncular, turnuvadaki gerçek sıralarıyla görünür | E |
+| FR-14.5 | Oyuncu, oynadığı turnuvanın puan durumunu açar | Kendi satırında "Siz" yazar | E |
 | FR-15.1 | Hakem sonuç girer, oyuncu puan sayfası açık | Sayfa yenilenmeden puan değişir | E |
 | FR-15.2 | İtiraz açılır | Olay hakemlere gider, oyuncuya gitmez | I |
 | FR-15.3 | Canlı izleyen varken 20 maça aynı anda sonuç girilir | Hepsi 200, abone bağlı kalır ve 20 olayı alır | I |

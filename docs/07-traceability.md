@@ -10,7 +10,7 @@ Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son 
 | Testi tam olan | 35 | 72 |
 | Eksik veya yarım | 21 | 0 |
 
-E2E testi gereken 25 koşulun 24'ü denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez.
+E2E testi gereken 29 koşulun 28'i denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez.
 
 ## Tamamlanacak koşullar
 Yalnız FR-15.1, adım 9'da `e2e/Fr15CanliPuanTest` ile.
@@ -42,15 +42,17 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-13.2 (sürümsüz), FR-13.3 | `integration/Fr13DuzeltmeTest` |
 | FR-15.3 | `integration/Fr15CanliYayinTest` |
 | FR-17.1, BR-10 | `integration/Fr17ItirazTest` |
-| FR-01.1, FR-01.3 (ekran) | `e2e/Fr01KayitTest` |
+| FR-01.1, FR-01.3 (ekran), FR-01.6 | `e2e/Fr01KayitTest` |
 | FR-02.1, FR-02.2 (ekran), FR-02.5, FR-02.6 | `e2e/Fr02GirisTest` |
 | FR-03.1 | `e2e/Fr03RolMenusuTest` |
 | FR-04.6 | `e2e/Fr04TurnuvaDuzenlemeTest` |
 | FR-04.7 | `e2e/Fr04TurSayisiUyarisiTest` |
 | FR-05.1, FR-05.3 | `e2e/Fr05TurnuvaListesiTest` |
+| FR-05.4 | `e2e/Fr05TurnuvaAramaTest` |
 | FR-06.5, FR-06.6 (ekran) | `e2e/Fr06HakemDegistirmeTest` |
 | FR-06.11 (ekran) | `e2e/Fr06HakemAdlariTest` |
 | FR-12.1 (ekran) | `e2e/Fr12GeriAlmaTest` |
+| FR-14.4, FR-14.5 | `e2e/Fr14PuanDurumuTest` |
 | FR-16.4 | `e2e/Fr16BitirmeTest` |
 | FR-16.5 | `e2e/Fr16EsitlikNotuTest` |
 | E2E-01: FR-04.1, FR-07.1, FR-08.1, FR-09.1, FR-10.1, FR-11.1, FR-16.1 (ekran) | `e2e/TurnuvaAkisiTest` |
