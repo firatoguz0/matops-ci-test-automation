@@ -21,6 +21,11 @@ public class KayitSayfasi extends Sayfa {
         tikla("kayit-gonder");
     }
 
+    public void rolSec(Role rol) { tikla("kayit-rol-" + rol); }
+
+    /** Ad kutusunun üstünde yazan etiket. */
+    public String adEtiketi() { return bekle("kayit-ad").getAccessibleName(); }
+
     /** Kutunun altındaki hata yazısı. Alan adları API'deki gibidir: ad, email, sifre. */
     public String alanHatasi(String alan) { return metin("kayit-hatasi-" + alan); }
 

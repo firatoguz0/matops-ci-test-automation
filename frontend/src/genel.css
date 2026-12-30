@@ -933,6 +933,37 @@ tr:nth-child(odd) .sira {
   font-weight: 600;
 }
 
+/* Oyuncunun kendi satırı. Gölge, zemini satırın iki yanına da taşırır. */
+.kendi-satiri {
+  background: var(--acik-yesil);
+  box-shadow:
+    -0.5rem 0 var(--acik-yesil),
+    0.5rem 0 var(--acik-yesil);
+}
+
+.kendi-satiri .sira {
+  background: var(--yesil);
+  color: var(--kart);
+}
+
+.siz {
+  margin-left: 0.25rem;
+  padding: 0 0.5rem;
+  border-radius: 0.375rem;
+  background: var(--yesil);
+  color: var(--kart);
+  font-size: 0.9375rem;
+}
+
+.arama {
+  max-width: 24rem;
+}
+
+.arama input::placeholder {
+  color: var(--yazi-ikincil);
+  opacity: 1;
+}
+
 /* Bölüm başlığının yanındaki küçük tahta */
 .kart h2::before {
   content: '';

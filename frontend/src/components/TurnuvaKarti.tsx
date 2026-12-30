@@ -15,7 +15,7 @@ export function TurnuvaKarti({ turnuva, gorev }: { turnuva: Turnuva; gorev: Gore
         <Tas tur={DURUM_TASLARI[turnuva.durum]} boyut={44} />
       </span>
       <span className="turnuva-karti-ic">
-        <strong>{turnuva.ad}</strong>
+        <strong data-testid="turnuva-adi">{turnuva.ad}</strong>
         <span className="ikincil">
           {ESLESTIRME_ADLARI[turnuva.eslestirmeTuru]} · {turMetni(turnuva)}
         </span>

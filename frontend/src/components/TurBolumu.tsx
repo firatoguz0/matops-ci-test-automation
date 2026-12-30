@@ -1,16 +1,17 @@
-import { puanMetni } from '../metinler';
 import type { TurDurumu } from '../services/maclar';
 import { MacSatiri } from './MacSatiri';
+import { PuanDurumu } from './PuanDurumu';
 import type { Islem } from './useIslem';
 
 interface Props {
   tur: TurDurumu;
+  kullaniciId: number;
   sonucGirebilir: boolean;
   islem: Islem;
 }
 
 /** Güncel turun maçları ve yanında puan durumu. */
-export function TurBolumu({ tur, sonucGirebilir, islem }: Props) {
+export function TurBolumu({ tur, kullaniciId, sonucGirebilir, islem }: Props) {
   // Maçlarda yalnız oyuncu ID'si gelir, adlar puan tablosundadır.
   const adlar = new Map(tur.puanDurumu.map((satir) => [satir.oyuncuId, satir.ad]));
   const sonuclanan = tur.maclar.filter((mac) => mac.sonuc !== 'OYNANMADI').length;
@@ -43,31 +44,7 @@ export function TurBolumu({ tur, sonucGirebilir, islem }: Props) {
           ))}
         </ul>
       </section>
-      <section className="kart bolum" aria-labelledby="puan-baslik">
-        <h2 id="puan-baslik">Puan durumu</h2>
-        <table className="puan-tablosu">
-          <thead className="gizli-yazi">
-            <tr>
-              <th scope="col">Sıra</th>
-              <th scope="col">Oyuncu</th>
-              <th scope="col">Puan</th>
-            </tr>
-          </thead>
-          <tbody>
-            {tur.puanDurumu.map((satir, sira) => (
-              <tr key={satir.oyuncuId} data-testid="puan-satiri">
-                <td>
-                  <span className="sira">{sira + 1}</span>
-                </td>
-                <td>{satir.ad}</td>
-                <td className="puan" data-testid="puan">
-                  {puanMetni(satir.puan)}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </section>
+      <PuanDurumu puanDurumu={tur.puanDurumu} kullaniciId={kullaniciId} />
     </div>
   );
 }

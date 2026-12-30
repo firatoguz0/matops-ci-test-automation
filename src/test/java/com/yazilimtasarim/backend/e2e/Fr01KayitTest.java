@@ -1,5 +1,6 @@
 package com.yazilimtasarim.backend.e2e;
 
+import com.yazilimtasarim.backend.app.models.auth.Role;
 import com.yazilimtasarim.backend.destek.TarayiciTesti;
 import com.yazilimtasarim.backend.destek.TestVerisi;
 import com.yazilimtasarim.backend.e2e.sayfalar.GirisSayfasi;
@@ -25,6 +26,20 @@ class Fr01KayitTest extends TarayiciTesti {
         var giris = new GirisSayfasi(tarayici).acilmasiniBekle();
         assertThat(giris.bilgi()).contains("Kayıt tamamlandı");
         assertThat(api.girisYap(eposta, sifre).kod()).isEqualTo(200);
+    }
+
+    @Test
+    @DisplayName("FR-01.6: Organizatör kurum adı da yazabilir, diğer roller ad soyad yazar")
+    void adEtiketiRoleGoreDegisir() {
+        var kayit = GirisSayfasi.ac(tarayici, adres).kayitEkraninaGec();
+
+        kayit.rolSec(Role.ORGANIZATOR);
+        String organizator = kayit.adEtiketi();
+        kayit.rolSec(Role.MASA_HAKEMI);
+        String hakem = kayit.adEtiketi();
+
+        assertThat(organizator).isEqualTo("Ad veya kurum adı");
+        assertThat(hakem).isEqualTo("Ad soyad");
     }
 
     @Test

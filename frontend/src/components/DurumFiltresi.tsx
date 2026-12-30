@@ -19,7 +19,13 @@ export function DurumFiltresi({ turnuvalar, secili, sec }: Props) {
   return (
     <div className="filtre" role="group" aria-label="Duruma göre göster">
       {SECENEKLER.filter((filtre) => sayi(filtre) > 0).map((filtre) => (
-        <button key={filtre} type="button" aria-pressed={filtre === secili} onClick={() => sec(filtre)}>
+        <button
+          key={filtre}
+          type="button"
+          aria-pressed={filtre === secili}
+          data-testid={`filtre-${filtre}`}
+          onClick={() => sec(filtre)}
+        >
           {filtre === 'TUMU' ? 'Tümü' : DURUM_ADLARI[filtre]} <span className="filtre-sayisi">{sayi(filtre)}</span>
         </button>
       ))}

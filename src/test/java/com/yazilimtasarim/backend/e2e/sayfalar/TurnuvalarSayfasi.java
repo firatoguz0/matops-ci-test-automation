@@ -1,5 +1,7 @@
 package com.yazilimtasarim.backend.e2e.sayfalar;
 
+import com.yazilimtasarim.backend.app.models.tournament.TournamentStatus;
+import java.util.List;
 import org.openqa.selenium.WebDriver;
 
 /** Girişten sonra açılan turnuva listesi ve üst çubuk. */
@@ -26,6 +28,15 @@ public class TurnuvalarSayfasi extends ListeliSayfa {
         satir("turnuva", ad).click();
         return new TurnuvaSayfasi(tarayici).acilmasiniBekle();
     }
+
+    public void ara(String metin) { yaz("turnuva-ara", metin); }
+
+    public void durumaGoreGoster(TournamentStatus durum) { tikla("filtre-" + durum); }
+
+    /** Listede o anda görünen turnuvaların adları. */
+    public List<String> gorunenler() { return metinler("turnuva-adi"); }
+
+    public boolean sonucYokMu() { return varMi("turnuva-bulunamadi"); }
 
     public String bosListeMesaji() { return metin("durum-bos"); }
 

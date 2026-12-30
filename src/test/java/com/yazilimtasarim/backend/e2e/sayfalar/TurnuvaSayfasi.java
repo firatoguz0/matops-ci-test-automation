@@ -1,5 +1,7 @@
 package com.yazilimtasarim.backend.e2e.sayfalar;
 
+import java.util.List;
+import java.util.stream.IntStream;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 
@@ -89,6 +91,18 @@ public class TurnuvaSayfasi extends ListeliSayfa {
     }
 
     public String puan(String oyuncu) { return satirdaki("puan-satiri", oyuncu, "puan").getText(); }
+
+    public void oyuncuAra(String metin) { yaz("oyuncu-ara", metin); }
+
+    /** Puan durumunda görünen satırların sırası ve adı, örneğin "3. Işık". Kişinin kendi satırında "Siz" de yazar. */
+    public List<String> siralama() {
+        bekle("puan-satiri");
+        var siralar = metinler("puan-sirasi");
+        var adlar = metinler("puan-adi");
+        return IntStream.range(0, adlar.size()).mapToObj(i -> siralar.get(i) + ". " + adlar.get(i)).toList();
+    }
+
+    public boolean oyuncuBulunamadiMi() { return varMi("oyuncu-bulunamadi"); }
 
     /** Bitirmek ister, onaylamaz. Ekranda yazan uyarıyı döndürür. */
     public String bitirmektenVazgec() {

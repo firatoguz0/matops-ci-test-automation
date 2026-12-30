@@ -1,6 +1,7 @@
 package com.yazilimtasarim.backend.e2e.sayfalar;
 
 import java.time.Duration;
+import java.util.List;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -34,6 +35,11 @@ abstract class Sayfa {
     protected void tikla(String testId) { bekle(testId).click(); }
 
     protected String metin(String testId) { return bekle(testId).getText(); }
+
+    /** Beklemeden, o anda görünen bütün öğelerin yazıları. */
+    protected List<String> metinler(String testId) {
+        return tarayici.findElements(secici(testId)).stream().map(WebElement::getText).toList();
+    }
 
     private static By secici(String testId) { return By.cssSelector("[data-testid='" + testId + "']"); }
 }

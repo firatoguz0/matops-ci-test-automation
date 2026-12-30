@@ -53,7 +53,7 @@ export function KayitEkrani({ kaydolunca, giriseDon }: Props) {
         </fieldset>
         <Alan
           id="kayit-ad"
-          etiket="Ad soyad"
+          etiket={rol === 'ORGANIZATOR' ? 'Ad veya kurum adı' : 'Ad soyad'}
           autoComplete="name"
           deger={ad}
           degisince={setAd}
