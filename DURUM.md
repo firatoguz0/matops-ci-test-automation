@@ -7,7 +7,13 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `6663b56`, 30.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 8, AI Test Agent. Önce ücretsiz API mi, yerel model mi kararı verilir, sonra `11` ve prompt 08 yazılır. `deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
+**Buradan devam:** adım 8, AI Test Agent. Henüz kod ve plan yok. Dal `feat/ana-akis`, son commit'ler (Elo sınırı FR-01.5 ve dokümanlar) push edilmedi.
+1. Playground'a yapıştırılacak deneme metni hazırlanır. Fırat console.groq.com'da hesap açıp dener (kart isterse girmez). 10 senaryodan en az 7'si kurallara uygunsa Groq kesinleşir, değilse aynı metin Gemini'de denenir.
+2. `11` (agent), `06` (yetki tablosu, AI-04.2 buna dayanır) ve prompt 08 yazılır, onaya sunulur.
+
+**Öneri, henüz onaylanmadı:** Groq üzerinde `openai/gpt-oss-120b`. Ücretsiz sınır günde 100 istek ve 200.000 jeton, dakikada 8.000 jeton (30.12.2026, console.groq.com/docs/rate-limits). Metnimiz yaklaşık 5.600 jeton, bu yüzden parçalanır. Yedek Cloudflare (aynı model). GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
+
+`deneme/unit-hatasi` dalı kanıttır, hiçbir yere birleştirilmez.
 
 ## Takvim
 Hedef: 5-6 gün (karar 26.12.2026).
@@ -54,7 +60,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 pr
 - [x] S-02: Sayfa yenilenince oturum açık kalsın
 - [ ] S-03: Başvuru reddetme kapsam dışı olsun
 - [x] S-04: Ana adreste yeni arayüz açılsın
-- [ ] AI Agent için ücretsiz API mi, yerel model mi (`11`)
+- [ ] AI Agent'ın servisi: ücretsiz API seçildi (30.12.2026), Groq denemeden sonra kesinleşecek (`11`)
 
 ## Bilinen eksikler
 Bilinen eksik yok.
