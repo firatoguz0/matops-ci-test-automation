@@ -36,7 +36,8 @@ public class TurnuvalarSayfasi extends ListeliSayfa {
     /** Listede o anda görünen turnuvaların adları. */
     public List<String> gorunenler() { return metinler("turnuva-adi"); }
 
-    public boolean sonucYokMu() { return varMi("turnuva-bulunamadi"); }
+    /** Arama kutusunun altındaki yazı, örneğin "1 turnuva bulundu." */
+    public String aramaSonucu() { return metin("turnuva-ara-sonucu"); }
 
     public String bosListeMesaji() { return metin("durum-bos"); }
 

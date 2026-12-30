@@ -27,8 +27,9 @@ class Fr14PuanDurumuTest extends TarayiciTesti {
 
         turnuva.oyuncuAra("isik");
         assertThat(turnuva.siralama()).containsExactly("3. Işık");
+        assertThat(turnuva.aramaSonucu()).isEqualTo("1 oyuncu bulundu.");
         turnuva.oyuncuAra("Zeynep");
-        assertThat(turnuva.oyuncuBulunamadiMi()).isTrue();
+        assertThat(turnuva.aramaSonucu()).isEqualTo("Bu adla oyuncu bulunamadı.");
     }
 
     @Test

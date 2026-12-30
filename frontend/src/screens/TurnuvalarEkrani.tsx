@@ -16,6 +16,11 @@ function sirala(turnuvalar: Turnuva[], kullanici: Kullanici) {
   return turnuvalar.toSorted((a, b) => oncelik(a) - oncelik(b) || b.id - a.id);
 }
 
+function aramaSonucu(sayi: number, filtre: Filtre) {
+  if (sayi > 0) return `${sayi} turnuva bulundu.`;
+  return filtre === 'TUMU' ? 'Bu adla turnuva bulunamadı.' : 'Seçtiğiniz durumda bu adla turnuva yok.';
+}
+
 export function TurnuvalarEkrani({ kullanici }: { kullanici: Kullanici }) {
   const veri = useVeri(turnuvalariGetir);
   const [filtre, setFiltre] = useState<Filtre>('TUMU');
@@ -35,12 +40,13 @@ export function TurnuvalarEkrani({ kullanici }: { kullanici: Kullanici }) {
             <h2>Turnuvalar</h2>
             <DurumFiltresi turnuvalar={turnuvalar} secili={filtre} sec={setFiltre} />
           </div>
-          <AramaKutusu id="turnuva-ara" etiket="Turnuva adıyla ara" deger={aranan} degisince={setAranan} />
-          {gorunen.length === 0 && (
-            <p role="status" data-testid="turnuva-bulunamadi">
-              {filtre === 'TUMU' ? 'Bu adla turnuva bulunamadı.' : 'Seçtiğiniz durumda bu adla turnuva yok.'}
-            </p>
-          )}
+          <AramaKutusu
+            id="turnuva-ara"
+            etiket="Turnuva adıyla ara"
+            deger={aranan}
+            sonuc={aramaSonucu(gorunen.length, filtre)}
+            degisince={setAranan}
+          />
           <ul className="turnuva-listesi">
             {gorunen.map((turnuva) => (
               <li key={turnuva.id}>

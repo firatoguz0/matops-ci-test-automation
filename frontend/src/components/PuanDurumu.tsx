@@ -19,12 +19,13 @@ export function PuanDurumu({ puanDurumu, kullaniciId }: Props) {
   return (
     <section className="kart bolum" aria-labelledby="puan-baslik">
       <h2 id="puan-baslik">Puan durumu</h2>
-      <AramaKutusu id="oyuncu-ara" etiket="Oyuncu ara" deger={aranan} degisince={setAranan} />
-      {bulunan.length === 0 && (
-        <p role="status" data-testid="oyuncu-bulunamadi">
-          Bu adla oyuncu bulunamadı.
-        </p>
-      )}
+      <AramaKutusu
+        id="oyuncu-ara"
+        etiket="Oyuncu ara"
+        deger={aranan}
+        sonuc={bulunan.length > 0 ? `${bulunan.length} oyuncu bulundu.` : 'Bu adla oyuncu bulunamadı.'}
+        degisince={setAranan}
+      />
       <table className="puan-tablosu">
         <thead className="gizli-yazi">
           <tr>

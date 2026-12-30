@@ -31,6 +31,7 @@ class Fr05TurnuvaAramaTest extends TarayiciTesti {
         assertThat(liste.gorunenler()).containsExactlyInAnyOrder(guz, bahar);
         liste.ara("guz senligi " + ek);
         assertThat(liste.gorunenler()).containsExactly(guz);
+        assertThat(liste.aramaSonucu()).isEqualTo("1 turnuva bulundu.");
     }
 
     @Test
@@ -57,6 +58,6 @@ class Fr05TurnuvaAramaTest extends TarayiciTesti {
         liste.ara("Yaz Kupası " + ek);
 
         assertThat(liste.gorunenler()).isEmpty();
-        assertThat(liste.sonucYokMu()).isTrue();
+        assertThat(liste.aramaSonucu()).isEqualTo("Bu adla turnuva bulunamadı.");
     }
 }

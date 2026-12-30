@@ -102,7 +102,8 @@ public class TurnuvaSayfasi extends ListeliSayfa {
         return IntStream.range(0, adlar.size()).mapToObj(i -> siralar.get(i) + ". " + adlar.get(i)).toList();
     }
 
-    public boolean oyuncuBulunamadiMi() { return varMi("oyuncu-bulunamadi"); }
+    /** Arama kutusunun altındaki yazı, örneğin "1 oyuncu bulundu." */
+    public String aramaSonucu() { return metin("oyuncu-ara-sonucu"); }
 
     /** Bitirmek ister, onaylamaz. Ekranda yazan uyarıyı döndürür. */
     public String bitirmektenVazgec() {
