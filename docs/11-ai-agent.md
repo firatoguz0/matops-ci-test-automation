@@ -1,0 +1,119 @@
+# 11: AI Test Agent
+
+> Durum: **TASLAK**, onay bekliyor. Kararlar ve yapılacak iş: [prompt 08](prompts/08-ai-test-agent.md).
+
+## Ne işe yarar?
+Diğer testler **bizim düşündüğümüz** durumları dener. Agent kuralları okur, testlerde olmayan durumları kendisi düşünür, çalışan uygulamada dener ve Türkçe rapor yazar.
+
+**Temel kural:** Yapay zekâ önerir ve yorumlar. Geçti/kaldı kararını **kod** verir (AI-04).
+
+## Akış
+```
+02, 06, test adları
+        │
+        ▼
+ 1. OKU ──▶ 2. ÜRET ──▶ 3. AYIKLA ──▶ 4. DENE ──▶ 5. KARAR VER ──▶ 6. YORUMLA ──▶ 7. RAPOR
+   kod      yapay zekâ     kod          kod          kod           yapay zekâ       kod
+```
+
+| Adım | Ne olur |
+|---|---|
+| **1. Oku** | `02`'nin uygulama bölümü, `06`'daki yetki tablosu, test adları ve `07`'deki MatOps testleri okunur |
+| **2. Üret** | Yapay zekâ, testlerde olmayan 15 senaryo yazar. Cevabın biçimi JSON şemasıyla sabitlenir |
+| **3. Ayıkla** | Biçime uymayan, `06`'da olmayan bir yola giden veya o durumda bulunmayan bir kaydı isteyen senaryo **çalıştırılmaz**, raporda "geçersiz" yazar (AI-02.1) |
+| **4. Dene** | Her senaryo için ayrı bir turnuva hazırlanır ve istek gerçekten gönderilir |
+| **5. Karar ver** | Dönen kod aşağıdaki kontrollerden geçer |
+| **6. Yorumla** | Yalnız bulgu varsa: yapay zekâ olası nedeni yazar |
+| **7. Rapor** | Türkçe rapor pipeline sayfasına yazılır ve indirilebilir |
+
+## Senaryo nasıl görünür?
+```json
+{"ad": "BAY geçilen maça itiraz açılamaz", "durum": "BAY_VAR", "kisi": "MASA_HAKEMI",
+ "yontem": "POST", "yol": "/api/maclar/{mac}/itirazlar", "govde": {"aciklama": "Eşleşme hatası"},
+ "beklenen": 409, "kural": "FR-17.1", "neden": "BAY geçilen maça itiraz açılamaz"}
+```
+
+**Yapay zekâ olmayan bir maçı nasıl dener?** Maç numarasını bilmez, `{mac}` yazar. Kod önce `BAY_VAR` durumundaki turnuvayı kurar, sonra `{mac}` yerine gerçek numarayı koyar.
+
+### Hazır durumlar
+| Durum | İçinde ne var |
+|---|---|
+| `TASLAK` | Hakemleri atanmış, 4 onaylı oyuncusu ve onay bekleyen bir başvurusu olan taslak |
+| `ILK_TUR` | 1. tur sürüyor, `{mac}` sonuçsuz |
+| `SONUC_GIRILDI` | 1. turun bütün sonuçları girildi |
+| `IKINCI_TUR` | 2. tur sürüyor, `{mac}` bu turda, `{eskiMac}` 1. turda |
+| `BAY_VAR` | 3 oyuncu, `{mac}` BAY geçilen maç |
+| `ITIRAZ_ACIK` / `ITIRAZ_ILETILDI` | Sonuçlar girildi, `{itiraz}` açık / baş hakeme iletilmiş |
+| `BITTI` | Turnuva bitti |
+
+Kişiler `06`'daki dokuz kişidir. Hesaplar bir kez açılır ve ortak kullanılır, turnuva her senaryoda ayrıdır. Şifre özeti hesaplamak yavaş olduğu için denemede hesapları her senaryoda yeniden açmak dakikalar aldı.
+
+### Agent'ın denemediği yollar
+| Yol | Neden |
+|---|---|
+| `/api/kayit`, `/api/giris` | Şifre taşır. Yapay zekâya şifreli istek yazdırılmaz, bu yolları diğer testler dener |
+| `/api/cikis` | Ortak hesabın oturumunu kapatır, sonraki senaryolar bozulur |
+| `/ws` (canlı yayın) | Tek istek ve tek yanıttan oluşmaz |
+
+## Karar nasıl verilir?
+Kontroller yukarıdan aşağıya uygulanır, ilk uyan geçerlidir.
+
+| Sıra | Kontrol | Sonuç | Aşama |
+|---|---|---|---|
+| 1 | Uygulama 500 veya üstü döndü (AI-04.1) | **Kesin hata** | Kalır |
+| 2 | `06`'ya göre yetkisiz kişinin isteği kabul edildi (AI-04.2) | **Kesin hata** | Kalır |
+| 3 | Onaylı senaryoda dönen kod beklenenden farklı (AI-04.4) | **Kesin hata** | Kalır |
+| 4 | Yapay zekânın senaryosunda dönen kod beklenenden farklı (AI-04.3) | İncelenmeli | Geçer |
+| 5 | Dönen kod beklenenle aynı | Geçti | Geçer |
+
+**4. satır neden aşamayı durdurmaz?** Beklenen kodu yapay zekâ yanlış yazmış olabilir. Denemede bunu gördük: Groq'un modeli güncel turdaki maça itiraz için 409 bekledi, doğru cevap 201'di. Uygulama doğruydu, yapay zekâ yanlıştı.
+
+## Onaylı senaryolar
+İnsanın inceleyip onayladığı senaryolardır, repoda durur. **Her çalıştırmada** denenir, yapay zekânın yenileri bunlara eklenir.
+
+- Yapay zekâ her seferinde farklı senaryo yazabilir. Onaylı liste, aşamanın her zaman aynı en az denetimi yapmasını sağlar.
+- Yapay zekâya ulaşılamazsa aşama boş kalmaz (AI-07).
+- İlk liste, model denemesinde çıkan ve mevcut testlerde olmayan **10 senaryodur**. Hepsi uygulamada çalıştırıldı.
+- Raporda beğenilen yeni bir senaryo listeye elle eklenir. Agent listeyi kendisi değiştirmez.
+
+## Yapay zekâ servisi
+| | Model | Denemede uygun senaryo | Ücretsiz sınır |
+|---|---|---|---|
+| **Asıl** | `gemini-4-hydrogen` | 7/10 | Dakikada 5, günde 20 istek |
+| **Yedek** | `gemini-helium` | 8/10 | Dakikada 5, günde 20 istek |
+
+Üç model aynı kurallarla denendi, senaryolar yerel uygulamada çalıştırıldı (31.12.2026). Groq'un `gpt-oss-120b` modeline 5 senaryoluk kısa metin verildi, yalnız 1'i uygundu. Gemini modelleri arasındaki bir senaryoluk fark tek denemeyle anlamlı değildir.
+
+- **Çalıştırmada model başına en çok 2 istek:** biri senaryolar, bulgu varsa biri de yorum için. Günde 20 istek, en az 10 çalıştırma eder.
+- **Yedeğe geçiş:** asıl model yanıt vermezse, sınırı dolmuşsa veya cevabı yarım kalmışsa yedek denenir. O da olmazsa yalnız onaylı senaryolar çalışır. Hangisinin kullanıldığı raporda yazar.
+- **Düşünme payı:** düşünme de çıktı sınırına sayılır. Sınır geniş tutulur, yarım kalan cevap kullanılmaz.
+- Model adları koda değil ayar dosyasına yazılır.
+
+Kaynak: [Google'ın dokümanı](https://aistudio.google.com/docs/structured-output), 31.12.2026'da okundu. Adres: `POST https://generativelanguage.googleapis.com/v1beta/interactions`. Anahtar adreste değil `x-goog-api-key` başlığında gönderilir.
+
+## Güvenlik
+- **Ücretsiz planda Google, gönderilen metni ürünlerini geliştirmek için kullanır.** Bu yüzden yapay zekâya yalnız dokümanlarımız, test adları ve bulgunun özeti gider. Şifre, token, anahtar ve e-posta gitmez (NFR-01.2). Loglar temizlenmeden gönderilmez.
+- Agent yalnız `localhost`'taki uygulamaya istek atar. Başka adres verilirse hiç başlamaz (AI-03.1).
+- Yapay zekânın cevabı **veridir, komut değildir**. Yalnız `06`'daki yollara gidilir, cevaptaki hiçbir metin çalıştırılmaz.
+- API anahtarı GitHub Secrets'ta durur, yalnız agent adımına verilir.
+
+## Desenler
+| Desen | Yeri | Neden |
+|---|---|---|
+| **Adapter** | `YapayZeka` arayüzü ve `GeminiAdaptoru` | Agent, Gemini'nin istek biçimini bilmez. Servis değişirse yalnız adaptör değişir. Testlerde yerine sahte bir servis konur |
+| **Strategy** | `SonucKontrolu` arayüzü ve her kontrol için bir sınıf | Yeni kontrol eklemek `if` zincirini uzatmaz, yeni bir sınıf ekler |
+| **Builder** | Mevcut `HazirTurnuva` | Hazır durumlar bununla kurulur |
+
+## Raporda ne var?
+1. Özet: kaç senaryo geçti, kaçı kesin hata, incelenmeli veya geçersiz. Hangi model kullanıldı.
+2. Kesin hatalar: kişi, istek, beklenen ve dönen kod, ilgili kural, olası neden.
+3. İncelenmeli olanlar, aynı bilgilerle.
+4. Geçen ve geçersiz senaryoların listesi.
+
+Olası nedeni yapay zekâ yazar ve raporda "yapay zekâ yorumu" diye işaretlenir. Kesin bilgi değildir.
+
+## Sınırlar
+- Agent yalnız API'yi dener, ekranı E2E testleri dener.
+- Her senaryo tek istektir. Aynı anda gelen istekler veya uzun akışlar denenmez.
+- Dönen **koda** bakar, yanıtın içeriğine bakmaz. Doğru kodla dönen yanlış puanı unit ve integration testleri yakalar.
+- Hata bulmaması hata olmadığını kanıtlamaz.

@@ -5,11 +5,11 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 **Son güncelleme:** 31.12.2026
 
 ## Neredeyiz
-Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `0b527af`, 31.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
+Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `0b527af`, 31.12.2026). `00`, `01`, `02`, `06`, `08`, `10`, `11` taslakları onay bekliyor.
 
 **Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent`. Henüz kod yok.
 1. Model denemesi bitti (31.12.2026, metin `docs/prompts/08-deneme-metni.md`, senaryolar yerel uygulamada çalıştırıldı). `gemini-4-hydrogen` 7/10, `gemini-helium` 8/10, ikisinde de beklenen kodların hepsi doğru. Groq `openai/gpt-oss-120b` 5 senaryodan 1'i, elendi. Öneri: Hydrogen asıl, Helium yedek; `11` ile onaya sunulur. İkisinin sınırı ayrı ayrı günde 20, dakikada 5 istek. Pipeline başına en çok 2 istek planlanır.
-2. `11` (agent), `06` (yetki tablosu, AI-04.2 buna dayanır) ve prompt 08 yazılır, onaya sunulur.
+2. `06` (yetki tablosu), `11` (agent) ve `docs/prompts/08-ai-test-agent.md` taslakları yazıldı, **onay bekliyor** (K-1 – K-6 kararları prompt'un başındadır). `06` yerel uygulamada 288 istekle denendi, fark yok. Onaydan sonra prompt 08 bölüm A.
 
 **Bilinenler:** Groq'un ücretsiz sınırı dakikada 8.000 jeton, düşünme de buna sayılır. Gemini'nin dakikalık jeton sınırı yalnız girdiyi sayar; ücretsiz planda gönderilen metin Google'ın ürünlerini geliştirmek için kullanılır, sayısal sınırlar AI Studio hesabında görünür (31.12.2026). Yedek Cloudflare. GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
 
@@ -27,7 +27,7 @@ Hedef: 5-6 gün (karar 26.12.2026).
 | 31 Aralık | 9 ve 10 |
 | 1 Ocak | Yedek gün, sunum provası |
 
-Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`, `12`, modüller) ihtiyaç duyulduğu adımın başında yazılır.
+Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`05`, `09`, `12`, modüller) ihtiyaç duyulduğu adımın başında yazılır.
 
 ## Yol haritası
 | Adım | İş | Sonunda ne görürsün | Durum |
