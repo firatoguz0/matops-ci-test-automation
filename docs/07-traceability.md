@@ -27,6 +27,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-07.2 | `unit/Fr07EloSiniriTest` |
 | FR-10.3, FR-10.6, FR-10.7, BR-08 | `unit/Fr10TurKurallariTest` |
 | FR-10.8 | `unit/Fr10StratejiDenetimiTest` |
+| FR-10.10 | `unit/Fr10BaySirasiTest` |
 | FR-04.3 (mesaj), BR-08, FR-18.1 (yöntem adı) | `unit/PairingKurallariTest` |
 | FR-14.1 | `unit/Fr14PuanHesabiTest` |
 | FR-18.1 (sıralama) | `unit/Fr18RaporSiralamasiTest` |

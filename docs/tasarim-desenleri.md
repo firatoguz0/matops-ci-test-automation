@@ -77,7 +77,7 @@ validate(seeds, boards, history);
 | Uygulama | Nasıl çalışır? |
 |---|---|
 | [DutchStrategy.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/DutchStrategy.java#L15) | Temel Hollanda yönteminde puan gruplarını ve başlangıç sırasını kullanır. Sekiz kişilik ilk turda 1–5, 2–6, 3–7 ve 4–8 eşleşmelerini dener. |
-| [RoundRobinStrategy.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/RoundRobinStrategy.java#L15) | Bir konumu sabit tutup kalanları her tur döndürür. Tek sayıda oyuncu varsa boş konumla eşleşen oyuncu BAY geçer. |
+| [RoundRobinStrategy.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/RoundRobinStrategy.java#L15) | Bir konumu sabit tutup kalanları her tur döndürür. Tek sayıda oyuncu varsa boş konumla eşleşen oyuncu BAY geçer ve son sıraya yazılır. |
 
 İlk sıralama Elo azalan, eşitlikte Türkçe ad sırası ve ardından kullanıcı kimliği ile belirlenir. [History.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/History.java) önceki rakipleri ve BAY kayıtlarını izler. Her [Board.java](../src/main/java/com/yazilimtasarim/backend/app/services/pairing/Board.java) bir masayı temsil eder. İki yöntemin de ürettiği masalar kayıt öncesi aynı kontrollerden geçer.
 
