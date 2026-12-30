@@ -49,7 +49,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 |---|---|---|
 | Unit | 72 | MatOps'tan 11, yeni 61 |
 | Integration | 56 | MatOps'tan 14, yeni 42. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 31 | Bilgisayarda geçti (31.12.2026). Pipeline'da geçen son sayı 30 |
+| E2E | 32 | Bilgisayarda geçti (31.12.2026). Pipeline'da geçen son sayı 30 |
 | AI Agent | 0 | – |
 
 Unit ve integration: 128/128 bilgisayarda geçti (31.12.2026). GitHub Actions'ta üç test aşaması da yeşil (30.12.2026, `c8d7a0d`), sonraki commit'ler henüz gönderilmedi.

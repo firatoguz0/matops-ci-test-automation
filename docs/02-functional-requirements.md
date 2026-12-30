@@ -88,7 +88,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-01.4 | Oyuncu Elo göndermez veya hakem Elo gönderir | 422 | U |
 | FR-01.5 | Elo 0 veya 3500 / -1 veya 3501 | 201 / 422, hatalı alan belirtilir | I |
 | FR-01.6 | Kayıtta organizatör seçilir / başka rol seçilir | Ad kutusunda "Ad veya kurum adı" / "Ad soyad" yazar | E |
-| FR-02.1 | Doğru e-posta ve şifre | Turnuva listesi açılır | I, E |
+| FR-02.1 | Doğru e-posta ve şifre | Turnuva listesi açılır. Adreste eski bir turnuva kalmışsa da liste açılır | I, E |
 | FR-02.2 | Yanlış şifre veya kayıtsız e-posta | 401 "E-posta veya şifre hatalı." (hangisinin yanlış olduğu belli edilmez) | I, E |
 | FR-02.3 | Çıkıştan sonra eski token kullanılır | 401 | I |
 | FR-02.4 | Token olmadan veya süresi (12 saat) dolmuş tokenla istek | 401, arayüz girişe döner | I |
