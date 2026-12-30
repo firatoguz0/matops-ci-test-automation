@@ -10,13 +10,13 @@ Projede sekiz klasik GoF (Gang of Four) deseni ile iki kurumsal uygulama kalıb�
 
 | Desen | Kategori | MatOps’ta yanıtladığı soru | Kodda başlangıç noktası |
 |---|---|---|---|
-| [Strategy](#strategy) | Davranışsal | Rakipleri hangi yöntemle seçelim? | [RoundService.java](../src/main/java/com/yazilimtasarim/backend/app/services/round/RoundService.java#L72) |
+| [Strategy](#strategy) | Davranışsal | Rakipleri hangi yöntemle seçelim? | [RoundService.java](../src/main/java/com/yazilimtasarim/backend/app/services/round/RoundService.java#L73) |
 | [State](#state) | Davranışsal | Turnuvanın durumu bu işleme izin veriyor mu? | [TournamentStatus.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/TournamentStatus.java) |
 | [Command](#command) | Davranışsal | Hakemin girdiği sonucu nasıl geri alalım? | [EnterScoreCommand.java](../src/main/java/com/yazilimtasarim/backend/app/services/match/EnterScoreCommand.java) |
 | [Observer](#observer) | Davranışsal | Değişikliği hangi abonelere iletelim? | [LiveStandingsObserver.java](../src/main/java/com/yazilimtasarim/backend/app/observers/tournament/LiveStandingsObserver.java) |
 | [Singleton](#singleton) | Oluşturucu | Servisler aynı olay yayıncısını nasıl paylaşsın? | [TournamentPublisher.java](../src/main/java/com/yazilimtasarim/backend/app/events/tournament/TournamentPublisher.java) |
 | [Factory Method](#factory-method) | Oluşturucu | CSV veya PDF nesnesini kim oluştursun? | [ReportCreator.java](../src/main/java/com/yazilimtasarim/backend/app/services/report/ReportCreator.java#L16) |
-| [Builder](#builder) | Oluşturucu | Turnuva ayarlarını nasıl bir araya getirelim? | [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L39) |
+| [Builder](#builder) | Oluşturucu | Turnuva ayarlarını nasıl bir araya getirelim? | [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L51) |
 | [Facade](#facade) | Yapısal | Controller birden çok işlemi nasıl başlatsın? | [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java) |
 | [Repository](#repository) | Veri erişimi | SQL ve JPA sorguları nerede dursun? | [MatchRepository.java](../src/main/java/com/yazilimtasarim/backend/app/repositories/match/MatchRepository.java#L35) |
 | [DTO](#dto) | Veri aktarımı | API hangi alanları alsın ve döndürsün? | [ScoreRequest.java](../src/main/java/com/yazilimtasarim/backend/app/http/requests/match/ScoreRequest.java) |
@@ -90,7 +90,7 @@ Yönteme göre değişen küçük kurallar [Pairing.java](../src/main/java/com/y
 
 ## State
 
-**Duruma göre işlem izni.** [TournamentStatus.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/TournamentStatus.java) bir Java `enum` türüdür. Her durum kendi izin verdiği davranışları tanımlar. [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L95) geçişi `status.startRound()` ile mevcut duruma devreder. Dönen yeni durum, masa hakemi, oyuncu ve tur sayısı denetimleri geçtikten sonra atanır. Reddedilen turnuva eski durumunda kalır.
+**Duruma göre işlem izni.** [TournamentStatus.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/TournamentStatus.java) bir Java `enum` türüdür. Her durum kendi izin verdiği davranışları tanımlar. [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L114) geçişi `status.startRound()` ile mevcut duruma devreder. Dönen yeni durum, masa hakemi, oyuncu ve tur sayısı denetimleri geçtikten sonra atanır. Reddedilen turnuva eski durumunda kalır.
 
 | Durum | İzin verilen işlemler | Örnek kural |
 |---|---|---|
@@ -151,17 +151,18 @@ public final File generate(ReportData data) throws IOException {
 
 ## Builder
 
-**Turnuvayı adım adım oluşturma.** [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L39) içindeki `Tournament.Builder` organizatör kimliğiyle başlar. [TournamentService.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentService.java#L49) diğer ayarları amaçlarına göre gruplar.
+**Turnuvayı adım adım oluşturma.** [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L51) içindeki `Tournament.Builder` organizatör kimliğiyle başlar. [TournamentService.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentService.java#L49) diğer ayarları amaçlarına göre gruplar.
 
 ```java
 Tournament tournament = new Tournament.Builder(actor.getId())
         .details(request.ad(), request.tempo())
         .format(request.eslestirmeTuru(), request.turSayisi())
         .elo(request.minElo(), request.maxElo())
+        .startsOn(request.baslangicTarihi(), Tournament.today())
         .build();
 ```
 
-`build()` sırasında çağrılan [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L106) içindeki `configure()` Elo sınırlarını ve tur sayısını denetler. Örneğin minimum Elo değeri maksimumdan büyükse turnuva kaydedilmez.
+`build()` sırasında çağrılan [Tournament.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/Tournament.java#L125) içindeki `configure()` Elo sınırlarını ve tur sayısını denetler. Örneğin minimum Elo değeri maksimumdan büyükse turnuva kaydedilmez. Tarih verildiyse `schedule()` geçmişte olmadığına da bakar.
 
 ## Facade
 
