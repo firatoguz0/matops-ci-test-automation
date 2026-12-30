@@ -26,6 +26,8 @@ public class RoundRobinStrategy implements PairingStrategy {
             else if ((i == 0 ? round : i) % 2 == 1) boards.add(new Board(a, b));
             else boards.add(new Board(b, a));
         }
+        // Masa numarası listedeki sıradır. BAY sona alınır ki gerçek maçlar Masa 1'den başlasın.
+        if (ring.get(0) == null) Collections.rotate(boards, -1);
         return boards;
     }
 }
