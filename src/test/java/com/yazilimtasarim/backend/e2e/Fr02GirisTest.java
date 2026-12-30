@@ -1,5 +1,6 @@
 package com.yazilimtasarim.backend.e2e;
 
+import com.yazilimtasarim.backend.destek.HazirTurnuva;
 import com.yazilimtasarim.backend.destek.TarayiciTesti;
 import com.yazilimtasarim.backend.destek.TestVerisi;
 import com.yazilimtasarim.backend.e2e.sayfalar.GirisSayfasi;
@@ -20,6 +21,16 @@ class Fr02GirisTest extends TarayiciTesti {
         var ada = kayitliOyuncu("Ada");
 
         var liste = GirisSayfasi.ac(tarayici, adres).girisYap(ada);
+
+        assertThat(liste.kullaniciAdi()).isEqualTo("Ada");
+    }
+
+    @Test
+    @DisplayName("FR-02.1: Adreste eski bir turnuva kalmışsa da girişten sonra liste açılır")
+    void eskiAdresleGirisYapincaListeAcilir() {
+        var turnuva = HazirTurnuva.kurulum(api).kur();
+
+        var liste = GirisSayfasi.ac(tarayici, adres + "/#/turnuva/" + turnuva.id()).girisYap(kayitliOyuncu("Ada"));
 
         assertThat(liste.kullaniciAdi()).isEqualTo("Ada");
     }

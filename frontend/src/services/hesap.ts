@@ -25,8 +25,10 @@ export async function kayitOl(bilgiler: KayitBilgileri): Promise<void> {
   await istek<Kullanici>('POST', '/kayit', { govde: bilgiler });
 }
 
+/** Adreste eski bir turnuva kalmış olabilir, girişten sonra her zaman liste açılır (FR-02.1). */
 export async function girisYap(email: string, sifre: string): Promise<void> {
   const { token, kullanici } = await istek<Oturum>('POST', '/giris', { govde: { email, sifre } });
+  adreseGec(LISTE_ADRESI);
   oturumuKaydet({ token, kullanici });
 }
 
