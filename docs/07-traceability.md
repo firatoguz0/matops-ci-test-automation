@@ -2,7 +2,7 @@
 
 > Durum: **TASLAK**, onay bekliyor.
 
-Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 30.12.2026, prompt 07.
+Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 31.12.2026, prompt 07.
 
 | Özet | MatOps'tan gelen 25 testle | Bugün |
 |---|---|---|
@@ -10,7 +10,7 @@ Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son 
 | Testi tam olan | 35 | 72 |
 | Eksik veya yarım | 21 | 0 |
 
-E2E testi gereken 29 koşulun 28'i denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez.
+E2E testi gereken 30 koşulun 29'u denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez.
 
 ## Tamamlanacak koşullar
 Yalnız FR-15.1, adım 9'da `e2e/Fr15CanliPuanTest` ile.
@@ -51,6 +51,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-05.4 | `e2e/Fr05TurnuvaAramaTest` |
 | FR-06.5, FR-06.6 (ekran) | `e2e/Fr06HakemDegistirmeTest` |
 | FR-06.11 (ekran) | `e2e/Fr06HakemAdlariTest` |
+| FR-10.9 | `e2e/Fr10MasaNumarasiTest` |
 | FR-12.1 (ekran) | `e2e/Fr12GeriAlmaTest` |
 | FR-14.4, FR-14.5 | `e2e/Fr14PuanDurumuTest` |
 | FR-16.4 | `e2e/Fr16BitirmeTest` |

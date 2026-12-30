@@ -142,6 +142,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-10.6 | Planlanan son turdan sonra tur açılır | 409 | U, I |
 | FR-10.7 | Masa hakemi atanmadan ilk tur başlatılır | 409, turnuva `TASLAK` kalır | U, I |
 | FR-10.8 | Bir eşleştirme yönteminin stratejisi yok veya iki tane | Uygulama açılmaz, hata yöntemin adını yazar | U |
+| FR-10.9 | Tur başlar, maçlar listelenir | Her maçta masa numarası yazar. BAY geçen oyuncuda yazmaz | E |
 | FR-11.1 | Atanmış masa hakemi sonuç girer | Sonuç kaydolur, puan durumu değişir | I, E |
 | FR-11.2 | Atanmamış hakem, baş hakem veya oyuncu bu yoldan sonuç girer | 403 | I |
 | FR-11.3 | Girilmiş sonucun yerine geri almadan farklı sonuç girilir | 409 | I |
