@@ -5,9 +5,9 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 **Son güncelleme:** 30.12.2026
 
 ## Neredeyiz
-Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `6663b56`, 30.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
+Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `c8d7a0d`, 30.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
-**Buradan devam:** adım 8, AI Test Agent. Henüz kod ve plan yok. Dal `feat/ana-akis`, son commit'ler (Elo sınırı FR-01.5, arama ve "Siz" işareti FR-01.6, FR-05.4, FR-14.4, FR-14.5) push edilmedi.
+**Buradan devam:** adım 8, AI Test Agent. Henüz kod ve plan yok.
 1. Playground'a yapıştırılacak deneme metni hazırlanır. Fırat console.groq.com'da hesap açıp dener (kart isterse girmez). 10 senaryodan en az 7'si kurallara uygunsa Groq kesinleşir, değilse aynı metin Gemini'de denenir.
 2. `11` (agent), `06` (yetki tablosu, AI-04.2 buna dayanır) ve prompt 08 yazılır, onaya sunulur.
 
@@ -49,10 +49,10 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 |---|---|---|
 | Unit | 67 | MatOps'tan 11, yeni 56 |
 | Integration | 56 | MatOps'tan 14, yeni 42. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 30 | Bilgisayarda geçti (30.12.2026). Pipeline'da geçen son sayı 24 |
+| E2E | 30 | Bilgisayarda ve pipeline'da geçti (30.12.2026) |
 | AI Agent | 0 | – |
 
-Unit ve integration: 123/123 bilgisayarda geçti (30.12.2026), GitHub Actions'ta üç test aşaması da yeşil (30.12.2026, `6663b56`; Elo sınırı henüz gönderilmedi).
+Unit ve integration: 123/123 bilgisayarda geçti (30.12.2026), GitHub Actions'ta üç test aşaması da yeşil (30.12.2026, `c8d7a0d`).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
