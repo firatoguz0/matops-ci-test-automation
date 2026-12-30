@@ -5,7 +5,7 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 **Son güncelleme:** 30.12.2026
 
 ## Neredeyiz
-Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `c8d7a0d`, 30.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
+Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `0b527af`, 31.12.2026). `00`, `01`, `02`, `08`, `10` taslakları hâlâ onay bekliyor.
 
 **Buradan devam:** adım 8, AI Test Agent. Henüz kod ve plan yok.
 1. Playground'a yapıştırılacak deneme metni hazırlanır. Fırat console.groq.com'da hesap açıp dener (kart isterse girmez). 10 senaryodan en az 7'si kurallara uygunsa Groq kesinleşir, değilse aynı metin Gemini'de denenir.
@@ -49,10 +49,10 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`06`, `09`, `11`,
 |---|---|---|
 | Unit | 80 | MatOps'tan 11, yeni 69 |
 | Integration | 62 | MatOps'tan 14, yeni 48. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 34 | Bilgisayarda geçti (31.12.2026). Pipeline'da geçen son sayı 30 |
+| E2E | 34 | Bilgisayarda ve pipeline'da geçti (31.12.2026) |
 | AI Agent | 0 | – |
 
-Unit ve integration: 142/142 bilgisayarda geçti (31.12.2026). GitHub Actions'ta üç test aşaması da yeşil (30.12.2026, `c8d7a0d`), sonraki commit'ler henüz gönderilmedi.
+Unit ve integration: 142/142 bilgisayarda geçti (31.12.2026). GitHub Actions'ta üç test aşaması da yeşil (31.12.2026, `0b527af`).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
