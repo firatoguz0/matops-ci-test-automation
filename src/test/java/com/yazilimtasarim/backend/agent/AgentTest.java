@@ -1,6 +1,7 @@
 package com.yazilimtasarim.backend.agent;
 
 import com.yazilimtasarim.backend.agent.kontrol.Karar.Sonuc;
+import com.yazilimtasarim.backend.agent.yapayzeka.YedekliYapayZeka;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -16,6 +17,7 @@ import static org.junit.jupiter.api.DynamicTest.dynamicTest;
 /**
  * Pipeline'ın AI Agent aşaması. Uygulamayı kendisi açmaz, çalışan uygulamaya bağlanır:
  * mvnw test -Pagent -Dmatops.adres=http://localhost:8091
+ * GEMINI_API_KEY yoksa yalnız onaylı senaryoları dener.
  */
 @Tag("agent")
 @DisplayName("AI Agent")
@@ -25,7 +27,8 @@ class AgentTest {
     @TestFactory
     @DisplayName("Senaryolar")
     Stream<DynamicTest> senaryolar() throws IOException {
-        var rapor = new Agent(System.getProperty("matops.adres", "http://localhost:8080")).calistir();
+        var yapayZeka = YedekliYapayZeka.ayarlardan(System.getenv("GEMINI_API_KEY"));
+        var rapor = new Agent(System.getProperty("matops.adres", "http://localhost:8080"), yapayZeka).calistir();
 
         // Rapor kontrollerden önce yazılır: aşama kalsa da okunabilir.
         Files.createDirectories(RAPOR.getParent());

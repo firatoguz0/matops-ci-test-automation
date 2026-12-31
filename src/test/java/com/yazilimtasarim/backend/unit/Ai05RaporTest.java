@@ -4,9 +4,12 @@ import com.yazilimtasarim.backend.agent.Durum;
 import com.yazilimtasarim.backend.agent.Kisi;
 import com.yazilimtasarim.backend.agent.Rapor;
 import com.yazilimtasarim.backend.agent.Senaryo;
+import com.yazilimtasarim.backend.agent.SenaryoAyiklama.Gecersiz;
 import com.yazilimtasarim.backend.agent.SenaryoSonucu;
+import com.yazilimtasarim.backend.agent.SenaryoSonucu.Tur;
 import com.yazilimtasarim.backend.agent.kontrol.Karar;
 import com.yazilimtasarim.backend.agent.kontrol.Karar.Sonuc;
+import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -24,8 +27,8 @@ class Ai05RaporTest {
         rapor.ekle(sonuc("Baş hakem geri alamaz", 200, Sonuc.KESIN_HATA));
         rapor.ekle(sonuc("Başka senaryo", 403, Sonuc.GECTI));
 
-        assertThat(rapor.metin()).contains("Aşama durdu", "| 1 | 1 | 0 |", "## Kesin hatalar")
-                .contains("| Baş hakem geri alamaz | BAS_HAKEM, SONUC_GIRILDI: `POST /api/maclar/{mac}/geri-al` | 403 | 200 | FR-12.1 | açıklama |");
+        assertThat(rapor.metin()).contains("Aşama durdu", "| 1 | 1 | 0 | 0 |", "## Kesin hatalar")
+                .contains("| Baş hakem geri alamaz | BAS_HAKEM, SONUC_GIRILDI: `POST /api/maclar/{mac}/geri-al` | 403 | 200: mesaj | FR-12.1 | açıklama | neden |");
     }
 
     @Test
@@ -34,6 +37,17 @@ class Ai05RaporTest {
         rapor.ekle(sonuc("Şüpheli", 409, Sonuc.INCELENMELI));
 
         assertThat(rapor.metin()).contains("Aşama geçti", "## İncelenmeli").doesNotContain("## Kesin hatalar");
+    }
+
+    @Test
+    @DisplayName("AI-01.2, AI-02.1: Bulunan eksikler yapay zekâ yorumu diye, çalıştırılmayanlar nedeniyle yazar")
+    void eksiklerVeGecersizler() {
+        rapor.yapayZekaYazdi("deneme-modeli", List.of(new Gecersiz("Hatalı senaryo", "yol biçimi hatalı")));
+        rapor.ekle(sonuc("Yeni senaryo", 403, Sonuc.GECTI));
+
+        assertThat(rapor.metin()).contains("Yapay zekâ: deneme-modeli", "| 1 | 0 | 0 | 1 |",
+                "## Testlerde bulunan eksikler\nYapay zekâ yorumu", "| eksik | FR-12.1 | Yeni senaryo |",
+                "| Hatalı senaryo | yol biçimi hatalı |");
     }
 
     @Test
@@ -47,6 +61,6 @@ class Ai05RaporTest {
     private static SenaryoSonucu sonuc(String ad, int donen, Sonuc sonuc) {
         var senaryo = new Senaryo(ad, Durum.SONUC_GIRILDI, Kisi.BAS_HAKEM, "POST", "/api/maclar/{mac}/geri-al", null,
                 403, "FR-12.1", "neden", "eksik");
-        return new SenaryoSonucu(senaryo, donen, new Karar(sonuc, "açıklama"));
+        return new SenaryoSonucu(senaryo, Tur.YAPAY_ZEKA, donen, "mesaj", new Karar(sonuc, "açıklama"));
     }
 }

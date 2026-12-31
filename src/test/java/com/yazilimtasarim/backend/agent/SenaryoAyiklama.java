@@ -16,7 +16,7 @@ public class SenaryoAyiklama {
     private static final Pattern YOL = Pattern.compile("/api/[\\w/{}-]+(\\?[\\w=&{}-]*)?");
     private static final Pattern YER_TUTUCU = Pattern.compile("\\{\\w+}");
     private static final Set<String> DENENMEYEN_YOLLAR = Set.of("/api/kayit", "/api/giris", "/api/cikis");
-    private static final Set<Integer> KODLAR = Set.of(200, 201, 400, 401, 403, 404, 409, 415, 422);
+    static final Set<Integer> KODLAR = Set.of(200, 201, 400, 401, 403, 404, 409, 415, 422);
 
     /** Yolda hangi bölümden sonra hangi yer tutucu gelebilir. Maç yerine turnuva numarası konamaz. */
     private static final Map<String, Set<String>> NUMARALAR = Map.of(
