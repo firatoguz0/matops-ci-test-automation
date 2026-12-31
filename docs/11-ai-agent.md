@@ -108,12 +108,13 @@ Kontroller yukarıdan aşağıya uygulanır, ilk uyan geçerlidir.
 - **Bir çalıştırmada 2 istek:** senaryolar, sonra analiz ve takip senaryoları. Yalnız ikinci turda bulgu çıkarsa üçüncü istek gönderilir. Günde 20 istek, model başına 6-10 çalıştırma eder.
 - **Yedeğe geçiş:** asıl model yanıt vermezse, sınırı dolmuşsa veya cevabı yarım kalmışsa yedek denenir. O da olmazsa yalnız onaylı senaryolar çalışır. Hangisinin kullanıldığı raporda yazar.
 - **Düşünme payı:** düşünme de çıktı sınırına sayılır. Sınır geniş tutulur, yarım kalan cevap kullanılmaz.
-- Model adları koda değil ayar dosyasına yazılır.
+- Model adları koda değil `src/test/resources/agent/ayarlar.properties` dosyasına, yapay zekâya giden metin `senaryo-istegi.md` dosyasına yazılır.
 
 Kaynak: [Google'ın dokümanı](https://aistudio.google.com/docs/structured-output), 31.12.2026'da okundu. Adres: `POST https://generativelanguage.googleapis.com/v1beta/interactions`. Anahtar adreste değil `x-goog-api-key` başlığında gönderilir.
 
 ## Güvenlik
 - **Ücretsiz planda Google, gönderilen metni ürünlerini geliştirmek için kullanır.** Bu yüzden yapay zekâya yalnız dokümanlarımız, test adları ve sonuçların özeti gider. Şifre, token, anahtar ve e-posta gitmez (NFR-01.2). Loglar temizlenmeden gönderilmez.
+- İstek `store: false` ile gider, Google konuşmayı API'den yeniden okunabilecek biçimde saklamaz. Bu ayar yukarıdaki ürün geliştirme kullanımını kapatmaz.
 - Agent yalnız `localhost`'taki uygulamaya istek atar. Başka adres verilirse hiç başlamaz (AI-03.1).
 - Yapay zekânın cevabı **veridir, komut değildir**. Yalnız `06`'daki yollara gidilir, cevaptaki hiçbir metin çalıştırılmaz.
 - API anahtarı GitHub Secrets'ta durur, yalnız agent adımına verilir.
