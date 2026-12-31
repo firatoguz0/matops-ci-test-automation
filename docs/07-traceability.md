@@ -2,15 +2,15 @@
 
 > Durum: **TASLAK**, onay bekliyor.
 
-Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 31.12.2026, prompt 07.
+Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son güncelleme: 01.01.2027, prompt 08 (sürüyor).
 
 | Özet | MatOps'tan gelen 25 testle | Bugün |
 |---|---|---|
-| Unit veya integration testi gereken koşul | 56 | 72 (16 yeni koşul eklendi) |
-| Testi tam olan | 35 | 72 |
+| Unit veya integration testi gereken koşul | 56 | 73 (17 yeni koşul eklendi) |
+| Testi tam olan | 35 | 73 |
 | Eksik veya yarım | 21 | 0 |
 
-E2E testi gereken 32 koşulun 31'i denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez.
+E2E testi gereken 32 koşulun 31'i denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez. AI koşulları adım 8 bitince sayılır.
 
 ## Tamamlanacak koşullar
 Yalnız FR-15.1, adım 9'da `e2e/Fr15CanliPuanTest` ile.
@@ -32,6 +32,8 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-04.3 (mesaj), BR-08, FR-18.1 (yöntem adı) | `unit/PairingKurallariTest` |
 | FR-14.1 | `unit/Fr14PuanHesabiTest` |
 | FR-18.1 (sıralama) | `unit/Fr18RaporSiralamasiTest` |
+| AI-02.1, AI-08.1 (tekrar) | `unit/Ai02SenaryoAyiklamaTest` |
+| AI-04.1 – AI-04.4 | `unit/Ai04KararTest`, `unit/Ai04YetkiSorusuTest` |
 | FR-01.2, FR-01.3, FR-01.5 | `integration/Fr01KayitTest` |
 | FR-02.2, FR-02.4 | `integration/Fr02OturumTest` |
 | FR-06.1, FR-06.2 | `integration/Fr06HakemListesiTest` |
@@ -43,8 +45,11 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-11.7 | `integration/Fr11SonucGirmeTest` |
 | FR-12.2 (baş hakem düzeltmesi) | `integration/Fr12GeriAlmaTest` |
 | FR-13.2 (sürümsüz), FR-13.3 | `integration/Fr13DuzeltmeTest` |
+| FR-14.6 | `integration/Fr14PuanGorunurluguTest` |
 | FR-15.3 | `integration/Fr15CanliYayinTest` |
 | FR-17.1, BR-10 | `integration/Fr17ItirazTest` |
+| AI-03 (hazır durumlar) | `integration/Ai03HazirDurumlarTest` |
+| AI-04.5 | `integration/Ai04YetkiTablosuTest` |
 | FR-01.1, FR-01.3 (ekran), FR-01.6 | `e2e/Fr01KayitTest` |
 | FR-02.1, FR-02.2 (ekran), FR-02.5, FR-02.6 | `e2e/Fr02GirisTest` |
 | FR-03.1 | `e2e/Fr03RolMenusuTest` |
