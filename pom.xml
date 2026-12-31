@@ -21,8 +21,8 @@
         <java.version>17</java.version>
         <!-- Pipeline commit numarasını verir: -Dsurum=33abb7a -->
         <surum>yerel</surum>
-        <!-- E2E testleri tarayıcı ve açık bir uygulama ister, bu yüzden yalnız -Pe2e ile çalışır. -->
-        <excludedGroups>e2e</excludedGroups>
+        <!-- E2E ve agent testleri açık bir uygulama ister, bu yüzden yalnız -Pe2e ve -Pagent ile çalışır. -->
+        <excludedGroups>e2e,agent</excludedGroups>
     </properties>
 
     <dependencies>
@@ -140,6 +140,14 @@
             <id>e2e</id>
             <properties>
                 <groups>e2e</groups>
+                <excludedGroups/>
+            </properties>
+        </profile>
+        <!-- Açık olan uygulamada AI Agent'ı çalıştırır: mvnw test -Pagent -Dmatops.adres=http://localhost:8091 -->
+        <profile>
+            <id>agent</id>
+            <properties>
+                <groups>agent</groups>
                 <excludedGroups/>
             </properties>
         </profile>

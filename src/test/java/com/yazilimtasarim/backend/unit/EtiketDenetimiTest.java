@@ -21,10 +21,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Tag("CI-02")
 @DisplayName("CI-02 Etiket denetimi")
 class EtiketDenetimiTest {
-    private static final Set<String> SEVIYELER = Set.of("unit", "integration", "e2e");
+    private static final Set<String> SEVIYELER = Set.of("unit", "integration", "e2e", "agent");
 
     @Test
-    @DisplayName("CI-02.2: Her testin unit, integration veya e2e etiketlerinden tam biri vardır")
+    @DisplayName("CI-02.2: Her testin unit, integration, e2e veya agent etiketlerinden tam biri vardır")
     void herTestinSeviyesiVardir() throws Exception {
         var hatalilar = new TreeSet<String>();
         for (Class<?> sinif : testSiniflari()) {
