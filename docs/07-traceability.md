@@ -33,7 +33,10 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-14.1 | `unit/Fr14PuanHesabiTest` |
 | FR-18.1 (sıralama) | `unit/Fr18RaporSiralamasiTest` |
 | AI-02.1, AI-08.1 (tekrar) | `unit/Ai02SenaryoAyiklamaTest` |
+| AI-03.1, AI-03.2 | `unit/Ai03AgentSinirlariTest` |
 | AI-04.1 – AI-04.4 | `unit/Ai04KararTest`, `unit/Ai04YetkiSorusuTest` |
+| AI-05 (kesin hata, incelenmeli) | `unit/Ai05RaporTest` |
+| AI-07 (onaylı liste) | `unit/Ai07OnayliListeTest`, `agent/AgentTest` |
 | FR-01.2, FR-01.3, FR-01.5 | `integration/Fr01KayitTest` |
 | FR-02.2, FR-02.4 | `integration/Fr02OturumTest` |
 | FR-06.1, FR-06.2 | `integration/Fr06HakemListesiTest` |

@@ -7,9 +7,9 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `0b527af`, 31.12.2026). `00`, `01`, `02`, `08`, `10` taslakları onay bekliyor.
 
-**Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent`. `06`, `11` ve prompt 08 onaylandı (01.01.2027), bölüm A sürüyor.
-1. Bitti: yetki tablosu testi, hazır durumlar, senaryo ayıklama, karar kontrolleri (prompt 08, A.1 – A.6).
-2. **Sırada:** 10 onaylı senaryonun kullanıcı onayı (A.7), sonra `AgentTest`, rapor ve bilerek bozma (A.8, A.9).
+**Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent` (push yapılmadı). `06`, `11` ve prompt 08 onaylandı (01.01.2027).
+1. Bölüm A bitti: agent yapay zekâ olmadan 10 onaylı senaryoyu deniyor, karar veriyor, rapor yazıyor. Bilerek bozulan iki kopyada durdu.
+2. **Sırada bölüm B:** kullanıcı AI Studio'da anahtar açıp kendi terminaline `GEMINI_API_KEY` olarak girer, sonra Gemini bağlanır.
 3. Modeller: `gemini-4-hydrogen` asıl, `gemini-helium` yedek. İkisinin sınırı ayrı ayrı günde 20, dakikada 5 istek.
 
 **Bilinenler:** Groq'un ücretsiz sınırı dakikada 8.000 jeton, düşünme de buna sayılır. Gemini'nin dakikalık jeton sınırı yalnız girdiyi sayar; ücretsiz planda gönderilen metin Google'ın ürünlerini geliştirmek için kullanılır, sayısal sınırlar AI Studio hesabında görünür (31.12.2026). Yedek Cloudflare. GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
@@ -41,19 +41,19 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`05`, `09`, `12`,
 | 5 | Docker ve deploy | Canlı site, sürüm doğrulaması | Tamam (28.12.2026) |
 | 6 | Arayüz iskeleti, giriş ekranı, ilk Selenium testi | Tarayıcıda kendi kendine giriş yapan test | Tamam (28.12.2026) |
 | 7 | Ana akış ekranları ve E2E-01 | Turnuva baştan sona tarayıcıda | Tamam (30.12.2026) |
-| 8 | AI Test Agent | Senaryo üreten ve rapor yazan aşama | – |
+| 8 | AI Test Agent | Senaryo üreten ve rapor yazan aşama | Bölüm A bitti (01.01.2027) |
 | 9 | P2 özellikler: itiraz, rapor, canlı puan, düzeltme, profil sayfası (hesap silme dahil), en son karanlık mod (plan: `docs/prompts/09`) | Tamamlanmış arayüz | – |
 | 10 | İzlenebilirlik denetimi, bağımsız inceleme, sunum provası | Teslime hazır proje | – |
 
 ## Test durumu
 | Seviye | Sayı | Not |
 |---|---|---|
-| Unit | 122 | MatOps'tan 11, yeni 111 |
+| Unit | 135 | MatOps'tan 11, yeni 124 |
 | Integration | 102 | MatOps'tan 14, yeni 88. Pipeline'da MySQL 8.4, bilgisayarda H2 |
 | E2E | 34 | Bilgisayarda ve pipeline'da geçti (31.12.2026) |
-| AI Agent | 0 | – |
+| AI Agent | 10 | Onaylı senaryolar. Yalnız bilgisayarda çalıştı, pipeline'a bölüm D'de girer (01.01.2027) |
 
-Unit ve integration: 224/224 bilgisayarda geçti (01.01.2027). GitHub Actions'ta üç test aşaması da yeşil (31.12.2026, `0b527af`).
+Unit ve integration: 237/237 bilgisayarda geçti (01.01.2027). GitHub Actions'ta üç test aşaması da yeşil (31.12.2026, `0b527af`).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
@@ -85,4 +85,5 @@ Bilinen eksik yok.
 - Yerel kayıtlar kalıcı olsun diye backend şu iki değişkenle açılır (testlerin çalışacağı pencerede verilmez): `$env:SPRING_DATASOURCE_URL = "jdbc:h2:file:D:/oguzf/matops-veri/matops;MODE=MySQL;WRITE_DELAY=0"`, `$env:SPRING_SQL_INIT_MODE = "always"`. Verilmezse veriler bellekte durur, kapanınca silinir (30.12.2026)
 - Arayüz: backend açıkken `frontend` klasöründe `npm run dev`, adres http://localhost:5173. npm önbelleği için: `$env:npm_config_cache = "D:\oguzf\npm-cache"`
 - E2E: uygulama açıkken `.\mvnw.cmd test -Pe2e`. Chrome'u ekranda izlemek için `"-Dmatops.tarayici=gorunur"` eklenir. Kendi verin karışmasın diye testler ayrı bir kopyada, başka portta çalıştırılır: `"-Dmatops.adres=http://127.0.0.1:8090"`. Chrome sürücüsünün önbelleği için: `$env:SE_CACHE_PATH = "D:\oguzf\selenium-cache"`
+- AI Agent: uygulama açıkken `.\mvnw.cmd test -Pagent`. Başka port için `"-Dmatops.adres=http://localhost:8091"` eklenir. Rapor: `target/agent/rapor.md`
 - `origin`: firatoguz0/matops-ci-test-automation, `upstream`: ugurhss/MatOps (yalnız okunur)

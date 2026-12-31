@@ -33,6 +33,10 @@ src/test/java/com/yazilimtasarim/backend/
 │   ├── Fr01KayitTest
 │   ├── Fr02GirisTest
 │   └── TurnuvaAkisiTest     ← E2E-01
+├── agent/                   ← AI Test Agent (`11`)
+│   ├── kontrol/             ← karar kontrolleri (Strategy)
+│   ├── Agent                ← senaryoları dener
+│   └── AgentTest            ← pipeline'ın çalıştırdığı test
 ├── destek/                  ← ortak yardımcılar
 │   ├── TestVerisi           ← kullanıcı bilgileri, unit testler için hazır nesneler
 │   ├── ApiIstemcisi         ← istek gönderme
@@ -93,6 +97,7 @@ Bir test 25 satırı geçiyorsa bölünür veya hazırlığı `destek/` içine t
 | Integration | `.\mvnw.cmd test "-Dgroups=integration"` |
 | Tek özellik | `.\mvnw.cmd test "-Dgroups=FR-01"` |
 | E2E (önce uygulama ve arayüz açılır) | `.\mvnw.cmd test -Pe2e` |
+| AI Agent (önce uygulama açılır) | `.\mvnw.cmd test -Pagent`, rapor `target/agent/rapor.md` |
 | Uygulamayı yerelde açma | `.\mvnw.cmd spring-boot:test-run` |
 
 Son komut uygulamayı bellekteki H2 veritabanıyla açar, Docker veya MySQL istemez (26.12.2026'da denendi). Uygulama kapanınca veriler silinir. Etiketli komutlar etiketler eklendikten sonra (adım 3) çalışır.

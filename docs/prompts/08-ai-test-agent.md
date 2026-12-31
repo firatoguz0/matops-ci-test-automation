@@ -1,6 +1,6 @@
 # Prompt 08: AI Test Agent (v2)
 
-**Durum:** Onaylandı (01.01.2027). Bölüm A sürüyor.
+**Durum:** Onaylandı (01.01.2027). Bölüm A bitti, sırada B.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `06-yetki-tablosu.md`, `07-traceability.md`, `08-test-plan.md`, `10-cicd-pipeline.md`, `11-ai-agent.md`
 **Karşıladığı gereksinimler:** AI-01 – AI-08, CI-05
 
@@ -147,11 +147,11 @@ Yapma:
 
 ## Kabul kriterleri
 **A**
-- [ ] `06`'daki tablo uygulamayla karşılaştırıldı, bozulan satır yakalandı
-- [ ] 10 onaylı senaryo geçti
-- [ ] 500 dönen yol ve yetkisiz kabul edilen istek agent'ı durdurdu
-- [ ] `localhost` dışında bir adres reddedildi
-- [ ] Mevcut unit ve integration testleri geçiyor
+- [x] `06`'daki tablo uygulamayla karşılaştırıldı, bozulan satır yakalandı
+- [x] 10 onaylı senaryo geçti
+- [x] 500 dönen yol ve yetkisiz kabul edilen istek agent'ı durdurdu
+- [x] `localhost` dışında bir adres reddedildi
+- [x] Mevcut unit ve integration testleri geçiyor
 
 **B**
 - [ ] Gerçek model senaryo yazdı, senaryolar denendi, kapattıkları eksikler raporda
@@ -184,3 +184,4 @@ Yapma:
 |---|---|---|---|---|
 | 31.12.2026 | Hazırlık | Claude Code / Opus 5.6 | Üç model aynı kurallarla denendi: Hydrogen 7/10, Helium 8/10, Groq gpt-oss-120b 1/5. Metin: [08-deneme-metni.md](08-deneme-metni.md). `06`'daki tablo yerel uygulamada 288 istekle karşılaştırıldı, fark yok | `304a53e`, `d57adea` |
 | 01.01.2027 | A, 1-6 | Claude Code / Opus 5.6 | Yetki tablosu testi 34 satırı dokuz kişiyle deniyor (çıkış hariç), bozulan iki satırı yakaladı. Ayıklama ve karar testleri önce boş sınıflarla kaldı, sonra geçti. Hazır durumlar yetki testinden önce yazıldı, çünkü o test de bunları kullanıyor. 224/224 geçti | `7d79551`, `f72f48c`, `1749695` |
+| 01.01.2027 | A, 7-9 | Claude Code / Opus 5.6 | 10 onaylı senaryo eklendi, agent yerelde 10/10 geçti. Uygulamanın iki kopyası bilerek bozuldu: 500 dönen yol ve baş hakemin geri alabilmesi. Agent ikisinde de doğru senaryoda durdu. 12 hesap sırayla açılınca 40 saniye sürüyordu, aynı anda açılıyor. 237/237 geçti | `20fbe43`, `b8db675` |
