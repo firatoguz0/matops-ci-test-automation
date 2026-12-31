@@ -1,6 +1,6 @@
 # 11: AI Test Agent
 
-> Durum: **TASLAK**, onay bekliyor. Kararlar ve yapılacak iş: [prompt 08](prompts/08-ai-test-agent.md).
+> Durum: Onaylandı (01.01.2027, prompt 08 ile). Kararlar ve yapılacak iş: [prompt 08](prompts/08-ai-test-agent.md).
 
 ## Ne işe yarar?
 Diğer testler **bizim düşündüğümüz** durumları dener. Agent kuralları okur, testlerdeki eksikleri bulur, bunlar için senaryo yazıp çalışan uygulamada dener. Sonuçlara bakıp sonraki denemelerini seçer ve Türkçe rapor yazar.
@@ -55,6 +55,17 @@ Takip senaryoları 3, 4 ve 5. adımlardan aynı kurallarla geçer. İlk turdan f
 | `BAY_VAR` | 3 oyuncu, `{mac}` BAY geçilen maç |
 | `ITIRAZ_ACIK` / `ITIRAZ_ILETILDI` | Sonuçlar girildi, `{itiraz}` açık / baş hakeme iletilmiş |
 | `BITTI` | Turnuva bitti |
+
+### Yer tutucular
+| Nerede | Yer tutucular |
+|---|---|
+| Her durumda | `{turnuva}`, `{basvuru}` (onay bekleyen), `{basHakem}`, `{masaHakemi}`, `{baskaBasHakem}`, `{baskaMasaHakemi}`, `{oyuncu}`, `{yok}` (hiçbir kayda ait olmayan numara) |
+| İlk tur başlayınca | `{mac}`, `{surum}` (`{mac}`'ın güncel sürümü) |
+| `{mac}` sonucu girilmişse | `{eskiSurum}` (`{mac}`'ın artık geçersiz sürümü) |
+| `IKINCI_TUR` | `{eskiMac}`, `{eskiMacSurum}` |
+| `ITIRAZ_ACIK`, `ITIRAZ_ILETILDI` | `{itiraz}` |
+
+Yapay zekâ numara uyduramaz: elle yazılmış numara taşıyan senaryo geçersizdir.
 
 Kişiler `06`'daki dokuz kişidir. Hesaplar bir kez açılır ve ortak kullanılır, turnuva her senaryoda ayrıdır. Şifre özeti hesaplamak yavaş olduğu için denemede hesapları her senaryoda yeniden açmak dakikalar aldı.
 

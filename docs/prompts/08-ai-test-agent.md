@@ -1,6 +1,6 @@
 # Prompt 08: AI Test Agent (v2)
 
-**Durum:** Taslak, onay bekliyor.
+**Durum:** Onaylandı (01.01.2027). Bölüm A sürüyor.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `06-yetki-tablosu.md`, `07-traceability.md`, `08-test-plan.md`, `10-cicd-pipeline.md`, `11-ai-agent.md`
 **Karşıladığı gereksinimler:** AI-01 – AI-08, CI-05
 

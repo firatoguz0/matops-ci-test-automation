@@ -27,7 +27,7 @@ Projenin ana bölümü.
 | Koşul | Durum | Beklenen |
 |---|---|---|
 | CI-02.1 | Bir unit test kalır | Integration, E2E, AI Agent ve Deploy başlamaz |
-| CI-02.2 | Seviye etiketi (`unit`, `integration`, `e2e`) olmayan test eklenir | Unit Test kalır, testin adı yazılır |
+| CI-02.2 | Seviye etiketi (`unit`, `integration`, `e2e`, `agent`) olmayan test eklenir | Unit Test kalır, testin adı yazılır |
 | CI-03.1 | Bir integration test kalır | E2E, AI Agent ve Deploy başlamaz |
 | CI-04.1 | Bir E2E test kalır | AI Agent ve Deploy başlamaz, ekran görüntüsü raporda bulunur |
 | CI-05.1 | AI Agent kesin hata bulur (AI-04) | Deploy başlamaz |
@@ -44,17 +44,30 @@ Projenin ana bölümü.
 | AI-03 | Senaryoları çalışan uygulamada gerçek isteklerle dener | P1 |
 | AI-04 | Sonucu **kod** değerlendirir. Yapay zekâ geçti/kaldı kararı veremez | P1 |
 | AI-05 | Her senaryo için sonuç, bulunan hata ve olası neden içeren Türkçe rapor yazar | P1 |
-| AI-06 | Hata varsa uygulama loglarını inceleyip olası nedeni değerlendirir | P2 |
-| AI-07 | Yapay zekâ servisine ulaşılamazsa daha önce onaylanmış senaryolar çalışır ve raporda belirtilir | P2 |
+| AI-06 | Hata varsa uygulama loglarını inceleyip olası nedeni değerlendirir | P1 |
+| AI-07 | Onaylanmış senaryolar her çalıştırmada denenir. Yapay zekâ servisine ulaşılamazsa yalnız onlar çalışır ve raporda belirtilir | P2 |
+| AI-08 | İlk sonuçlara bakarak takip senaryoları yazar ve dener | P1 |
 
 | Koşul | Durum | Beklenen |
 |---|---|---|
+| AI-01.1 | Agent kaynakları okur | Yapay zekâya giden metinde uygulama kuralları, yetki tablosu ve bütün test adları vardır |
+| AI-01.2 | Yapay zekâ senaryo yazar | Her senaryoda testlerdeki hangi eksiği kapattığı yazar, yazmayan "geçersiz" sayılır. Raporda "Testlerde bulunan eksikler" bölümü vardır |
 | AI-02.1 | Yapay zekâ biçime uymayan veya var olmayan bir yola giden senaryo üretir | Senaryo çalıştırılmaz, raporda "geçersiz" görünür |
+| AI-03.1 | Agent'a `localhost` dışında bir adres verilir | Hiç istek atmadan durur, aşama kalır |
+| AI-03.2 | Uygulama yanıt vermez veya hazır durum kurulamaz | Aşama kalır, neden raporda yazar |
 | AI-04.1 | Uygulama herhangi bir istekte 500 döner | Kesin hata, aşama kalır |
 | AI-04.2 | `06` dokümanındaki yetki tablosuna göre yetkisiz bir rolün isteği kabul edilir | Kesin hata, aşama kalır |
-| AI-04.3 | Dönen kod beklenenden farklıdır, ama 04.1 ve 04.2'ye girmez | "İncelenmeli" diye raporlanır, aşamayı durdurmaz |
+| AI-04.3 | Dönen kod beklenenden farklıdır, ama 04.1, 04.2 ve 04.4'e girmez | "İncelenmeli" diye raporlanır, aşamayı durdurmaz |
+| AI-04.4 | Onaylı senaryoda dönen kod beklenenden farklıdır | Kesin hata, aşama kalır |
+| AI-04.5 | `06`'daki tablo çalışan uygulamayla karşılaştırılır (integration test) | Her yol tablodadır, yetkisiz kişi 403, oturumsuz 401 alır |
+| AI-05.1 | Çalıştırma biter, hata olsa da olmasa da | Raporda yapay zekânın analizi vardır ve "yapay zekâ yorumu" diye işaretlidir |
+| AI-06.1 | Bir senaryo 500 alır | O isteğe ait log satırları temizlenir ve analize eklenir |
+| AI-07.1 | Asıl model yanıt vermez, sınırı dolmuştur veya cevabı yarımdır | Yedek model denenir, raporda kullanılan model yazar |
+| AI-07.2 | İki model de çalışmaz veya anahtar yoktur | Yalnız onaylı senaryolar çalışır, raporda belirtilir |
+| AI-08.1 | Yapay zekâ takip senaryosu ister | En çok 5'i, ilk turla aynı ayıklama ve kontrollerden geçerek denenir. İkinci turda kesin hata da aşamayı durdurur |
+| AI-08.2 | Analiz isteği başarısız olur | İlk turun kararı geçerli kalır, raporda belirtilir |
 
-AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan inceler; gerçek hataysa kalıcı test olarak eklenir.
+AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan inceler; gerçek hataysa kalıcı test olarak eklenir. Onaylı senaryoyu insan incelediği için orada fark kesin hatadır (AI-04.4). Agent'ın çalışması `11`'dedir.
 
 ## Bölüm B: Uygulama
 
@@ -165,6 +178,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-14.3 | Turnuvada olmayan oyuncu puan durumunu ister | 403 | I |
 | FR-14.4 | Puan durumunda oyuncu adı yazılır | Yalnız eşleşen oyuncular, turnuvadaki gerçek sıralarıyla görünür. Kaç oyuncu bulunduğu veya bulunamadığı yazar | E |
 | FR-14.5 | Oyuncu, oynadığı turnuvanın puan durumunu açar | Kendi satırında "Siz" yazar | E |
+| FR-14.6 | Onaylı oyuncu, ilk tur başlamadan puan durumunu veya maç listesini ister | 403, ilk tur başlayınca görür | I |
 | FR-15.1 | Hakem sonuç girer, oyuncu puan sayfası açık | Sayfa yenilenmeden puan değişir | E |
 | FR-15.2 | İtiraz açılır | Olay hakemlere gider, oyuncuya gitmez | I |
 | FR-15.3 | Canlı izleyen varken 20 maça aynı anda sonuç girilir | Hepsi 200, abone bağlı kalır ve 20 olayı alır | I |
@@ -234,6 +248,7 @@ AI Agent'ın beklenen sonuçları bu tablodan gelir.
 | Koşul | Durum | Beklenen | Seviye |
 |---|---|---|---|
 | NFR-01.1 | Şifre ve token taşıyan istek işlenir veya 500 alır | İkisi de logda yok | U, I |
+| NFR-01.2 | Yapay zekâya metin gönderilir | İçinde şifre, token, anahtar ve e-posta yoktur | U |
 | NFR-06.1 | İstek işlenirken beklenmeyen hata çıkar | Logda yöntem, yol ve yığın izi var. Yanıt 500 "İstek işlenemedi." | U, I |
 
 ## Açık sorular
