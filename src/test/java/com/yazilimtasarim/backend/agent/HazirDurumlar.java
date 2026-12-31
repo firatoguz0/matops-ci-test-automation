@@ -7,6 +7,8 @@ import com.yazilimtasarim.backend.destek.ApiIstemcisi.Hesap;
 import com.yazilimtasarim.backend.destek.HazirTurnuva;
 import com.yazilimtasarim.backend.destek.TestVerisi;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
@@ -26,16 +28,17 @@ public class HazirDurumlar {
 
     public HazirDurumlar(ApiIstemcisi api) {
         this.api = api;
-        hesaplar.put(Kisi.SAHIP, hesapAc(Role.ORGANIZATOR, null));
-        hesaplar.put(Kisi.BASKA_ORGANIZATOR, hesapAc(Role.ORGANIZATOR, null));
-        hesaplar.put(Kisi.BAS_HAKEM, hesapAc(Role.BAS_HAKEM, null));
-        hesaplar.put(Kisi.BASKA_BAS_HAKEM, hesapAc(Role.BAS_HAKEM, null));
-        hesaplar.put(Kisi.MASA_HAKEMI, hesapAc(Role.MASA_HAKEMI, null));
-        hesaplar.put(Kisi.BASKA_MASA_HAKEMI, hesapAc(Role.MASA_HAKEMI, null));
-        for (int elo : List.of(1800, 1700, 1600, 1500)) oyuncular.add(hesapAc(Role.OYUNCU, elo));
-        hesaplar.put(Kisi.OYUNCU, oyuncular.get(0));
-        hesaplar.put(Kisi.BASKA_OYUNCU, hesapAc(Role.OYUNCU, 1500));
-        basvuran = hesapAc(Role.OYUNCU, 1400);
+        var kisiler = Arrays.stream(Kisi.values()).filter(kisi -> kisi != Kisi.GIRISSIZ).toList();
+        var roller = new ArrayList<>(kisiler.stream().map(Kisi::rol).toList());
+        // Turnuvayı dolduran üç oyuncu ve onay bekleyen başvuran.
+        roller.addAll(Collections.nCopies(4, Role.OYUNCU));
+
+        // Sırayla açılsalar yerelde 40 saniye sürüyor. Liste yine roller sırasında gelir.
+        var acilan = roller.parallelStream().map(this::hesapAc).toList();
+        for (int i = 0; i < kisiler.size(); i++) hesaplar.put(kisiler.get(i), acilan.get(i));
+        oyuncular.add(hesaplar.get(Kisi.OYUNCU));
+        oyuncular.addAll(acilan.subList(kisiler.size(), kisiler.size() + 3));
+        basvuran = acilan.get(kisiler.size() + 3);
     }
 
     public HazirDurum kur(Durum durum) {
@@ -52,8 +55,8 @@ public class HazirDurumlar {
         return new HazirDurum(api, hesaplar, hazirlik.numaralar);
     }
 
-    private Hesap hesapAc(Role rol, Integer elo) {
-        var kayit = TestVerisi.kayit("Agent " + rol, rol, elo);
+    private Hesap hesapAc(Role rol) {
+        var kayit = TestVerisi.kayit("Agent " + rol, rol, rol == Role.OYUNCU ? 1500 : null);
         long id = api.basarili("POST", "/kayit", null, kayit).get("id").asLong();
         var giris = api.girisYap(kayit.get("email").toString(), kayit.get("sifre").toString());
         return new Hesap(id, giris.govde().get("token").asText());
