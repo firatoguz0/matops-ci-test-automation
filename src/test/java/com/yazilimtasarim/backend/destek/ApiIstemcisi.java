@@ -2,6 +2,7 @@ package com.yazilimtasarim.backend.destek;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.MissingNode;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -38,7 +39,9 @@ public class ApiIstemcisi {
             istek.method(yontem, govde == null ? HttpRequest.BodyPublishers.noBody()
                     : HttpRequest.BodyPublishers.ofByteArray(json.writeValueAsBytes(govde)));
             var yanit = istemci.send(istek.build(), HttpResponse.BodyHandlers.ofByteArray());
-            return new Yanit(yanit.statusCode(), json.readTree(yanit.body()));
+            // PDF ve CSV raporu JSON değildir, gövdesi okunmaz.
+            boolean jsonDegil = !yanit.headers().firstValue("Content-Type").orElse("application/json").contains("json");
+            return new Yanit(yanit.statusCode(), jsonDegil ? MissingNode.getInstance() : json.readTree(yanit.body()));
         } catch (Exception e) {
             throw new IllegalStateException(yontem + " " + yol + " gönderilemedi", e);
         }

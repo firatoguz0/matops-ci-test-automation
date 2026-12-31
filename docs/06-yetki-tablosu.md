@@ -1,6 +1,6 @@
 # 06: Yetki Tablosu
 
-> Durum: **TASLAK**, onay bekliyor.
+> Durum: Onaylandı (01.01.2027, prompt 08 ile).
 
 Hangi istek kime açık? Tablo koddan çıkarıldı, yeni kural eklemez. AI Agent bu dosyayı okur: **tabloya göre yetkisiz birinin isteği kabul edilirse kesin hatadır** (AI-04.2).
 
@@ -81,4 +81,4 @@ Bir istekte birden çok yanlış varsa genellikle şu sırayla ilk bulunan döne
 Başvuru yapma, kendi başvurusunu görme ve başvuru onaylama yollarında rol, kayıttan **önce** denetlenir: yanlış roldeki kişi olmayan bir kayıt için de 403 alır.
 
 ## Tablo değişirse
-Yeni bir API yolu eklenince veya bir yetki değişince bu tablo da değişir. Tablonun koda uyduğunu prompt 08'deki test denetler.
+Yeni bir API yolu eklenince veya bir yetki değişince bu tablo da değişir. Tablonun koda uyduğunu `integration/Ai04YetkiTablosuTest` denetler (AI-04.5).

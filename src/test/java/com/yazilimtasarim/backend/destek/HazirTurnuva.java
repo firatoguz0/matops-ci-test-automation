@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 /** Hakemleri atanmış, oyuncuları onaylanmış taslak turnuva. API üzerinden kurulur. masaHakemsiz() ile kurulursa masa hakemi atanmaz. */
 public record HazirTurnuva(ApiIstemcisi api, String yol, Hesap organizator, Hesap basHakem, Hesap masaHakemi,
@@ -44,7 +45,7 @@ public record HazirTurnuva(ApiIstemcisi api, String yol, Hesap organizator, Hesa
     /** Builder: test yalnız kendisi için önemli olan oyuncuları yazar, gerisi burada tamamlanır. */
     public static class Kurulum {
         private final ApiIstemcisi api;
-        private final List<Map<String, Object>> oyuncular = new ArrayList<>();
+        private final List<Supplier<Hesap>> oyuncular = new ArrayList<>();
 
         private boolean masaHakemiAtansin = true;
         private String ad = "Kış Kupası";
@@ -86,7 +87,13 @@ public record HazirTurnuva(ApiIstemcisi api, String yol, Hesap organizator, Hesa
         }
 
         public Kurulum oyuncu(String ad, int elo) {
-            oyuncular.add(TestVerisi.kayit(ad, Role.OYUNCU, elo));
+            oyuncular.add(() -> hesap(TestVerisi.kayit(ad, Role.OYUNCU, elo)));
+            return this;
+        }
+
+        /** Hesabı önceden açılmış oyuncu. */
+        public Kurulum oyuncu(Hesap hesap) {
+            oyuncular.add(() -> hesap);
             return this;
         }
 
@@ -101,7 +108,7 @@ public record HazirTurnuva(ApiIstemcisi api, String yol, Hesap organizator, Hesa
             for (var hakem : masaHakemiAtansin ? List.of(basHakem, masaHakemi) : List.of(basHakem)) {
                 api.basarili("POST", yol + "/hakemler", organizator, Map.of("hakemId", hakem.id()));
             }
-            var hesaplar = oyuncular.stream().map(this::hesap).toList();
+            var hesaplar = oyuncular.stream().map(Supplier::get).toList();
             // Başvurular ters sırada yapılır: sıralama testleri başvuru sırası sayesinde geçemez.
             for (int i = hesaplar.size() - 1; i >= 0; i--) {
                 var basvuru = api.basarili("POST", yol + "/kayitlar", hesaplar.get(i), null);
