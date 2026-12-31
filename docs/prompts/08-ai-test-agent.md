@@ -183,3 +183,4 @@ Yapma:
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
 | 31.12.2026 | Hazırlık | Claude Code / Opus 5.6 | Üç model aynı kurallarla denendi: Hydrogen 7/10, Helium 8/10, Groq gpt-oss-120b 1/5. Metin: [08-deneme-metni.md](08-deneme-metni.md). `06`'daki tablo yerel uygulamada 288 istekle karşılaştırıldı, fark yok | `304a53e`, `d57adea` |
+| 01.01.2027 | A, 1-6 | Claude Code / Opus 5.6 | Yetki tablosu testi 34 satırı dokuz kişiyle deniyor (çıkış hariç), bozulan iki satırı yakaladı. Ayıklama ve karar testleri önce boş sınıflarla kaldı, sonra geçti. Hazır durumlar yetki testinden önce yazıldı, çünkü o test de bunları kullanıyor. 224/224 geçti | `7d79551`, `f72f48c`, `1749695` |

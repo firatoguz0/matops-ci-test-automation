@@ -2,14 +2,15 @@
 
 Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten adımın ayrıntısı kendi prompt dosyasındadır.
 
-**Son güncelleme:** 31.12.2026
+**Son güncelleme:** 01.01.2027
 
 ## Neredeyiz
-Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `0b527af`, 31.12.2026). `00`, `01`, `02`, `06`, `08`, `10`, `11` taslakları onay bekliyor.
+Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `0b527af`, 31.12.2026). `00`, `01`, `02`, `08`, `10` taslakları onay bekliyor.
 
-**Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent`. Henüz kod yok.
-1. Model denemesi bitti (31.12.2026, metin `docs/prompts/08-deneme-metni.md`, senaryolar yerel uygulamada çalıştırıldı). `gemini-4-hydrogen` 7/10, `gemini-helium` 8/10, ikisinde de beklenen kodların hepsi doğru. Groq `openai/gpt-oss-120b` 5 senaryodan 1'i, elendi. Öneri: Hydrogen asıl, Helium yedek; `11` ile onaya sunulur. İkisinin sınırı ayrı ayrı günde 20, dakikada 5 istek. Pipeline başına en çok 2 istek planlanır.
-2. `06` (yetki tablosu), `11` (agent) ve `docs/prompts/08-ai-test-agent.md` taslakları yazıldı, **onay bekliyor** (v2, ödev metniyle karşılaştırıldı; K-1 – K-8 kararları prompt'un başındadır). `06` yerel uygulamada 288 istekle denendi, fark yok. Onaydan sonra prompt 08 bölüm A.
+**Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent`. `06`, `11` ve prompt 08 onaylandı (01.01.2027), bölüm A sürüyor.
+1. Bitti: yetki tablosu testi, hazır durumlar, senaryo ayıklama, karar kontrolleri (prompt 08, A.1 – A.6).
+2. **Sırada:** 10 onaylı senaryonun kullanıcı onayı (A.7), sonra `AgentTest`, rapor ve bilerek bozma (A.8, A.9).
+3. Modeller: `gemini-4-hydrogen` asıl, `gemini-helium` yedek. İkisinin sınırı ayrı ayrı günde 20, dakikada 5 istek.
 
 **Bilinenler:** Groq'un ücretsiz sınırı dakikada 8.000 jeton, düşünme de buna sayılır. Gemini'nin dakikalık jeton sınırı yalnız girdiyi sayar; ücretsiz planda gönderilen metin Google'ın ürünlerini geliştirmek için kullanılır, sayısal sınırlar AI Studio hesabında görünür (31.12.2026). Yedek Cloudflare. GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
 
@@ -47,12 +48,12 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`05`, `09`, `12`,
 ## Test durumu
 | Seviye | Sayı | Not |
 |---|---|---|
-| Unit | 80 | MatOps'tan 11, yeni 69 |
-| Integration | 62 | MatOps'tan 14, yeni 48. Pipeline'da MySQL 8.4, bilgisayarda H2 |
+| Unit | 122 | MatOps'tan 11, yeni 111 |
+| Integration | 102 | MatOps'tan 14, yeni 88. Pipeline'da MySQL 8.4, bilgisayarda H2 |
 | E2E | 34 | Bilgisayarda ve pipeline'da geçti (31.12.2026) |
 | AI Agent | 0 | – |
 
-Unit ve integration: 142/142 bilgisayarda geçti (31.12.2026). GitHub Actions'ta üç test aşaması da yeşil (31.12.2026, `0b527af`).
+Unit ve integration: 224/224 bilgisayarda geçti (01.01.2027). GitHub Actions'ta üç test aşaması da yeşil (31.12.2026, `0b527af`).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
@@ -60,7 +61,7 @@ Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 pr
 - [x] S-02: Sayfa yenilenince oturum açık kalsın
 - [ ] S-03: Başvuru reddetme kapsam dışı olsun
 - [x] S-04: Ana adreste yeni arayüz açılsın
-- [ ] AI Agent'ın servisi: ücretsiz API seçildi (30.12.2026). Öneri Gemini Hydrogen, yedek Helium, ikisi de denemeyi geçti (`11` ile onaylanacak)
+- [x] AI Agent'ın servisi: Gemini Hydrogen, yedek Helium (01.01.2027)
 
 ## Bilinen eksikler
 Bilinen eksik yok.
