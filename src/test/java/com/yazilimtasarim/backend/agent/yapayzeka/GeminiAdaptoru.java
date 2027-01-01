@@ -89,7 +89,7 @@ public class GeminiAdaptoru implements YapayZeka {
         } catch (JsonProcessingException e) {
             // Mesaj JSON değilse kod yeter.
         }
-        return yanit.statusCode() + " döndü. " + mesaj.substring(0, Math.min(200, mesaj.length()));
+        return yanit.statusCode() + " döndü. " + mesaj.substring(0, Math.min(600, mesaj.length()));
     }
 
     /** Mesaj rapora girer. Google anahtarı mesajda geri yazarsa silinir (NFR-01). */

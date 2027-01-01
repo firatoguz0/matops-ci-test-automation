@@ -35,6 +35,16 @@ class Ai02SenaryoAyiklamaTest {
         });
     }
 
+    @Test
+    @DisplayName("AI-02: Gövde JSON metni olarak gelirse nesneye çevrilir, boş metin gövde yok demektir")
+    void metinGovdeCozulur() throws Exception {
+        var dolu = ayiklama.ayikla(liste(gecerli().put("govde", "{\"sonuc\": \"BEYAZ\"}"))).gecerliler();
+        var bos = ayiklama.ayikla(liste(gecerli().put("govde", ""))).gecerliler();
+
+        assertThat(dolu).singleElement().satisfies(s -> assertThat(s.govde().get("sonuc").asText()).isEqualTo("BEYAZ"));
+        assertThat(bos).singleElement().satisfies(s -> assertThat(s.govde()).isNull());
+    }
+
     @ParameterizedTest(name = "{0} = {1}: {2}")
     @CsvSource(delimiter = ';', value = {
             "eksik;    '\"\"';                                    eksik",

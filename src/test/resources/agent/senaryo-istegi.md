@@ -19,7 +19,7 @@ Sen bir test uzmanısın. Aşağıda bir satranç turnuvası uygulamasının kur
 - `ad`: ne olması gerektiğini söyleyen kısa bir Türkçe cümle, örneğin "Oyuncu sonuç giremez".
 - `durum`: aşağıdaki hazır durumlardan biri. `kisi`: yetki tablosundaki dokuz kişiden biri.
 - `yol`: yetki tablosundaki bir yol. Numara yerine yer tutucu yaz, örneğin /api/maclar/{mac}/sonuc.
-- `govde`: istek gövdesi. Gövde gerekmiyorsa null.
+- `govde`: istek gövdesi, JSON metni olarak. Örneğin "{\"sonuc\": \"BEYAZ\", \"surum\": \"{surum}\"}". Gövde gerekmiyorsa null.
 - `beklenen`: dönmesi gereken HTTP kodu.
 
 # Hazır durumlar

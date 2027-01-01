@@ -1,6 +1,8 @@
 package com.yazilimtasarim.backend.agent;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -13,10 +15,11 @@ import java.util.regex.Pattern;
  * Kabul ettiği istekleri hatırlar, aynısı sonraki turda gelirse tekrar sayar.
  */
 public class SenaryoAyiklama {
+    private static final ObjectMapper JSON = new ObjectMapper();
     private static final Pattern YOL = Pattern.compile("/api/[\\w/{}-]+(\\?[\\w=&{}-]*)?");
     private static final Pattern YER_TUTUCU = Pattern.compile("\\{\\w+}");
     private static final Set<String> DENENMEYEN_YOLLAR = Set.of("/api/kayit", "/api/giris", "/api/cikis");
-    static final Set<Integer> KODLAR = Set.of(200, 201, 400, 401, 403, 404, 409, 415, 422);
+    private static final Set<Integer> KODLAR = Set.of(200, 201, 400, 401, 403, 404, 409, 415, 422);
 
     /** Yolda hangi bölümden sonra hangi yer tutucu gelebilir. Maç yerine turnuva numarası konamaz. */
     private static final Map<String, Set<String>> NUMARALAR = Map.of(
@@ -63,14 +66,24 @@ public class SenaryoAyiklama {
     }
 
     private Senaryo bicimiOku(JsonNode aday) {
-        var govde = aday.path("govde");
-        boolean govdeYok = govde.isMissingNode() || govde.isNull();
-        kosul(govdeYok || govde.isObject(), "govde bir JSON nesnesi değil");
+        var govde = govde(aday.path("govde"));
         kosul(aday.path("beklenen").isInt() && KODLAR.contains(aday.path("beklenen").asInt()),
                 "beklenen kod uygulamanın bilinçli döndürdüğü bir kod değil");
         return new Senaryo(metin(aday, "ad"), secenek(aday, "durum", Durum.class), secenek(aday, "kisi", Kisi.class),
-                metin(aday, "yontem"), metin(aday, "yol"), govdeYok ? null : govde, aday.path("beklenen").asInt(),
+                metin(aday, "yontem"), metin(aday, "yol"), govde, aday.path("beklenen").asInt(),
                 metin(aday, "kural"), metin(aday, "neden"), metin(aday, "eksik"));
+    }
+
+    /** Gemini gövdeyi JSON metni olarak yazar, onaylı listede doğrudan nesnedir. Gövde yoksa null. */
+    private static JsonNode govde(JsonNode ham) {
+        if (ham.isMissingNode() || ham.isNull() || ham.isTextual() && ham.asText().isBlank()) return null;
+        try {
+            var govde = ham.isTextual() ? JSON.readTree(ham.asText()) : ham;
+            kosul(govde.isObject() || govde.isNull(), "govde bir JSON nesnesi değil");
+            return govde.isNull() ? null : govde;
+        } catch (JsonProcessingException e) {
+            throw new GecersizSenaryo("govde okunamadı, JSON değil");
+        }
     }
 
     private void yoluDenetle(Senaryo senaryo) {

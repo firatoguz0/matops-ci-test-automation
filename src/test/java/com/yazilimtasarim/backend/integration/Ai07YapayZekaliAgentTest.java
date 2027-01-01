@@ -6,6 +6,7 @@ import com.yazilimtasarim.backend.agent.Agent;
 import com.yazilimtasarim.backend.agent.SenaryoSonucu;
 import com.yazilimtasarim.backend.agent.yapayzeka.YapayZeka;
 import com.yazilimtasarim.backend.destek.EntegrasyonTesti;
+import java.util.ArrayList;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -21,7 +22,7 @@ class Ai07YapayZekaliAgentTest extends EntegrasyonTesti {
     private static final String CEVAP = """
             {"senaryolar": [
               {"ad": "Doğru senaryo", "durum": "ILK_TUR", "kisi": "MASA_HAKEMI", "yontem": "PUT",
-               "yol": "/api/maclar/{mac}/sonuc", "govde": {"sonuc": "SIYAH", "surum": "{surum}"}, "beklenen": 200,
+               "yol": "/api/maclar/{mac}/sonuc", "govde": "{\\"sonuc\\": \\"SIYAH\\", \\"surum\\": \\"{surum}\\"}", "beklenen": 200,
                "kural": "FR-11.1", "neden": "neden", "eksik": "eksik"},
               {"ad": "Yanlış beklenti", "durum": "ILK_TUR", "kisi": "MASA_HAKEMI", "yontem": "POST",
                "yol": "/api/maclar/{mac}/itirazlar", "govde": {"aciklama": "Saat durdu"}, "beklenen": 409,
@@ -49,6 +50,21 @@ class Ai07YapayZekaliAgentTest extends EntegrasyonTesti {
 
         assertThat(rapor.sonuclar()).hasSize(Agent.onayliListe().size());
         assertThat(rapor.metin()).contains("Aşama geçti", "yalnız onaylı senaryolar denendi", "sınır doldu");
+    }
+
+    @Test
+    @DisplayName("AI-02: Şemada eleman sayısı sınırı ve isteğe bağlı alan yoktur, Gemini öyle şemayı reddediyor")
+    void semaSadedir() {
+        var semalar = new ArrayList<JsonNode>();
+        agent((soru, sema) -> {
+            semalar.add(sema);
+            throw new YapayZeka.Hata("yalnız şemaya bakılıyor");
+        }).calistir();
+
+        var senaryo = semalar.get(0).at("/properties/senaryolar/items");
+        assertThat(semalar.get(0).toString()).doesNotContain("minItems", "maxItems");
+        assertThat(senaryo.get("required")).hasSameSizeAs(senaryo.get("properties"));
+        assertThat(senaryo.at("/properties/govde").has("properties")).isFalse();
     }
 
     private Agent agent(YapayZeka yapayZeka) { return new Agent("http://127.0.0.1:" + port, yapayZeka); }
