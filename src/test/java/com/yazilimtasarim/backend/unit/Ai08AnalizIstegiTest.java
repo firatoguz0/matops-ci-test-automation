@@ -37,6 +37,13 @@ class Ai08AnalizIstegiTest {
     }
 
     @Test
+    @DisplayName("AI-08: Takipler için de zaten denenenler verilir ve bunların yeniden seçilmemesi istenir")
+    void denenenlerYenidenIstenmez() {
+        assertThat(metin).contains("\"Zaten denenenler\" bölümündekileri seçme", "# Zaten denenenler",
+                "MatOpsApiTest.seedsScoresUndoCorrectionAndPermissions");
+    }
+
+    @Test
     @DisplayName("NFR-01.2: Uygulamanın mesajındaki e-posta gönderilmez")
     void gizliBilgiGitmez() {
         assertThat(metin).contains("işlenemedi").doesNotContain("ali@example.com");
