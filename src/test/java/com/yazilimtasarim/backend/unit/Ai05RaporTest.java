@@ -9,6 +9,7 @@ import com.yazilimtasarim.backend.agent.SenaryoSonucu;
 import com.yazilimtasarim.backend.agent.SenaryoSonucu.Tur;
 import com.yazilimtasarim.backend.agent.kontrol.Karar;
 import com.yazilimtasarim.backend.agent.kontrol.Karar.Sonuc;
+import com.yazilimtasarim.backend.agent.yapayzeka.YapayZeka.Cevap;
 import java.util.List;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -42,12 +43,20 @@ class Ai05RaporTest {
     @Test
     @DisplayName("AI-01.2, AI-02.1: Bulunan eksikler yapay zekâ yorumu diye, çalıştırılmayanlar nedeniyle yazar")
     void eksiklerVeGecersizler() {
-        rapor.yapayZekaYazdi("deneme-modeli", List.of(new Gecersiz("Hatalı senaryo", "yol biçimi hatalı")));
+        rapor.yapayZekaYazdi(new Cevap("deneme-modeli", null), List.of(new Gecersiz("Hatalı senaryo", "yol biçimi hatalı")));
         rapor.ekle(sonuc("Yeni senaryo", 403, Sonuc.GECTI));
 
         assertThat(rapor.metin()).contains("Yapay zekâ: deneme-modeli", "| 1 | 0 | 0 | 1 |",
                 "## Testlerde bulunan eksikler\nYapay zekâ yorumu", "| eksik | FR-12.1 | Yeni senaryo |",
                 "| Hatalı senaryo | yol biçimi hatalı |");
+    }
+
+    @Test
+    @DisplayName("AI-07.1: Yedek model cevap verdiyse asıl modelin neden cevap vermediği de yazar")
+    void yedekNedeniYazar() {
+        rapor.yapayZekaYazdi(new Cevap("yedek-model", null, "asıl-model: 180 saniyede yanıt vermedi"), List.of());
+
+        assertThat(rapor.metin()).contains("Yapay zekâ: yedek-model (yedek)", "asıl-model: 180 saniyede yanıt vermedi");
     }
 
     @Test

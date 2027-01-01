@@ -37,11 +37,16 @@ public class YedekliYapayZeka implements YapayZeka {
         var hatalar = new ArrayList<Hata>();
         for (var servis : servisler) {
             try {
-                return servis.sor(soru, sema);
+                var cevap = servis.sor(soru, sema);
+                return new Cevap(cevap.model(), cevap.icerik(), nedenler(hatalar));
             } catch (Hata e) {
                 hatalar.add(e);
             }
         }
-        throw new Hata(hatalar.stream().map(Hata::getMessage).collect(Collectors.joining("; ")));
+        throw new Hata(nedenler(hatalar));
+    }
+
+    private static String nedenler(List<Hata> hatalar) {
+        return hatalar.stream().map(Hata::getMessage).collect(Collectors.joining("; "));
     }
 }

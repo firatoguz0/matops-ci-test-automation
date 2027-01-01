@@ -3,6 +3,7 @@ package com.yazilimtasarim.backend.agent;
 import com.yazilimtasarim.backend.agent.SenaryoAyiklama.Gecersiz;
 import com.yazilimtasarim.backend.agent.SenaryoSonucu.Tur;
 import com.yazilimtasarim.backend.agent.kontrol.Karar.Sonuc;
+import com.yazilimtasarim.backend.agent.yapayzeka.YapayZeka.Cevap;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,8 +16,9 @@ public class Rapor {
 
     public void ekle(SenaryoSonucu sonuc) { sonuclar.add(sonuc); }
 
-    public void yapayZekaYazdi(String model, List<Gecersiz> gecersizler) {
-        yapayZeka = "Yapay zekâ: " + model;
+    public void yapayZekaYazdi(Cevap cevap, List<Gecersiz> gecersizler) {
+        yapayZeka = "Yapay zekâ: " + cevap.model();
+        if (!cevap.yedekNedeni().isEmpty()) yapayZeka += " (yedek). Asıl model cevap vermedi: " + cevap.yedekNedeni();
         this.gecersizler.addAll(gecersizler);
     }
 

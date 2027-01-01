@@ -66,7 +66,7 @@ public class Agent {
         try {
             var cevap = yapayZeka.sor(new Kaynaklar().senaryoIstegi(), SenaryoSemasi.olustur());
             var ayiklanan = ayiklama.ayikla(cevap.icerik().path("senaryolar"));
-            rapor.yapayZekaYazdi(cevap.model(), ayiklanan.gecersizler());
+            rapor.yapayZekaYazdi(cevap, ayiklanan.gecersizler());
             return ayiklanan.gecerliler();
         } catch (YapayZeka.Hata e) {
             rapor.yapayZekaYok(e.getMessage());

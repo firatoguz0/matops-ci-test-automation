@@ -21,14 +21,20 @@ class Ai07YedekModelTest {
     @Test
     @DisplayName("AI-07.1: Asıl model çalışıyorsa yedeğe sorulmaz")
     void aslYeter() {
-        assertThat(sor(calisan("asıl"), calisan("yedek")).model()).isEqualTo("asıl");
+        var cevap = sor(calisan("asıl"), calisan("yedek"));
+
+        assertThat(cevap.model()).isEqualTo("asıl");
+        assertThat(cevap.yedekNedeni()).isEmpty();
         assertThat(sorulanlar).containsExactly("asıl");
     }
 
     @Test
     @DisplayName("AI-07.1: Asıl model hata verirse yedek denenir, ikisine de birer kez sorulur")
     void yedegeGecer() {
-        assertThat(sor(bozuk("asıl"), calisan("yedek")).model()).isEqualTo("yedek");
+        var cevap = sor(bozuk("asıl"), calisan("yedek"));
+
+        assertThat(cevap.model()).isEqualTo("yedek");
+        assertThat(cevap.yedekNedeni()).isEqualTo("asıl bozuk");
         assertThat(sorulanlar).containsExactly("asıl", "yedek");
     }
 
