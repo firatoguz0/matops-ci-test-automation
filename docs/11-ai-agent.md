@@ -21,7 +21,7 @@ Diğer testler **bizim düşündüğümüz** durumları dener. Agent kuralları 
 | Adım | Ne olur |
 |---|---|
 | **1. Oku** | `02`'nin uygulama bölümü, `06`'daki yetki tablosu, test adları ve `07`'deki MatOps testleri okunur |
-| **2. Üret** | Yapay zekâ testlerdeki eksikleri belirler ve 15 senaryo yazar. Her senaryoda hangi eksiği kapattığı yazar. Cevabın biçimi JSON şemasıyla sabitlenir |
+| **2. Üret** | Yapay zekâ testlerdeki eksikleri belirler ve 15 senaryo yazar. Her senaryoda hangi eksiği kapattığı yazar. Cevabın biçimi sade bir JSON şemasıyla sabitlenir, ayrıntıyı ayıklama denetler |
 | **3. Ayıkla** | Biçime uymayan, `06`'da olmayan bir yola giden veya o durumda bulunmayan bir kaydı isteyen senaryo **çalıştırılmaz**, raporda "geçersiz" yazar (AI-02.1) |
 | **4. Dene** | Her senaryo için ayrı bir turnuva hazırlanır ve istek gerçekten gönderilir |
 | **5. Karar ver** | Dönen kod aşağıdaki kontrollerden geçer |
