@@ -317,6 +317,20 @@ a.dugme-ana,
   font: inherit;
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+
+.dugme-ikincil:not(:disabled):hover {
+  background: var(--acik-yesil);
+}
+
+/* Basınca hemen dolar, bırakınca yavaşça söner. Kısa bir tıklama da böylece fark edilir. */
+.dugme-ikincil:not(:disabled):active {
+  background: var(--yesil);
+  color: var(--kart);
+  transition: none;
 }
 
 .dugme-ikincil:disabled {
