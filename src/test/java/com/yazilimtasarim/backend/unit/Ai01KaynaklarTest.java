@@ -39,6 +39,12 @@ class Ai01KaynaklarTest {
     }
 
     @Test
+    @DisplayName("AI-01.1: Metin, yetki tablosunun zaten denendiğini söyler ve yetki senaryosu istemez")
+    void yetkiTablosuYenidenIstenmez() {
+        assertThat(metin).contains("Yalnız yetkiyi deneyen senaryo yazma").doesNotContain("yetkisiz erişimi");
+    }
+
+    @Test
     @DisplayName("AI-02: Her hazır durum ve yer tutucu metinde anlatılır, doldurulmamış bölüm kalmaz")
     void durumlarAnlatilir() {
         for (Durum durum : Durum.values()) {

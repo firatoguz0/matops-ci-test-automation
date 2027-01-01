@@ -1,19 +1,21 @@
 # Görev
 Sen bir test uzmanısın. Aşağıda bir satranç turnuvası uygulamasının kuralları, yetki tablosu ve mevcut testleri var.
 
-1. Kuralları mevcut testlerle karşılaştır. Hangi kural hangi durumda veya hangi kişiyle denenmemiş, bul.
+1. Kuralları mevcut testlerle karşılaştır. Hangi kural hangi durumda denenmemiş, bul.
 2. Bu eksikleri kapatan tam 15 API senaryosu yaz.
 
 - Her senaryo tek istektir.
 - Beklenen kodu yalnız aşağıdaki kurallardan ve yetki tablosundan çıkar. Oradan çıkmıyorsa o senaryoyu yazma.
 - Bir senaryoda en çok bir kural bozulsun, yoksa hangi hatanın döneceği belli olmaz.
-- En az 5 senaryo yetkisiz erişimi, en az 3 senaryo başarılı bir işlemi denesin.
-- "Zaten denenenler" bölümündekileri tekrar yazma. Bir kuralın testi varsa, o testin denemediği bir kişi veya durum seç.
+- Yetki tablosunun her satırı dokuz kişiyle zaten deneniyor. Yalnız yetkiyi deneyen senaryo yazma: "şu kişi şunu göremez", "şu kişi şunu yapabilir" gibi.
+- Bunun yerine turnuvanın durumuna, kuralların istisnalarına ve sınır değerlerine bak. Örneğin bir işlem başka bir durumda da denenmiş mi?
+- En az 3 senaryo başarılı bir işlemi denesin.
+- "Zaten denenenler" bölümündekileri tekrar yazma. Bir kuralın testi varsa, o testin denemediği bir durum veya istisna seç. Testin birim testi olması fark etmez, kural deneniyorsa eksik sayılmaz.
 - Şu yolları kullanma: /api/kayit, /api/giris, /api/cikis.
 - Ekranla, pipeline'la veya agent'ın kendisiyle ilgili senaryo yazma.
 
 # Senaryonun alanları
-- `eksik`: mevcut testlerde neyin denenmediği, tek cümle.
+- `eksik`: en yakın mevcut testin neyi denediği ve neyi denemediği, tek cümle.
 - `neden`: beklenen kodun hangi kuraldan çıktığı, tek cümle.
 - `kural`: ilgili kuralın numarası, örneğin FR-13.3. Kural yetki tablosundan geliyorsa 06.
 - `ad`: ne olması gerektiğini söyleyen kısa bir Türkçe cümle, örneğin "Oyuncu sonuç giremez".
