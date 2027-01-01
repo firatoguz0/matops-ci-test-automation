@@ -108,6 +108,12 @@ public class TurnuvaSayfasi extends ListeliSayfa {
     /** Oyuncunun maç satırında yazan her şey. */
     public String mac(String oyuncu) { return satir("mac", oyuncu).getText(); }
 
+    /** Gösterilen maçların yazıları, ekrandaki sırayla. */
+    public List<String> maclar() {
+        bekle("mac");
+        return metinler("mac");
+    }
+
     /** Maçları gösterilen tur, örneğin "2. tur maçları". */
     public String turBasligi() { return metin("tur-basligi"); }
 
@@ -245,6 +251,11 @@ public class TurnuvaSayfasi extends ListeliSayfa {
     public TurnuvalarSayfasi sil() {
         tikla("turnuvayi-sil");
         tikla("silmeyi-onayla");
+        return new TurnuvalarSayfasi(tarayici).acilmasiniBekle();
+    }
+
+    public TurnuvalarSayfasi listeyeDon() {
+        tikla("listeye-don");
         return new TurnuvalarSayfasi(tarayici).acilmasiniBekle();
     }
 

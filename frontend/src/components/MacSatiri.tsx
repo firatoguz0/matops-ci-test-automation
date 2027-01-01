@@ -11,6 +11,8 @@ interface Props {
   beyaz: string;
   /** BAY geçen oyuncuda null olur. */
   siyah: string | null;
+  /** Sayfaya bakan oyuncunun maçı. */
+  kendiMaci: boolean;
   /** Maçın karar bekleyen itirazı var. */
   itirazBekliyor: boolean;
   /** Masa hakemi güncel turda hem sonuç girer hem itiraz açar. */
@@ -21,7 +23,7 @@ interface Props {
 }
 
 export function MacSatiri(props: Props) {
-  const { mac, beyaz, siyah, itirazBekliyor, sonucGirebilir, islem } = props;
+  const { mac, beyaz, siyah, kendiMaci, itirazBekliyor, sonucGirebilir, islem } = props;
   const { calistir, suruyor } = islem;
   const [itirazYaziliyor, setItirazYaziliyor] = useState(false);
   const [aciliyor, setAciliyor] = useState(false);
@@ -61,13 +63,20 @@ export function MacSatiri(props: Props) {
   ];
 
   return (
-    <li ref={satir} tabIndex={-1} className="mac" data-testid="mac" aria-label={siyah === null ? 'BAY' : `Masa ${mac.masaNo}`}>
+    <li
+      ref={satir}
+      tabIndex={-1}
+      className={kendiMaci ? 'mac kendi-maci' : 'mac'}
+      data-testid="mac"
+      aria-label={siyah === null ? 'BAY' : `Masa ${mac.masaNo}`}
+    >
       {/* BAY geçen oyuncu masaya oturmaz. */}
-      {siyah !== null && (
+      {(siyah !== null || kendiMaci) && (
         <span className="mac-masa">
-          <span data-testid="masa-no">Masa {mac.masaNo}</span>
+          {siyah !== null && <span data-testid="masa-no">Masa {mac.masaNo}</span>}
+          {kendiMaci && <span className="siz">Sizin maçınız</span>}
           {itirazBekliyor && <span className="etiket-bekliyor">İtiraz var</span>}
-          {sonucGirebilir && (
+          {sonucGirebilir && siyah !== null && (
             <button
               type="button"
               className="dugme-baglanti"

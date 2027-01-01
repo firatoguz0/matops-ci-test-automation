@@ -45,6 +45,26 @@ class Fr05TurnuvaListesiTest extends TarayiciTesti {
         assertThat(turnuva.acilmasiniBekle().ad()).isEqualTo(ad);
     }
 
+    @Test
+    @DisplayName("FR-05.5: Oyuncunun başvurduğu turnuva listede işaretlidir ve başta durur")
+    void basvurulanTurnuvaIsaretlidir() {
+        var oya = kayitli("Oya", Role.ORGANIZATOR);
+        String bahar = benzersiz("Bahar Kupası"), yaz = benzersiz("Yaz Kupası");
+        turnuvaAc(oya, bahar);
+        turnuvaAc(oya, yaz);
+        var liste = GirisSayfasi.ac(tarayici, adres).girisYap(kayitliOyuncu("Ada"));
+        assertThat(liste.kart(bahar)).doesNotContain("başvurdunuz");
+
+        var turnuva = liste.turnuvayaGir(bahar);
+        turnuva.basvur();
+        turnuva.basvuruDurumu();
+        liste = turnuva.listeyeDon();
+
+        assertThat(liste.kart(bahar)).contains("Bu turnuvaya başvurdunuz");
+        assertThat(liste.kart(yaz)).doesNotContain("başvurdunuz");
+        assertThat(liste.gorunenler().get(0)).isEqualTo(bahar);
+    }
+
     /**
      * Diğer testler turnuva açtığı için veritabanı boş kalmaz. Bu yüzden yalnız liste isteğinin yanıtı tarayıcıda
      * boş listeyle değiştirilir, giriş gibi diğer istekler sunucuya gider. Sayfa yenilenince etkisi biter.

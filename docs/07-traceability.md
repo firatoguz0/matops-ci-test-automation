@@ -69,13 +69,14 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-04.6 | `e2e/Fr04TurnuvaDuzenlemeTest` |
 | FR-04.7 | `e2e/Fr04TurSayisiUyarisiTest` |
 | FR-04.8, FR-10.11 (ekran) | `e2e/Fr04BaslangicTarihiTest` |
-| FR-05.1, FR-05.3 | `e2e/Fr05TurnuvaListesiTest` |
+| FR-05.1, FR-05.3, FR-05.5 | `e2e/Fr05TurnuvaListesiTest` |
 | FR-05.4 | `e2e/Fr05TurnuvaAramaTest` |
 | FR-06.5, FR-06.6 (ekran) | `e2e/Fr06HakemDegistirmeTest` |
 | FR-06.11 (ekran) | `e2e/Fr06HakemAdlariTest` |
 | FR-06.12, FR-06.14 (ekran) | `e2e/Fr06HakemMusaitlikTest` |
 | FR-04.11 (ekran) | `e2e/Fr04TurnuvaSilmeTest` |
 | FR-10.9 | `e2e/Fr10MasaNumarasiTest` |
+| FR-10.12 | `e2e/Fr10KendiMaciTest` |
 | FR-10.9 (BAY yazısı), FR-14.7 | `e2e/Fr14GecmisTurTest` |
 | FR-12.1 (ekran) | `e2e/Fr12GeriAlmaTest` |
 | FR-14.4, FR-14.5 | `e2e/Fr14PuanDurumuTest` |

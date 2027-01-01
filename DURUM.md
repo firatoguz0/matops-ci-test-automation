@@ -7,6 +7,8 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 0 ve 3-9 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → AI Agent → Deploy` baştan sona yeşil ([çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/53173727723)). Canlı: https://matops-production.up.railway.app (sürüm `3dcc0fa`, 01.01.2027). `00`, `01`, `02`, `08`, `10` taslakları onay bekliyor.
 
+Son görünüm düzeltmeleri `feat/tasarim-iyilestirme` dalında, `main`'e birleştirilmesi onay bekliyor.
+
 **Buradan devam:** adım 10.
 1. Dört durdurma denemesi, hiç birleştirilmeyecek dallarda: Unit, Integration, E2E ve AI Agent birer hatayı yakalar, Deploy çalışmaz. Plan önce onaya sunulur.
 2. README ve kayıtlar, izlenebilirlik denetimi, bağımsız inceleme (onayla), sunum provası.
@@ -52,7 +54,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`05`, `09`, `12`,
 |---|---|---|
 | Unit | 192 | MatOps'tan 11, yeni 181 |
 | Integration | 131 | MatOps'tan 14, yeni 117. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 51 | Bilgisayarda ve pipeline'da geçti (01.01.2027) |
+| E2E | 53 | Bilgisayarda geçti (01.01.2027). Pipeline'da son geçen sayı 51 |
 | AI Agent | 10 | Onaylı senaryolar. Gemini her çalıştırmada 15, sonra en çok 5 takip senaryosu ekler. Pipeline'da geçti (01.01.2027) |
 
 Unit ve integration: 323/323 bilgisayarda geçti (01.01.2027). GitHub Actions'ta bütün test aşamaları yeşil (01.01.2027, `3dcc0fa`).

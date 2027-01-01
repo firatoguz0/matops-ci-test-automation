@@ -137,6 +137,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-05.2 | Olmayan turnuva açılır | 404, arayüzde anlaşılır mesaj | I |
 | FR-05.3 | Turnuva detayı açıkken sayfa yenilenir | Aynı turnuva açılır | E |
 | FR-05.4 | Turnuva listesinde ad yazılır | Yalnız eşleşen turnuvalar görünür. Büyük harf ve Türkçe harf farkı aranmaz, durum filtresiyle birlikte çalışır. Kaç turnuva bulunduğu veya bulunamadığı yazar | E |
+| FR-05.5 | Oyuncu turnuva listesini açar | Başvurduğu turnuvaların kartında "Bu turnuvaya başvurdunuz" yazar ve bunlar başta durur | E |
 | FR-06.1 | Organizatör hakem listesini açar | Yalnız hakemler; ad, ID ve rol görünür, e-posta görünmez | I |
 | FR-06.2 | Organizatör olmayan biri listeyi ister | 403 | I |
 | FR-06.3 | İkinci baş hakem veya aynı masa hakemi ikinci kez atanır | 409 | U |
@@ -174,6 +175,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-10.9 | Tur başlar, maçlar listelenir | Her maçta masa numarası yazar. BAY geçen oyuncuda masa numarası değil "BAY", 1 puan ve "Rakip yok" yazar | E |
 | FR-10.10 | Oyuncu sayısı tekken tur eşleştirilir | İki yöntemde de BAY son sıradadır, maçlar Masa 1'den başlar | U |
 | FR-10.11 | Başlangıç günü gelmeden ilk tur başlatılır | 409, turnuva `TASLAK` kalır. Baş hakem hangi gün başlatabileceğini görür. Gün Türkiye saatine göredir | U, I, E |
+| FR-10.12 | Oyuncu, oynadığı turnuvanın maçlarını açar | Kendi maçı listenin başındadır ve "Sizin maçınız" yazar. Masa numaraları değişmez | E |
 | FR-11.1 | Atanmış masa hakemi sonuç girer | Sonuç kaydolur, puan durumu değişir | I, E |
 | FR-11.2 | Atanmamış hakem, baş hakem veya oyuncu bu yoldan sonuç girer | 403 | I |
 | FR-11.3 | Girilmiş sonucun yerine geri almadan farklı sonuç girilir | 409 | I |

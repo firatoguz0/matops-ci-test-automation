@@ -14,6 +14,13 @@ export const ROL_ADLARI: Record<Rol, string> = {
   ORGANIZATOR: 'Organizatör',
 };
 
+/** Giriş ve kayıt ekranının sol tarafı. */
+export const TANITIM: { tas: TasTuru; yazi: string }[] = [
+  { tas: 'piyon', yazi: 'Başvuru ve hakem atama' },
+  { tas: 'at', yazi: 'Otomatik eşleştirme' },
+  { tas: 'vezir', yazi: 'Canlı puan durumu' },
+];
+
 export const TURNUVAM_YOK: Record<Rol, string> = {
   OYUNCU: 'Henüz bir turnuvaya başvurmadınız.',
   MASA_HAKEMI: 'Henüz bir turnuvada görevli değilsiniz.',
@@ -37,6 +44,8 @@ export const GOREV_ADLARI: Record<Gorev, string> = {
   BAS_HAKEM: 'Bu turnuvada baş hakemsiniz',
   MASA_HAKEMI: 'Bu turnuvada masa hakemisiniz',
 };
+
+export const BASVURDUNUZ = 'Bu turnuvaya başvurdunuz';
 
 /** Soldaki beyazın, sağdaki siyahın puanıdır. */
 export const SONUC_METINLERI: Record<Sonuc, string> = {

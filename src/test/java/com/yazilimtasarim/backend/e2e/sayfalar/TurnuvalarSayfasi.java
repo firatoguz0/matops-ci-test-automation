@@ -34,6 +34,9 @@ public class TurnuvalarSayfasi extends ListeliSayfa {
         return new TurnuvaSayfasi(tarayici).acilmasiniBekle();
     }
 
+    /** Turnuvanın kartında yazan her şey. */
+    public String kart(String ad) { return satir("turnuva", ad).getText(); }
+
     public String tarih(String ad) { return satirdaki("turnuva", ad, "turnuva-tarihi").getText(); }
 
     public void ara(String metin) { yaz("turnuva-ara", metin); }

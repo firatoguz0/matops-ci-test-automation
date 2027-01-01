@@ -8,11 +8,11 @@ import { VeriBekleme } from '../components/VeriBekleme';
 import { adEslesir } from '../services/arama';
 import type { Kullanici } from '../services/hesap';
 import { gorevi } from '../services/izinler';
-import { turnuvalariGetir, type Turnuva } from '../services/turnuvalar';
+import { listeyiGetir, type Turnuva, type TurnuvaListesi } from '../services/turnuvalar';
 
-/** Kullanıcının görevli olduğu turnuvalar önce, sonra yeniden eskiye. */
-function sirala(turnuvalar: Turnuva[], kullanici: Kullanici) {
-  const oncelik = (turnuva: Turnuva) => (gorevi(kullanici, turnuva) ? 0 : 1);
+/** Kullanıcının görevli olduğu veya başvurduğu turnuvalar önce, sonra yeniden eskiye. */
+function sirala({ turnuvalar, basvurulanlar }: TurnuvaListesi, kullanici: Kullanici) {
+  const oncelik = (turnuva: Turnuva) => (gorevi(kullanici, turnuva) || basvurulanlar.has(turnuva.id) ? 0 : 1);
   return turnuvalar.toSorted((a, b) => oncelik(a) - oncelik(b) || b.id - a.id);
 }
 
@@ -22,11 +22,12 @@ function aramaSonucu(sayi: number, filtre: Filtre) {
 }
 
 export function TurnuvalarEkrani({ kullanici }: { kullanici: Kullanici }) {
-  const veri = useVeri(turnuvalariGetir);
+  const veri = useVeri(() => listeyiGetir(kullanici));
   const [filtre, setFiltre] = useState<Filtre>('TUMU');
   const [aranan, setAranan] = useState('');
-  const turnuvalar = veri.hata ? null : veri.deger;
-  const gorunen = sirala(turnuvalar ?? [], kullanici).filter(
+  const liste = veri.hata ? null : veri.deger;
+  const turnuvalar = liste?.turnuvalar ?? null;
+  const gorunen = (liste ? sirala(liste, kullanici) : []).filter(
     (turnuva) => (filtre === 'TUMU' || turnuva.durum === filtre) && adEslesir(turnuva.ad, aranan),
   );
 
@@ -50,7 +51,11 @@ export function TurnuvalarEkrani({ kullanici }: { kullanici: Kullanici }) {
           <ul className="turnuva-listesi">
             {gorunen.map((turnuva) => (
               <li key={turnuva.id}>
-                <TurnuvaKarti turnuva={turnuva} gorev={gorevi(kullanici, turnuva)} />
+                <TurnuvaKarti
+                  turnuva={turnuva}
+                  gorev={gorevi(kullanici, turnuva)}
+                  basvurdu={liste?.basvurulanlar.has(turnuva.id) ?? false}
+                />
               </li>
             ))}
           </ul>

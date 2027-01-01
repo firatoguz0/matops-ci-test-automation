@@ -122,7 +122,7 @@ MatOps'tan gelen 25 test `02`'deki koşullarla tek tek karşılaştırıldı (27
 | `Fr04TurnuvaDuzenlemeTest` | FR-04.6 |
 | `Fr04TurSayisiUyarisiTest` | FR-04.7 |
 | `Fr04TurnuvaSilmeTest` | FR-04.11 |
-| `Fr05TurnuvaListesiTest` | FR-05.1, FR-05.3 |
+| `Fr05TurnuvaListesiTest` | FR-05.1, FR-05.3, FR-05.5 |
 | `Fr05TurnuvaAramaTest` | FR-05.4 |
 | `Fr06HakemDegistirmeTest` | FR-06.5, FR-06.6 |
 | `Fr06HakemAdlariTest` | FR-06.11 |
