@@ -91,6 +91,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-16 | Turnuvayı bitirme | P1 | Mevcut | Yeni |
 | FR-17 | İtiraz açma, iletme ve karar | P2 | Mevcut | Yeni |
 | FR-18 | PDF ve CSV rapor | P2 | Mevcut | Yeni |
+| FR-19 | Profil: ad, Elo ve şifre değiştirme, kendi turnuvaları | P2 | **Yeni** | Yeni |
 
 ### Kabul koşulları: hesap
 | Koşul | Durum | Beklenen | Seviye |
@@ -109,6 +110,13 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-02.6 | Kullanıcı çıkış yapar | Giriş ekranı gelir, yenileyince de liste açılmaz | E |
 | FR-03.1 | Oyuncu giriş yapar | "Turnuva oluştur" görünmez | E |
 | FR-03.2 | Oyuncu turnuva oluşturma isteğini doğrudan API'ye gönderir | 403 | I |
+| FR-19.1 | Kullanıcı adını, oyuncu Elo'sunu da değiştirir | Kaydolur, üst çubukta yeni ad yazar. Başlamış turnuvada eski ad ve Elo kalır | I, E |
+| FR-19.2 | Yeni Elo, oyuncunun başvurduğu taslak turnuvanın aralığı dışındadır | 409, eski Elo kalır | I |
+| FR-19.3 | Oyuncu Elo göndermez veya oyuncu olmayan Elo gönderir | 422, bilgiler değişmez | U |
+| FR-19.4 | Eski şifre yanlış veya yeni şifre 8 karakterden kısa | 422, şifre değişmez. 401 dönmez, çünkü arayüz 401'de oturumu kapatır | I, E |
+| FR-19.5 | Şifre değişir | Eski şifreyle girilemez, diğer oturumlar 401 alır, bu oturum açık kalır | I, E |
+| FR-19.6 | Giriş yapan kullanıcı sağ üstteki "Profil" düğmesine basar | Profil sayfası açılır. Çıkış düğmesi yalnız oradadır | E |
+| FR-19.7 | Kullanıcı kendi turnuvalarını ister | Yalnız açtığı, hakem olduğu veya başvurduğu turnuvalar gelir, yeniden eskiye. Görevden alınanın ve başvurusu silinenin listesinden çıkar | I, E |
 
 ### Kabul koşulları: turnuva ve başvuru
 | Koşul | Durum | Beklenen | Seviye |

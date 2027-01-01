@@ -47,6 +47,9 @@ public class ApiRoutes {
                                           @Value("${matops.surum:yerel}") String version) {
         var secured = route()
                 .GET("/api/ben", auth::profile)
+                .PUT("/api/ben", auth::update)
+                .GET("/api/ben/turnuvalar", tournaments::own)
+                .PUT("/api/ben/sifre", auth::changePassword)
                 .POST("/api/cikis", auth::logout)
 
                 .GET("/api/hakemler", tournaments::referees)

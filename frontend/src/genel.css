@@ -351,6 +351,22 @@ a.dugme-ana,
   text-decoration: none;
 }
 
+.ust-cubuk a.dugme-sade {
+  flex: none;
+}
+
+.ust-cubuk a.dugme-sade[aria-current] {
+  background: var(--kart);
+  color: var(--koyu-yesil);
+}
+
+.profil-duzeni {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
 /* Turnuva ekranları */
 .sayfa,
 .bolum {
@@ -834,6 +850,7 @@ tr:nth-child(odd) .sira {
 }
 
 .bilgiler dt {
+  flex: none;
   color: var(--acik-yesil);
 }
 
@@ -856,6 +873,19 @@ tr:nth-child(odd) .sira {
 
 .geri:hover {
   background: var(--yesil);
+  color: var(--kart);
+}
+
+/* Çıkış, diğer düğmelerle karışmasın diye kırmızıdır. */
+.geri.cikis {
+  border-color: var(--hata);
+  color: var(--hata);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.geri.cikis:hover {
+  background: var(--hata);
   color: var(--kart);
 }
 

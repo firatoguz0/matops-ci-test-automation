@@ -248,9 +248,10 @@ public class TurnuvaSayfasi extends ListeliSayfa {
         return new TurnuvalarSayfasi(tarayici).acilmasiniBekle();
     }
 
+    /** Çıkış profil sayfasındadır. */
     public GirisSayfasi cikisYap() {
-        tikla("cikis");
-        return new GirisSayfasi(tarayici).acilmasiniBekle();
+        tikla("profil");
+        return new ProfilSayfasi(tarayici).acilmasiniBekle().cikisYap();
     }
 
     private void sonucGir(String oyuncu, String secenek) {

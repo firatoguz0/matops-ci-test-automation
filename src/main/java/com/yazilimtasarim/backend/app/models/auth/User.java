@@ -21,15 +21,27 @@ public class User {
     protected User() {}
 
     public User(String name, String email, String passwordHash, Role role, Integer elo) {
-        if ((role == Role.OYUNCU) != (elo != null)) {
-            throw ApiException.invalid("Elo yalnızca oyuncular için zorunludur. Diğer roller için göndermeyin.");
-        }
+        checkElo(role, elo);
         this.name = name.strip();
         this.email = email;
         this.passwordHash = passwordHash;
         this.role = role;
         this.elo = elo;
     }
+
+    private static void checkElo(Role role, Integer elo) {
+        if ((role == Role.OYUNCU) != (elo != null)) {
+            throw ApiException.invalid("Elo yalnızca oyuncular için zorunludur. Diğer roller için göndermeyin.");
+        }
+    }
+
+    public void update(String name, Integer elo) {
+        checkElo(role, elo);
+        this.name = name.strip();
+        this.elo = elo;
+    }
+
+    public void changePassword(String passwordHash) { this.passwordHash = passwordHash; }
 
     public void require(Role required) {
         if (role != required) throw ApiException.forbidden();

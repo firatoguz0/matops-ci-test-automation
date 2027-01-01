@@ -1,6 +1,8 @@
 package com.yazilimtasarim.backend.app.http.controllers.auth;
 
 import com.yazilimtasarim.backend.app.http.requests.auth.LoginRequest;
+import com.yazilimtasarim.backend.app.http.requests.auth.PasswordRequest;
+import com.yazilimtasarim.backend.app.http.requests.auth.ProfileRequest;
 import com.yazilimtasarim.backend.app.http.requests.auth.RegisterRequest;
 import com.yazilimtasarim.backend.app.http.resources.auth.UserResource;
 import com.yazilimtasarim.backend.app.http.requests.FormRequest;
@@ -33,6 +35,16 @@ public class AuthController {
 
     public ServerResponse profile(ServerRequest request) {
         return ok().body(UserResource.from(Authenticate.user(request)));
+    }
+
+    public ServerResponse update(ServerRequest request) {
+        return ok().body(auth.update(Authenticate.user(request), input.read(request, ProfileRequest.class)));
+    }
+
+    public ServerResponse changePassword(ServerRequest request) {
+        auth.changePassword(Authenticate.user(request), request.headers().firstHeader("Authorization"),
+                input.read(request, PasswordRequest.class));
+        return noContent().build();
     }
 
     public ServerResponse logout(ServerRequest request) {

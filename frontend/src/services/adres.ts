@@ -3,14 +3,16 @@ import { useSyncExternalStore } from 'react';
 /** Açık ekran adresin # işaretinden sonrasında durur. Yenileyince aynı ekran açılır, geri düğmesi çalışır. */
 export const LISTE_ADRESI = '#/';
 export const YENI_ADRESI = '#/yeni';
+export const PROFIL_ADRESI = '#/profil';
 export const turnuvaAdresi = (id: number) => `#/turnuva/${id}`;
 export const duzenlemeAdresi = (id: number) => `#/turnuva/${id}/duzenle`;
 
-export type Adres = { ekran: 'liste' | 'yeni' } | { ekran: 'turnuva' | 'duzenle'; id: number };
+export type Adres = { ekran: 'liste' | 'yeni' | 'profil' } | { ekran: 'turnuva' | 'duzenle'; id: number };
 
 /** Tanınmayan adres listeyi açar. */
 export function adresiCoz(adres: string): Adres {
   if (adres === YENI_ADRESI) return { ekran: 'yeni' };
+  if (adres === PROFIL_ADRESI) return { ekran: 'profil' };
   const parcalar = /^#\/turnuva\/([1-9]\d{0,14})(\/duzenle)?$/.exec(adres);
   if (!parcalar) return { ekran: 'liste' };
   return { ekran: parcalar[2] ? 'duzenle' : 'turnuva', id: Number(parcalar[1]) };

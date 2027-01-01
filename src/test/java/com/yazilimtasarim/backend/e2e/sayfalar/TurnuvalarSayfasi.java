@@ -17,6 +17,11 @@ public class TurnuvalarSayfasi extends ListeliSayfa {
 
     public String kullaniciAdi() { return metin("kullanici-adi"); }
 
+    public ProfilSayfasi profiliAc() {
+        tikla("profil");
+        return new ProfilSayfasi(tarayici).acilmasiniBekle();
+    }
+
     public boolean olusturVarMi() { return varMi("turnuva-olustur"); }
 
     public TurnuvaFormuSayfasi yeniTurnuva() {
@@ -43,8 +48,8 @@ public class TurnuvalarSayfasi extends ListeliSayfa {
 
     public String bosListeMesaji() { return metin("durum-bos"); }
 
-    public GirisSayfasi cikisYap() {
-        tikla("cikis");
-        return new GirisSayfasi(tarayici).acilmasiniBekle();
-    }
+    /** Çıkış profil sayfasındadır. */
+    public GirisSayfasi cikisYap() { return profiliAc().cikisYap(); }
+
+    public boolean cikisVarMi() { return varMi("cikis"); }
 }

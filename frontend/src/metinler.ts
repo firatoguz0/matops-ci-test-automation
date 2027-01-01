@@ -14,6 +14,13 @@ export const ROL_ADLARI: Record<Rol, string> = {
   ORGANIZATOR: 'Organizatör',
 };
 
+export const TURNUVAM_YOK: Record<Rol, string> = {
+  OYUNCU: 'Henüz bir turnuvaya başvurmadınız.',
+  MASA_HAKEMI: 'Henüz bir turnuvada görevli değilsiniz.',
+  BAS_HAKEM: 'Henüz bir turnuvada görevli değilsiniz.',
+  ORGANIZATOR: 'Henüz bir turnuva açmadınız.',
+};
+
 export const DURUM_ADLARI: Record<TurnuvaDurumu, string> = {
   TASLAK: 'Taslak',
   DEVAM: 'Devam ediyor',
@@ -139,6 +146,12 @@ export const KAYIT_HATALARI = {
 export const GIRIS_HATALARI = {
   email: 'Geçerli bir e-posta adresi yazın.',
   sifre: 'Şifrenizi yazın.',
+};
+
+export const SIFRE_HATALARI = {
+  eskiSifre: 'Şu anki şifrenizi yazın.',
+  yeniSifre: KAYIT_HATALARI.sifre,
+  tekrar: 'İki yeni şifre aynı değil.',
 };
 
 export const TURNUVA_HATALARI = {

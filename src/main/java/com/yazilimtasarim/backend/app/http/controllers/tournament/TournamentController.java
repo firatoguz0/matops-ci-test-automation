@@ -24,6 +24,10 @@ public class TournamentController {
         return ok().body(tournaments.list());
     }
 
+    public ServerResponse own(ServerRequest request) {
+        return ok().body(tournaments.own(user(request)));
+    }
+
     public ServerResponse show(ServerRequest request) {
         return ok().body(tournaments.show(id(request)));
     }

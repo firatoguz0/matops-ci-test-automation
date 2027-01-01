@@ -7,5 +7,6 @@ import java.util.Optional;
 public interface AccessTokenRepository extends JpaRepository<AccessToken, Long> {
     Optional<AccessToken> findByDigestAndExpiresAtAfter(String digest, java.time.Instant now);
     void deleteByDigest(String digest);
+    void deleteByUserIdAndDigestNot(Long userId, String digest);
     boolean existsByDigestAndExpiresAtAfter(String digest, java.time.Instant now);
 }

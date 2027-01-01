@@ -46,6 +46,12 @@ public class TokenService {
         tokens.deleteByDigest(digest(header.substring(7)));
     }
 
+    /** Kişinin bu oturum dışındaki bütün oturumlarını kapatır. */
+    @Transactional
+    public void revokeOthers(User user, String header) {
+        tokens.deleteByUserIdAndDigestNot(user.getId(), digest(header.substring(7)));
+    }
+
     private ApiException unauthorized() {
         return new ApiException(HttpStatus.UNAUTHORIZED, "Oturum geçersiz veya süresi dolmuş.");
     }

@@ -40,6 +40,8 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | AI-07 (onaylı liste) | `unit/Ai07OnayliListeTest`, `agent/AgentTest` |
 | FR-01.2, FR-01.3, FR-01.5 | `integration/Fr01KayitTest` |
 | FR-02.2, FR-02.4 | `integration/Fr02OturumTest` |
+| FR-19.1, FR-19.2, FR-19.4, FR-19.5, FR-19.7 | `integration/Fr19ProfilTest` |
+| FR-19.3 | `unit/Fr19ProfilKurallariTest` |
 | FR-06.1, FR-06.2 | `integration/Fr06HakemListesiTest` |
 | FR-06.11 | `integration/Fr06AtananHakemlerTest` |
 | FR-06.12 – FR-06.14 | `integration/Fr06HakemMusaitlikTest` |
@@ -62,6 +64,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | AI-05.1, AI-08.1, AI-08.2 | `integration/Ai08TakipSenaryolariTest` |
 | FR-01.1, FR-01.3 (ekran), FR-01.6 | `e2e/Fr01KayitTest` |
 | FR-02.1, FR-02.2 (ekran), FR-02.5, FR-02.6 | `e2e/Fr02GirisTest` |
+| FR-19.1, FR-19.4, FR-19.5, FR-19.7 (ekran), FR-19.6 | `e2e/Fr19ProfilEkraniTest` |
 | FR-03.1 | `e2e/Fr03RolMenusuTest` |
 | FR-04.6 | `e2e/Fr04TurnuvaDuzenlemeTest` |
 | FR-04.7 | `e2e/Fr04TurSayisiUyarisiTest` |
