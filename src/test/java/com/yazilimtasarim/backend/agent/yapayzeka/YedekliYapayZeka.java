@@ -28,7 +28,8 @@ public class YedekliYapayZeka implements YapayZeka {
         }
         var sure = Duration.ofSeconds(Long.parseLong(ayarlar.getProperty("sureSaniye")));
         return new YedekliYapayZeka(Arrays.stream(ayarlar.getProperty("modeller").split(","))
-                .<YapayZeka>map(model -> new GeminiAdaptoru(ayarlar.getProperty("adres"), model, anahtar.strip(), sure))
+                .<YapayZeka>map(model -> new GeminiAdaptoru(ayarlar.getProperty("adres"), model, anahtar.strip(),
+                        ayarlar.getProperty("dusunme"), sure))
                 .toList());
     }
 

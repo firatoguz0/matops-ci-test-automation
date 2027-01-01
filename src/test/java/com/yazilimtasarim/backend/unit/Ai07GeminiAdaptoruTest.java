@@ -55,7 +55,7 @@ class Ai07GeminiAdaptoruTest {
     void kapat() { sunucu.stop(0); }
 
     @Test
-    @DisplayName("AI-07: İstekte model, metin ve şema vardır, anahtar başlıkta gider, Google'da saklama kapalıdır")
+    @DisplayName("AI-07: İstekte model, metin, şema ve düşünme düzeyi vardır, anahtar başlıkta gider, Google'da saklama kapalıdır")
     void istekDogruKurulur() throws Exception {
         var cevap = sor();
 
@@ -65,6 +65,7 @@ class Ai07GeminiAdaptoruTest {
         assertThat(gelenIstek.get("model").asText()).isEqualTo("deneme-modeli");
         assertThat(gelenIstek.get("input").asText()).isEqualTo("Soru");
         assertThat(gelenIstek.at("/response_format/schema/type").asText()).isEqualTo("object");
+        assertThat(gelenIstek.at("/generation_config/thinking_level").asText()).isEqualTo("medium");
         assertThat(gelenIstek.get("store").asBoolean(true)).isFalse();
     }
 
@@ -83,7 +84,7 @@ class Ai07GeminiAdaptoruTest {
     @Test
     @DisplayName("NFR-01: Bozuk anahtar istek gitmeden reddedilir, mesajda görünmez")
     void bozukAnahtar() {
-        var adaptor = new GeminiAdaptoru("http://localhost:1", "deneme-modeli", "gizli\nanahtar", sure);
+        var adaptor = new GeminiAdaptoru("http://localhost:1", "deneme-modeli", "gizli\nanahtar", "medium", sure);
 
         assertThatThrownBy(() -> adaptor.sor("Soru", JSON.createObjectNode())).isInstanceOf(YapayZeka.Hata.class)
                 .hasMessageContaining("geçersiz karakter").hasMessageNotContaining("gizli");
@@ -116,7 +117,7 @@ class Ai07GeminiAdaptoruTest {
 
     private YapayZeka.Cevap sor() throws IOException {
         var adres = "http://localhost:" + sunucu.getAddress().getPort() + "/v1beta/interactions";
-        return new GeminiAdaptoru(adres, "deneme-modeli", ANAHTAR, sure)
+        return new GeminiAdaptoru(adres, "deneme-modeli", ANAHTAR, "medium", sure)
                 .sor("Soru", JSON.readTree("{\"type\": \"object\"}"));
     }
 

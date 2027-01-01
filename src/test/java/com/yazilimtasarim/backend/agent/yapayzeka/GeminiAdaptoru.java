@@ -23,12 +23,14 @@ public class GeminiAdaptoru implements YapayZeka {
     private final URI adres;
     private final String model;
     private final String anahtar;
+    private final String dusunme;
     private final Duration sure;
 
-    public GeminiAdaptoru(String adres, String model, String anahtar, Duration sure) {
+    public GeminiAdaptoru(String adres, String model, String anahtar, String dusunme, Duration sure) {
         this.adres = URI.create(adres);
         this.model = model;
         this.anahtar = anahtar;
+        this.dusunme = dusunme;
         this.sure = sure;
     }
 
@@ -38,6 +40,7 @@ public class GeminiAdaptoru implements YapayZeka {
                 "model", model,
                 "input", soru,
                 "response_format", Map.of("type", "text", "mime_type", "application/json", "schema", sema),
+                "generation_config", Map.of("thinking_level", dusunme),
                 "store", false));
         if (yanit.statusCode() != 200) throw hata(aciklama(yanit));
         try {
