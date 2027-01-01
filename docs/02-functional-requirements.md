@@ -178,6 +178,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-13.1 | Baş hakem geçmiş turdaki sonucu düzeltir | Puanlar yeniden hesaplanır, açılmış eşleşmeler değişmez | I |
 | FR-13.2 | Sürüm gönderilmez / eski sürüm gönderilir | 422 / 409 | I |
 | FR-13.3 | Sonucu girilmemiş maça düzeltme yapılır | 409 | I |
+| FR-13.4 | Baş hakem geçmiş turdaki sonucu ekrandan düzeltir | Puan değişir, güncel turun eşleşmeleri aynı kalır | E |
 | FR-14.1 | Galibiyet, BAY, beraberlik, yenilgi | 1 / 1 / 0,5 / 0 puan | U |
 | FR-14.2 | İki oyuncunun puanı eşit | Başlangıç sırası küçük olan üstte | I |
 | FR-14.3 | Turnuvada olmayan oyuncu puan durumunu ister | 403 | I |

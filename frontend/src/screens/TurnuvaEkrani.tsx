@@ -27,6 +27,7 @@ import {
   itirazIletebilir,
   raporAlabilir,
   silebilir,
+  sonucDuzeltebilir,
   sonucGirebilir,
   turlariYonetebilir,
 } from '../services/izinler';
@@ -105,6 +106,7 @@ function Detay({ kullanici, yenile, ...detay }: DetayProps) {
           itirazlar={itirazlar ?? []}
           kullaniciId={kullanici.id}
           sonucGirebilir={sonucGirebilir(kullanici, turnuva)}
+          sonucDuzeltebilir={sonucDuzeltebilir(kullanici, turnuva)}
           islem={islem}
         />
       )}

@@ -17,12 +17,13 @@ interface Props {
   itirazlar: Itiraz[];
   kullaniciId: number;
   sonucGirebilir: boolean;
+  sonucDuzeltebilir: boolean;
   islem: Islem;
 }
 
 /** Seçilen turun maçları ve yanında güncel puan durumu. */
 export function TurBolumu(props: Props) {
-  const { tur, gecmisTur, gecmisMaclar, turSec, itirazlar, kullaniciId, sonucGirebilir, islem } = props;
+  const { tur, gecmisTur, gecmisMaclar, turSec, itirazlar, kullaniciId, islem } = props;
   const maclar = gecmisTur === null ? tur.maclar : gecmisMaclar;
   const sonuclanan = maclar.filter((mac) => mac.sonuc !== 'OYNANMADI').length;
 
@@ -57,7 +58,8 @@ export function TurBolumu(props: Props) {
               siyah={mac.siyahId === null ? null : oyuncuAdi(tur, mac.siyahId)}
               itirazBekliyor={itirazlar.some((itiraz) => itiraz.macId === mac.id && kararBekliyor(itiraz))}
               // Geçmiş turun sonucu geri alınamaz (FR-12.2), maçına itiraz da açılamaz (FR-17.1).
-              sonucGirebilir={sonucGirebilir && gecmisTur === null}
+              sonucGirebilir={props.sonucGirebilir && gecmisTur === null}
+              sonucDuzeltebilir={props.sonucDuzeltebilir}
               islem={islem}
             />
           ))}

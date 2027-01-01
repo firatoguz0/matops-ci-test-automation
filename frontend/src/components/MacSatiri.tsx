@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { SONUC_METINLERI } from '../metinler';
 import { itirazAc } from '../services/itirazlar';
-import { sonucGir, sonucuGeriAl, type GirilenSonuc, type Mac } from '../services/maclar';
+import { sonucGir, sonucuDuzelt, sonucuGeriAl, type GirilenSonuc, type Mac } from '../services/maclar';
 import { MetinFormu } from './MetinFormu';
 import { Tas } from './Tas';
 import type { Islem } from './useIslem';
@@ -15,17 +15,22 @@ interface Props {
   itirazBekliyor: boolean;
   /** Masa hakemi güncel turda hem sonuç girer hem itiraz açar. */
   sonucGirebilir: boolean;
+  /** Baş hakem her turdaki girilmiş sonucu değiştirebilir. */
+  sonucDuzeltebilir: boolean;
   islem: Islem;
 }
 
-export function MacSatiri({ mac, beyaz, siyah, itirazBekliyor, sonucGirebilir, islem }: Props) {
+export function MacSatiri(props: Props) {
+  const { mac, beyaz, siyah, itirazBekliyor, sonucGirebilir, islem } = props;
   const { calistir, suruyor } = islem;
   const [itirazYaziliyor, setItirazYaziliyor] = useState(false);
   const [aciliyor, setAciliyor] = useState(false);
   const satir = useRef<HTMLLIElement>(null);
   const islendi = useRef(false);
   const oynanmadi = mac.sonuc === 'OYNANMADI';
-  const seceneklerAcik = aciliyor && oynanmadi && sonucGirebilir;
+  // BAY puanı kuraldan gelir, düzeltilmez.
+  const duzeltilebilir = props.sonucDuzeltebilir && !oynanmadi && siyah !== null;
+  const seceneklerAcik = aciliyor && (duzeltilebilir || (oynanmadi && sonucGirebilir));
 
   // Basılan düğme sonuç değişince kaybolur. Klavye kullanan aynı maçta kalsın diye odak satıra geçer.
   useEffect(() => {
@@ -109,6 +114,18 @@ export function MacSatiri({ mac, beyaz, siyah, itirazBekliyor, sonucGirebilir, i
             Geri al
           </button>
         )}
+        {duzeltilebilir && (
+          <button
+            type="button"
+            className="dugme-baglanti"
+            data-testid="sonuc-duzelt"
+            aria-expanded={seceneklerAcik}
+            disabled={suruyor}
+            onClick={() => setAciliyor(!aciliyor)}
+          >
+            {seceneklerAcik ? 'Vazgeç' : 'Düzelt'}
+          </button>
+        )}
       </span>
       <span className="mac-siyah">
         {siyah !== null && <span className="gizli-yazi">Siyah: </span>}
@@ -123,8 +140,9 @@ export function MacSatiri({ mac, beyaz, siyah, itirazBekliyor, sonucGirebilir, i
               type="button"
               className="dugme-ikincil"
               aria-label={`${SONUC_METINLERI[sonuc]}, ${anlami}`}
-              disabled={suruyor}
-              onClick={() => yap(() => sonucGir(mac, sonuc))}
+              // Düzeltirken şu anki sonuç seçilemez.
+              disabled={suruyor || sonuc === mac.sonuc}
+              onClick={() => yap(() => (duzeltilebilir ? sonucuDuzelt(mac, sonuc) : sonucGir(mac, sonuc)))}
             >
               {SONUC_METINLERI[sonuc]}
             </button>

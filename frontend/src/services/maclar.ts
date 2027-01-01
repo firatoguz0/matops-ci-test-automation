@@ -49,4 +49,8 @@ export const turnuvayiBitir = (turnuvaId: number) =>
 export const sonucGir = (mac: Mac, sonuc: GirilenSonuc) =>
   oturumluIstek<Mac>('PUT', `/maclar/${mac.id}/sonuc`, { sonuc, surum: mac.surum });
 
+/** Girilmiş sonucu baş hakem değiştirir, geçmiş turda da olsa. Açılmış eşleşmeler aynı kalır (FR-13.1). */
+export const sonucuDuzelt = (mac: Mac, sonuc: GirilenSonuc) =>
+  oturumluIstek<Mac>('PATCH', `/maclar/${mac.id}/sonuc`, { sonuc, surum: mac.surum });
+
 export const sonucuGeriAl = (mac: Mac) => oturumluIstek<Mac>('POST', `/maclar/${mac.id}/geri-al?surum=${mac.surum}`);

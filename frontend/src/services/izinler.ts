@@ -47,6 +47,10 @@ export const turlariYonetebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
 export const sonucGirebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
   gorevi(kullanici, turnuva) === 'MASA_HAKEMI' && turnuva.durum === 'DEVAM';
 
+/** Girilmiş sonucu, geçmiş turda da olsa, yalnız baş hakem düzeltir (BR-09). */
+export const sonucDuzeltebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
+  gorevi(kullanici, turnuva) === 'BAS_HAKEM' && turnuva.durum === 'DEVAM';
+
 /** Bütün itirazları yalnız atanmış hakemler görür (FR-17.6). Oyuncu kendi maçındakileri ayrı adresten okur. */
 export const itirazlariGorebilir = (kullanici: Kullanici, turnuva: Turnuva) => {
   const gorev = gorevi(kullanici, turnuva);

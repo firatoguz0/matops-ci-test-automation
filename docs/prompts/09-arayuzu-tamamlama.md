@@ -68,9 +68,9 @@ Bunların dışındaki her mevcut dosya değişikliği yeniden sorulur. `schema.
 - [x] Oyuncunun açık sayfasında puan, yenilemeden değişti
 - [x] PDF ve CSV indi, Türkçe harfler doğru
 - [x] İtiraz açıldı, iletildi, karara bağlandı
-- [ ] Geçmiş turdaki sonuç düzeltildi, eşleşmeler değişmedi
-- [ ] 360 px genişlikte taşma yok, klavyeyle kullanılabiliyor
-- [ ] Mevcut unit, integration ve E2E testleri geçiyor
+- [x] Geçmiş turdaki sonuç düzeltildi, eşleşmeler değişmedi
+- [x] 360 px genişlikte taşma yok, klavyeyle kullanılabiliyor
+- [x] Mevcut unit, integration ve E2E testleri geçiyor
 
 ## Profil sayfası
 **Neden:** Kullanıcı kendi bilgilerini ve turnuvalarını tek yerde göremiyor, yanlış yazdığı adı veya eskiyen Elo'yu düzeltemiyor. Üst çubuktaki ada basınca açılır.
@@ -106,4 +106,5 @@ Açık, koyu veya cihazın ayarı. Seçim tarayıcıda saklanır, veritabanına 
 | 01.01.2027 | A2, CSV biçimi ve düğme rengi | Claude Opus 5.6 | Kullanıcı CSV'yi Excel'de açınca her satır tek sütuna düştü. Onayla sütunlar `;`, puan `2,5` oldu, üç eski test yeni biçime çevrildi (önce kaldı, sonra geçti). Türkçe Excel'de açıldı: 5 sütun, puanlar sayı. Beyaz düğmeler basılınca yeşile döner | `575de42`, `28806b6` |
 | 01.01.2027 | Geçmiş turlar ve BAY yazısı | Claude Opus 5.6 | Kullanıcının önerisi: tur çizgisine basınca o turun maçları gelir. İki test önce kaldı, sonra geçti. Unit 187/187, E2E 43/43, 360 px'te taşma yok. Backend değişmedi | `178f3ef` |
 | 01.01.2027 | A3, itiraz | Claude Opus 5.6 | Sunucu testi önce 404 ile, iki ekran testi düğme olmadığı için kaldı, sonra geçtiler. Unit ve integration 307/307, agent anahtarsız geçti. E2E 45/45 (birinde Chrome yük altında açılamadı, yeniden çalışınca geçti). Karar bekleyen itiraz varken "Turnuvayı bitir" kapalıdır ve nedeni yazar. 360 px'te taşma yok | `c306927` |
-| 01.01.2027 | A3, oyuncunun itirazları | Claude Opus 5.6 | Kullanıcının isteği: oyuncu kendi maçındaki itirazı ve kararını görür. Yeni adres `GET /api/turnuvalar/{id}/itirazlar/ben`. Canlı yayın itirazı yalnız hakeme haber verir, oyuncu sayfa yenilenince görür. İki test önce kaldı, sonra geçti. Unit ve integration 309/309, E2E 46/46, agent anahtarsız geçti | `feat(itiraz)` |
+| 01.01.2027 | A3, oyuncunun itirazları | Claude Opus 5.6 | Kullanıcının isteği: oyuncu kendi maçındaki itirazı ve kararını görür. Yeni adres `GET /api/turnuvalar/{id}/itirazlar/ben`. Canlı yayın itirazı yalnız hakeme haber verir, oyuncu sayfa yenilenince görür. İki test önce kaldı, sonra geçti. Unit ve integration 309/309, E2E 46/46, agent anahtarsız geçti | `e6aeeeb` |
+| 01.01.2027 | A4, sonuç düzeltme | Claude Opus 5.6 | Test önce düğme olmadığı için kaldı, sonra geçti. Unit ve integration 309/309, E2E 47/47, agent anahtarsız geçti. 360 px'te taşma yok. Backend değişmedi. Bölüm A bitti | `feat(arayuz)` |

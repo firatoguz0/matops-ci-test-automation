@@ -51,6 +51,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-11.7 | `integration/Fr11SonucGirmeTest` |
 | FR-12.2 (baş hakem düzeltmesi) | `integration/Fr12GeriAlmaTest` |
 | FR-13.2 (sürümsüz), FR-13.3 | `integration/Fr13DuzeltmeTest` |
+| FR-13.4 | `e2e/Fr13DuzeltmeEkraniTest` |
 | FR-14.6 | `integration/Fr14PuanGorunurluguTest` |
 | FR-15.3 | `integration/Fr15CanliYayinTest` |
 | FR-15.1, FR-15.4 (ekran) | `e2e/Fr15CanliPuanTest` |

@@ -140,6 +140,16 @@ public class TurnuvaSayfasi extends ListeliSayfa {
         satirdaki("mac", oyuncu, "sonuc-gir");
     }
 
+    /** Gösterilen maçlarda baş hakemin düzeltme düğmesi var mı? */
+    public boolean duzeltilebilirMi() { return varMi("sonuc-duzelt"); }
+
+    /** Girilmiş sonucu değiştirir. Seçenek, sonucun anlamıdır: "Ada kazandı" veya "berabere". */
+    public void sonucuDuzelt(String oyuncu, String secenek) {
+        satirdaki("mac", oyuncu, "sonuc-duzelt").click();
+        sonucSec(oyuncu, secenek);
+        kapanmasiniBekle("sonuc-secenekleri");
+    }
+
     public String puan(String oyuncu) { return satirdaki("puan-satiri", oyuncu, "puan").getText(); }
 
     /** Açık sayfada oyuncunun puanının bu değere gelmesini bekler. Sayfayı yenilemez. */
@@ -245,9 +255,13 @@ public class TurnuvaSayfasi extends ListeliSayfa {
 
     private void sonucGir(String oyuncu, String secenek) {
         satirdaki("mac", oyuncu, "sonuc-gir").click();
+        sonucSec(oyuncu, secenek);
+        satirdaki("mac", oyuncu, "geri-al");
+    }
+
+    private void sonucSec(String oyuncu, String secenek) {
         satirdaki("mac", oyuncu, "sonuc-secenekleri").findElements(By.tagName("button")).stream()
                 .filter(dugme -> dugme.getAccessibleName().contains(secenek)).findFirst().orElseThrow().click();
-        satirdaki("mac", oyuncu, "geri-al");
     }
 
     private void hakemAta(String gorev, String ad) {
