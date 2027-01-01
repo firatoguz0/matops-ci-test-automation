@@ -53,6 +53,9 @@ public class TurnuvaSayfasi extends ListeliSayfa {
         return metinler("masa-hakemi-secenegi");
     }
 
+    /** Müsait hakemleri sayfayı yenilemeden yeniden okur. */
+    public void masaHakemleriniYenile() { tikla("masa-hakemi-yenile"); }
+
     /** Çıkarır ve hakem seçiminin yeniden açılmasını bekler. */
     public void basHakemiCikar(String ad) {
         satirdaki("atanmis-bas-hakem", ad, "bas-hakem-cikar").click();
@@ -63,6 +66,8 @@ public class TurnuvaSayfasi extends ListeliSayfa {
         satirdaki("atanmis-masa-hakemi", eski, "masa-hakemi-degistir").click();
         satir("yeni-masa-hakemi-secenegi", yeni).click();
         tikla("yeni-masa-hakemi-ata");
+        // Açık seçim kutusu da yeni hakemin adını taşır. Kapanmadan bakılırsa eski kart okunabilir.
+        kapanmasiniBekle("yeni-masa-hakemi-ata");
         satir("atanmis-masa-hakemi", yeni);
     }
 

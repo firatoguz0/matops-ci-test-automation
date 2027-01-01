@@ -142,7 +142,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-06.11 | Giriş yapmış herhangi biri turnuvanın atanmış hakemlerini açar | Hakemlerin adı ve görevi görünür, e-posta görünmez | I, E |
 | FR-06.12 | Organizatör atamak için hakem seçer | Bitmemiş bir turnuvada görevli hakem seçeneklerde yoktur | I, E |
 | FR-06.13 | Bitmemiş başka bir turnuvada görevli hakem atanır veya birinin yerine geçirilir | 409. İki turnuva aynı hakemi aynı anda isterse yalnız biri alır | I |
-| FR-06.14 | Hakemin turnuvası biter, taslağı silinir veya hakem görevden çıkar | Hakem yeniden atanabilir | I |
+| FR-06.14 | Hakemin turnuvası biter, taslağı silinir veya hakem görevden çıkar | Hakem yeniden atanabilir. Açık sayfada "Listeyi yenile" ile seçeneklere gelir | I, E |
 | FR-07.1 | Oyuncu uygun turnuvaya başvurur | 201, onay bekliyor | I, E |
 | FR-07.2 | Elo tam sınırda / sınırın 1 dışında | 201 / 422 | U, I |
 | FR-07.3 | Aynı turnuvaya ikinci başvuru | 409 | I |

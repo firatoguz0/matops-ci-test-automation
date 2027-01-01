@@ -23,6 +23,12 @@ abstract class Sayfa {
                 .until(ExpectedConditions.visibilityOfElementLocated(secici(testId)));
     }
 
+    /** Öğe kapanana kadar bekler. */
+    protected void kapanmasiniBekle(String testId) {
+        new WebDriverWait(tarayici, EN_COK).withMessage("Ekranda kaldı: " + testId)
+                .until(ExpectedConditions.numberOfElementsToBe(secici(testId), 0));
+    }
+
     /** Beklemeden, öğe şu anda sayfada var mı diye bakar. */
     protected boolean varMi(String testId) { return !tarayici.findElements(secici(testId)).isEmpty(); }
 

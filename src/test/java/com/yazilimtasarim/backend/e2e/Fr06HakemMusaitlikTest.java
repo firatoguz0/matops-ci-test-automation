@@ -29,4 +29,21 @@ class Fr06HakemMusaitlikTest extends TarayiciTesti {
         assertThat(turnuva.masaHakemiSecenekleri(musait.ad()))
                 .noneMatch(secenek -> secenek.contains(mesgul.ad()));
     }
+
+    @Test
+    @DisplayName("FR-06.14: Boşa çıkan hakem, liste yenilenince seçeneklere gelir ve atanır")
+    void bosaCikanHakemYenileninceGorunur() {
+        var oya = kayitli("Oya", Role.ORGANIZATOR);
+        var mesgul = kayitli(benzersiz("Meşgul"), Role.MASA_HAKEMI);
+        var digerTurnuva = HazirTurnuva.kurulum(api).masaHakemi(hesap(mesgul)).kur();
+        String ad = benzersiz("Kış Kupası");
+        turnuvaAc(oya, ad);
+        var turnuva = GirisSayfasi.ac(tarayici, adres).girisYap(oya).turnuvayaGir(ad);
+
+        api.basarili("DELETE", digerTurnuva.yol(), digerTurnuva.organizator(), null);
+        turnuva.masaHakemleriniYenile();
+        turnuva.masaHakemiAta(mesgul.ad());
+
+        assertThat(turnuva.masaHakemi()).contains(mesgul.ad());
+    }
 }

@@ -31,6 +31,8 @@ Her bölüm kendi testleriyle biter, kullanıcı dener, sonra sıradakine geçil
 
 Koşullar: FR-04.11, FR-04.12, FR-06.12 – FR-06.14.
 
+**Görünüm (kullanıcı seçti, 01.01.2027):** Hakemler ve Başvurular'da koyu başlık şeridi, kişiler baş harfli kartlarda, boş görev kesik çizgili kutuda. Liste kendiliğinden yenilenmez, seçim kutusunun altında "Listeyi yenile" vardır. Turnuva kartında tarih üst şeritte, durumun üstündedir.
+
 ## Bölüm A
 | Sıra | Ekranda ne olur | Nasıl |
 |---|---|---|
@@ -98,4 +100,5 @@ Açık, koyu veya cihazın ayarı. Seçim tarayıcıda saklanır, veritabanına 
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
-| 01.01.2027 | Ön bölüm | Claude Opus 5.6 | Unit ve integration 305/305, E2E 36/36, agent anahtarsız 10/10. Hakem kilidi kaldırılınca aynı hakemi 6 turnuva birden aldı, kilitle biri. Onayla değişen eski dosyalar: `MatOpsApiTest` (her test kendi hakemleri, 405 denemesi `/turnuvalar` adresinde), `turnuva_seeder.py` (önce biten örnek) | `feat(turnuva)` |
+| 01.01.2027 | Ön bölüm | Claude Opus 5.6 | Unit ve integration 305/305, E2E 36/36, agent anahtarsız 10/10. Hakem kilidi kaldırılınca aynı hakemi 6 turnuva birden aldı, kilitle biri. Onayla değişen eski dosyalar: `MatOpsApiTest` (her test kendi hakemleri, 405 denemesi `/turnuvalar` adresinde), `turnuva_seeder.py` (önce biten örnek) | `f3550dd` |
+| 01.01.2027 | Ön bölüm, görünüm | Claude Opus 5.6 | E2E 37/37, 360 px'te taşma yok. Hakem değiştirme testi bir kez kaldı: açık seçim kutusundaki adı atanmış kart sanıyordu. Artık kutunun kapanmasını bekliyor | `feat(arayuz)` |
