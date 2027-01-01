@@ -124,6 +124,7 @@ WebSocket istemcisi `ws://localhost:8080/ws` adresine bağlandıktan sonra ilk m
 | GET | `/api/ben/turnuvalar` | Oturum sahibinin açtığı, hakem olduğu veya başvurduğu turnuvalar |
 | PUT | `/api/ben/sifre` | Oturum sahibi, `{"eskiSifre":"...","yeniSifre":"..."}`. Diğer oturumları kapanır |
 | POST | `/api/cikis` | Oturum sahibi |
+| GET | `/api/oyuncular/{id}/istatistik` | Giriş yapmış kullanıcı. Toplamı herkes, turnuva dökümünü yalnız o turnuvanın puan durumunu görebilen görür |
 | GET | `/api/turnuvalar` | Giriş yapmış kullanıcı |
 | POST | `/api/turnuvalar` | Organizatör, aşağıdaki turnuva gövdesi |
 | GET | `/api/turnuvalar/{id}` | Giriş yapmış kullanıcı |

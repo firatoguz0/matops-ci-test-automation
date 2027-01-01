@@ -1,3 +1,4 @@
+import { oturumluIstek } from './api';
 import { maclariGetir, turDurumunuGetir, type Mac, type TurDurumu } from './maclar';
 import { turnuvayiGetir, type Turnuva } from './turnuvalar';
 
@@ -16,10 +17,24 @@ export interface OyuncuMaci {
   puan: number | null;
 }
 
+/** Sonuçlanmış maçların sayısı. Sonuçsuz maç ve BAY sayılmaz. */
+export interface SonucSayilari {
+  galibiyet: number;
+  beraberlik: number;
+  yenilgi: number;
+}
+
+export interface Istatistik extends SonucSayilari {
+  /** Yalnız bakan kişinin puan durumunu görebildiği turnuvalar, yeniden eskiye. Toplam ise hepsini kapsar. */
+  turnuvalar: (SonucSayilari & { turnuvaId: number; ad: string })[];
+}
+
 export interface OyuncuSayfasi {
   turnuva: Turnuva;
   tur: TurDurumu;
   maclar: Mac[];
+  /** Oyuncu bu turnuvada oynamıyorsa istenmez ve null kalır. */
+  istatistik: Istatistik | null;
 }
 
 const PUANLAR: Record<OyuncuSonucu, number | null> = {
@@ -54,12 +69,16 @@ export function oyuncununMaclari(maclar: Mac[], oyuncuId: number): OyuncuMaci[] 
     });
 }
 
+const istatistigiGetir = (oyuncuId: number) =>
+  oturumluIstek<Istatistik>('GET', `/oyuncular/${oyuncuId}/istatistik`);
+
 /** Maçları göremeyen kişiye sunucu 403 verir, sayfada onun mesajı yazar. */
-export async function oyuncuSayfasiniGetir(turnuvaId: number): Promise<OyuncuSayfasi> {
+export async function oyuncuSayfasiniGetir(turnuvaId: number, oyuncuId: number): Promise<OyuncuSayfasi> {
   const [turnuva, tur, maclar] = await Promise.all([
     turnuvayiGetir(turnuvaId),
     turDurumunuGetir(turnuvaId),
     maclariGetir(turnuvaId),
   ]);
-  return { turnuva, tur, maclar };
+  const oynuyor = tur.puanDurumu.some((satir) => satir.oyuncuId === oyuncuId);
+  return { turnuva, tur, maclar, istatistik: oynuyor ? await istatistigiGetir(oyuncuId) : null };
 }

@@ -92,7 +92,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-17 | İtiraz açma, iletme ve karar | P2 | Mevcut | Yeni |
 | FR-18 | PDF ve CSV rapor | P2 | Mevcut | Yeni |
 | FR-19 | Profil: ad, Elo ve şifre değiştirme, kendi turnuvaları | P2 | **Yeni** | Yeni |
-| FR-20 | Oyuncu sayfası: turnuvadaki durumu ve maçları | P2 | Mevcut | Yeni |
+| FR-20 | Oyuncu sayfası: turnuvadaki durumu, maçları ve genel istatistiği | P2 | İstatistik **yeni**, diğerleri mevcut | Yeni |
 
 ### Kabul koşulları: hesap
 | Koşul | Durum | Beklenen | Seviye |
@@ -202,6 +202,9 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-20.3 | Hakem sonuç girer, oyuncu sayfası açık | Sayfa yenilenmeden sonuç, puan ve sayılar değişir | E |
 | FR-20.4 | Turnuvada oynamayan birinin sayfası adresten açılır | "Bu oyuncu bu turnuvada oynamıyor." yazar | E |
 | FR-20.5 | Turnuvanın maçlarını göremeyen biri oyuncu sayfasını adresten açar | Sunucu 403 verir (FR-14.3), sayfada yetkisi olmadığı yazar | E |
+| FR-20.6 | Oyuncunun genel istatistiği istenir | Bütün turnuvalardaki galibiyet, beraberlik ve yenilgileri gelir. Sonuçsuz maç ve BAY sayılmaz | U, I |
+| FR-20.7 | Genel istatistiği başka biri ister | Giriş yapmış herkes toplamı görür. Turnuva turnuva dökümde yalnız puan durumunu görebildiği turnuvalar vardır, yoksa FR-14.3 delinirdi. Oyuncu olmayan ID 404 alır | I |
+| FR-20.8 | Oyuncu sayfasında genel istatistiğe bakılır | Toplam ve turnuva turnuva grafik çıkar, sayılar yazıyla da yer alır. Sonuçlanmış maçı yoksa "Henüz oynanmış maçı yok." yazar | E |
 | FR-15.1 | Hakem sonuç girer, oyuncu puan sayfası açık | Sayfa yenilenmeden puan değişir | E |
 | FR-15.2 | İtiraz açılır | Olay hakemlere gider, oyuncuya gitmez | I |
 | FR-15.3 | Canlı izleyen varken 20 maça aynı anda sonuç girilir | Hepsi 200, abone bağlı kalır ve 20 olayı alır | I |

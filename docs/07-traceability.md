@@ -6,8 +6,8 @@ Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son 
 
 | Özet | MatOps'tan gelen 25 testle | Bugün |
 |---|---|---|
-| Unit veya integration testi gereken koşul | 56 | 73 (17 yeni koşul eklendi) |
-| Testi tam olan | 35 | 73 |
+| Unit veya integration testi gereken koşul | 56 | 75 (19 yeni koşul eklendi) |
+| Testi tam olan | 35 | 75 |
 | Eksik veya yarım | 21 | 0 |
 
 E2E testi gereken bütün koşullar denendi. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez. AI koşulları adım 8 bitince sayılır.
@@ -78,7 +78,9 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-10.9 | `e2e/Fr10MasaNumarasiTest` |
 | FR-10.12 | `e2e/Fr10KendiMaciTest` |
 | FR-10.9 (BAY yazısı), FR-14.7 | `e2e/Fr14GecmisTurTest` |
-| FR-20.1 – FR-20.5 | `e2e/Fr20OyuncuSayfasiTest` |
+| FR-20.1 – FR-20.5, FR-20.8 | `e2e/Fr20OyuncuSayfasiTest` |
+| FR-20.6 | `unit/Fr20IstatistikHesabiTest` |
+| FR-20.6, FR-20.7 | `integration/Fr20OyuncuIstatistigiTest` |
 | FR-12.1 (ekran) | `e2e/Fr12GeriAlmaTest` |
 | FR-14.4, FR-14.5 | `e2e/Fr14PuanDurumuTest` |
 | FR-16.4 | `e2e/Fr16BitirmeTest` |

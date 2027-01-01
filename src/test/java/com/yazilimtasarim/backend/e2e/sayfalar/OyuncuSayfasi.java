@@ -42,6 +42,17 @@ public class OyuncuSayfasi extends ListeliSayfa {
     /** Açık sayfada bir maçın bu sonucu göstermesini bekler. Sayfayı yenilemez. */
     public void sonucBekle(String sonuc) { satir("oyuncu-maci", sonuc); }
 
+    /** Bütün turnuvalardaki sonuçlar, örneğin "6 galibiyet 3 beraberlik 1 yenilgi". */
+    public String genelSonuclar() { return metin("genel-sonuclar").replaceAll("\\s+", " "); }
+
+    /** Genel istatistikteki turnuva satırları, yeniden eskiye. */
+    public List<String> genelTurnuvalar() {
+        bekle("genel-turnuva");
+        return metinler("genel-turnuva");
+    }
+
+    public String macYokMesaji() { return metin("genel-bos"); }
+
     public OyuncuSayfasi rakibeGec(String rakip) {
         satirdaki("oyuncu-maci", rakip, "oyuncu-sayfasi").click();
         return new OyuncuSayfasi(tarayici).acilmasiniBekle(rakip);

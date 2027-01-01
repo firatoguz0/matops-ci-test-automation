@@ -101,6 +101,21 @@ class Fr20OyuncuSayfasiTest extends TarayiciTesti {
         assertThat(sayfa.bilgiVarMi()).isFalse();
     }
 
+    @Test
+    @DisplayName("FR-20.8: Genel istatistik bütün turnuvaları toplar, sonuçlanmış maçı olmayana bunu söyler")
+    void genelIstatistikButunTurnuvalariToplar() {
+        String ikinciAd = benzersiz("Güz Açık");
+        HazirTurnuva.kurulum(api).ad(ikinciAd).oyuncu(hesap(ada)).oyuncu("Deniz", 1500).baslat().sonucGir("BERABERE");
+
+        var sayfa = turnuvayiAc().oyuncuyaGir("Ada");
+
+        assertThat(sayfa.genelSonuclar()).isEqualTo("1 galibiyet 1 beraberlik 0 yenilgi");
+        assertThat(sayfa.genelTurnuvalar()).hasSize(2);
+        assertThat(sayfa.genelTurnuvalar().get(0)).contains(ikinciAd, "1 maç");
+        assertThat(sayfa.genelTurnuvalar().get(1)).contains(turnuvaAdi, "1 maç");
+        assertThat(sayfa.rakibeGec("Cem").macYokMesaji()).contains("Henüz oynanmış maçı yok.");
+    }
+
     private TurnuvaSayfasi turnuvayiAc() {
         return GirisSayfasi.ac(tarayici, adres).girisYap(ada).turnuvayaGir(turnuvaAdi);
     }

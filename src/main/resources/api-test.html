@@ -217,6 +217,7 @@ add('Başvurular','Başvuru durumum','GET','/api/turnuvalar/{id}/kayitlar/ben','
 add('Başvurular','Başvuruyu onayla','PATCH','/api/kayitlar/{id}',owner+' · TASLAK',registration,{onaylandi:true});
 add('Turlar','Tur başlat','POST','/api/turnuvalar/{id}/turlar',chief+' · Önceki maçların tamamı sonuçlanmalı',round,null,'turNo');
 add('Turlar','Puan durumu ve masalar','GET','/api/turnuvalar/{id}/durum',view,round);
+add('Turlar','Oyuncu istatistiği','GET','/api/oyuncular/{id}/istatistik',signed+' · Dökümde yalnız görebildiği turnuvalar','oyuncuId, galibiyet, beraberlik, yenilgi\nturnuvalar[] · turnuvaId, ad, galibiyet, beraberlik, yenilgi');
 add('Turlar','Tüm maçlar','GET','/api/turnuvalar/{id}/maclar',view,'Liste · '+game);
 add('Turlar','Turnuvayı bitir','POST','/api/turnuvalar/{id}/bitir',chief+' · DEVAM · Tüm maçlar ve itirazlar sonuçlanmalı. Kapanış geri alınamaz.',round);
 add('Maçlar','Sonuç gir','PUT','/api/maclar/{id}/sonuc',arbiter+' · Güncel tur',game,{sonuc:'BEYAZ',surum:0});

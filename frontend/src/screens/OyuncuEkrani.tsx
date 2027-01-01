@@ -1,4 +1,5 @@
 import { Durum } from '../components/Durum';
+import { GenelIstatistik } from '../components/GenelIstatistik';
 import { KoyuBaslik } from '../components/KoyuBaslik';
 import { OyuncuMaclari } from '../components/OyuncuMaclari';
 import { useCanli } from '../components/useCanli';
@@ -15,9 +16,9 @@ interface Props {
   kullanici: Kullanici;
 }
 
-/** Bir oyuncunun turnuvadaki durumu ve maçları. Puan durumundaki ada basınca açılır. */
+/** Bir oyuncunun turnuvadaki durumu, maçları ve genel istatistiği. Puan durumundaki ada basınca açılır. */
 export function OyuncuEkrani({ turnuvaId, oyuncuId, kullanici }: Props) {
-  const veri = useVeri(() => oyuncuSayfasiniGetir(turnuvaId));
+  const veri = useVeri(() => oyuncuSayfasiniGetir(turnuvaId, oyuncuId));
   useCanli(turnuvaId, veri.deger?.turnuva.durum === 'DEVAM', veri.yenile);
 
   return (
@@ -39,7 +40,7 @@ interface OyuncuProps extends OyuncuSayfasi {
   kendisi: boolean;
 }
 
-function Oyuncu({ turnuva, tur, maclar, oyuncuId, kendisi }: OyuncuProps) {
+function Oyuncu({ turnuva, tur, maclar, istatistik, oyuncuId, kendisi }: OyuncuProps) {
   const sira = tur.puanDurumu.findIndex((satir) => satir.oyuncuId === oyuncuId);
   const satir = tur.puanDurumu[sira];
   if (!satir) return <Durum tur="hata" mesaj="Bu oyuncu bu turnuvada oynamıyor." />;
@@ -72,6 +73,7 @@ function Oyuncu({ turnuva, tur, maclar, oyuncuId, kendisi }: OyuncuProps) {
         <Sayi ad="Yenilgi" deger={say('KAYBETTI')} testId="oyuncu-yenilgi" />
       </dl>
       <OyuncuMaclari turnuvaId={turnuva.id} tur={tur} maclar={oyuncuMaclari} />
+      {istatistik && <GenelIstatistik istatistik={istatistik} />}
     </div>
   );
 }
