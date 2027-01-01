@@ -36,7 +36,9 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | AI-02.1, AI-08.1 (tekrar) | `unit/Ai02SenaryoAyiklamaTest` |
 | AI-03.1, AI-03.2 | `unit/Ai03AgentSinirlariTest` |
 | AI-04.1 – AI-04.4 | `unit/Ai04KararTest`, `unit/Ai04YetkiSorusuTest` |
-| AI-01.2, AI-05 (kesin hata, incelenmeli) | `unit/Ai05RaporTest` |
+| AI-01.2, AI-05, AI-05.1, AI-08.2 (rapor) | `unit/Ai05RaporTest` |
+| AI-06.1, NFR-01.2 (log) | `unit/Ai06UygulamaLoguTest` |
+| AI-08 (analiz isteği), NFR-01.2 | `unit/Ai08AnalizIstegiTest` |
 | AI-07.1, AI-07.2 | `unit/Ai07GeminiAdaptoruTest`, `unit/Ai07YedekModelTest`, `integration/Ai07YapayZekaliAgentTest` |
 | AI-07 (onaylı liste) | `unit/Ai07OnayliListeTest`, `agent/AgentTest` |
 | FR-01.2, FR-01.3, FR-01.5 | `integration/Fr01KayitTest` |
@@ -55,6 +57,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-17.1, BR-10 | `integration/Fr17ItirazTest` |
 | AI-03 (hazır durumlar) | `integration/Ai03HazirDurumlarTest` |
 | AI-04.5 | `integration/Ai04YetkiTablosuTest` |
+| AI-05.1, AI-08.1, AI-08.2 | `integration/Ai08TakipSenaryolariTest` |
 | FR-01.1, FR-01.3 (ekran), FR-01.6 | `e2e/Fr01KayitTest` |
 | FR-02.1, FR-02.2 (ekran), FR-02.5, FR-02.6 | `e2e/Fr02GirisTest` |
 | FR-03.1 | `e2e/Fr03RolMenusuTest` |

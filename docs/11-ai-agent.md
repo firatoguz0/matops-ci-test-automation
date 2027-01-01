@@ -108,13 +108,14 @@ Kontroller yukarıdan aşağıya uygulanır, ilk uyan geçerlidir.
 - **Bir çalıştırmada 2 istek:** senaryolar, sonra analiz ve takip senaryoları. Yalnız ikinci turda bulgu çıkarsa üçüncü istek gönderilir. Günde 20 istek, model başına 6-10 çalıştırma eder.
 - **Yedeğe geçiş:** asıl model yanıt vermezse, sınırı dolmuşsa veya cevabı yarım kalmışsa yedek denenir. O da olmazsa yalnız onaylı senaryolar çalışır. Hangisinin kullanıldığı ve asıl modelin neden cevap vermediği raporda yazar.
 - **Düşünme payı:** düşünme de çıktı sınırına sayılır. Sınır geniş tutulur, yarım kalan cevap kullanılmaz.
-- **Düşünme düzeyi ve süre:** düzey `medium`, model başına süre 240 saniye. Varsayılan `high` ile iki model de 180 saniyede bitiremedi (01.01.2027). İkisi de cevap vermezse agent en çok 8 dakika bekler.
-- Model adları ve bu ayarlar koda değil `src/test/resources/agent/ayarlar.properties` dosyasına, yapay zekâya giden metin `senaryo-istegi.md` dosyasına yazılır.
+- **Düşünme düzeyi ve süre:** düzey `medium`, model başına süre 240 saniye. Varsayılan `high` ile iki model de 180 saniyede bitiremedi (01.01.2027). Cevap vermeyen model aynı çalıştırmada yeniden beklenmez, bu yüzden boşa beklenen süre toplam en çok 8 dakikadır.
+- Model adları ve bu ayarlar koda değil `src/test/resources/agent/ayarlar.properties` dosyasına, yapay zekâya giden metinler aynı klasördeki `senaryo-istegi.md`, `analiz-istegi.md` ve `bulgu-istegi.md` dosyalarına yazılır.
+- Modelin cevapları olduğu gibi `target/agent/cevap-1.json`, `-2` ve `-3` dosyalarına kaydedilir, Git'e girmez.
 
 Kaynak: [Google'ın dokümanı](https://aistudio.google.com/docs/structured-output), 31.12.2026'da okundu. Adres: `POST https://generativelanguage.googleapis.com/v1beta/interactions`. Anahtar adreste değil `x-goog-api-key` başlığında gönderilir.
 
 ## Güvenlik
-- **Ücretsiz planda Google, gönderilen metni ürünlerini geliştirmek için kullanır.** Bu yüzden yapay zekâya yalnız dokümanlarımız, test adları ve sonuçların özeti gider. Şifre, token, anahtar ve e-posta gitmez (NFR-01.2). Loglar temizlenmeden gönderilmez.
+- **Ücretsiz planda Google, gönderilen metni ürünlerini geliştirmek için kullanır.** Bu yüzden yapay zekâya yalnız dokümanlarımız, test adları ve sonuçların özeti gider. Şifre, token, anahtar ve e-posta gitmez (NFR-01.2). Loglar temizlenmeden gönderilmez: yalnız 500 alan isteğin hatası ve kendi kodumuzun satırları alınır, e-posta, şifre ve token silinir. Log dosyasının yeri `-Dmatops.log` ile verilir, verilmezse log incelenmez.
 - İstek `store: false` ile gider, Google konuşmayı API'den yeniden okunabilecek biçimde saklamaz. Bu ayar yukarıdaki ürün geliştirme kullanımını kapatmaz.
 - Agent yalnız `localhost`'taki uygulamaya istek atar. Başka adres verilirse hiç başlamaz (AI-03.1).
 - Yapay zekânın cevabı **veridir, komut değildir**. Yalnız `06`'daki yollara gidilir, cevaptaki hiçbir metin çalıştırılmaz.
