@@ -3,6 +3,7 @@ package com.yazilimtasarim.backend.app.exceptions;
 import jakarta.validation.ConstraintViolationException;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.*;
 import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.servlet.function.*;
@@ -23,6 +24,9 @@ public class Handler implements HandlerFilterFunction<ServerResponse, ServerResp
             return error(HttpStatus.BAD_REQUEST, "JSON gövdesi, alan adı veya veri tipi geçersiz.");
         } catch (DataIntegrityViolationException e) {
             return error(HttpStatus.CONFLICT, "Kayıt mevcut verilerle çakışıyor.");
+        } catch (OptimisticLockingFailureException e) {
+            // Kayıt okunduktan sonra başkası sildi. Örneğin oyuncu, onaylanmakta olan başvurusunu geri çekti.
+            return error(HttpStatus.CONFLICT, "Kayıt bu sırada değişti. Sayfayı yenileyin.");
         } catch (Exception e) {
             // Yalnız yol yazılır. Adresin soru işaretinden sonrası, başlıklar ve gövde gizli bilgi taşıyabilir.
             LoggerFactory.getLogger(Handler.class).error("API işlem hatası: {} {}", request.method(), request.path(), e);

@@ -12,7 +12,9 @@ export function OneCikanlar({ puanDurumu }: { puanDurumu: PuanSatiri[] }) {
         {puanDurumu.slice(0, 3).map((satir, sira) => (
           <li key={satir.oyuncuId} className="kart">
             <span className="one-cikan-sira">{sira === 0 ? 'Turnuvanın birincisi' : `${sira + 1}. sıra`}</span>
-            <strong>{satir.ad}</strong>
+            <strong>
+              {satir.ad} {satir.cekildi && <span className="cekildi">Çekildi</span>}
+            </strong>
             <span>
               <span className="buyuk-puan">{puanMetni(satir.puan)}</span> puan
             </span>

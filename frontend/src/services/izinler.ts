@@ -51,6 +51,9 @@ export const sonucGirebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
 export const sonucDuzeltebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
   gorevi(kullanici, turnuva) === 'BAS_HAKEM' && turnuva.durum === 'DEVAM';
 
+/** Gelmeyen oyuncuyu turnuva sürerken baş hakem çeker (FR-21.7). */
+export const oyuncuCekebilir = sonucDuzeltebilir;
+
 /** Bütün itirazları yalnız atanmış hakemler görür (FR-17.6). Oyuncu kendi maçındakileri ayrı adresten okur. */
 export const itirazlariGorebilir = (kullanici: Kullanici, turnuva: Turnuva) => {
   const gorev = gorevi(kullanici, turnuva);

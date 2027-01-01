@@ -76,6 +76,29 @@ public class TurnuvaSayfasi extends ListeliSayfa {
 
     public void basvur() { tikla("basvur"); }
 
+    /** Onaylayarak geri çeker ve "Turnuvaya başvur" düğmesinin gelmesini bekler. */
+    public void basvuruyuGeriCek() {
+        tikla("basvuruyu-geri-cek");
+        tikla("basvuruyu-geri-cek-onayla");
+        bekle("basvur");
+    }
+
+    /** Çekilmek ister, onaylamaz. Ekranda yazan uyarıyı döndürür. */
+    public String cekilmektenVazgec() {
+        tikla("turnuvadan-cekil");
+        String uyari = metin("turnuvadan-cekil-uyarisi");
+        tikla("turnuvadan-cekil-vazgec");
+        bekle("turnuvadan-cekil");
+        return uyari;
+    }
+
+    /** Onaylayarak çekilir ve sayfanın bunu yazmasını bekler. */
+    public void cekil() {
+        tikla("turnuvadan-cekil");
+        tikla("turnuvadan-cekil-onayla");
+        satir("basvuru-durumu", "Çekildi");
+    }
+
     /** Oyuncunun kendi başvurusu: "Onay bekliyor" veya "Onaylandı". */
     public String basvuruDurumu() { return metin("basvuru-durumu"); }
 
@@ -90,6 +113,8 @@ public class TurnuvaSayfasi extends ListeliSayfa {
     public String baslamaGunu() { return metin("baslama-gunu"); }
 
     public boolean turBaslatilabilirMi() { return bekle("tur-baslat").isEnabled(); }
+
+    public boolean turBaslatmaVarMi() { return varMi("tur-baslat"); }
 
     /** Sıradaki turu başlatır ve o turun maçlarının görünmesini bekler. */
     public void turBaslat(int tur) {

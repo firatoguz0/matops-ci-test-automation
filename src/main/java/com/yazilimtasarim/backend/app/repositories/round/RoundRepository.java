@@ -3,7 +3,9 @@ package com.yazilimtasarim.backend.app.repositories.round;
 import com.yazilimtasarim.backend.app.models.round.Seed;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Repository
 public class RoundRepository {
@@ -22,6 +24,16 @@ public class RoundRepository {
                 SELECT player_id, seed_no, player_name, elo FROM tournament_seeds
                 WHERE tournament_id=? ORDER BY seed_no
                 """, (rs, i) -> new Seed(rs.getLong(1), rs.getInt(2), rs.getString(3), rs.getInt(4)), id);
+    }
+
+    public void withdraw(long id, long playerId) {
+        db.update("INSERT INTO tournament_withdrawals (tournament_id, player_id) VALUES (?,?)", id, playerId);
+    }
+
+    /** Turnuvadan çekilen oyuncuların ID'leri. */
+    public Set<Long> withdrawn(long id) {
+        return new HashSet<>(db.queryForList("SELECT player_id FROM tournament_withdrawals WHERE tournament_id=?",
+                Long.class, id));
     }
 
     public int current(long id) {

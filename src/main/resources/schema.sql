@@ -73,6 +73,14 @@ CREATE TABLE IF NOT EXISTS tournament_seeds (
     FOREIGN KEY (tournament_id, player_id) REFERENCES registrations(tournament_id, player_id)
 );
 
+CREATE TABLE IF NOT EXISTS tournament_withdrawals (
+    tournament_id BIGINT NOT NULL,
+    player_id BIGINT NOT NULL,
+    withdrawn_at TIMESTAMP(6) NOT NULL DEFAULT CURRENT_TIMESTAMP(6),
+    PRIMARY KEY (tournament_id, player_id),
+    FOREIGN KEY (tournament_id, player_id) REFERENCES tournament_seeds(tournament_id, player_id)
+);
+
 CREATE TABLE IF NOT EXISTS tournament_rounds (
     tournament_id BIGINT NOT NULL,
     round_no INT NOT NULL,

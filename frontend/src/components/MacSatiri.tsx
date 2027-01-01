@@ -17,6 +17,8 @@ interface Props {
   itirazBekliyor: boolean;
   /** Masa hakemi güncel turda hem sonuç girer hem itiraz açar. */
   sonucGirebilir: boolean;
+  /** Oyunculardan biri turnuvadan çekildi. */
+  cekilenVar: boolean;
   /** Baş hakem her turdaki girilmiş sonucu değiştirebilir. */
   sonucDuzeltebilir: boolean;
   islem: Islem;
@@ -112,7 +114,7 @@ export function MacSatiri(props: Props) {
             {seceneklerAcik ? 'Vazgeç' : 'Sonuç gir'}
           </button>
         )}
-        {sonucGirebilir && !oynanmadi && siyah !== null && (
+        {sonucGirebilir && !oynanmadi && siyah !== null && !props.cekilenVar && (
           <button
             type="button"
             className="dugme-baglanti"

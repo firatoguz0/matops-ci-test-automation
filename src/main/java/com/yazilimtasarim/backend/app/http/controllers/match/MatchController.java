@@ -32,6 +32,14 @@ public class MatchController {
         return ok().body(tournament.finish(user(r), id(r)));
     }
 
+    public ServerResponse withdraw(ServerRequest r) {
+        return ok().body(tournament.withdraw(user(r), id(r)));
+    }
+
+    public ServerResponse withdrawPlayer(ServerRequest r) {
+        return ok().body(tournament.withdrawPlayer(user(r), id(r), id(r, "oyuncuId")));
+    }
+
     public ServerResponse index(ServerRequest r) {
         return ok().body(tournament.games(user(r), id(r)));
     }

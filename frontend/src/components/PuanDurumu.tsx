@@ -51,7 +51,8 @@ export function PuanDurumu({ turnuvaId, puanDurumu, kullaniciId }: Props) {
               </td>
               <td data-testid="puan-adi">
                 <OyuncuBaglantisi turnuvaId={turnuvaId} oyuncuId={satir.oyuncuId} ad={satir.ad} />{' '}
-                {satir.oyuncuId === kullaniciId && <span className="siz">Siz</span>}
+                {satir.oyuncuId === kullaniciId && <span className="siz">Siz</span>}{' '}
+                {satir.cekildi && <span className="cekildi">Çekildi</span>}
               </td>
               <td className="puan" data-testid="puan">
                 {puanMetni(satir.puan)}

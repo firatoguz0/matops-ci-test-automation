@@ -53,6 +53,13 @@ public class OyuncuSayfasi extends ListeliSayfa {
 
     public String macYokMesaji() { return metin("genel-bos"); }
 
+    /** Baş hakem oyuncuyu onaylayarak çeker ve adının yanında "Çekildi" yazmasını bekler. */
+    public void turnuvadanCek() {
+        tikla("oyuncuyu-cek");
+        tikla("oyuncuyu-cek-onayla");
+        satir("oyuncu-adi", "Çekildi");
+    }
+
     public OyuncuSayfasi rakibeGec(String rakip) {
         satirdaki("oyuncu-maci", rakip, "oyuncu-sayfasi").click();
         return new OyuncuSayfasi(tarayici).acilmasiniBekle(rakip);

@@ -99,7 +99,8 @@ class Ai04YetkiTablosuTest extends EntegrasyonTesti {
     private static String yerTutuculuYol(Satir satir) {
         return satir.yol().replace("turnuvalar/{id}", "turnuvalar/{turnuva}").replace("kayitlar/{id}", "kayitlar/{basvuru}")
                 .replace("maclar/{id}", "maclar/{mac}").replace("itirazlar/{id}", "itirazlar/{itiraz}")
-                .replace("oyuncular/{id}", "oyuncular/{oyuncu}").replace("{hakemId}", "{masaHakemi}");
+                .replace("oyuncular/{id}", "oyuncular/{oyuncu}").replace("{oyuncuId}", "{oyuncu}")
+                .replace("{hakemId}", "{masaHakemi}");
     }
 
     private static JsonNode govde(Satir satir) {

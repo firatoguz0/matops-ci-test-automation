@@ -9,7 +9,7 @@ Adım 0 ve 3-9 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration 
 
 Son görünüm düzeltmeleri `feat/tasarim-iyilestirme` dalında, `main`'e birleştirilmesi onay bekliyor.
 
-Oyuncu sayfası (maçları, genel istatistiği ve grafiği, FR-20) da bu daldadır.
+Oyuncu sayfası (maçları, genel istatistiği ve grafiği, FR-20) ile başvuruyu geri çekme ve turnuvadan çekilme (FR-21) de bu daldadır. Yeni özellik eklenmeyecek.
 
 **Buradan devam:** adım 10.
 1. Dört durdurma denemesi, hiç birleştirilmeyecek dallarda: Unit, Integration, E2E ve AI Agent birer hatayı yakalar, Deploy çalışmaz. Plan önce onaya sunulur.
@@ -55,11 +55,11 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`05`, `09`, `12`,
 | Seviye | Sayı | Not |
 |---|---|---|
 | Unit | 197 | MatOps'tan 11, yeni 186 |
-| Integration | 135 | MatOps'tan 14, yeni 121. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 59 | Bilgisayarda geçti (01.01.2027). Pipeline'da son geçen sayı 51 |
+| Integration | 151 | MatOps'tan 14, yeni 137. Pipeline'da MySQL 8.4, bilgisayarda H2 |
+| E2E | 62 | Bilgisayarda geçti (01.01.2027). Pipeline'da son geçen sayı 51 |
 | AI Agent | 10 | Onaylı senaryolar. Gemini her çalıştırmada 15, sonra en çok 5 takip senaryosu ekler. Pipeline'da geçti (01.01.2027) |
 
-Unit ve integration: 332/332 bilgisayarda geçti (01.01.2027). GitHub Actions'ta bütün test aşamaları yeşil (01.01.2027, `3dcc0fa`).
+Unit ve integration: 348/348 bilgisayarda geçti (01.01.2027). GitHub Actions'ta bütün test aşamaları yeşil (01.01.2027, `3dcc0fa`).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.

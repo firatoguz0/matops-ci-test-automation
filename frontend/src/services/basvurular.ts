@@ -10,6 +10,10 @@ export interface Basvuru {
 
 export const basvur = (turnuvaId: number) => oturumluIstek<Basvuru>('POST', `/turnuvalar/${turnuvaId}/kayitlar`);
 
+/** Başvuru silinir. Turnuva başlayınca bunun yerine turnuvadan çekilinir. */
+export const basvurumuGeriCek = (turnuvaId: number) =>
+  oturumluIstek<void>('DELETE', `/turnuvalar/${turnuvaId}/kayitlar/ben`);
+
 /** Turnuvaya yapılan başvurular. Yalnız turnuvanın sahibi görebilir. */
 export const basvurulariGetir = (turnuvaId: number) =>
   oturumluIstek<Basvuru[]>('GET', `/turnuvalar/${turnuvaId}/kayitlar`);

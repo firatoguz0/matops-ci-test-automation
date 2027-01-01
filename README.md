@@ -96,9 +96,9 @@ Her oturumda token bellekte tutulur. Sayfayı yenilemek tarayıcıdaki kopyayı 
 | Rol | Yetki |
 |---|---|
 | Organizatör | Kendi turnuvasını yönetir, hakem atar, başvuruları onaylar, sonuç raporu alır. |
-| Baş hakem | Atandığı turnuvada tur açar, skor düzeltir, iletilen itirazları karara bağlar, turnuvayı bitirir. |
+| Baş hakem | Atandığı turnuvada tur açar, skor düzeltir, gelmeyen oyuncuyu çeker, iletilen itirazları karara bağlar, turnuvayı bitirir. |
 | Masa hakemi | Atandığı turnuvanın güncel turunda skor girer ve geri alır. İtirazı kaydeder, çözer veya iletir. |
-| Oyuncu | Kendi hesabıyla başvurur. Başlangıç listesine girdiği turnuvanın masalarını ve puanlarını izler. |
+| Oyuncu | Kendi hesabıyla başvurur. Başlangıç listesine girdiği turnuvanın masalarını ve puanlarını izler. Başvurusunu geri çekebilir, süren turnuvadan çekilebilir. |
 
 Kayıtta rol seçimi serbesttir. Hakem rolünü seçmek tek başına herhangi bir turnuvada işlem yetkisi vermez. Atama gerekir.
 
@@ -134,6 +134,7 @@ WebSocket istemcisi `ws://localhost:8080/ws` adresine bağlandıktan sonra ilk m
 | POST | `/api/turnuvalar/{id}/kayitlar` | Oyuncu, gövdesiz |
 | GET | `/api/turnuvalar/{id}/kayitlar` | Turnuva sahibi |
 | GET | `/api/turnuvalar/{id}/kayitlar/ben` | Oyuncu, kendi başvurusu. `onaylandi` false ise onay bekliyor |
+| DELETE | `/api/turnuvalar/{id}/kayitlar/ben` | Oyuncu, taslak turnuvadaki kendi başvurusunu geri çeker |
 | PATCH | `/api/kayitlar/{id}` | Turnuva sahibi, `{"onaylandi":true}` |
 | POST | `/api/turnuvalar/{id}/turlar?turNo=1` | Atanmış baş hakem, gövdesiz. En az bir masa hakemi atanmış olmalı |
 | GET | `/api/turnuvalar/{id}/durum` | Turnuva sahibi, atanmış hakemler ve başlangıç listesine giren oyuncular |
@@ -148,6 +149,8 @@ WebSocket istemcisi `ws://localhost:8080/ws` adresine bağlandıktan sonra ilk m
 | GET | `/api/turnuvalar/{id}/itirazlar/ben` | Oyuncu, yalnız kendi maçlarındaki itirazlar |
 | POST | `/api/itirazlar/{id}/ilet` | Atanmış masa hakemi, açık itirazı baş hakeme iletir |
 | PUT | `/api/itirazlar/{id}/karar` | Açık itirazda masa hakemi, iletilmiş itirazda baş hakem, `{"karar":"Saat değiştirildi"}` |
+| POST | `/api/turnuvalar/{id}/cekil` | Turnuvanın oyuncusu, gövdesiz. Oynanmamış maçını rakibi kazanır, geri alınamaz |
+| POST | `/api/turnuvalar/{id}/oyuncular/{oyuncuId}/cekil` | Atanmış baş hakem, gelmeyen oyuncuyu çeker |
 | POST | `/api/turnuvalar/{id}/bitir` | Atanmış baş hakem, gövdesiz |
 | GET | `/api/turnuvalar/{id}/rapor?format=pdf` | Bitmiş turnuvanın sahibi, `pdf` (varsayılan) veya `csv` |
 | WebSocket | `/ws` | İlk mesajda turnuva ve token doğrulaması |

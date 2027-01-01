@@ -98,6 +98,14 @@ Kullanıcının isteği (01.01.2027). Turnuva sayfası dolu olduğu için ayrı 
 1. **Turnuvadaki durumu ve maçları** (FR-20.1 – FR-20.5). Veri `GET /api/turnuvalar/{id}/durum` ve `/maclar` adreslerinden gelir, sunucu değişmez.
 2. **Genel istatistik ve grafik:** bütün turnuvalardaki galibiyet, beraberlik ve yenilgi. Yeni adres: `GET /api/oyuncular/{id}/istatistik`. Giriş yapmış herkes toplamı görür. Turnuva turnuva dökümü ve maçları yalnız o turnuvanın puan durumunu görebilenler görür (FR-20.6 – FR-20.8). Sonuçsuz maç ve BAY sayılmaz. Grafik için paket eklenmez.
 
+## Çekilme
+Kullanıcının isteği (01.01.2027): gelmeyen oyuncunun maçı girilemeyince tur kilitleniyordu. Kurallar BR-11 ve FR-21'dedir.
+
+- Turnuva başlamadan oyuncu başvurusunu geri çeker: `DELETE /api/turnuvalar/{id}/kayitlar/ben`.
+- Turnuva sürerken oyuncu çekilir (`POST /api/turnuvalar/{id}/cekil`) veya baş hakem onu çeker (`POST /api/turnuvalar/{id}/oyuncular/{oyuncuId}/cekil`).
+- Çekilenler yeni `tournament_withdrawals` tablosundadır, mevcut tablolar değişmez. Puan durumu yanıtına `cekildi` alanı eklendi.
+- Eşleştirme yöntemlerinin farkı `Pairing.keepsWithdrawn()` ile belirlenir, stratejilerin kodu değişmez.
+
 ## Karanlık mod
 Açık, koyu veya cihazın ayarı. Seçim tarayıcıda saklanır, veritabanına yazılmaz. Renkler yalnız `renkler.css`'te değişir, yazı kontrastı iki modda da en az 4,5 olur.
 
@@ -122,4 +130,5 @@ Açık, koyu veya cihazın ayarı. Seçim tarayıcıda saklanır, veritabanına 
 | 01.01.2027 | Son görünüm düzeltmeleri | Claude Opus 5.6 | Oyuncunun maçı başta ve işaretli (FR-10.12), başvurduğu turnuva listede işaretli ve başta (FR-05.5). İki test önce kaldı, sonra geçti. Silme düğmesi kırmızı, giriş sayfasında kısa tanıtım; ikisine gözle bakıldı. Unit ve integration 323/323, E2E 53/53, 360 px'te taşma yok. Sunucu değişmedi | `bbab938` |
 | 01.01.2027 | Giriş sayfası | Claude Opus 5.6 | Sol taraf büyük tahtayla denendi (`492e27f`), kullanıcı beğenmedi. Kısa tanıtım yazıları da kaldırıldı, sayfa ilk halinde | `f94d0f0` |
 | 01.01.2027 | Oyuncu sayfası, maçlar | Claude Opus 5.6 | Puan durumundaki ada basınca açılır (FR-20.1 – FR-20.5). Beş test önce kaldı, sonra geçti. Unit ve integration 323/323, E2E 58/58, 360 px'te taşma yok. Kullanıcının isteğiyle sütun başlıkları eklendi. Sunucu değişmedi | `e98e0b6` |
-| 01.01.2027 | Oyuncu sayfası, genel istatistik | Claude Opus 5.6 | `GET /api/oyuncular/{id}/istatistik` ve grafik (FR-20.6 – FR-20.8). Sunucu testleri önce kaldı, sonra geçti. `SenaryoAyiklama` ve `Ai04YetkiTablosuTest` yeni adresteki numarayı tanısın diye birer satır aldı. Unit ve integration 332/332, E2E 59/59, agent anahtarsız 11 test geçti. 360 px'te taşma yok | `feat(oyuncu)` |
+| 01.01.2027 | Oyuncu sayfası, genel istatistik | Claude Opus 5.6 | `GET /api/oyuncular/{id}/istatistik` ve grafik (FR-20.6 – FR-20.8). Sunucu testleri önce kaldı, sonra geçti. `SenaryoAyiklama` ve `Ai04YetkiTablosuTest` yeni adresteki numarayı tanısın diye birer satır aldı. Unit ve integration 332/332, E2E 59/59, agent anahtarsız 11 test geçti. 360 px'te taşma yok | `e2a4c1e` |
+| 01.01.2027 | Çekilme | Claude Opus 5.6 | FR-21. Sunucu ve ekran testleri önce kaldı, sonra geçti. Onay ile geri çekme aynı anda gelince organizatör 500 alıyordu, test yakaladı, artık 409 alır. Unit ve integration 348/348, E2E 62/62, agent anahtarsız 11 test geçti. 360 px'te taşma yok | `feat(cekilme)` |

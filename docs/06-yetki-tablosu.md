@@ -49,12 +49,15 @@ Rol tek başına yetmez, kişinin o turnuvayla ilişkisi de önemlidir (BR-01). 
 | POST | `/api/turnuvalar/{id}/kayitlar` | Başvuru | Her zaman | OYUNCU, BASKA_OYUNCU |
 | GET | `/api/turnuvalar/{id}/kayitlar` | Başvuru listesi | Her zaman | SAHIP |
 | GET | `/api/turnuvalar/{id}/kayitlar/ben` | Kendi başvurusu | Her zaman | OYUNCU, BASKA_OYUNCU |
+| DELETE | `/api/turnuvalar/{id}/kayitlar/ben` | Kendi başvurusunu geri çekme | Her zaman | OYUNCU, BASKA_OYUNCU |
 | PATCH | `/api/kayitlar/{id}` | Başvuru onaylama | Her zaman | SAHIP |
 | POST | `/api/turnuvalar/{id}/turlar` | Tur başlatma | Her zaman | BAS_HAKEM |
 | GET | `/api/turnuvalar/{id}/durum` | Puan durumu | İlk tur başlamadan | SAHIP, BAS_HAKEM, MASA_HAKEMI |
 | GET | `/api/turnuvalar/{id}/durum` | Puan durumu | İlk tur başlayınca | SAHIP, BAS_HAKEM, MASA_HAKEMI, OYUNCU |
 | GET | `/api/turnuvalar/{id}/maclar` | Maç listesi | İlk tur başlamadan | SAHIP, BAS_HAKEM, MASA_HAKEMI |
 | GET | `/api/turnuvalar/{id}/maclar` | Maç listesi | İlk tur başlayınca | SAHIP, BAS_HAKEM, MASA_HAKEMI, OYUNCU |
+| POST | `/api/turnuvalar/{id}/cekil` | Turnuvadan çekilme | Her zaman | OYUNCU |
+| POST | `/api/turnuvalar/{id}/oyuncular/{oyuncuId}/cekil` | Gelmeyen oyuncuyu turnuvadan çekme | Her zaman | BAS_HAKEM |
 | POST | `/api/turnuvalar/{id}/bitir` | Turnuvayı bitirme | Her zaman | BAS_HAKEM |
 | GET | `/api/turnuvalar/{id}/rapor` | PDF veya CSV rapor | Her zaman | SAHIP |
 | PUT | `/api/maclar/{id}/sonuc` | Sonuç girme | Her zaman | MASA_HAKEMI |
@@ -85,7 +88,7 @@ Bir istekte birden çok yanlış varsa genellikle şu sırayla ilk bulunan döne
 
 Örnek: Yetkisiz biri eksik gövde gönderirse 403 değil 422 alır. Bu bir açık değildir, istek yine reddedilir.
 
-Başvuru yapma, kendi başvurusunu görme ve başvuru onaylama yollarında rol, kayıttan **önce** denetlenir: yanlış roldeki kişi olmayan bir kayıt için de 403 alır.
+Başvuru yapma, kendi başvurusunu görme ve geri çekme, başvuru onaylama ve turnuvadan çekilme yollarında rol, kayıttan **önce** denetlenir: yanlış roldeki kişi olmayan bir kayıt için de 403 alır.
 
 ## Tablo değişirse
 Yeni bir API yolu eklenince veya bir yetki değişince bu tablo da değişir. Tablonun koda uyduğunu `integration/Ai04YetkiTablosuTest` denetler (AI-04.5).

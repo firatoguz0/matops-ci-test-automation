@@ -1,13 +1,19 @@
+import { BolumSeridi } from '../components/BolumSeridi';
 import { Durum } from '../components/Durum';
 import { GenelIstatistik } from '../components/GenelIstatistik';
+import { IslemHatasi } from '../components/IslemHatasi';
 import { KoyuBaslik } from '../components/KoyuBaslik';
+import { OnayliIslem } from '../components/OnayliIslem';
 import { OyuncuMaclari } from '../components/OyuncuMaclari';
 import { useCanli } from '../components/useCanli';
+import { useIslem } from '../components/useIslem';
 import { useVeri } from '../components/useVeri';
 import { VeriBekleme } from '../components/VeriBekleme';
 import { puanMetni } from '../metinler';
 import { turnuvaAdresi } from '../services/adres';
 import type { Kullanici } from '../services/hesap';
+import { oyuncuCekebilir } from '../services/izinler';
+import { oyuncuyuCek } from '../services/maclar';
 import { oyuncununMaclari, oyuncuSayfasiniGetir, type OyuncuSayfasi, type OyuncuSonucu } from '../services/oyuncu';
 
 interface Props {
@@ -29,7 +35,7 @@ export function OyuncuEkrani({ turnuvaId, oyuncuId, kullanici }: Props) {
       {!veri.deger || veri.hata ? (
         <VeriBekleme veri={veri} yukleniyor="Oyuncu yükleniyor…" />
       ) : (
-        <Oyuncu {...veri.deger} oyuncuId={oyuncuId} kendisi={oyuncuId === kullanici.id} />
+        <Oyuncu {...veri.deger} oyuncuId={oyuncuId} kullanici={kullanici} yenile={veri.yenile} />
       )}
     </>
   );
@@ -37,10 +43,12 @@ export function OyuncuEkrani({ turnuvaId, oyuncuId, kullanici }: Props) {
 
 interface OyuncuProps extends OyuncuSayfasi {
   oyuncuId: number;
-  kendisi: boolean;
+  kullanici: Kullanici;
+  yenile: () => Promise<void>;
 }
 
-function Oyuncu({ turnuva, tur, maclar, istatistik, oyuncuId, kendisi }: OyuncuProps) {
+function Oyuncu({ turnuva, tur, maclar, istatistik, oyuncuId, kullanici, yenile }: OyuncuProps) {
+  const islem = useIslem(yenile);
   const sira = tur.puanDurumu.findIndex((satir) => satir.oyuncuId === oyuncuId);
   const satir = tur.puanDurumu[sira];
   if (!satir) return <Durum tur="hata" mesaj="Bu oyuncu bu turnuvada oynamıyor." />;
@@ -52,7 +60,8 @@ function Oyuncu({ turnuva, tur, maclar, istatistik, oyuncuId, kendisi }: OyuncuP
     <div className="bolum">
       <KoyuBaslik>
         <h1 data-testid="oyuncu-adi">
-          {satir.ad} {kendisi && <span className="siz">Siz</span>}
+          {satir.ad} {oyuncuId === kullanici.id && <span className="siz">Siz</span>}{' '}
+          {satir.cekildi && <span className="cekildi">Çekildi</span>}
         </h1>
         <dl className="bilgiler">
           <div>
@@ -65,6 +74,7 @@ function Oyuncu({ turnuva, tur, maclar, istatistik, oyuncuId, kendisi }: OyuncuP
           </div>
         </dl>
       </KoyuBaslik>
+      {islem.hata && <IslemHatasi mesaj={islem.hata} />}
       <dl className="sayilar">
         <Sayi ad="Sıra" deger={`${sira + 1}.`} testId="oyuncu-sirasi" />
         <Sayi ad="Puan" deger={puanMetni(satir.puan)} testId="oyuncu-puani" />
@@ -74,6 +84,20 @@ function Oyuncu({ turnuva, tur, maclar, istatistik, oyuncuId, kendisi }: OyuncuP
       </dl>
       <OyuncuMaclari turnuvaId={turnuva.id} tur={tur} maclar={oyuncuMaclari} />
       {istatistik && <GenelIstatistik istatistik={istatistik} />}
+      {oyuncuCekebilir(kullanici, turnuva) && !satir.cekildi && (
+        <section className="kart bolum" aria-labelledby="cekme-baslik">
+          <BolumSeridi id="cekme-baslik" baslik="Oyuncu gelmedi mi?" />
+          <p className="ikincil">Turnuvadan çekilen oyuncu sonraki turlarda oynamaz, rakipleri beklemez.</p>
+          <OnayliIslem
+            testId="oyuncuyu-cek"
+            dugme="Oyuncuyu turnuvadan çek"
+            uyari={`${satir.ad} turnuvadan çekilir ve oynanmamış maçını rakibi kazanır. Puanı kalır. Bu işlem geri alınamaz.`}
+            onay="Evet, oyuncuyu çek"
+            is={() => oyuncuyuCek(turnuva.id, oyuncuId)}
+            islem={islem}
+          />
+        </section>
+      )}
     </div>
   );
 }

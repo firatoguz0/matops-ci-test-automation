@@ -1,24 +1,37 @@
 import { eloMetni } from '../metinler';
-import { basvur } from '../services/basvurular';
+import { basvur, basvurumuGeriCek } from '../services/basvurular';
 import type { BasvuruDurumu } from '../services/izinler';
+import { turnuvadanCekil } from '../services/maclar';
 import type { Turnuva } from '../services/turnuvalar';
 import { BolumSeridi } from './BolumSeridi';
+import { OnayliIslem } from './OnayliIslem';
 import type { Islem } from './useIslem';
 
 interface Props {
   turnuva: Turnuva;
   durum: BasvuruDurumu;
   elo: number | null;
+  /** Oyuncu turnuvadan çekildi. */
+  cekildi: boolean;
   islem: Islem;
 }
 
-/** Oyuncunun kendi başvurusu. */
-export function BasvurumBolumu({ turnuva, durum, elo, islem: { calistir, suruyor } }: Props) {
+/** Oyuncunun kendi başvurusu. Turnuva başlamadan geri çekebilir, sürerken turnuvadan çekilebilir. */
+export function BasvurumBolumu({ turnuva, durum, elo, cekildi, islem }: Props) {
+  const { calistir, suruyor } = islem;
+  const basvurdu = durum === 'ONAYLANDI' || durum === 'BEKLIYOR';
+
   return (
     <section className="kart bolum" aria-labelledby="basvurum-baslik">
       <BolumSeridi id="basvurum-baslik" baslik="Başvurunuz" />
       <div className="bolum" role="status">
-        {durum === 'ONAYLANDI' && (
+        {cekildi && (
+          <>
+            <Etiket yazi="Çekildi" />
+            <p>Bu turnuvadan çekildiniz. Puanınız ve sıranız kalır.</p>
+          </>
+        )}
+        {durum === 'ONAYLANDI' && !cekildi && (
           <>
             <Etiket yazi="Onaylandı" />
             <p>Bu turnuvanın oyuncususunuz.</p>
@@ -49,6 +62,26 @@ export function BasvurumBolumu({ turnuva, durum, elo, islem: { calistir, suruyor
         >
           {suruyor ? 'Gönderiliyor…' : 'Turnuvaya başvur'}
         </button>
+      )}
+      {basvurdu && turnuva.durum === 'TASLAK' && (
+        <OnayliIslem
+          testId="basvuruyu-geri-cek"
+          dugme="Başvurumu geri çek"
+          uyari="Başvurunuz silinir. Turnuva başlamadan yeniden başvurabilirsiniz, organizatörün yeniden onaylaması gerekir."
+          onay="Evet, geri çek"
+          is={() => basvurumuGeriCek(turnuva.id)}
+          islem={islem}
+        />
+      )}
+      {durum === 'ONAYLANDI' && turnuva.durum === 'DEVAM' && !cekildi && (
+        <OnayliIslem
+          testId="turnuvadan-cekil"
+          dugme="Turnuvadan çekil"
+          uyari="Oynanmamış maçınızı rakibiniz kazanır ve yeni maç oynamazsınız. Puanınız kalır. Bu işlem geri alınamaz."
+          onay="Evet, turnuvadan çekil"
+          is={() => turnuvadanCekil(turnuva.id)}
+          islem={islem}
+        />
       )}
     </section>
   );

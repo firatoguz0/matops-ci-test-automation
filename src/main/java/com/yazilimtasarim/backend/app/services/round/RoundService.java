@@ -68,14 +68,44 @@ public class RoundService {
 
         var seeds = number == 1 ? approved(id) : rounds.seeds(id);
         t.requireStartDay(Tournament.today());
-        t.startRound(number, seeds.size());
+        var withdrawn = rounds.withdrawn(id);
+        var active = seeds.stream().filter(s -> !withdrawn.contains(s.playerId())).toList();
+        if (!withdrawn.isEmpty() && active.size() < 2) {
+            throw ApiException.conflict("Yeni tur için en az iki oyuncu kalmalı. Turnuvayı bitirebilirsiniz.");
+        }
+        var players = t.getPairing().keepsWithdrawn() ? seeds : active;
+        t.startRound(number, players.size());
         var history = new History(previous);
-        var boards = strategies.get(t.getPairing()).pair(seeds, history, number);
-        validate(seeds, boards, history);
+        var boards = strategies.get(t.getPairing()).pair(players, history, number);
+        validate(players, boards, history);
         if (number == 1) seeds.forEach(s -> rounds.seed(id, s));
         rounds.start(id, number);
         int index = 0;
-        for (Board b : boards) matches.create(id, number, ++index, b.white(), b.black());
+        for (Board b : boards) {
+            // Masada oynayacak kimse yoksa maç açılmaz. Çekilen oyuncu BAY puanı da almaz.
+            if (withdrawn.contains(b.white()) && (b.black() == null || withdrawn.contains(b.black()))) continue;
+            matches.create(id, number, ++index, b.white(), b.black());
+        }
+        forfeit(id, withdrawn, t.getChiefId());
+    }
+
+    /** Oyuncuyu turnuvadan çeker. Puanı ve girilmiş sonuçları kalır (BR-11). */
+    public void withdraw(Tournament t, long playerId, long actor) {
+        long id = t.getId();
+        t.getStatus().requirePlay();
+        if (rounds.seeds(id).stream().noneMatch(s -> s.playerId() == playerId)) throw ApiException.missing("Oyuncu");
+        if (rounds.withdrawn(id).contains(playerId)) throw ApiException.conflict("Oyuncu turnuvadan zaten çekildi.");
+        rounds.withdraw(id, playerId);
+        forfeit(id, Set.of(playerId), actor);
+    }
+
+    /** Çekilenlerin oynanmamış maçlarını rakipleri kazanır. Yoksa sonuç beklenir, sonraki tur açılamazdı. */
+    private void forfeit(long id, Set<Long> withdrawn, long actor) {
+        for (Match m : matches.list(id)) {
+            if (m.outcome() != Outcome.OYNANMADI) continue;
+            if (withdrawn.contains(m.white())) matches.change(m, actor, "CEKILDI", Outcome.SIYAH);
+            else if (withdrawn.contains(m.black())) matches.change(m, actor, "CEKILDI", Outcome.BEYAZ);
+        }
     }
 
     private void validate(List<Seed> seeds, List<Board> boards, History history) {
@@ -97,8 +127,10 @@ public class RoundService {
     public RoundResource standings(Tournament t) {
         var games = matches.list(t.getId());
         var history = new History(games);
+        var withdrawn = rounds.withdrawn(t.getId());
         var table = rounds.seeds(t.getId()).stream()
-                .map(s -> new StandingResource(s.playerId(), s.name(), s.elo(), s.number(), history.points(s.playerId()) / 2.0))
+                .map(s -> new StandingResource(s.playerId(), s.name(), s.elo(), s.number(),
+                        history.points(s.playerId()) / 2.0, withdrawn.contains(s.playerId())))
                 .sorted(Comparator.comparingDouble(StandingResource::puan).reversed()
                         .thenComparingInt(StandingResource::baslangicSirasi)).toList();
         int number = rounds.current(t.getId());
