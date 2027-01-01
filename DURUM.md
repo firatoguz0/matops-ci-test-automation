@@ -55,7 +55,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`05`, `09`, `12`,
 |---|---|---|
 | Unit | 192 | MatOps'tan 11, yeni 181 |
 | Integration | 128 | MatOps'tan 14, yeni 114. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 49 | Bilgisayarda geçti (01.01.2027). Pipeline'da son geçen sayı 47 |
+| E2E | 50 | Bilgisayarda geçti (01.01.2027). Pipeline'da son geçen sayı 47 |
 | AI Agent | 10 | Onaylı senaryolar. Gemini her çalıştırmada 15, sonra en çok 5 takip senaryosu ekler. Pipeline'da geçti (01.01.2027) |
 
 Unit ve integration: 320/320 bilgisayarda geçti (01.01.2027). GitHub Actions'ta bütün test aşamaları yeşil (01.01.2027, `7179cb3`).

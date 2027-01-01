@@ -27,6 +27,18 @@ class Fr19ProfilEkraniTest extends TarayiciTesti {
     }
 
     @Test
+    @DisplayName("FR-19.6: Sağ üstteki Profil düğmesi profili açar, çıkış yalnız profil sayfasındadır")
+    void cikisProfilSayfasindadir() {
+        var liste = GirisSayfasi.ac(tarayici, adres).girisYap(kayitliOyuncu("Ada"));
+        assertThat(liste.cikisVarMi()).isFalse();
+
+        var giris = liste.profiliAc().cikisYap();
+
+        tarayici.navigate().refresh();
+        giris.acilmasiniBekle();
+    }
+
+    @Test
     @DisplayName("FR-19.4, FR-19.5: Yanlış eski şifre reddedilir, doğrusuyla şifre değişir ve yalnız yenisiyle girilir")
     void sifreDegisir() {
         var baran = kayitli("Baran", Role.BAS_HAKEM);

@@ -351,9 +351,18 @@ a.dugme-ana,
   text-decoration: none;
 }
 
-.ust-cubuk .profil-baglantisi {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
+.ust-cubuk a.dugme-sade {
+  flex: none;
+}
+
+.ust-cubuk a.dugme-sade[aria-current] {
+  background: var(--kart);
+  color: var(--koyu-yesil);
+}
+
+.profil-cikis {
+  align-self: flex-start;
+  margin-top: 0.75rem;
 }
 
 .profil-duzeni {

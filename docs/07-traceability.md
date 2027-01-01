@@ -64,7 +64,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | AI-05.1, AI-08.1, AI-08.2 | `integration/Ai08TakipSenaryolariTest` |
 | FR-01.1, FR-01.3 (ekran), FR-01.6 | `e2e/Fr01KayitTest` |
 | FR-02.1, FR-02.2 (ekran), FR-02.5, FR-02.6 | `e2e/Fr02GirisTest` |
-| FR-19.1, FR-19.4, FR-19.5 (ekran) | `e2e/Fr19ProfilEkraniTest` |
+| FR-19.1, FR-19.4, FR-19.5 (ekran), FR-19.6 | `e2e/Fr19ProfilEkraniTest` |
 | FR-03.1 | `e2e/Fr03RolMenusuTest` |
 | FR-04.6 | `e2e/Fr04TurnuvaDuzenlemeTest` |
 | FR-04.7 | `e2e/Fr04TurSayisiUyarisiTest` |

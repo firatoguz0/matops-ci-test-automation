@@ -2,7 +2,7 @@ package com.yazilimtasarim.backend.e2e.sayfalar;
 
 import org.openqa.selenium.WebDriver;
 
-/** Üst çubuktaki ada basınca açılan profil sayfası. */
+/** Üst çubuktaki Profil düğmesinin açtığı profil sayfası. */
 public class ProfilSayfasi extends Sayfa {
     public ProfilSayfasi(WebDriver tarayici) { super(tarayici); }
 

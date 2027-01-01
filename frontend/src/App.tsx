@@ -9,7 +9,7 @@ import { TurnuvaEkrani } from './screens/TurnuvaEkrani';
 import { TurnuvalarEkrani } from './screens/TurnuvalarEkrani';
 import { YeniTurnuvaEkrani } from './screens/YeniTurnuvaEkrani';
 import { useAdres, type Adres } from './services/adres';
-import { cikisYap, type Kullanici } from './services/hesap';
+import type { Kullanici } from './services/hesap';
 import { guncelOturum, oturumuIzle } from './services/oturum';
 
 /** Oturum varsa adresteki ekranı, yoksa giriş ve kayıt ekranlarını açar. */
@@ -22,7 +22,7 @@ function OturumluEkranlar({ kullanici }: { kullanici: Kullanici }) {
   const adres = useAdres();
   return (
     <>
-      <UstCubuk ad={kullanici.ad} rol={ROL_ADLARI[kullanici.rol]} cikis={cikisYap} />
+      <UstCubuk ad={kullanici.ad} rol={ROL_ADLARI[kullanici.rol]} profilAcik={adres.ekran === 'profil'} />
       <main className="sayfa">{ekraniSec(adres, kullanici)}</main>
     </>
   );

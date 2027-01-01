@@ -115,6 +115,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-19.3 | Oyuncu Elo göndermez veya oyuncu olmayan Elo gönderir | 422, bilgiler değişmez | U |
 | FR-19.4 | Eski şifre yanlış veya yeni şifre 8 karakterden kısa | 422, şifre değişmez. 401 dönmez, çünkü arayüz 401'de oturumu kapatır | I, E |
 | FR-19.5 | Şifre değişir | Eski şifreyle girilemez, diğer oturumlar 401 alır, bu oturum açık kalır | I, E |
+| FR-19.6 | Giriş yapan kullanıcı sağ üstteki "Profil" düğmesine basar | Profil sayfası açılır. Çıkış düğmesi yalnız oradadır | E |
 
 ### Kabul koşulları: turnuva ve başvuru
 | Koşul | Durum | Beklenen | Seviye |

@@ -4,10 +4,11 @@ import { Logo } from './Logo';
 interface Props {
   ad: string;
   rol: string;
-  cikis: () => void;
+  /** Profil sayfası açıkken düğme dolu görünür. */
+  profilAcik: boolean;
 }
 
-export function UstCubuk({ ad, rol, cikis }: Props) {
+export function UstCubuk({ ad, rol, profilAcik }: Props) {
   return (
     <header className="ust-cubuk">
       <a href={LISTE_ADRESI} aria-label="MatOps, turnuva listesi">
@@ -15,14 +16,16 @@ export function UstCubuk({ ad, rol, cikis }: Props) {
       </a>
       <span className="ust-cubuk-kisi">
         <span>
-          <a className="profil-baglantisi" href={PROFIL_ADRESI} data-testid="profil" title="Profilim">
-            <strong data-testid="kullanici-adi">{ad}</strong>
-          </a>{' '}
-          · <span data-testid="kullanici-rolu">{rol}</span>
+          <strong data-testid="kullanici-adi">{ad}</strong> · <span data-testid="kullanici-rolu">{rol}</span>
         </span>
-        <button type="button" className="dugme-sade" data-testid="cikis" onClick={cikis}>
-          Çıkış
-        </button>
+        <a
+          className="dugme-sade"
+          href={PROFIL_ADRESI}
+          aria-current={profilAcik ? 'page' : undefined}
+          data-testid="profil"
+        >
+          Profil
+        </a>
       </span>
     </header>
   );

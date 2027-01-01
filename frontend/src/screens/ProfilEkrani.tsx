@@ -6,9 +6,9 @@ import { ListeyeDon } from '../components/ListeyeDon';
 import { useGonderim } from '../components/useGonderim';
 import { KAYIT_HATALARI, ROL_ADLARI, SIFRE_HATALARI } from '../metinler';
 import { ApiHatasi } from '../services/api';
-import { bilgileriDegistir, sifreDegistir, type Kullanici } from '../services/hesap';
+import { bilgileriDegistir, cikisYap, sifreDegistir, type Kullanici } from '../services/hesap';
 
-/** Kullanıcının kendi bilgileri. Üst çubuktaki ada basınca açılır. */
+/** Kullanıcının kendi bilgileri ve çıkış. Üst çubuktaki Profil düğmesi açar. */
 export function ProfilEkrani({ kullanici }: { kullanici: Kullanici }) {
   return (
     <>
@@ -31,6 +31,9 @@ export function ProfilEkrani({ kullanici }: { kullanici: Kullanici }) {
             </div>
           )}
         </dl>
+        <button type="button" className="dugme-sade profil-cikis" data-testid="cikis" onClick={cikisYap}>
+          Çıkış yap
+        </button>
       </KoyuBaslik>
       <div className="profil-duzeni">
         <BilgilerBolumu kullanici={kullanici} />
