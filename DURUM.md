@@ -9,8 +9,8 @@ Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration 
 
 **Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent` (push yapılmadı). `06`, `11` ve prompt 08 onaylandı (01.01.2027).
 1. Bölüm A bitti: agent yapay zekâ olmadan 10 onaylı senaryoyu deniyor, karar veriyor, rapor yazıyor. Bilerek bozulan iki kopyada durdu.
-2. Bölüm B'nin kodu bitti (Gemini adaptörü, yedek model, senaryo isteği), testler sahte servisle geçiyor.
-   **Sırada B.6:** kullanıcı anahtarını kendi terminaline `GEMINI_API_KEY` olarak girip `-Pagent` çalıştırır, `target/agent/rapor.md` birlikte okunur. İlk deneme: 25/25 geçti, ama Helium'un bulduğu 15 "eksik"ten 11'i zaten deneniyordu. İstek metni düzeltildi. Yeni metinle iki model de 180 saniyede bitiremedi, düşünme düzeyi `medium`, süre 240 saniye yapıldı. Hydrogen 131 saniyede cevap verdi ama 15 yol da biçimden elendi, yol denetimi düzeltildi, bir kez daha denenecek.
+2. Bölüm B bitti: senaryoları Gemini yazıyor, asıl model çalışmazsa yedeğe geçiliyor. Hydrogen'in 15 senaryosu denendi, 25/25 geçti. 5'i gerçekten denenmemiş durumlardı.
+   **Sırada bölüm C:** sonuçların yapay zekâ analizi, takip senaryoları ve loglar. Kullanıcı söyleyince başlanır.
 3. Modeller: `gemini-4-hydrogen` asıl, `gemini-helium` yedek. İkisinin sınırı ayrı ayrı günde 20, dakikada 5 istek.
 
 **Bilinenler:** Groq'un ücretsiz sınırı dakikada 8.000 jeton, düşünme de buna sayılır. Gemini'nin dakikalık jeton sınırı yalnız girdiyi sayar; ücretsiz planda gönderilen metin Google'ın ürünlerini geliştirmek için kullanılır, sayısal sınırlar AI Studio hesabında görünür (31.12.2026). Yedek Cloudflare. GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
@@ -49,12 +49,12 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`05`, `09`, `12`,
 ## Test durumu
 | Seviye | Sayı | Not |
 |---|---|---|
-| Unit | 167 | MatOps'tan 11, yeni 156 |
+| Unit | 168 | MatOps'tan 11, yeni 157 |
 | Integration | 105 | MatOps'tan 14, yeni 91. Pipeline'da MySQL 8.4, bilgisayarda H2 |
 | E2E | 34 | Bilgisayarda ve pipeline'da geçti (31.12.2026) |
 | AI Agent | 10 | Onaylı senaryolar. Yalnız bilgisayarda çalıştı, pipeline'a bölüm D'de girer (01.01.2027) |
 
-Unit ve integration: 272/272 bilgisayarda geçti (01.01.2027). GitHub Actions'ta üç test aşaması da yeşil (31.12.2026, `0b527af`).
+Unit ve integration: 273/273 bilgisayarda geçti (01.01.2027). GitHub Actions'ta üç test aşaması da yeşil (31.12.2026, `0b527af`).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.

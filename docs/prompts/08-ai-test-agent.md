@@ -1,6 +1,6 @@
 # Prompt 08: AI Test Agent (v2)
 
-**Durum:** Onaylandı (01.01.2027). Bölüm A bitti. B'de kod bitti, gerçek modelle deneme (B.6) kaldı.
+**Durum:** Onaylandı (01.01.2027). Bölüm A ve B bitti, sırada C.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `06-yetki-tablosu.md`, `07-traceability.md`, `08-test-plan.md`, `10-cicd-pipeline.md`, `11-ai-agent.md`
 **Karşıladığı gereksinimler:** AI-01 – AI-08, CI-05
 
@@ -156,7 +156,7 @@ Yapma:
 **B**
 - [x] Gerçek model senaryo yazdı, senaryolar denendi, kapattıkları eksikler raporda
 - [x] Yedeğe geçiş ve iki modelin de çalışmaması testle denendi
-- [ ] Repoda, logda ve raporda anahtar yok
+- [x] Repoda, logda ve raporda anahtar yok (pipeline logu D'de ayrıca denetlenir)
 
 **C**
 - [ ] Hata yokken de raporda analiz var, yapay zekâ yorumu olduğu belli
@@ -190,3 +190,4 @@ Yapma:
 | 01.01.2027 | B, 6 (ikinci deneme) | Claude Code / Opus 5.6 | Senaryoları yedek model Helium yazdı, 268 saniye sürdü, 25/25 geçti, geçersiz ve incelenmeli yok. 15 "eksik"ten 11'i API üzerinden zaten deneniyordu, 4'ünün unit testi vardı, hiç test edilmemiş kural çıkmadı. Neden: istek metni en az 5 yetki senaryosu istiyordu ve yetki tablosunun denendiğini söylemiyordu. Metin düzeltildi, rapora asıl modelin neden cevap vermediği eklendi. 261/261 geçti. Yeni metin gerçek modelle denenecek | `71a5025`, `9a090d5` |
 | 01.01.2027 | B, 6 (üçüncü deneme) | Claude Code / Opus 5.6 | Yeni metinle iki model de 180 saniyede cevap vermedi. Agent 10 onaylı senaryoyla sürdü, nedeni rapora yazdı. Düşünme düzeyi `high` yerine `medium`, süre 240 saniye yapıldı. 261/261 geçti. Yeniden denenecek | `138526d` |
 | 01.01.2027 | B, 6 (dördüncü deneme) | Claude Code / Opus 5.6 | `medium` ile asıl model Hydrogen cevap verdi, agent 131 saniyede bitti. 15 senaryonun hepsi "yol biçimi hatalı" diye elendi, modelin yazdığı yol kaydedilmediği için kesin biçimi bilinmiyor. Yolun çevresi artık temizleniyor, elenen yol raporda yazıyor, cevap `target/agent/cevap.json`'a kaydediliyor. Agent yerelde sahte bir Gemini sunucusuyla baştan sona denendi: 24 geçti, uydurma yol elendi. 272/272 geçti. Yeniden denenecek | `f606d62` |
+| 01.01.2027 | B, 6 (son deneme) | Claude Code / Opus 5.6 | Hydrogen 101 saniyede cevap verdi, her yolun başına fazladan `{` koyduğu için 15 senaryo elendi. Temizlik eklendi, kayıtlı gerçek cevap değiştirilmeden yerelde yeniden denendi: 25/25 geçti. 15 "eksik"ten 5'i gerçekten denenmemişti (farklı metinle ikinci itiraz, boş açıklama, boş karar, `onaylandi: false`, BAY maçına baş hakem düzeltmesi), 1'i kısmen, 9'u zaten deneniyordu. Uygulamada hata çıkmadı. 273/273 geçti | `1f9f0a3` |
