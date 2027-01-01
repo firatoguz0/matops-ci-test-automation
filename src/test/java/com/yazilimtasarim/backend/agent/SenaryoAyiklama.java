@@ -79,6 +79,7 @@ public class SenaryoAyiklama {
         String ham = metin(aday, "yol");
         String yol = cevresiz(ham);
         if (yol.startsWith(metin(aday, "yontem"))) yol = cevresiz(yol.substring(metin(aday, "yontem").length()));
+        if (yol.startsWith("{/")) yol = yol.substring(1); // Hydrogen 15 yolun hepsini böyle yazdı (01.01.2027)
         if (!yol.startsWith("/")) yol = "/" + yol;
         if (!yol.startsWith("/api/")) yol = "/api" + yol;
         kosul(YOL.matcher(yol).matches(), "yol biçimi hatalı: " + ham.substring(0, Math.min(100, ham.length())));

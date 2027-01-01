@@ -38,8 +38,9 @@ class Ai02SenaryoAyiklamaTest {
 
     @ParameterizedTest(name = "[{0}]")
     @ValueSource(strings = {"PUT /api/maclar/{mac}/sonuc", "`/api/maclar/{mac}/sonuc`", "PUT `/api/maclar/{mac}/sonuc`",
-            " /api/maclar/{mac}/sonuc ", "\"/api/maclar/{mac}/sonuc\"", "/maclar/{mac}/sonuc", "api/maclar/{mac}/sonuc"})
-    @DisplayName("AI-02: Yolun çevresindeki yöntem, tırnak ve boşluk silinir, unutulan /api eklenir")
+            " /api/maclar/{mac}/sonuc ", "\"/api/maclar/{mac}/sonuc\"", "/maclar/{mac}/sonuc", "api/maclar/{mac}/sonuc",
+            "{/api/maclar/{mac}/sonuc"})
+    @DisplayName("AI-02: Yolun çevresindeki yöntem, tırnak, boşluk ve fazla { silinir, unutulan /api eklenir")
     void yolunCevresiTemizlenir(String yol) throws Exception {
         assertThat(ayiklama.ayikla(liste(gecerli().put("yol", yol))).gecerliler())
                 .singleElement().satisfies(s -> assertThat(s.yol()).isEqualTo("/api/maclar/{mac}/sonuc"));
