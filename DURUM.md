@@ -10,7 +10,7 @@ Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration 
 **Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent` (push yapılmadı). `06`, `11` ve prompt 08 onaylandı (01.01.2027).
 1. Bölüm A bitti: agent yapay zekâ olmadan 10 onaylı senaryoyu deniyor, karar veriyor, rapor yazıyor. Bilerek bozulan iki kopyada durdu.
 2. Bölüm B'nin kodu bitti (Gemini adaptörü, yedek model, senaryo isteği), testler sahte servisle geçiyor.
-   **Sırada B.6:** kullanıcı anahtarını kendi terminaline `GEMINI_API_KEY` olarak girip `-Pagent` çalıştırır, `target/agent/rapor.md` birlikte okunur. İlk deneme: 25/25 geçti, ama Helium'un bulduğu 15 "eksik"ten 11'i zaten deneniyordu. İstek metni düzeltildi, bir kez daha denenecek.
+   **Sırada B.6:** kullanıcı anahtarını kendi terminaline `GEMINI_API_KEY` olarak girip `-Pagent` çalıştırır, `target/agent/rapor.md` birlikte okunur. İlk deneme: 25/25 geçti, ama Helium'un bulduğu 15 "eksik"ten 11'i zaten deneniyordu. İstek metni düzeltildi. Yeni metinle iki model de 180 saniyede bitiremedi, düşünme düzeyi `medium`, süre 240 saniye yapıldı, bir kez daha denenecek.
 3. Modeller: `gemini-4-hydrogen` asıl, `gemini-helium` yedek. İkisinin sınırı ayrı ayrı günde 20, dakikada 5 istek.
 
 **Bilinenler:** Groq'un ücretsiz sınırı dakikada 8.000 jeton, düşünme de buna sayılır. Gemini'nin dakikalık jeton sınırı yalnız girdiyi sayar; ücretsiz planda gönderilen metin Google'ın ürünlerini geliştirmek için kullanılır, sayısal sınırlar AI Studio hesabında görünür (31.12.2026). Yedek Cloudflare. GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
