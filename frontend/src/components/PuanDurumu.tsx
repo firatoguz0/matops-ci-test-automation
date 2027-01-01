@@ -4,13 +4,15 @@ import { adEslesir } from '../services/arama';
 import type { TurDurumu } from '../services/maclar';
 import { AramaKutusu } from './AramaKutusu';
 import { BolumSeridi } from './BolumSeridi';
+import { OyuncuBaglantisi } from './OyuncuBaglantisi';
 
 interface Props {
+  turnuvaId: number;
   puanDurumu: TurDurumu['puanDurumu'];
   kullaniciId: number;
 }
 
-export function PuanDurumu({ puanDurumu, kullaniciId }: Props) {
+export function PuanDurumu({ turnuvaId, puanDurumu, kullaniciId }: Props) {
   const [aranan, setAranan] = useState('');
   // Sıra, aramadan önce verilir. Yoksa aranan oyuncu hep 1. görünürdü.
   const bulunan = puanDurumu
@@ -48,7 +50,8 @@ export function PuanDurumu({ puanDurumu, kullaniciId }: Props) {
                 </span>
               </td>
               <td data-testid="puan-adi">
-                {satir.ad} {satir.oyuncuId === kullaniciId && <span className="siz">Siz</span>}
+                <OyuncuBaglantisi turnuvaId={turnuvaId} oyuncuId={satir.oyuncuId} ad={satir.ad} />{' '}
+                {satir.oyuncuId === kullaniciId && <span className="siz">Siz</span>}
               </td>
               <td className="puan" data-testid="puan">
                 {puanMetni(satir.puan)}

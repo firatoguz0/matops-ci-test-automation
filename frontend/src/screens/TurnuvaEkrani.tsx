@@ -99,6 +99,7 @@ function Detay({ kullanici, yenile, ...detay }: DetayProps) {
       )}
       {tur && (
         <TurBolumu
+          turnuvaId={turnuva.id}
           tur={tur}
           gecmisTur={gecmisTur}
           gecmisMaclar={maclar.filter((mac) => mac.turNo === gecmisTur)}

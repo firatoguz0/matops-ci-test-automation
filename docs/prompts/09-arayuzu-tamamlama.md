@@ -92,6 +92,12 @@ Koşullar adımın başında numaralanıp `02`'ye eklenir:
 
 **Bilinen sınırlama:** Gerçekte Elo'yu federasyon belirler. Burada oyuncu kayıtta olduğu gibi kendisi yazar.
 
+## Oyuncu sayfası
+Kullanıcının isteği (01.01.2027). Turnuva sayfası dolu olduğu için ayrı sayfadır, puan durumundaki ada basınca açılır. İki parça:
+
+1. **Turnuvadaki durumu ve maçları** (FR-20.1 – FR-20.5). Veri `GET /api/turnuvalar/{id}/durum` ve `/maclar` adreslerinden gelir, sunucu değişmez.
+2. **Genel istatistik ve grafik:** bütün turnuvalardaki galibiyet, beraberlik ve yenilgi. Yeni adres: `GET /api/oyuncular/{id}/istatistik`. Giriş yapmış herkes sayıları görür. Rakipleri ve maçları yalnız o turnuvanın maçlarını görebilenler görür. Sonuçsuz maç ve BAY sayılmaz. Grafik için paket eklenmez.
+
 ## Karanlık mod
 Açık, koyu veya cihazın ayarı. Seçim tarayıcıda saklanır, veritabanına yazılmaz. Renkler yalnız `renkler.css`'te değişir, yazı kontrastı iki modda da en az 4,5 olur.
 
@@ -114,4 +120,5 @@ Açık, koyu veya cihazın ayarı. Seçim tarayıcıda saklanır, veritabanına 
 | 01.01.2027 | Turnuvalarım | Claude Opus 5.6 | `GET /api/ben/turnuvalar` (FR-19.7). Testler önce kaldı, sonra geçti. Çıkış düğmesi kırmızı ve sayfanın sağ üstünde. Unit ve integration 323/323, E2E 51/51, agent anahtarsız 11 test geçti. Profil sayfası bitti | `a890f13` |
 | 01.01.2027 | `main`'e birleştirme, adım 9'un sonu | Claude Opus 5.6 | GitHub'da altı aşama da geçti, canlı sürüm `3dcc0fa` ([çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/53173727723)) | `3dcc0fa` |
 | 01.01.2027 | Son görünüm düzeltmeleri | Claude Opus 5.6 | Oyuncunun maçı başta ve işaretli (FR-10.12), başvurduğu turnuva listede işaretli ve başta (FR-05.5). İki test önce kaldı, sonra geçti. Silme düğmesi kırmızı, giriş sayfasında kısa tanıtım; ikisine gözle bakıldı. Unit ve integration 323/323, E2E 53/53, 360 px'te taşma yok. Sunucu değişmedi | `bbab938` |
-| 01.01.2027 | Giriş sayfası | Claude Opus 5.6 | Sol taraf büyük tahtayla denendi (`492e27f`), kullanıcı beğenmedi. Kısa tanıtım yazıları da kaldırıldı, sayfa ilk halinde | `refactor(arayuz)` |
+| 01.01.2027 | Giriş sayfası | Claude Opus 5.6 | Sol taraf büyük tahtayla denendi (`492e27f`), kullanıcı beğenmedi. Kısa tanıtım yazıları da kaldırıldı, sayfa ilk halinde | `f94d0f0` |
+| 01.01.2027 | Oyuncu sayfası, maçlar | Claude Opus 5.6 | Puan durumundaki ada basınca açılır (FR-20.1 – FR-20.5). Beş test önce kaldı, sonra geçti. Unit ve integration 323/323, E2E 58/58, 360 px'te taşma yok. Sunucu değişmedi | `feat(arayuz)` |

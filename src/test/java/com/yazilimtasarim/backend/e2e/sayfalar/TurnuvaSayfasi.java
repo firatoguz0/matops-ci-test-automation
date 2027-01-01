@@ -165,6 +165,12 @@ public class TurnuvaSayfasi extends ListeliSayfa {
                 .until(t -> puan(oyuncu).equals(puan));
     }
 
+    /** Puan durumunda oyuncunun adına basar. */
+    public OyuncuSayfasi oyuncuyaGir(String oyuncu) {
+        satirdaki("puan-satiri", oyuncu, "oyuncu-sayfasi").click();
+        return new OyuncuSayfasi(tarayici).acilmasiniBekle(oyuncu);
+    }
+
     public void oyuncuAra(String metin) { yaz("oyuncu-ara", metin); }
 
     /** Puan durumunda görünen satırların sırası ve adı, örneğin "3. Işık". Kişinin kendi satırında "Siz" de yazar. */

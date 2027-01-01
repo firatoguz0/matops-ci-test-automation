@@ -18,6 +18,8 @@ export interface Mac {
 export interface PuanSatiri {
   oyuncuId: number;
   ad: string;
+  /** Turnuva başladığı andaki Elo. */
+  elo: number;
   puan: number;
 }
 

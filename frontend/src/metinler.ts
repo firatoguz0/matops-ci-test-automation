@@ -5,6 +5,7 @@ import type { Rol } from './services/hesap';
 import type { ItirazDurumu } from './services/itirazlar';
 import type { Gorev } from './services/izinler';
 import type { Sonuc } from './services/maclar';
+import type { OyuncuSonucu } from './services/oyuncu';
 import type { EslestirmeTuru, Turnuva, TurnuvaDurumu } from './services/turnuvalar';
 
 export const ROL_ADLARI: Record<Rol, string> = {
@@ -47,6 +48,14 @@ export const SONUC_METINLERI: Record<Sonuc, string> = {
   SIYAH: '0 – 1',
   BAY: '1 puan',
   OYNANMADI: 'Bekleniyor',
+};
+
+export const OYUNCU_SONUCLARI: Record<OyuncuSonucu, string> = {
+  KAZANDI: 'Kazandı',
+  BERABERE: 'Berabere',
+  KAYBETTI: 'Kaybetti',
+  BAY: 'BAY',
+  BEKLENIYOR: 'Bekleniyor',
 };
 
 export const ITIRAZ_DURUMLARI: Record<ItirazDurumu, string> = {

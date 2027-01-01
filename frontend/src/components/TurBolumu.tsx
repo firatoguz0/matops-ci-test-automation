@@ -8,6 +8,7 @@ import type { Islem } from './useIslem';
 export const MACLAR_BASLIGI = 'maclar-baslik';
 
 interface Props {
+  turnuvaId: number;
   tur: TurDurumu;
   /** Seçilen eski tur. Güncel tur gösterilirken null olur. */
   gecmisTur: number | null;
@@ -70,7 +71,7 @@ export function TurBolumu(props: Props) {
           ))}
         </ul>
       </section>
-      <PuanDurumu puanDurumu={tur.puanDurumu} kullaniciId={kullaniciId} />
+      <PuanDurumu turnuvaId={props.turnuvaId} puanDurumu={tur.puanDurumu} kullaniciId={kullaniciId} />
     </div>
   );
 }
