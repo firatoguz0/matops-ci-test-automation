@@ -33,6 +33,11 @@ public class RegistrationController {
         return status(201).body(registrations.apply(user(request), id(request)));
     }
 
+    public ServerResponse withdraw(ServerRequest request) {
+        registrations.withdraw(user(request), id(request));
+        return noContent().build();
+    }
+
     public ServerResponse approve(ServerRequest request) {
         input.read(request, ApproveRegistrationRequest.class);
         return ok().body(registrations.approve(user(request), id(request)));

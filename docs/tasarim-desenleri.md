@@ -10,7 +10,7 @@ Projede sekiz klasik GoF (Gang of Four) deseni ile iki kurumsal uygulama kalıb�
 
 | Desen | Kategori | MatOps’ta yanıtladığı soru | Kodda başlangıç noktası |
 |---|---|---|---|
-| [Strategy](#strategy) | Davranışsal | Rakipleri hangi yöntemle seçelim? | [RoundService.java](../src/main/java/com/yazilimtasarim/backend/app/services/round/RoundService.java#L73) |
+| [Strategy](#strategy) | Davranışsal | Rakipleri hangi yöntemle seçelim? | [RoundService.java](../src/main/java/com/yazilimtasarim/backend/app/services/round/RoundService.java#L79) |
 | [State](#state) | Davranışsal | Turnuvanın durumu bu işleme izin veriyor mu? | [TournamentStatus.java](../src/main/java/com/yazilimtasarim/backend/app/models/tournament/TournamentStatus.java) |
 | [Command](#command) | Davranışsal | Hakemin girdiği sonucu nasıl geri alalım? | [EnterScoreCommand.java](../src/main/java/com/yazilimtasarim/backend/app/services/match/EnterScoreCommand.java) |
 | [Observer](#observer) | Davranışsal | Değişikliği hangi abonelere iletelim? | [LiveStandingsObserver.java](../src/main/java/com/yazilimtasarim/backend/app/observers/tournament/LiveStandingsObserver.java) |
@@ -23,7 +23,7 @@ Projede sekiz klasik GoF (Gang of Four) deseni ile iki kurumsal uygulama kalıb�
 
 ## Sonuç akışı
 
-Masa hakemi, sürümü `0` olan bir maçta beyazın kazandığını bildiriyor. [ApiRoutes.java](../src/main/java/com/yazilimtasarim/backend/routes/ApiRoutes.java#L76) bu isteği `MatchController.score()` metoduna yönlendirir.
+Masa hakemi, sürümü `0` olan bir maçta beyazın kazandığını bildiriyor. [ApiRoutes.java](../src/main/java/com/yazilimtasarim/backend/routes/ApiRoutes.java#L82) bu isteği `MatchController.score()` metoduna yönlendirir.
 
 ```http
 PUT /api/maclar/42/sonuc HTTP/1.1
@@ -58,10 +58,10 @@ sequenceDiagram
     C-->>H: 200 OK
 ```
 
-1. **Girdi.** [Authenticate.java](../src/main/java/com/yazilimtasarim/backend/app/security/middleware/Authenticate.java) oturumu doğrular. [MatchController.java](../src/main/java/com/yazilimtasarim/backend/app/http/controllers/match/MatchController.java#L39) gövdeyi [FormRequest.java](../src/main/java/com/yazilimtasarim/backend/app/http/requests/FormRequest.java) üzerinden `ScoreRequest` nesnesine dönüştürür.
-2. **Karar.** [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L91) turnuvayı kilitler. Hakem atamasını, turnuva durumunu, maçın geçerli tura ait olduğunu ve gönderilen sürümü kontrol eder. BAY maçına sonuç girilemez.
+1. **Girdi.** [Authenticate.java](../src/main/java/com/yazilimtasarim/backend/app/security/middleware/Authenticate.java) oturumu doğrular. [MatchController.java](../src/main/java/com/yazilimtasarim/backend/app/http/controllers/match/MatchController.java#L47) gövdeyi [FormRequest.java](../src/main/java/com/yazilimtasarim/backend/app/http/requests/FormRequest.java) üzerinden `ScoreRequest` nesnesine dönüştürür.
+2. **Karar.** [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L119) turnuvayı kilitler. Hakem atamasını, turnuva durumunu, maçın geçerli tura ait olduğunu ve gönderilen sürümü kontrol eder. BAY maçına sonuç girilemez.
 3. **Kayıt.** [EnterScoreCommand.java](../src/main/java/com/yazilimtasarim/backend/app/services/match/EnterScoreCommand.java) sonucu işler. [MatchRepository.java](../src/main/java/com/yazilimtasarim/backend/app/repositories/match/MatchRepository.java#L35) maçın sürümünü artırır ve eski değerle yeni değeri aynı veritabanı işlemi içinde saklar.
-4. **Bildirim.** [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L126) sürüm değiştiyse puanları yeniden hesaplatır ve olayı yayınlar. [LiveStandingsObserver.java](../src/main/java/com/yazilimtasarim/backend/app/observers/tournament/LiveStandingsObserver.java) işlem başarıyla tamamlanınca WebSocket abonelerine güncel durumu iletir.
+4. **Bildirim.** [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L154) sürüm değiştiyse puanları yeniden hesaplatır ve olayı yayınlar. [LiveStandingsObserver.java](../src/main/java/com/yazilimtasarim/backend/app/observers/tournament/LiveStandingsObserver.java) işlem başarıyla tamamlanınca WebSocket abonelerine güncel durumu iletir.
 
 > **Aynı istek iki kez gelirse ne olur?** İlk kayıt sürümü `1` yapar. Eski `surum: 0` ile gelen ikinci istek `409 Conflict` alır. Güncel sürümle aynı sonuç gönderilirse komut değişiklik yapmaz. Yeni geçmiş satırı veya ikinci bir bildirim oluşmaz.
 
@@ -98,7 +98,7 @@ Yönteme göre değişen küçük kurallar [Pairing.java](../src/main/java/com/y
 | `DEVAM` | Sonuç girişi, itiraz işlemleri, hakem değiştirme, yeni tur ve kapanış | `requireDraft()` ayar değişikliğini ve hakem çıkarmayı engeller. |
 | `BITTI` | Yetki kapsamında görüntüleme ve rapor indirme | `startRound()` yeni tur açılmasını, `requireRefereeChange()` hakem değişikliğini engeller. |
 
-Durum kontrolü tek başına yeterli değildir. Örneğin [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L51) kapanıştan önce baş hakem yetkisini, sonuç bekleyen maçları ve açık itirazları da kontrol eder.
+Durum kontrolü tek başına yeterli değildir. Örneğin [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L56) kapanıştan önce baş hakem yetkisini, sonuç bekleyen maçları ve açık itirazları da kontrol eder.
 
 ## Command
 
@@ -109,7 +109,7 @@ Durum kontrolü tek başına yeterli değildir. Örneğin [TournamentFacade.java
 | `execute(outcome)` | Geçerli sonucu kaydeder. Farklı bir sonuç girilmeden önce mevcut girişin geri alınmasını ister. |
 | `undo()` | Son [ScoreEvent.java](../src/main/java/com/yazilimtasarim/backend/app/models/match/ScoreEvent.java) kaydının bir masa hakemi girişi olduğunu, sürümünü ve sonucunu doğrular. Önceki değeri yeni bir `GERI_AL` kaydıyla geri getirir. |
 
-Geçmiş `score_history` tablosunda saklanır. Uygulama yeniden başlatıldığında da geri alma çalışır. Baş hakemin [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L117) içindeki `correct()` işlemi ayrı bir `DUZELTME` kaydı oluşturur. Masa hakemi bu düzeltmeyi geri alamaz.
+Geçmiş `score_history` tablosunda saklanır. Uygulama yeniden başlatıldığında da geri alma çalışır. Baş hakemin [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L145) içindeki `correct()` işlemi ayrı bir `DUZELTME` kaydı oluşturur. Masa hakemi bu düzeltmeyi geri alamaz.
 
 ## Observer
 
@@ -125,7 +125,7 @@ Geçmiş `score_history` tablosunda saklanır. Uygulama yeniden başlatıldığ�
 
 ## Singleton
 
-**Tek bir olay yayıncısını paylaşma.** Spring, `@Component` ile tanımlanan [TournamentPublisher.java](../src/main/java/com/yazilimtasarim/backend/app/events/tournament/TournamentPublisher.java) için varsayılan olarak uygulama bağlamı başına tek bir bean örneği oluşturur. [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L31) ve [AppealService.java](../src/main/java/com/yazilimtasarim/backend/app/services/appeal/AppealService.java#L27) bu örneği kurucu metotlarından alır.
+**Tek bir olay yayıncısını paylaşma.** Spring, `@Component` ile tanımlanan [TournamentPublisher.java](../src/main/java/com/yazilimtasarim/backend/app/events/tournament/TournamentPublisher.java) için varsayılan olarak uygulama bağlamı başına tek bir bean örneği oluşturur. [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L35) ve [AppealService.java](../src/main/java/com/yazilimtasarim/backend/app/services/appeal/AppealService.java#L27) bu örneği kurucu metotlarından alır.
 
 Laravel’deki benzer kullanım `$app->singleton(...)` kaydıdır. Bu kapsam aynı uygulama bağlamı için geçerlidir. Ayrı çalışan iki sunucunun kendi yayıncı örnekleri vardır.
 

@@ -32,6 +32,11 @@ public class MatchRepository {
         return db.query("SELECT * FROM chess_matches WHERE tournament_id=? ORDER BY round_no,board_no", ROW, tournament);
     }
 
+    /** Oyuncunun bütün turnuvalardaki maçları. */
+    public List<Match> ofPlayer(long playerId) {
+        return db.query("SELECT * FROM chess_matches WHERE white_id=? OR black_id=? ORDER BY id", ROW, playerId, playerId);
+    }
+
     public void change(Match match, long actor, String action, Outcome outcome) {
         int count = db.update("""
                 UPDATE chess_matches SET outcome=?, revision=revision+1 WHERE id=? AND revision=?

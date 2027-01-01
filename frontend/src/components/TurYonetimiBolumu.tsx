@@ -62,7 +62,9 @@ function SurenTurnuva({ turnuva, tur, bekleyenItiraz, islem }: Props & { tur: Tu
   const [bitiriliyor, setBitiriliyor] = useState(false);
   const { turNo, turSayisi } = tur;
   const bekleyen = tur.maclar.filter((mac) => mac.sonuc === 'OYNANMADI').length;
-  const sonTur = turSayisi !== null && turNo >= turSayisi;
+  // Çekilmelerden sonra tek oyuncu kaldıysa yeni tur açılamaz (FR-21.6).
+  const oyuncuKalmadi = tur.puanDurumu.filter((satir) => !satir.cekildi).length < 2;
+  const sonTur = oyuncuKalmadi || (turSayisi !== null && turNo >= turSayisi);
   const kapali = suruyor || bekleyen > 0;
   const bitirmeKapali = kapali || bekleyenItiraz > 0;
 
@@ -72,10 +74,13 @@ function SurenTurnuva({ turnuva, tur, bekleyenItiraz, islem }: Props & { tur: Tu
         {bekleyen > 0
           ? `${bekleyen} maçın sonucu bekleniyor. Hepsi girilince ${sonTur ? 'turnuvayı bitirebilirsiniz' : 'sıradaki turu başlatabilirsiniz'}.`
           : sonTur
-            ? `Bütün turlar oynandı.${bekleyenItiraz > 0 ? '' : ' Turnuvayı bitirebilirsiniz.'}`
+            ? `${oyuncuKalmadi ? 'Yeni tur için en az iki oyuncu gerekir, diğerleri çekildi.' : 'Bütün turlar oynandı.'}${bekleyenItiraz > 0 ? '' : ' Turnuvayı bitirebilirsiniz.'}`
             : `${turNo}. turun bütün sonuçları girildi.`}
         {bekleyenItiraz > 0 && ` ${bekleyenItiraz} itiraz karar bekliyor. Karar verilmeden turnuva bitirilemez.`}
       </p>
+      {bekleyen > 0 && (
+        <p className="ikincil">Gelmeyen oyuncuyu, puan durumunda adına basıp turnuvadan çekebilirsiniz.</p>
+      )}
       <div className="dugmeler">
         {!sonTur && (
           <button

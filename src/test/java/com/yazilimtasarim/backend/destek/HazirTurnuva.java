@@ -49,6 +49,7 @@ public record HazirTurnuva(ApiIstemcisi api, String yol, Hesap organizator, Hesa
 
         private boolean masaHakemiAtansin = true;
         private String ad = "Kış Kupası";
+        private boolean doner;
         private LocalDate tarih;
         private Hesap organizator, basHakem, masaHakemi;
 
@@ -62,6 +63,12 @@ public record HazirTurnuva(ApiIstemcisi api, String yol, Hesap organizator, Hesa
         /** Verilmezse turnuva, tarih eklenmeden önce açılmış olanlar gibi tarihsizdir. */
         public Kurulum tarih(LocalDate tarih) {
             this.tarih = tarih;
+            return this;
+        }
+
+        /** Verilmezse 2 turlu Hollanda sistemidir. */
+        public Kurulum doner() {
+            doner = true;
             return this;
         }
 
@@ -102,7 +109,9 @@ public record HazirTurnuva(ApiIstemcisi api, String yol, Hesap organizator, Hesa
             if (basHakem == null) basHakem = hesap(TestVerisi.kayit("Baş hakem", Role.BAS_HAKEM, null));
             if (masaHakemi == null) masaHakemi = hesap(TestVerisi.kayit("Masa hakemi", Role.MASA_HAKEMI, null));
             var ayarlar = new HashMap<String, Object>(
-                    Map.of("ad", ad, "tempo", "15+10", "eslestirmeTuru", "HOLLANDA", "turSayisi", 2));
+                    Map.of("ad", ad, "tempo", "15+10", "eslestirmeTuru", doner ? "DONER" : "HOLLANDA"));
+            // Döner sistemde tur sayısını sunucu hesaplar.
+            if (!doner) ayarlar.put("turSayisi", 2);
             if (tarih != null) ayarlar.put("baslangicTarihi", tarih.toString());
             String yol = "/turnuvalar/" + api.basarili("POST", "/turnuvalar", organizator, ayarlar).get("id");
             for (var hakem : masaHakemiAtansin ? List.of(basHakem, masaHakemi) : List.of(basHakem)) {

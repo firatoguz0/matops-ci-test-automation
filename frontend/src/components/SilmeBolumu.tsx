@@ -20,7 +20,7 @@ export function SilmeBolumu({ turnuva, islem }: { turnuva: Turnuva; islem: Islem
       {/* Bitirme düğmesi gibi tek düğmedir: odak kaybolmaz ve güvenli seçenekte durur. */}
       <button
         type="button"
-        className="dugme-ikincil dugme-tek"
+        className={siliniyor ? 'dugme-ikincil dugme-tek' : 'dugme-ikincil dugme-tek tehlikeli'}
         data-testid={siliniyor ? 'silmekten-vazgec' : 'turnuvayi-sil'}
         aria-expanded={siliniyor}
         disabled={islem.suruyor}
@@ -35,7 +35,7 @@ export function SilmeBolumu({ turnuva, islem }: { turnuva: Turnuva; islem: Islem
           </p>
           <button
             type="button"
-            className="dugme-ana dugme-tek"
+            className="dugme-ana dugme-tek tehlikeli"
             data-testid="silmeyi-onayla"
             disabled={islem.suruyor}
             onClick={() => islem.calistir(sil)}

@@ -4,6 +4,7 @@ import com.yazilimtasarim.backend.app.exceptions.Handler;
 import com.yazilimtasarim.backend.app.http.controllers.appeal.AppealController;
 import com.yazilimtasarim.backend.app.http.controllers.match.MatchController;
 import com.yazilimtasarim.backend.app.http.controllers.auth.AuthController;
+import com.yazilimtasarim.backend.app.http.controllers.player.PlayerController;
 import com.yazilimtasarim.backend.app.http.controllers.registration.RegistrationController;
 import com.yazilimtasarim.backend.app.http.controllers.tournament.TournamentController;
 import com.yazilimtasarim.backend.app.security.middleware.Authenticate;
@@ -42,7 +43,8 @@ public class ApiRoutes {
     @Bean
     RouterFunction<ServerResponse> routes(AuthController auth, TournamentController tournaments,
                                           RegistrationController registrations, MatchController matches,
-                                          AppealController appeals, ReportController reports, Authenticate authenticate,
+                                          AppealController appeals, ReportController reports, PlayerController players,
+                                          Authenticate authenticate,
                                           ObjectProvider<DeveloperController> developer,
                                           @Value("${matops.surum:yerel}") String version) {
         var secured = route()
@@ -52,6 +54,7 @@ public class ApiRoutes {
                 .PUT("/api/ben/sifre", auth::changePassword)
                 .POST("/api/cikis", auth::logout)
 
+                .GET("/api/oyuncular/{id}/istatistik", players::stats)
                 .GET("/api/hakemler", tournaments::referees)
                 .GET("/api/turnuvalar", tournaments::index)
                 .POST("/api/turnuvalar", tournaments::store)
@@ -66,11 +69,14 @@ public class ApiRoutes {
                 .POST("/api/turnuvalar/{id}/kayitlar", registrations::store)
                 .GET("/api/turnuvalar/{id}/kayitlar", registrations::index)
                 .GET("/api/turnuvalar/{id}/kayitlar/ben", registrations::mine)
+                .DELETE("/api/turnuvalar/{id}/kayitlar/ben", registrations::withdraw)
                 .PATCH("/api/kayitlar/{id}", registrations::approve)
 
                 .POST("/api/turnuvalar/{id}/turlar", matches::start)
                 .GET("/api/turnuvalar/{id}/durum", matches::standings)
                 .GET("/api/turnuvalar/{id}/maclar", matches::index)
+                .POST("/api/turnuvalar/{id}/cekil", matches::withdraw)
+                .POST("/api/turnuvalar/{id}/oyuncular/{oyuncuId}/cekil", matches::withdrawPlayer)
                 .POST("/api/turnuvalar/{id}/bitir", matches::finish)
                 .GET("/api/turnuvalar/{id}/rapor", reports::show)
                 .PUT("/api/maclar/{id}/sonuc", matches::score)

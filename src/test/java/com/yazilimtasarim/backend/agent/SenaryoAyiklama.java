@@ -25,6 +25,7 @@ public class SenaryoAyiklama {
     private static final Map<String, Set<String>> NUMARALAR = Map.of(
             "turnuvalar", Set.of("{turnuva}", "{yok}"),
             "kayitlar", Set.of("{basvuru}", "{yok}"),
+            "oyuncular", Set.of("{oyuncu}", "{yok}"),
             "maclar", Set.of("{mac}", "{eskiMac}", "{yok}"),
             "itirazlar", Set.of("{itiraz}", "{yok}"),
             "hakemler", Set.of("{basHakem}", "{masaHakemi}", "{baskaBasHakem}", "{baskaMasaHakemi}", "{oyuncu}", "{yok}"));

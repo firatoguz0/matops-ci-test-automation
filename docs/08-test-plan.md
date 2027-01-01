@@ -122,7 +122,7 @@ MatOps'tan gelen 25 test `02`'deki koşullarla tek tek karşılaştırıldı (27
 | `Fr04TurnuvaDuzenlemeTest` | FR-04.6 |
 | `Fr04TurSayisiUyarisiTest` | FR-04.7 |
 | `Fr04TurnuvaSilmeTest` | FR-04.11 |
-| `Fr05TurnuvaListesiTest` | FR-05.1, FR-05.3 |
+| `Fr05TurnuvaListesiTest` | FR-05.1, FR-05.3, FR-05.5 |
 | `Fr05TurnuvaAramaTest` | FR-05.4 |
 | `Fr06HakemDegistirmeTest` | FR-06.5, FR-06.6 |
 | `Fr06HakemAdlariTest` | FR-06.11 |
@@ -131,6 +131,8 @@ MatOps'tan gelen 25 test `02`'deki koşullarla tek tek karşılaştırıldı (27
 | `Fr14PuanDurumuTest` | FR-14.4, FR-14.5 |
 | `Fr13DuzeltmeEkraniTest` | FR-13.4 |
 | `Fr14GecmisTurTest` | FR-10.9, FR-14.7 |
+| `Fr20OyuncuSayfasiTest` | FR-20.1 – FR-20.5, FR-20.8 |
+| `Fr21CekilmeEkraniTest` | FR-21.1, FR-21.3, FR-21.6, FR-21.7 |
 | `Fr17ItirazEkraniTest` | FR-16.2, FR-17.5, FR-17.7 |
 | `Fr15CanliPuanTest` | FR-15.1, FR-15.4 |
 | `Fr16BitirmeTest` | FR-16.4 |

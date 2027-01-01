@@ -340,6 +340,18 @@ a.dugme-ana,
   cursor: not-allowed;
 }
 
+/* Geri alınamayan iş, diğer düğmelerle karışmasın diye kırmızıdır. */
+.dugme-ikincil.tehlikeli:not(:disabled) {
+  border-color: var(--hata);
+  color: var(--hata);
+}
+
+.dugme-ikincil.tehlikeli:not(:disabled):is(:hover, :active),
+.dugme-ana.tehlikeli:not(:disabled) {
+  background: var(--hata);
+  color: var(--kart);
+}
+
 .dugmeler {
   display: flex;
   flex-wrap: wrap;
@@ -568,6 +580,11 @@ a.dugme-ana,
   overflow-wrap: anywhere;
 }
 
+/* Oyuncunun kendi maçı. */
+.mac.kendi-maci {
+  border: 2px solid var(--yesil);
+}
+
 .mac-masa {
   display: flex;
   flex-wrap: wrap;
@@ -661,6 +678,267 @@ a.dugme-ana,
   grid-column: 1 / -1;
   padding: 0.6rem;
   border-top: 1px solid var(--cizgi);
+}
+
+/* Oyuncu sayfası */
+.oyuncu-baglantisi {
+  color: var(--yesil);
+}
+
+.oyuncu-baglantisi:hover {
+  color: var(--yesil-basili);
+  text-decoration-thickness: 2px;
+}
+
+.sayilar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.sayilar div {
+  padding: 0.75rem 1rem;
+}
+
+.sayilar dt {
+  color: var(--yazi-ikincil);
+  font-weight: 600;
+}
+
+.sayilar dd {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.oyuncu-maclari {
+  container-type: inline-size;
+  font-size: 1.125rem;
+}
+
+.oyuncu-maclari ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.oyuncu-maclari li,
+.oyuncu-maclari-basligi {
+  display: grid;
+  grid-template-columns: 4rem 6rem minmax(0, 1fr) 7.5rem 5.5rem;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.75rem 0;
+  overflow-wrap: anywhere;
+}
+
+.oyuncu-maclari li {
+  border-top: 1px solid var(--cizgi-ince);
+}
+
+.oyuncu-maclari-basligi {
+  padding-top: 0;
+  color: var(--yazi-ikincil);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.oyuncu-maclari-basligi span:nth-child(4) {
+  text-align: center;
+}
+
+.oyuncu-maclari-basligi span:last-child {
+  text-align: right;
+}
+
+.rakip-etiketi {
+  display: none;
+}
+
+.oyuncu-maci-turu,
+.oyuncu-maci-rakibi,
+.oyuncu-maci-puani {
+  font-weight: 600;
+}
+
+.oyuncu-maci-rengi {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.renk-karesi {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--yazi);
+  border-radius: 0.2rem;
+  background: var(--kart);
+}
+
+.renk-karesi.siyah {
+  background: var(--yazi);
+}
+
+.oyuncu-sonucu {
+  padding: 0.1rem 0.6rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 0.25rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.sonuc-KAZANDI {
+  border-color: var(--yesil);
+  background: var(--yesil);
+  color: var(--kart);
+}
+
+.sonuc-BERABERE,
+.sonuc-BAY {
+  border-color: var(--acik-yesil);
+  background: var(--acik-yesil);
+}
+
+.sonuc-KAYBETTI {
+  border-color: var(--hata);
+  color: var(--hata);
+}
+
+.oyuncu-maci-puani {
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Dar kartta rakip kendi satırına iner, ad bölünmeden sığar. */
+@container (max-width: 34rem) {
+  .oyuncu-maclari li {
+    grid-template-columns: 1fr auto;
+  }
+
+  .oyuncu-maclari li:first-child {
+    border-top: none;
+  }
+
+  .oyuncu-maclari-basligi {
+    display: none;
+  }
+
+  .rakip-etiketi {
+    display: inline;
+    font-weight: 400;
+  }
+
+  .oyuncu-maci-rakibi {
+    grid-column: 1 / -1;
+  }
+
+  .oyuncu-maci-rengi {
+    justify-self: end;
+  }
+
+  .oyuncu-sonucu {
+    justify-self: start;
+  }
+}
+
+/* Genel istatistik grafiği */
+.grafik-aciklamasi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  font-size: 1.125rem;
+  list-style: none;
+}
+
+.grafik-aciklamasi li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.grafik-rengi {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 0.2rem;
+}
+
+.sonuc-cubugu {
+  display: flex;
+  gap: 2px;
+  height: 2rem;
+  font-weight: 700;
+}
+
+.sonuc-cubugu span {
+  display: flex;
+  flex-basis: 0;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+}
+
+.sonuc-cubugu span:first-child {
+  border-radius: 0.375rem 0 0 0.375rem;
+}
+
+.sonuc-cubugu span:last-child {
+  border-radius: 0 0.375rem 0.375rem 0;
+}
+
+.sonuc-cubugu span:only-child {
+  border-radius: 0.375rem;
+}
+
+.dilim-galibiyet {
+  background: var(--yesil);
+  color: var(--kart);
+}
+
+/* Açık yeşil, beyaz kartta kenar çizgisiyle görünür. */
+.dilim-beraberlik {
+  border: 1px solid var(--cizgi);
+  background: var(--acik-yesil);
+}
+
+.dilim-yenilgi {
+  background: var(--hata);
+  color: var(--kart);
+}
+
+.genel-turnuvalar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0.5rem 0 0;
+  padding: 1rem 0 0;
+  border-top: 1px solid var(--cizgi-ince);
+  list-style: none;
+}
+
+.genel-turnuvalar li {
+  display: grid;
+  grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) 4rem;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+
+.genel-turnuvalar .sonuc-cubugu {
+  height: 1.5rem;
+  font-size: 0.9375rem;
+}
+
+.genel-turnuva-adi {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.genel-turnuva-maclari {
+  text-align: right;
 }
 
 /* İtirazlar */
@@ -1181,6 +1459,17 @@ button.tur[aria-pressed='true'] {
   font-size: 0.9375rem;
 }
 
+.cekildi {
+  margin-left: 0.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--hata);
+  border-radius: 0.375rem;
+  background: var(--kart);
+  color: var(--hata);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
 .arama {
   max-width: 24rem;
 }
@@ -1270,6 +1559,16 @@ button.tur[aria-pressed='true'] {
   .tur-duzeni,
   .koyu-baslik {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Çubuk, adın altında tam genişlikte durur. */
+  .genel-turnuvalar li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .genel-turnuvalar .sonuc-cubugu {
+    order: 1;
+    grid-column: 1 / -1;
   }
 
   .koyu-baslik-tahta {

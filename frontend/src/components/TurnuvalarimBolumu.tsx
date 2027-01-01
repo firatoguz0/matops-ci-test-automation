@@ -25,7 +25,11 @@ export function TurnuvalarimBolumu({ kullanici }: { kullanici: Kullanici }) {
         <ul className="turnuva-listesi" data-testid="turnuvalarim-listesi">
           {turnuvalar.map((turnuva) => (
             <li key={turnuva.id}>
-              <TurnuvaKarti turnuva={turnuva} gorev={gorevi(kullanici, turnuva)} />
+              <TurnuvaKarti
+                turnuva={turnuva}
+                gorev={gorevi(kullanici, turnuva)}
+                basvurdu={kullanici.rol === 'OYUNCU'}
+              />
             </li>
           ))}
         </ul>

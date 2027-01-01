@@ -52,6 +52,16 @@ public class RegistrationService {
         return RegistrationResource.from(registrations.save(new Registration(tournamentId, actor)));
     }
 
+    /** Başvuru silinir, oyuncu yeniden başvurabilir. Başlamış turnuvadan başvuru çekilmez, turnuvadan çekilinir. */
+    public void withdraw(User actor, long tournamentId) {
+        actor.require(Role.OYUNCU);
+        Tournament tournament = tournaments.lockOrFail(tournamentId);
+        Registration registration = registrations.findByTournamentIdAndPlayerId(tournamentId, actor.getId())
+                .orElseThrow(() -> ApiException.missing("Başvuru"));
+        tournament.requireDraft();
+        registrations.delete(registration);
+    }
+
     public RegistrationResource approve(User actor, long registrationId) {
         actor.require(Role.ORGANIZATOR);
         Registration registration = registrations.findById(registrationId)

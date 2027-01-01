@@ -126,7 +126,7 @@ aside{position:static;max-height:295px}#identity{margin-left:0}
 <small id="seedContext" role="status"></small>
 <div id="params" class="row">
 <label id="idBox"><span id="idLabel"></span><input type="number" id="resourceId" value="1" min="1" required></label>
-<label id="refereeBox"><span>Atanmış hakemin ID’si</span><input type="number" id="refereeId" value="1" min="1" required></label>
+<label id="refereeBox"><span id="refereeLabel">Atanmış hakemin ID’si</span><input type="number" id="refereeId" value="1" min="1" required></label>
 <label id="guardBox"><span id="guardLabel"></span><input type="number" id="guard" min="1" placeholder="İsteğe bağlı"></label>
 <label id="formatBox">format<select id="format"><option value="pdf">PDF</option><option value="csv">CSV</option></select></label>
 </div>
@@ -185,7 +185,7 @@ const user = 'id, ad, email, rol, elo';
 const tournament = 'id, organizatorId, ad, tempo, eslestirmeTuru, turSayisi, minElo, maxElo, durum, basHakemId, masaHakemiIdleri[]';
 const registration = 'id, turnuvaId, oyuncuId, ad, elo, onaylandi';
 const game = 'id, turnuvaId, turNo, masaNo, beyazId, siyahId, sonuc, surum';
-const round = 'turnuvaId, durum, turNo, turSayisi\npuanDurumu[] · oyuncuId, ad, elo, baslangicSirasi, puan\nmaclar[] · '+game;
+const round = 'turnuvaId, durum, turNo, turSayisi\npuanDurumu[] · oyuncuId, ad, elo, baslangicSirasi, puan, cekildi\nmaclar[] · '+game;
 const appeal = 'id, macId, hakemId, aciklama, durum, karar, kararVerenId';
 const example = {ad:'Bahar Kupası',tempo:'15+10',eslestirmeTuru:'HOLLANDA',turSayisi:5,minElo:1000,maxElo:2200};
 const credentials = {email:'ornek@example.test',sifre:'<parola>'};
@@ -214,10 +214,14 @@ add('Turnuvalar','Hakemi çıkar','DELETE','/api/turnuvalar/{id}/hakemler/{hakem
 add('Başvurular','Turnuvaya başvur','POST','/api/turnuvalar/{id}/kayitlar','Oyuncu · TASLAK',registration);
 add('Başvurular','Başvuruları listele','GET','/api/turnuvalar/{id}/kayitlar',owner,'Liste · '+registration);
 add('Başvurular','Başvuru durumum','GET','/api/turnuvalar/{id}/kayitlar/ben','Oyuncu',registration);
+add('Başvurular','Başvurumu geri çek','DELETE','/api/turnuvalar/{id}/kayitlar/ben','Oyuncu · TASLAK','204 · Gövde yok');
 add('Başvurular','Başvuruyu onayla','PATCH','/api/kayitlar/{id}',owner+' · TASLAK',registration,{onaylandi:true});
 add('Turlar','Tur başlat','POST','/api/turnuvalar/{id}/turlar',chief+' · Önceki maçların tamamı sonuçlanmalı',round,null,'turNo');
 add('Turlar','Puan durumu ve masalar','GET','/api/turnuvalar/{id}/durum',view,round);
+add('Turlar','Oyuncu istatistiği','GET','/api/oyuncular/{id}/istatistik',signed+' · Dökümde yalnız görebildiği turnuvalar','oyuncuId, galibiyet, beraberlik, yenilgi\nturnuvalar[] · turnuvaId, ad, galibiyet, beraberlik, yenilgi');
 add('Turlar','Tüm maçlar','GET','/api/turnuvalar/{id}/maclar',view,'Liste · '+game);
+add('Turlar','Turnuvadan çekil','POST','/api/turnuvalar/{id}/cekil','Turnuvanın oyuncusu · DEVAM · Geri alınamaz. Oynanmamış maçı rakip kazanır.',round);
+add('Turlar','Oyuncuyu çek','POST','/api/turnuvalar/{id}/oyuncular/{oyuncuId}/cekil',chief+' · DEVAM · Geri alınamaz',round);
 add('Turlar','Turnuvayı bitir','POST','/api/turnuvalar/{id}/bitir',chief+' · DEVAM · Tüm maçlar ve itirazlar sonuçlanmalı. Kapanış geri alınamaz.',round);
 add('Maçlar','Sonuç gir','PUT','/api/maclar/{id}/sonuc',arbiter+' · Güncel tur',game,{sonuc:'BEYAZ',surum:0});
 add('Maçlar','Sonucu geri al','POST','/api/maclar/{id}/geri-al',arbiter+' · Güncel turdaki son giriş',game,null,'surum');
@@ -268,6 +272,9 @@ const roleAccess = {
   'GET /api/turnuvalar/{id}/kayitlar/ben':['OYUNCU'],
   'PATCH /api/kayitlar/{id}':['ORGANIZATOR'],
   'POST /api/turnuvalar/{id}/turlar':['BAS_HAKEM'],
+  'DELETE /api/turnuvalar/{id}/kayitlar/ben':['OYUNCU'],
+  'POST /api/turnuvalar/{id}/cekil':['OYUNCU'],
+  'POST /api/turnuvalar/{id}/oyuncular/{oyuncuId}/cekil':['BAS_HAKEM'],
   'POST /api/turnuvalar/{id}/bitir':['BAS_HAKEM'],
   'GET /api/turnuvalar/{id}/rapor':['ORGANIZATOR'],
   'PUT /api/maclar/{id}/sonuc':['MASA_HAKEMI'],
@@ -313,7 +320,7 @@ function catalog() {
   if (!count) el('catalog').append(element('p','İstek bulunamadı.'));
 }
 function path() {
-  const url = current.path.replace('{id}',el('resourceId').value).replace('{hakemId}',el('refereeId').value);
+  const url = current.path.replace('{id}',el('resourceId').value).replace(/{(hakemId|oyuncuId)}/,el('refereeId').value);
   const value = current.query === 'format' ? el('format').value : el('guard').value;
   return url + (current.query && value ? '?'+current.query+'='+value : '');
 }
@@ -346,10 +353,13 @@ function select(op,scroll=false) {
   el('title').textContent = name;
   el('permission').textContent = permission;
   el('params').hidden = !url.includes('{id}');
-  const idLabel = ({kayitlar:'Başvuru',maclar:'Maç',itirazlar:'İtiraz'})[url.split('/')[2]] || 'Turnuva';
+  const idLabel = ({kayitlar:'Başvuru',maclar:'Maç',oyuncular:'Oyuncu',itirazlar:'İtiraz'})[url.split('/')[2]] || 'Turnuva';
   el('idLabel').textContent = idLabel+' ID';
   if (devData && url.startsWith('/api/turnuvalar/')) el('resourceId').value=el('devTournament').value;
-  el('refereeBox').hidden = !url.includes('{hakemId}');
+  const secondId = url.match(/{(hakemId|oyuncuId)}/)?.[0];
+  const secondLabel = secondId === '{oyuncuId}' ? 'Çekilecek oyuncunun ID’si' : 'Atanmış hakemin ID’si';
+  el('refereeBox').hidden = !secondId;
+  el('refereeLabel').textContent = secondLabel;
   el('guardBox').hidden = !query || query==='format';
   el('guardLabel').textContent = query==='turNo'?'Başlatılacak tur numarası':'Güncel maç sürümü';
   el('guard').value = '1';
@@ -370,7 +380,7 @@ function select(op,scroll=false) {
   el('send').textContent = live()?'Canlı bağlantıya git ↓':auth()?name:'İsteği gönder →';
   el('fields').replaceChildren();
   if (!el('params').hidden) field('{id}','Yol · '+idLabel+' ID, pozitif tam sayı');
-  if (!el('refereeBox').hidden) field('{hakemId}','Yol · Atanmış hakemin ID’si, pozitif tam sayı');
+  if (!el('refereeBox').hidden) field(secondId,'Yol · '+secondLabel+', pozitif tam sayı');
   if (query) field(query,query==='surum'?'Sorgu · Güncel sürüm, isteğe bağlı':fields[query]);
   const rules = {...fields,
     ad:'Metin · Zorunlu, en çok '+(signup()?120:150)+' karakter',

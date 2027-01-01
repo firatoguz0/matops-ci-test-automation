@@ -1,5 +1,5 @@
 import { kararBekliyor, type Itiraz } from '../services/itirazlar';
-import { oyuncuAdi, type Mac, type TurDurumu } from '../services/maclar';
+import { cekildiMi, oyuncuAdi, type Mac, type TurDurumu } from '../services/maclar';
 import { BolumSeridi } from './BolumSeridi';
 import { MacSatiri } from './MacSatiri';
 import { PuanDurumu } from './PuanDurumu';
@@ -8,6 +8,7 @@ import type { Islem } from './useIslem';
 export const MACLAR_BASLIGI = 'maclar-baslik';
 
 interface Props {
+  turnuvaId: number;
   tur: TurDurumu;
   /** Seçilen eski tur. Güncel tur gösterilirken null olur. */
   gecmisTur: number | null;
@@ -24,7 +25,11 @@ interface Props {
 /** Seçilen turun maçları ve yanında güncel puan durumu. */
 export function TurBolumu(props: Props) {
   const { tur, gecmisTur, gecmisMaclar, turSec, itirazlar, kullaniciId, islem } = props;
-  const maclar = gecmisTur === null ? tur.maclar : gecmisMaclar;
+  const kendiMaci = (mac: Mac) => mac.beyazId === kullaniciId || mac.siyahId === kullaniciId;
+  // Oyuncu kendi maçını aramasın diye o başa gelir, diğerleri masa sırasında kalır.
+  const maclar = (gecmisTur === null ? tur.maclar : gecmisMaclar).toSorted(
+    (a, b) => Number(kendiMaci(b)) - Number(kendiMaci(a)),
+  );
   const sonuclanan = maclar.filter((mac) => mac.sonuc !== 'OYNANMADI').length;
 
   return (
@@ -56,16 +61,19 @@ export function TurBolumu(props: Props) {
               mac={mac}
               beyaz={oyuncuAdi(tur, mac.beyazId)}
               siyah={mac.siyahId === null ? null : oyuncuAdi(tur, mac.siyahId)}
+              kendiMaci={kendiMaci(mac)}
               itirazBekliyor={itirazlar.some((itiraz) => itiraz.macId === mac.id && kararBekliyor(itiraz))}
               // Geçmiş turun sonucu geri alınamaz (FR-12.2), maçına itiraz da açılamaz (FR-17.1).
               sonucGirebilir={props.sonucGirebilir && gecmisTur === null}
+              // Çekilmeyle kapanan maçı masa hakemi geri alamaz, baş hakem düzeltir (FR-21.9).
+              cekilenVar={cekildiMi(tur, mac.beyazId) || cekildiMi(tur, mac.siyahId)}
               sonucDuzeltebilir={props.sonucDuzeltebilir}
               islem={islem}
             />
           ))}
         </ul>
       </section>
-      <PuanDurumu puanDurumu={tur.puanDurumu} kullaniciId={kullaniciId} />
+      <PuanDurumu turnuvaId={props.turnuvaId} puanDurumu={tur.puanDurumu} kullaniciId={kullaniciId} />
     </div>
   );
 }

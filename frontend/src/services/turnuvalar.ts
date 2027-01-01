@@ -1,4 +1,5 @@
 import { oturumluIstek } from './api';
+import type { Kullanici } from './hesap';
 
 export type TurnuvaDurumu = 'TASLAK' | 'DEVAM' | 'BITTI';
 export type EslestirmeTuru = 'HOLLANDA' | 'DONER';
@@ -27,6 +28,21 @@ export interface Turnuva extends TurnuvaAyarlari {
 export const turnuvalariGetir = () => oturumluIstek<Turnuva[]>('GET', '/turnuvalar');
 /** Kullanıcının açtığı, hakem olduğu veya başvurduğu turnuvalar. */
 export const turnuvalarimiGetir = () => oturumluIstek<Turnuva[]>('GET', '/ben/turnuvalar');
+
+export interface TurnuvaListesi {
+  turnuvalar: Turnuva[];
+  /** Oyuncunun başvurduğu turnuvalar. Diğer rollerde boştur, onların görevi turnuvanın içinde yazar. */
+  basvurulanlar: Set<number>;
+}
+
+export async function listeyiGetir(kullanici: Kullanici): Promise<TurnuvaListesi> {
+  const [turnuvalar, kendi] = await Promise.all([
+    turnuvalariGetir(),
+    kullanici.rol === 'OYUNCU' ? turnuvalarimiGetir() : [],
+  ]);
+  return { turnuvalar, basvurulanlar: new Set(kendi.map((turnuva) => turnuva.id)) };
+}
+
 export const turnuvayiGetir = (id: number) => oturumluIstek<Turnuva>('GET', `/turnuvalar/${id}`);
 export const turnuvaAc = (ayarlar: TurnuvaAyarlari) => oturumluIstek<Turnuva>('POST', '/turnuvalar', ayarlar);
 /** Yalnız taslak silinir, başvuruları da birlikte gider. */

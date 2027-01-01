@@ -92,6 +92,8 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-17 | İtiraz açma, iletme ve karar | P2 | Mevcut | Yeni |
 | FR-18 | PDF ve CSV rapor | P2 | Mevcut | Yeni |
 | FR-19 | Profil: ad, Elo ve şifre değiştirme, kendi turnuvaları | P2 | **Yeni** | Yeni |
+| FR-20 | Oyuncu sayfası: turnuvadaki durumu, maçları ve genel istatistiği | P2 | İstatistik **yeni**, diğerleri mevcut | Yeni |
+| FR-21 | Başvuruyu geri çekme ve turnuvadan çekilme | P2 | **Yeni** | Yeni |
 
 ### Kabul koşulları: hesap
 | Koşul | Durum | Beklenen | Seviye |
@@ -137,6 +139,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-05.2 | Olmayan turnuva açılır | 404, arayüzde anlaşılır mesaj | I |
 | FR-05.3 | Turnuva detayı açıkken sayfa yenilenir | Aynı turnuva açılır | E |
 | FR-05.4 | Turnuva listesinde ad yazılır | Yalnız eşleşen turnuvalar görünür. Büyük harf ve Türkçe harf farkı aranmaz, durum filtresiyle birlikte çalışır. Kaç turnuva bulunduğu veya bulunamadığı yazar | E |
+| FR-05.5 | Oyuncu turnuva listesini açar | Başvurduğu turnuvaların kartında "Bu turnuvaya başvurdunuz" yazar ve bunlar başta durur | E |
 | FR-06.1 | Organizatör hakem listesini açar | Yalnız hakemler; ad, ID ve rol görünür, e-posta görünmez | I |
 | FR-06.2 | Organizatör olmayan biri listeyi ister | 403 | I |
 | FR-06.3 | İkinci baş hakem veya aynı masa hakemi ikinci kez atanır | 409 | U |
@@ -174,6 +177,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-10.9 | Tur başlar, maçlar listelenir | Her maçta masa numarası yazar. BAY geçen oyuncuda masa numarası değil "BAY", 1 puan ve "Rakip yok" yazar | E |
 | FR-10.10 | Oyuncu sayısı tekken tur eşleştirilir | İki yöntemde de BAY son sıradadır, maçlar Masa 1'den başlar | U |
 | FR-10.11 | Başlangıç günü gelmeden ilk tur başlatılır | 409, turnuva `TASLAK` kalır. Baş hakem hangi gün başlatabileceğini görür. Gün Türkiye saatine göredir | U, I, E |
+| FR-10.12 | Oyuncu, oynadığı turnuvanın maçlarını açar | Kendi maçı listenin başındadır ve "Sizin maçınız" yazar. Masa numaraları değişmez | E |
 | FR-11.1 | Atanmış masa hakemi sonuç girer | Sonuç kaydolur, puan durumu değişir | I, E |
 | FR-11.2 | Atanmamış hakem, baş hakem veya oyuncu bu yoldan sonuç girer | 403 | I |
 | FR-11.3 | Girilmiş sonucun yerine geri almadan farklı sonuç girilir | 409 | I |
@@ -194,6 +198,24 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-14.5 | Oyuncu, oynadığı turnuvanın puan durumunu açar | Kendi satırında "Siz" yazar | E |
 | FR-14.6 | Onaylı oyuncu, ilk tur başlamadan puan durumunu veya maç listesini ister | 403, ilk tur başlayınca görür | I |
 | FR-14.7 | Tur çizgisinde açılmış bir tura basılır | O turun maçları ve sonuçları gelir. Geçmiş turda sonuç düğmesi yoktur, puan durumu güncel kalır. "Son tura dön" güncel turu getirir | E |
+| FR-20.1 | Puan durumunda bir oyuncunun adına basılır | Oyuncunun sayfası açılır: sırası, puanı, turnuva başındaki Elo'su ve tur tur maçları (renk, rakip, sonuç, puan). Rakibin adı da kendi sayfasını açar | E |
+| FR-20.2 | Oyuncunun sonuçsuz maçı veya BAY'ı var | Sonuçsuz maçta "Bekleniyor" yazar. İkisi de galibiyet sayılmaz, BAY'ın 1 puanı turnuva puanında kalır | E |
+| FR-20.3 | Hakem sonuç girer, oyuncu sayfası açık | Sayfa yenilenmeden sonuç, puan ve sayılar değişir | E |
+| FR-20.4 | Turnuvada oynamayan birinin sayfası adresten açılır | "Bu oyuncu bu turnuvada oynamıyor." yazar | E |
+| FR-20.5 | Turnuvanın maçlarını göremeyen biri oyuncu sayfasını adresten açar | Sunucu 403 verir (FR-14.3), sayfada yetkisi olmadığı yazar | E |
+| FR-20.6 | Oyuncunun genel istatistiği istenir | Bütün turnuvalardaki galibiyet, beraberlik ve yenilgileri gelir. Sonuçsuz maç ve BAY sayılmaz | U, I |
+| FR-20.7 | Genel istatistiği başka biri ister | Giriş yapmış herkes toplamı görür. Turnuva turnuva dökümde yalnız puan durumunu görebildiği turnuvalar vardır, yoksa FR-14.3 delinirdi. Oyuncu olmayan ID 404 alır | I |
+| FR-20.8 | Oyuncu sayfasında genel istatistiğe bakılır | Toplam ve turnuva turnuva grafik çıkar, sayılar yazıyla da yer alır. Sonuçlanmış maçı yoksa "Henüz oynanmış maçı yok." yazar | E |
+| FR-21.1 | Oyuncu, turnuva başlamadan başvurusunu geri çeker | 204, onaylanmış olsa da silinir. Yeniden başvurabilir, yine onay bekler | I, E |
+| FR-21.2 | Başlamış turnuvada başvuru geri çekilir / başvurusu yoktur / oyuncu değildir | 409 / 404 / 403 | I |
+| FR-21.3 | Oyuncu süren turnuvadan çekilir | Oynanmamış maçını rakibi kazanır, girilmiş sonuçlar değişmez. Puanı ve sırası kalır, adının yanında "Çekildi" yazar | I, E |
+| FR-21.4 | Hollanda sisteminde çekilmeden sonra tur başlar | Çekilen oyuncu eşleşmez | I |
+| FR-21.5 | Döner sistemde çekilmeden sonra tur başlar | Fikstür değişmez: sırası gelen rakip maçı kazanmış sayılır. İki oyuncu da çekildiyse veya çekilene BAY düştüyse maç açılmaz | I |
+| FR-21.6 | Çekilmelerden sonra ikiden az oyuncu kalır | Yeni tur 409 alır, baş hakem turnuvayı bitirebilir ve ekranda bunu görür | I, E |
+| FR-21.7 | Baş hakem, gelmeyen oyuncuyu turnuvadan çeker | Oyuncunun kendisi çekilmiş gibi olur | I, E |
+| FR-21.8 | Taslakta veya biten turnuvada, ya da ikinci kez çekilme / turnuvada olmayan oyuncu çekilir / baş hakem olmayan biri başkasını çeker / baş hakem turnuvada olmayan birini çeker | 409 / 403 / 403 / 404 | I |
+| FR-21.9 | Çekilmeyle kapanan maçın sonucu değiştirilir | Masa hakemi geri alamaz (409), baş hakem düzeltebilir | I |
+| FR-21.10 | Oyuncu başvurusunu geri çekerken organizatör aynı anda onaylar | İkisi de anlaşılır yanıt alır (500 yok), başvuru silinmiş kalır | I |
 | FR-15.1 | Hakem sonuç girer, oyuncu puan sayfası açık | Sayfa yenilenmeden puan değişir | E |
 | FR-15.2 | İtiraz açılır | Olay hakemlere gider, oyuncuya gitmez | I |
 | FR-15.3 | Canlı izleyen varken 20 maça aynı anda sonuç girilir | Hepsi 200, abone bağlı kalır ve 20 olayı alır | I |
@@ -225,13 +247,13 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | E2E-01 | Organizatör turnuva açar ve hakem atar → oyuncular başvurur → organizatör onaylar → baş hakem tur başlatır → masa hakemi sonuç girer → puan durumu değişir → baş hakem turnuvayı bitirir | E |
 
 ## İş kuralları
-Hepsi MatOps kodundan gelir. BR-04'teki en az bir masa hakemi şartını (FR-10.7) ve aynı anda tek turnuva kuralını (FR-06.13), BR-03'teki hakem değiştirmeyi (FR-06.6) ve turnuva silmeyi (FR-04.11) biz ekledik.
+Hepsi MatOps kodundan gelir. BR-04'teki en az bir masa hakemi şartını (FR-10.7) ve aynı anda tek turnuva kuralını (FR-06.13), BR-03'teki hakem değiştirmeyi (FR-06.6) turnuva silmeyi (FR-04.11) ve BR-11'i (FR-21) biz ekledik.
 
 | ID | Kural |
 |---|---|
 | BR-01 | Her hesabın tek rolü vardır ve kayıtta seçilir. Hakem rolü tek başına yetki vermez, turnuvaya atanmak gerekir |
 | BR-02 | Turnuva yalnız `TASLAK → DEVAM → BITTI` yönünde ilerler. İlk tur `DEVAM`'a geçirir, `BITTI` geri alınamaz |
-| BR-03 | Ayar, tarih, hakem atama ve çıkarma, başvuru, onay ve turnuvayı silme yalnız `TASLAK` durumunda yapılır. Atanmış hakem `DEVAM` durumunda da değiştirilebilir |
+| BR-03 | Ayar, tarih, hakem atama ve çıkarma, başvuru, başvuruyu geri çekme, onay ve turnuvayı silme yalnız `TASLAK` durumunda yapılır. Atanmış hakem `DEVAM` durumunda da değiştirilebilir |
 | BR-04 | Bir turnuvada tek baş hakem, birden çok masa hakemi olabilir. İlk tur için en az bir masa hakemi gerekir. Bir hakem aynı anda yalnız bir bitmemiş turnuvada görev alır |
 | BR-05 | Başlangıç sırası: azalan Elo, sonra Türkçe ada göre, sonra kullanıcı ID'si |
 | BR-06 | Aynı iki oyuncu aynı turnuvada ikinci kez eşleşmez |
@@ -239,6 +261,7 @@ Hepsi MatOps kodundan gelir. BR-04'teki en az bir masa hakemi şartını (FR-10.
 | BR-08 | Döner sistemde tur sayısı otomatiktir: oyuncu sayısı çiftse bir eksiği, tekse kendisi |
 | BR-09 | Masa hakemi yalnız güncel turda işlem yapar. Geçmiş turu yalnız baş hakem düzeltir |
 | BR-10 | İtiraz kararı maç sonucunu kendiliğinden değiştirmez |
+| BR-11 | Turnuvadan çekilme yalnız `DEVAM` durumunda olur ve geri alınamaz. Oynanmamış maçı rakip kazanır, bu maç puan durumunda ve istatistikte normal galibiyet ve yenilgi sayılır |
 
 ## API hata kodları
 AI Agent'ın beklenen sonuçları bu tablodan gelir.

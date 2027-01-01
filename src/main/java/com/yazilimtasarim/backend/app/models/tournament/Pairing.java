@@ -6,6 +6,7 @@ public enum Pairing {
     HOLLANDA {
         @Override public void requireRounds(Integer rounds) { if (rounds == null) throw invalidRounds(); }
         @Override public Integer roundCount(Integer planned, int players) { return planned; }
+        @Override public boolean keepsWithdrawn() { return false; }
         @Override public String label() { return "Temel Hollanda"; }
     },
     DONER {
@@ -14,6 +15,8 @@ public enum Pairing {
         @Override public Integer roundCount(Integer planned, int players) {
             return players % 2 == 0 ? players - 1 : players;
         }
+        // Fikstür ilk turda bellidir. Çekilen çıkarılsaydı kalanların rakipleri değişir, aynı iki kişi yeniden eşleşebilirdi.
+        @Override public boolean keepsWithdrawn() { return true; }
         @Override public String label() { return "Döner sistem"; }
     };
 
@@ -22,6 +25,9 @@ public enum Pairing {
 
     /** Turnuvanın toplam tur sayısı. */
     public abstract Integer roundCount(Integer planned, int players);
+
+    /** Turnuvadan çekilen oyuncu sonraki turların eşleştirmesinde kalır mı? (FR-21.4, FR-21.5) */
+    public abstract boolean keepsWithdrawn();
 
     /** Raporda görünen ad. */
     public abstract String label();

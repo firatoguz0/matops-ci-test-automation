@@ -17,6 +17,7 @@ import { useVeri } from '../components/useVeri';
 import { VeriBekleme } from '../components/VeriBekleme';
 import type { Kullanici } from '../services/hesap';
 import { kararBekliyor } from '../services/itirazlar';
+import { cekildiMi } from '../services/maclar';
 import {
   basvuruDurumu,
   duzenleyebilir,
@@ -99,6 +100,7 @@ function Detay({ kullanici, yenile, ...detay }: DetayProps) {
       )}
       {tur && (
         <TurBolumu
+          turnuvaId={turnuva.id}
           tur={tur}
           gecmisTur={gecmisTur}
           gecmisMaclar={maclar.filter((mac) => mac.turNo === gecmisTur)}
@@ -123,7 +125,15 @@ function Detay({ kullanici, yenile, ...detay }: DetayProps) {
           islem={islem}
         />
       )}
-      {basvuru && <BasvurumBolumu turnuva={turnuva} durum={basvuru} elo={kullanici.elo} islem={islem} />}
+      {basvuru && (
+        <BasvurumBolumu
+          turnuva={turnuva}
+          durum={basvuru}
+          elo={kullanici.elo}
+          cekildi={tur !== null && cekildiMi(tur, kullanici.id)}
+          islem={islem}
+        />
+      )}
       <HakemlerBolumu
         turnuva={turnuva}
         hakemler={hakemler}

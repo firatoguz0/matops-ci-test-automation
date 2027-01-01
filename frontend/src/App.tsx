@@ -3,6 +3,7 @@ import { UstCubuk } from './components/UstCubuk';
 import { ROL_ADLARI } from './metinler';
 import { GirisEkrani } from './screens/GirisEkrani';
 import { KayitEkrani } from './screens/KayitEkrani';
+import { OyuncuEkrani } from './screens/OyuncuEkrani';
 import { ProfilEkrani } from './screens/ProfilEkrani';
 import { TurnuvaDuzenlemeEkrani } from './screens/TurnuvaDuzenlemeEkrani';
 import { TurnuvaEkrani } from './screens/TurnuvaEkrani';
@@ -28,7 +29,7 @@ function OturumluEkranlar({ kullanici }: { kullanici: Kullanici }) {
   );
 }
 
-// key: başka bir turnuvaya geçilince ekran baştan açılır, önceki turnuvanın verisi görünmez.
+// key: başka bir turnuvaya veya oyuncuya geçilince ekran baştan açılır, öncekinin verisi görünmez.
 function ekraniSec(adres: Adres, kullanici: Kullanici) {
   switch (adres.ekran) {
     case 'liste':
@@ -41,6 +42,15 @@ function ekraniSec(adres: Adres, kullanici: Kullanici) {
       return <TurnuvaEkrani key={adres.id} id={adres.id} kullanici={kullanici} />;
     case 'duzenle':
       return <TurnuvaDuzenlemeEkrani key={adres.id} id={adres.id} kullanici={kullanici} />;
+    case 'oyuncu':
+      return (
+        <OyuncuEkrani
+          key={`${adres.id}-${adres.oyuncuId}`}
+          turnuvaId={adres.id}
+          oyuncuId={adres.oyuncuId}
+          kullanici={kullanici}
+        />
+      );
   }
 }
 

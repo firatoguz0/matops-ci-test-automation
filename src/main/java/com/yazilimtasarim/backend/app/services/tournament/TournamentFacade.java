@@ -4,10 +4,13 @@ import com.yazilimtasarim.backend.app.exceptions.ApiException;
 import com.yazilimtasarim.backend.app.http.requests.match.ScoreRequest;
 import com.yazilimtasarim.backend.app.http.resources.match.*;
 import com.yazilimtasarim.backend.app.http.resources.round.RoundResource;
+import com.yazilimtasarim.backend.app.models.auth.Role;
 import com.yazilimtasarim.backend.app.models.auth.User;
 import com.yazilimtasarim.backend.app.models.match.*;
+import com.yazilimtasarim.backend.app.models.registration.Registration;
 import com.yazilimtasarim.backend.app.models.tournament.Tournament;
 import com.yazilimtasarim.backend.app.repositories.match.MatchRepository;
+import com.yazilimtasarim.backend.app.repositories.registration.RegistrationRepository;
 import com.yazilimtasarim.backend.app.repositories.round.RoundRepository;
 import com.yazilimtasarim.backend.app.repositories.tournament.TournamentRepository;
 import com.yazilimtasarim.backend.app.services.match.EnterScoreCommand;
@@ -26,12 +29,14 @@ public class TournamentFacade {
     private final RoundRepository rounds;
     private final RoundService play;
     private final AppealRepository appeals;
+    private final RegistrationRepository registrations;
     private final TournamentPublisher events;
 
     public TournamentFacade(TournamentRepository tournaments, MatchRepository matches,
                             RoundRepository rounds, RoundService play, AppealRepository appeals,
-                            TournamentPublisher events) {
+                            RegistrationRepository registrations, TournamentPublisher events) {
         this.appeals = appeals;
+        this.registrations = registrations;
         this.events = events;
         this.tournaments = tournaments;
         this.matches = matches;
@@ -59,6 +64,29 @@ public class TournamentFacade {
         t.finish();
         var state = play.standings(t);
         events.standings("TURNUVA_BITTI", state);
+        return state;
+    }
+
+    /** Oyuncu kendisi çekilir. */
+    public RoundResource withdraw(User actor, long id) {
+        actor.require(Role.OYUNCU);
+        var t = tournaments.lockOrFail(id);
+        registrations.findByTournamentIdAndPlayerId(id, actor.getId()).filter(Registration::isApproved)
+                .orElseThrow(ApiException::forbidden);
+        return withdrawn(t, actor.getId(), actor);
+    }
+
+    /** Baş hakem gelmeyen oyuncuyu çeker. */
+    public RoundResource withdrawPlayer(User actor, long id, long playerId) {
+        var t = tournaments.lockOrFail(id);
+        t.requireChief(actor);
+        return withdrawn(t, playerId, actor);
+    }
+
+    private RoundResource withdrawn(Tournament t, long playerId, User actor) {
+        play.withdraw(t, playerId, actor.getId());
+        var state = play.standings(t);
+        events.standings("OYUNCU_CEKILDI", state);
         return state;
     }
 

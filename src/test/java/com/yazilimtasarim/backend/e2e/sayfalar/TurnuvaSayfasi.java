@@ -76,6 +76,29 @@ public class TurnuvaSayfasi extends ListeliSayfa {
 
     public void basvur() { tikla("basvur"); }
 
+    /** Onaylayarak geri çeker ve "Turnuvaya başvur" düğmesinin gelmesini bekler. */
+    public void basvuruyuGeriCek() {
+        tikla("basvuruyu-geri-cek");
+        tikla("basvuruyu-geri-cek-onayla");
+        bekle("basvur");
+    }
+
+    /** Çekilmek ister, onaylamaz. Ekranda yazan uyarıyı döndürür. */
+    public String cekilmektenVazgec() {
+        tikla("turnuvadan-cekil");
+        String uyari = metin("turnuvadan-cekil-uyarisi");
+        tikla("turnuvadan-cekil-vazgec");
+        bekle("turnuvadan-cekil");
+        return uyari;
+    }
+
+    /** Onaylayarak çekilir ve sayfanın bunu yazmasını bekler. */
+    public void cekil() {
+        tikla("turnuvadan-cekil");
+        tikla("turnuvadan-cekil-onayla");
+        satir("basvuru-durumu", "Çekildi");
+    }
+
     /** Oyuncunun kendi başvurusu: "Onay bekliyor" veya "Onaylandı". */
     public String basvuruDurumu() { return metin("basvuru-durumu"); }
 
@@ -90,6 +113,8 @@ public class TurnuvaSayfasi extends ListeliSayfa {
     public String baslamaGunu() { return metin("baslama-gunu"); }
 
     public boolean turBaslatilabilirMi() { return bekle("tur-baslat").isEnabled(); }
+
+    public boolean turBaslatmaVarMi() { return varMi("tur-baslat"); }
 
     /** Sıradaki turu başlatır ve o turun maçlarının görünmesini bekler. */
     public void turBaslat(int tur) {
@@ -107,6 +132,12 @@ public class TurnuvaSayfasi extends ListeliSayfa {
 
     /** Oyuncunun maç satırında yazan her şey. */
     public String mac(String oyuncu) { return satir("mac", oyuncu).getText(); }
+
+    /** Gösterilen maçların yazıları, ekrandaki sırayla. */
+    public List<String> maclar() {
+        bekle("mac");
+        return metinler("mac");
+    }
 
     /** Maçları gösterilen tur, örneğin "2. tur maçları". */
     public String turBasligi() { return metin("tur-basligi"); }
@@ -157,6 +188,12 @@ public class TurnuvaSayfasi extends ListeliSayfa {
         new WebDriverWait(tarayici, Duration.ofSeconds(5)).ignoring(StaleElementReferenceException.class)
                 .withMessage(oyuncu + " oyuncusunun puanı " + puan + " olmadı")
                 .until(t -> puan(oyuncu).equals(puan));
+    }
+
+    /** Puan durumunda oyuncunun adına basar. */
+    public OyuncuSayfasi oyuncuyaGir(String oyuncu) {
+        satirdaki("puan-satiri", oyuncu, "oyuncu-sayfasi").click();
+        return new OyuncuSayfasi(tarayici).acilmasiniBekle(oyuncu);
     }
 
     public void oyuncuAra(String metin) { yaz("oyuncu-ara", metin); }
@@ -245,6 +282,11 @@ public class TurnuvaSayfasi extends ListeliSayfa {
     public TurnuvalarSayfasi sil() {
         tikla("turnuvayi-sil");
         tikla("silmeyi-onayla");
+        return new TurnuvalarSayfasi(tarayici).acilmasiniBekle();
+    }
+
+    public TurnuvalarSayfasi listeyeDon() {
+        tikla("listeye-don");
         return new TurnuvalarSayfasi(tarayici).acilmasiniBekle();
     }
 
