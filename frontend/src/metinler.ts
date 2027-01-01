@@ -15,10 +15,10 @@ export const ROL_ADLARI: Record<Rol, string> = {
 };
 
 /** Giriş ve kayıt ekranının sol tarafı. */
-export const TANITIM: { tas: TasTuru; yazi: string }[] = [
-  { tas: 'piyon', yazi: 'Başvuru ve hakem atama' },
-  { tas: 'at', yazi: 'Otomatik eşleştirme' },
-  { tas: 'vezir', yazi: 'Canlı puan durumu' },
+export const TANITIM: Adim[] = [
+  { tas: 'piyon', baslik: 'Başvuru ve hakem atama', aciklama: 'Oyuncular başvurur, organizatör onaylar ve hakemleri atar.' },
+  { tas: 'at', baslik: 'Otomatik eşleştirme', aciklama: 'Hollanda ve döner sistemde maçlar kendiliğinden hazırlanır.' },
+  { tas: 'vezir', baslik: 'Canlı puan durumu', aciklama: 'Sonuç girilince puanlar sayfa yenilenmeden değişir.' },
 ];
 
 export const TURNUVAM_YOK: Record<Rol, string> = {

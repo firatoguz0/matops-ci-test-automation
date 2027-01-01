@@ -5,16 +5,14 @@ const KENAR = 4;
 /** Karenin sırası ve üstündeki taş. */
 type Dizilis = Partial<Record<number, TasTuru>>;
 
-const GIRIS_DIZILISI: Dizilis = { 1: 'at', 6: 'vezir', 8: 'kale', 15: 'piyon' };
-
 interface Props {
-  taslar?: Dizilis;
-  satirSayisi?: number;
+  taslar: Dizilis;
+  satirSayisi: number;
   boyut?: number;
 }
 
 /** Süs tahtası. */
-export function Tahta({ taslar = GIRIS_DIZILISI, satirSayisi = KENAR, boyut = 48 }: Props) {
+export function Tahta({ taslar, satirSayisi, boyut = 48 }: Props) {
   return (
     <div className="tahta" aria-hidden="true">
       {Array.from({ length: KENAR * satirSayisi }, (_, kare) => {
