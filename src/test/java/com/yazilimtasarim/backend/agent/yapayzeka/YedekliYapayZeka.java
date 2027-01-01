@@ -9,11 +9,15 @@ import java.util.List;
 import java.util.Properties;
 import java.util.stream.Collectors;
 
-/** Servisleri sırayla dener, ilk cevap vereni kullanır. Aynı servise ikinci kez sormaz, günlük hak azdır. */
+/**
+ * Servisleri sırayla dener, ilk cevap vereni kullanır. Cevap vermeyen servisi bu çalıştırmada bir daha beklemez:
+ * günlük hak azdır ve her bekleme dakikalar sürebilir.
+ */
 public class YedekliYapayZeka implements YapayZeka {
     private final List<YapayZeka> servisler;
+    private final List<Hata> hatalar = new ArrayList<>();
 
-    public YedekliYapayZeka(List<YapayZeka> servisler) { this.servisler = servisler; }
+    public YedekliYapayZeka(List<YapayZeka> servisler) { this.servisler = new ArrayList<>(servisler); }
 
     /** Modelleri ayarlar.properties dosyasından kurar. Anahtar yoksa her soruda bunu söyleyen bir servis döner. */
     public static YapayZeka ayarlardan(String anahtar) {
@@ -35,19 +39,19 @@ public class YedekliYapayZeka implements YapayZeka {
 
     @Override
     public Cevap sor(String soru, JsonNode sema) {
-        var hatalar = new ArrayList<Hata>();
-        for (var servis : servisler) {
+        while (!servisler.isEmpty()) {
             try {
-                var cevap = servis.sor(soru, sema);
-                return new Cevap(cevap.model(), cevap.icerik(), nedenler(hatalar));
+                var cevap = servisler.get(0).sor(soru, sema);
+                return new Cevap(cevap.model(), cevap.icerik(), nedenler());
             } catch (Hata e) {
                 hatalar.add(e);
+                servisler.remove(0);
             }
         }
-        throw new Hata(nedenler(hatalar));
+        throw new Hata(nedenler());
     }
 
-    private static String nedenler(List<Hata> hatalar) {
+    private String nedenler() {
         return hatalar.stream().map(Hata::getMessage).collect(Collectors.joining("; "));
     }
 }

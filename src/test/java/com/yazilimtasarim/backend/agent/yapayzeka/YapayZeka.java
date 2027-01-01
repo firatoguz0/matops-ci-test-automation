@@ -8,6 +8,11 @@ public interface YapayZeka {
     /** yedekNedeni: önceki modeller neden cevap vermedi. Asıl model cevap verdiyse boştur. */
     record Cevap(String model, JsonNode icerik, String yedekNedeni) {
         public Cevap(String model, JsonNode icerik) { this(model, icerik, ""); }
+
+        /** Raporda görünen ad. */
+        public String yazan() {
+            return yedekNedeni.isEmpty() ? model : model + " (yedek). Asıl model cevap vermedi: " + yedekNedeni;
+        }
     }
 
     /** Servis cevap veremedi. Agent bu yüzden kalmaz, onaylı senaryolarla sürer (AI-07.2). */

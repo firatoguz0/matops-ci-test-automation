@@ -39,6 +39,18 @@ class Ai07YedekModelTest {
     }
 
     @Test
+    @DisplayName("AI-07.1: Cevap vermeyen model aynı çalıştırmada yeniden beklenmez")
+    void cevapVermeyeneTekrarSorulmaz() {
+        var servis = new YedekliYapayZeka(List.of(bozuk("asıl"), calisan("yedek")));
+
+        servis.sor("Birinci", NullNode.getInstance());
+        var ikinci = servis.sor("İkinci", NullNode.getInstance());
+
+        assertThat(ikinci.yedekNedeni()).isEqualTo("asıl bozuk");
+        assertThat(sorulanlar).containsExactly("asıl", "yedek", "yedek");
+    }
+
+    @Test
     @DisplayName("AI-07.2: İkisi de çalışmazsa hata iki nedeni de söyler")
     void ikisiDeCalismaz() {
         assertThatThrownBy(() -> sor(bozuk("asıl"), bozuk("yedek"))).isInstanceOf(YapayZeka.Hata.class)
