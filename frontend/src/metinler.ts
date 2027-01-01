@@ -141,6 +141,12 @@ export const GIRIS_HATALARI = {
   sifre: 'Şifrenizi yazın.',
 };
 
+export const SIFRE_HATALARI = {
+  eskiSifre: 'Şu anki şifrenizi yazın.',
+  yeniSifre: KAYIT_HATALARI.sifre,
+  tekrar: 'İki yeni şifre aynı değil.',
+};
+
 export const TURNUVA_HATALARI = {
   ad: 'Turnuvanın adını yazın (en çok 150 karakter).',
   tempo: 'Tempoyu yazın, örneğin 15+10 (en çok 60 karakter).',

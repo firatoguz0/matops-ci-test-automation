@@ -351,6 +351,18 @@ a.dugme-ana,
   text-decoration: none;
 }
 
+.ust-cubuk .profil-baglantisi {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.profil-duzeni {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
+  align-items: start;
+  gap: 1rem;
+}
+
 /* Turnuva ekranları */
 .sayfa,
 .bolum {
@@ -834,6 +846,7 @@ tr:nth-child(odd) .sira {
 }
 
 .bilgiler dt {
+  flex: none;
   color: var(--acik-yesil);
 }
 

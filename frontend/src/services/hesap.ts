@@ -1,5 +1,5 @@
 import { adreseGec, LISTE_ADRESI } from './adres';
-import { istek } from './api';
+import { istek, oturumluIstek } from './api';
 import { guncelOturum, oturumuKaydet, oturumuSil, type Oturum } from './oturum';
 
 export type Rol = 'OYUNCU' | 'MASA_HAKEMI' | 'BAS_HAKEM' | 'ORGANIZATOR';
@@ -31,6 +31,18 @@ export async function girisYap(email: string, sifre: string): Promise<void> {
   adreseGec(LISTE_ADRESI);
   oturumuKaydet({ token, kullanici });
 }
+
+/** Elo yalnız oyuncuda gönderilir. Oturumdaki bilgiler de yenilenir, üst çubukta yeni ad yazar. */
+export async function bilgileriDegistir(bilgiler: { ad: string; elo?: number }): Promise<Kullanici> {
+  const kullanici = await oturumluIstek<Kullanici>('PUT', '/ben', bilgiler);
+  const oturum = guncelOturum();
+  if (oturum) oturumuKaydet({ ...oturum, kullanici });
+  return kullanici;
+}
+
+/** Kişinin diğer oturumları kapanır, bu oturum açık kalır (FR-19.5). */
+export const sifreDegistir = (eskiSifre: string, yeniSifre: string) =>
+  oturumluIstek<void>('PUT', '/ben/sifre', { eskiSifre, yeniSifre });
 
 /** Tarayıcıdaki oturum hemen silinir, sonraki kullanıcı listeden başlar. Sunucuya ulaşılamazsa oradaki token en geç 12 saatte dolar. */
 export async function cikisYap(): Promise<void> {

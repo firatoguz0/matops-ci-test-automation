@@ -23,7 +23,7 @@ Projede sekiz klasik GoF (Gang of Four) deseni ile iki kurumsal uygulama kalıb�
 
 ## Sonuç akışı
 
-Masa hakemi, sürümü `0` olan bir maçta beyazın kazandığını bildiriyor. [ApiRoutes.java](../src/main/java/com/yazilimtasarim/backend/routes/ApiRoutes.java#L73) bu isteği `MatchController.score()` metoduna yönlendirir.
+Masa hakemi, sürümü `0` olan bir maçta beyazın kazandığını bildiriyor. [ApiRoutes.java](../src/main/java/com/yazilimtasarim/backend/routes/ApiRoutes.java#L75) bu isteği `MatchController.score()` metoduna yönlendirir.
 
 ```http
 PUT /api/maclar/42/sonuc HTTP/1.1

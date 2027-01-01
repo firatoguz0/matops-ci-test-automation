@@ -1,0 +1,49 @@
+package com.yazilimtasarim.backend.e2e;
+
+import com.yazilimtasarim.backend.app.models.auth.Role;
+import com.yazilimtasarim.backend.destek.TarayiciTesti;
+import com.yazilimtasarim.backend.destek.TestVerisi;
+import com.yazilimtasarim.backend.e2e.sayfalar.GirisSayfasi;
+import org.junit.jupiter.api.DisplayName;
+import org.junit.jupiter.api.Tag;
+import org.junit.jupiter.api.Test;
+import static org.assertj.core.api.Assertions.assertThat;
+
+@Tag("e2e")
+@Tag("FR-19")
+@DisplayName("FR-19 Profil ekranı")
+class Fr19ProfilEkraniTest extends TarayiciTesti {
+    @Test
+    @DisplayName("FR-19.1: Oyuncu adını ve Elo'sunu değiştirir, yeni ad üst çubukta yazar ve yenileyince kalır")
+    void adVeEloDegisir() {
+        var profil = GirisSayfasi.ac(tarayici, adres).girisYap(kayitliOyuncu("Ada", 1500)).profiliAc();
+
+        profil.adVeEloKaydet("Ada Yılmaz", 1620);
+        assertThat(profil.kullaniciAdi()).isEqualTo("Ada Yılmaz");
+
+        tarayici.navigate().refresh();
+        assertThat(profil.acilmasiniBekle().kullaniciAdi()).isEqualTo("Ada Yılmaz");
+        assertThat(profil.elo()).isEqualTo("1620");
+    }
+
+    @Test
+    @DisplayName("FR-19.4, FR-19.5: Yanlış eski şifre reddedilir, doğrusuyla şifre değişir ve yalnız yenisiyle girilir")
+    void sifreDegisir() {
+        var baran = kayitli("Baran", Role.BAS_HAKEM);
+        String yeni = TestVerisi.yeniSifre();
+        var profil = GirisSayfasi.ac(tarayici, adres).girisYap(baran).profiliAc();
+        assertThat(profil.eloVarMi()).isFalse();
+
+        profil.sifreDegistir(TestVerisi.yeniSifre(), yeni);
+        assertThat(profil.sifreHatasi()).isEqualTo("Eski şifreniz hatalı.");
+
+        profil.sifreDegistir(baran.sifre(), yeni);
+        profil.sifreDegismesiniBekle();
+        // Oturum açık kalır, çıkışı kullanıcı yapar.
+        var giris = profil.cikisYap();
+
+        giris.bilgileriGonder(baran.eposta(), baran.sifre());
+        assertThat(giris.hata()).isEqualTo("E-posta veya şifre hatalı.");
+        assertThat(giris.girisYap(new Kullanici("Baran", baran.eposta(), yeni)).kullaniciAdi()).isEqualTo("Baran");
+    }
+}

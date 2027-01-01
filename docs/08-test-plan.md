@@ -117,6 +117,7 @@ MatOps'tan gelen 25 test `02`'deki koşullarla tek tek karşılaştırıldı (27
 |---|---|
 | `Fr01KayitTest` | FR-01.1, FR-01.3, FR-01.6 |
 | `Fr02GirisTest` | FR-02.1, FR-02.2, FR-02.5, FR-02.6 |
+| `Fr19ProfilEkraniTest` | FR-19.1, FR-19.4, FR-19.5 |
 | `Fr03RolMenusuTest` | FR-03.1 |
 | `Fr04TurnuvaDuzenlemeTest` | FR-04.6 |
 | `Fr04TurSayisiUyarisiTest` | FR-04.7 |

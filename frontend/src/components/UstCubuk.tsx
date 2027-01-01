@@ -1,4 +1,4 @@
-import { LISTE_ADRESI } from '../services/adres';
+import { LISTE_ADRESI, PROFIL_ADRESI } from '../services/adres';
 import { Logo } from './Logo';
 
 interface Props {
@@ -15,7 +15,10 @@ export function UstCubuk({ ad, rol, cikis }: Props) {
       </a>
       <span className="ust-cubuk-kisi">
         <span>
-          <strong data-testid="kullanici-adi">{ad}</strong> · <span data-testid="kullanici-rolu">{rol}</span>
+          <a className="profil-baglantisi" href={PROFIL_ADRESI} data-testid="profil" title="Profilim">
+            <strong data-testid="kullanici-adi">{ad}</strong>
+          </a>{' '}
+          · <span data-testid="kullanici-rolu">{rol}</span>
         </span>
         <button type="button" className="dugme-sade" data-testid="cikis" onClick={cikis}>
           Çıkış

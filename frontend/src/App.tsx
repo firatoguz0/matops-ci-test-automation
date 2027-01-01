@@ -3,6 +3,7 @@ import { UstCubuk } from './components/UstCubuk';
 import { ROL_ADLARI } from './metinler';
 import { GirisEkrani } from './screens/GirisEkrani';
 import { KayitEkrani } from './screens/KayitEkrani';
+import { ProfilEkrani } from './screens/ProfilEkrani';
 import { TurnuvaDuzenlemeEkrani } from './screens/TurnuvaDuzenlemeEkrani';
 import { TurnuvaEkrani } from './screens/TurnuvaEkrani';
 import { TurnuvalarEkrani } from './screens/TurnuvalarEkrani';
@@ -34,6 +35,8 @@ function ekraniSec(adres: Adres, kullanici: Kullanici) {
       return <TurnuvalarEkrani kullanici={kullanici} />;
     case 'yeni':
       return <YeniTurnuvaEkrani kullanici={kullanici} />;
+    case 'profil':
+      return <ProfilEkrani kullanici={kullanici} />;
     case 'turnuva':
       return <TurnuvaEkrani key={adres.id} id={adres.id} kullanici={kullanici} />;
     case 'duzenle':

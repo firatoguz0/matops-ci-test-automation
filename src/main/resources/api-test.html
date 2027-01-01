@@ -197,6 +197,8 @@ add('Oturum','Servis durumu','GET','/api/durum',everyone,'durum, proje, surum');
 add('Oturum','Hesap oluştur','POST','/api/kayit',everyone,user,{ad:'Ada',...credentials,rol:'OYUNCU',elo:1600});
 add('Oturum','Giriş yap','POST','/api/giris',everyone,'token (maskeli), expiresAt\nkullanici · '+user,credentials);
 add('Oturum','Profilim','GET','/api/ben',signed,user);
+add('Oturum','Bilgilerimi değiştir','PUT','/api/ben',signed+' · Elo yalnız oyuncuda',user,{ad:'Ada',elo:1600});
+add('Oturum','Şifremi değiştir','PUT','/api/ben/sifre',signed+' · Diğer oturumlar kapanır','204 · Gövde yok',{eskiSifre:'<parola>',yeniSifre:'<yeni parola>'});
 add('Oturum','Çıkış yap','POST','/api/cikis',signed,'204 · Gövde yok');
 add('Turnuvalar','Turnuvaları listele','GET','/api/turnuvalar',signed,'Liste · '+tournament);
 add('Turnuvalar','Turnuva oluştur','POST','/api/turnuvalar','Organizatör',tournament,example);
@@ -234,6 +236,8 @@ const fields = {
   email:'E-posta · Zorunlu, en çok 254 karakter',
   rol:'Zorunlu · ORGANIZATOR, BAS_HAKEM, MASA_HAKEMI veya OYUNCU',
   elo:'Tam sayı ≥ 0 · Yalnızca oyuncu için zorunlu, diğer rollerde gönderme',
+  eskiSifre:'Metin · Zorunlu, şu anki şifre',
+  yeniSifre:'Metin · Zorunlu, 8–128 karakter',
   tempo:'Metin · Zorunlu, en çok 60 karakter',
   eslestirmeTuru:'Zorunlu · HOLLANDA veya DONER',
   turSayisi:'Pozitif tam sayı · HOLLANDA için zorunlu. DONER için alanı kaldır veya null gönder',

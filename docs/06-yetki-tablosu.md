@@ -31,6 +31,8 @@ Rol tek başına yetmez, kişinin o turnuvayla ilişkisi de önemlidir (BR-01). 
 | POST | `/api/kayit` | Kayıt | Her zaman | HERKES |
 | POST | `/api/giris` | Giriş | Her zaman | HERKES |
 | GET | `/api/ben` | Kendi bilgileri | Her zaman | GIRISLI |
+| PUT | `/api/ben` | Kendi adını ve Elo'sunu değiştirme | Her zaman | GIRISLI |
+| PUT | `/api/ben/sifre` | Kendi şifresini değiştirme | Her zaman | GIRISLI |
 | POST | `/api/cikis` | Çıkış | Her zaman | GIRISLI |
 | GET | `/api/hakemler` | Atanabilecek hakemler | Her zaman | SAHIP, BASKA_ORGANIZATOR |
 | GET | `/api/turnuvalar` | Turnuva listesi | Her zaman | GIRISLI |
