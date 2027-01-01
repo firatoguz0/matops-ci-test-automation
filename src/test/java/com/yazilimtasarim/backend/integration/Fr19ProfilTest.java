@@ -6,6 +6,8 @@ import com.yazilimtasarim.backend.destek.ApiIstemcisi.Yanit;
 import com.yazilimtasarim.backend.destek.EntegrasyonTesti;
 import com.yazilimtasarim.backend.destek.HazirTurnuva;
 import com.yazilimtasarim.backend.destek.TestVerisi;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -87,6 +89,43 @@ class Fr19ProfilTest extends EntegrasyonTesti {
         assertThat(api.gonder("GET", "/ben", bora, null).kod()).isEqualTo(200);
         assertThat(api.girisYap(eposta, eski).kod()).isEqualTo(401);
         assertThat(api.girisYap(eposta, yeni).kod()).isEqualTo(200);
+    }
+
+    @Test
+    @DisplayName("FR-19.7: Herkes yalnız kendi turnuvalarını yeniden eskiye görür")
+    void kendiTurnuvalariGelir() {
+        var ada = hesap(TestVerisi.kayit("Ada", Role.OYUNCU, 1500));
+        var eski = HazirTurnuva.kurulum(api).oyuncu(ada).oyuncu("Bora", 1500).baslat();
+        var yeni = HazirTurnuva.kurulum(api).organizator(eski.organizator()).oyuncu(ada).kur();
+        HazirTurnuva.kurulum(api).oyuncu("Cem", 1500).kur();
+
+        assertThat(turnuvalari(eski.organizator())).containsExactly(yeni.id(), eski.id());
+        assertThat(turnuvalari(ada)).containsExactly(yeni.id(), eski.id());
+        assertThat(turnuvalari(eski.basHakem())).containsExactly(eski.id());
+        assertThat(turnuvalari(eski.masaHakemi())).containsExactly(eski.id());
+        assertThat(turnuvalari(hesap(TestVerisi.kayit("Derya", Role.OYUNCU, 1500)))).isEmpty();
+        // Alanlar turnuva listesindekiyle aynıdır.
+        assertThat(api.basarili("GET", "/ben/turnuvalar", eski.basHakem(), null).get(0))
+                .isEqualTo(api.basarili("GET", eski.yol(), ada, null));
+    }
+
+    @Test
+    @DisplayName("FR-19.7: Onaysız başvuru da görünür. Görevden alınan hakemin listesinden turnuva çıkar")
+    void basvuruGorunurAlinanGorevCikar() {
+        var turnuva = HazirTurnuva.kurulum(api).oyuncu("Bora", 1500).kur();
+        var ada = hesap(TestVerisi.kayit("Ada", Role.OYUNCU, 1500));
+        api.basarili("POST", turnuva.yol() + "/kayitlar", ada, null);
+        assertThat(turnuvalari(ada)).containsExactly(turnuva.id());
+
+        var masaHakemi = turnuva.masaHakemi();
+        api.basarili("DELETE", turnuva.yol() + "/hakemler/" + masaHakemi.id(), turnuva.organizator(), null);
+        assertThat(turnuvalari(masaHakemi)).isEmpty();
+    }
+
+    private List<Long> turnuvalari(Hesap kim) {
+        var idler = new ArrayList<Long>();
+        api.basarili("GET", "/ben/turnuvalar", kim, null).forEach(t -> idler.add(t.get("id").asLong()));
+        return idler;
     }
 
     private int eloDegistir(Hesap kim, int elo) {

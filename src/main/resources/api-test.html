@@ -198,6 +198,7 @@ add('Oturum','Hesap oluştur','POST','/api/kayit',everyone,user,{ad:'Ada',...cre
 add('Oturum','Giriş yap','POST','/api/giris',everyone,'token (maskeli), expiresAt\nkullanici · '+user,credentials);
 add('Oturum','Profilim','GET','/api/ben',signed,user);
 add('Oturum','Bilgilerimi değiştir','PUT','/api/ben',signed+' · Elo yalnız oyuncuda',user,{ad:'Ada',elo:1600});
+add('Oturum','Turnuvalarım','GET','/api/ben/turnuvalar',signed,'Liste · '+tournament);
 add('Oturum','Şifremi değiştir','PUT','/api/ben/sifre',signed+' · Diğer oturumlar kapanır','204 · Gövde yok',{eskiSifre:'<parola>',yeniSifre:'<yeni parola>'});
 add('Oturum','Çıkış yap','POST','/api/cikis',signed,'204 · Gövde yok');
 add('Turnuvalar','Turnuvaları listele','GET','/api/turnuvalar',signed,'Liste · '+tournament);

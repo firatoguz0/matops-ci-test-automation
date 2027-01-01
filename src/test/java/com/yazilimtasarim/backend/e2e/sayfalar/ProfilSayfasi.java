@@ -1,9 +1,10 @@
 package com.yazilimtasarim.backend.e2e.sayfalar;
 
+import java.util.List;
 import org.openqa.selenium.WebDriver;
 
 /** Üst çubuktaki Profil düğmesinin açtığı profil sayfası. */
-public class ProfilSayfasi extends Sayfa {
+public class ProfilSayfasi extends ListeliSayfa {
     public ProfilSayfasi(WebDriver tarayici) { super(tarayici); }
 
     public ProfilSayfasi acilmasiniBekle() {
@@ -35,6 +36,19 @@ public class ProfilSayfasi extends Sayfa {
     public String sifreHatasi() { return metin("sifre-hatasi"); }
 
     public void sifreDegismesiniBekle() { bekle("sifre-degisti"); }
+
+    /** "Turnuvalarım" bölümündeki adlar. */
+    public List<String> turnuvalarim() {
+        bekle("turnuvalarim-listesi");
+        return metinler("turnuva-adi");
+    }
+
+    public String turnuvamYokMesaji() { return metin("turnuvalarim-bos"); }
+
+    public TurnuvaSayfasi turnuvayaGir(String ad) {
+        satir("turnuva", ad).click();
+        return new TurnuvaSayfasi(tarayici).acilmasiniBekle();
+    }
 
     public GirisSayfasi cikisYap() {
         tikla("cikis");

@@ -27,6 +27,21 @@ class Fr19ProfilEkraniTest extends TarayiciTesti {
     }
 
     @Test
+    @DisplayName("FR-19.7: Profilde yalnız kişinin kendi turnuvaları yazar ve karta basınca turnuva açılır")
+    void kendiTurnuvalariGorunur() {
+        var oya = kayitli("Oya", Role.ORGANIZATOR);
+        turnuvaAc(oya, "Oya Kupası");
+        turnuvaAc(kayitli("Ece", Role.ORGANIZATOR), "Ece Kupası");
+
+        var profil = GirisSayfasi.ac(tarayici, adres).girisYap(oya).profiliAc();
+        assertThat(profil.turnuvalarim()).containsExactly("Oya Kupası");
+        profil.turnuvayaGir("Oya Kupası").cikisYap();
+
+        profil = GirisSayfasi.ac(tarayici, adres).girisYap(kayitliOyuncu("Ada")).profiliAc();
+        assertThat(profil.turnuvamYokMesaji()).isEqualTo("Henüz bir turnuvaya başvurmadınız.");
+    }
+
+    @Test
     @DisplayName("FR-19.6: Sağ üstteki Profil düğmesi profili açar, çıkış yalnız profil sayfasındadır")
     void cikisProfilSayfasindadir() {
         var liste = GirisSayfasi.ac(tarayici, adres).girisYap(kayitliOyuncu("Ada"));

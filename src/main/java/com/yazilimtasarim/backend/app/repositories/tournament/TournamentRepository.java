@@ -20,6 +20,15 @@ public interface TournamentRepository extends JpaRepository<Tournament, Long> {
             """)
     List<Tournament> findDraftsOfPlayer(Long playerId);
 
+    /** Kişinin açtığı, hakem olduğu veya başvurduğu turnuvalar, yeniden eskiye. */
+    @Query("""
+            select t from Tournament t where t.organizerId = :userId or t.chiefId = :userId
+            or :userId member of t.arbiterIds
+            or exists (select r.id from Registration r where r.tournamentId = t.id and r.player.id = :userId)
+            order by t.id desc
+            """)
+    List<Tournament> findOfUser(Long userId);
+
     default Tournament findOrFail(long id) {
         return findById(id).orElseThrow(() -> ApiException.missing("Turnuva"));
     }

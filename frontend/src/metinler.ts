@@ -14,6 +14,13 @@ export const ROL_ADLARI: Record<Rol, string> = {
   ORGANIZATOR: 'Organizatör',
 };
 
+export const TURNUVAM_YOK: Record<Rol, string> = {
+  OYUNCU: 'Henüz bir turnuvaya başvurmadınız.',
+  MASA_HAKEMI: 'Henüz bir turnuvada görevli değilsiniz.',
+  BAS_HAKEM: 'Henüz bir turnuvada görevli değilsiniz.',
+  ORGANIZATOR: 'Henüz bir turnuva açmadınız.',
+};
+
 export const DURUM_ADLARI: Record<TurnuvaDurumu, string> = {
   TASLAK: 'Taslak',
   DEVAM: 'Devam ediyor',

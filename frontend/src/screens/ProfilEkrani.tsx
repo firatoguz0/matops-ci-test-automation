@@ -3,6 +3,7 @@ import { Alan } from '../components/Alan';
 import { BolumSeridi } from '../components/BolumSeridi';
 import { KoyuBaslik } from '../components/KoyuBaslik';
 import { ListeyeDon } from '../components/ListeyeDon';
+import { TurnuvalarimBolumu } from '../components/TurnuvalarimBolumu';
 import { useGonderim } from '../components/useGonderim';
 import { KAYIT_HATALARI, ROL_ADLARI, SIFRE_HATALARI } from '../metinler';
 import { ApiHatasi } from '../services/api';
@@ -11,8 +12,13 @@ import { bilgileriDegistir, cikisYap, sifreDegistir, type Kullanici } from '../s
 /** Kullanıcının kendi bilgileri ve çıkış. Üst çubuktaki Profil düğmesi açar. */
 export function ProfilEkrani({ kullanici }: { kullanici: Kullanici }) {
   return (
-    <>
-      <ListeyeDon />
+    <div className="bolum">
+      <div className="baslik">
+        <ListeyeDon />
+        <button type="button" className="geri cikis" data-testid="cikis" onClick={cikisYap}>
+          Çıkış yap
+        </button>
+      </div>
       <KoyuBaslik>
         <h1>{kullanici.ad}</h1>
         <dl className="bilgiler">
@@ -31,15 +37,13 @@ export function ProfilEkrani({ kullanici }: { kullanici: Kullanici }) {
             </div>
           )}
         </dl>
-        <button type="button" className="dugme-sade profil-cikis" data-testid="cikis" onClick={cikisYap}>
-          Çıkış yap
-        </button>
       </KoyuBaslik>
       <div className="profil-duzeni">
         <BilgilerBolumu kullanici={kullanici} />
         <SifreBolumu email={kullanici.email} />
       </div>
-    </>
+      <TurnuvalarimBolumu kullanici={kullanici} />
+    </div>
   );
 }
 

@@ -121,6 +121,7 @@ WebSocket istemcisi `ws://localhost:8080/ws` adresine bağlandıktan sonra ilk m
 | POST | `/api/giris` | Herkes, `email` ve `sifre` |
 | GET | `/api/ben` | Oturum sahibi |
 | PUT | `/api/ben` | Oturum sahibi, `{"ad":"Ada","elo":1600}`. Elo yalnız oyuncuda gönderilir |
+| GET | `/api/ben/turnuvalar` | Oturum sahibinin açtığı, hakem olduğu veya başvurduğu turnuvalar |
 | PUT | `/api/ben/sifre` | Oturum sahibi, `{"eskiSifre":"...","yeniSifre":"..."}`. Diğer oturumları kapanır |
 | POST | `/api/cikis` | Oturum sahibi |
 | GET | `/api/turnuvalar` | Giriş yapmış kullanıcı |

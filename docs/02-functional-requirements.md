@@ -91,7 +91,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-16 | Turnuvayı bitirme | P1 | Mevcut | Yeni |
 | FR-17 | İtiraz açma, iletme ve karar | P2 | Mevcut | Yeni |
 | FR-18 | PDF ve CSV rapor | P2 | Mevcut | Yeni |
-| FR-19 | Profil: ad, Elo ve şifre değiştirme | P2 | **Yeni** | Yeni |
+| FR-19 | Profil: ad, Elo ve şifre değiştirme, kendi turnuvaları | P2 | **Yeni** | Yeni |
 
 ### Kabul koşulları: hesap
 | Koşul | Durum | Beklenen | Seviye |
@@ -116,6 +116,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-19.4 | Eski şifre yanlış veya yeni şifre 8 karakterden kısa | 422, şifre değişmez. 401 dönmez, çünkü arayüz 401'de oturumu kapatır | I, E |
 | FR-19.5 | Şifre değişir | Eski şifreyle girilemez, diğer oturumlar 401 alır, bu oturum açık kalır | I, E |
 | FR-19.6 | Giriş yapan kullanıcı sağ üstteki "Profil" düğmesine basar | Profil sayfası açılır. Çıkış düğmesi yalnız oradadır | E |
+| FR-19.7 | Kullanıcı kendi turnuvalarını ister | Yalnız açtığı, hakem olduğu veya başvurduğu turnuvalar gelir, yeniden eskiye. Görevden alınanın ve başvurusu silinenin listesinden çıkar | I, E |
 
 ### Kabul koşulları: turnuva ve başvuru
 | Koşul | Durum | Beklenen | Seviye |

@@ -360,11 +360,6 @@ a.dugme-ana,
   color: var(--koyu-yesil);
 }
 
-.profil-cikis {
-  align-self: flex-start;
-  margin-top: 0.75rem;
-}
-
 .profil-duzeni {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
@@ -878,6 +873,19 @@ tr:nth-child(odd) .sira {
 
 .geri:hover {
   background: var(--yesil);
+  color: var(--kart);
+}
+
+/* Çıkış, diğer düğmelerle karışmasın diye kırmızıdır. */
+.geri.cikis {
+  border-color: var(--hata);
+  color: var(--hata);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.geri.cikis:hover {
+  background: var(--hata);
   color: var(--kart);
 }
 

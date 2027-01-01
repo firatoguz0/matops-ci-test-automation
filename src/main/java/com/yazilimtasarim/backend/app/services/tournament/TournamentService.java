@@ -41,6 +41,11 @@ public class TournamentService {
     }
 
     @Transactional(readOnly = true)
+    public List<TournamentResource> own(User actor) {
+        return tournaments.findOfUser(actor.getId()).stream().map(TournamentResource::from).toList();
+    }
+
+    @Transactional(readOnly = true)
     public TournamentResource show(long id) {
         return TournamentResource.from(tournaments.findOrFail(id));
     }
