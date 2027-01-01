@@ -1,6 +1,6 @@
 # Prompt 08: AI Test Agent (v2)
 
-**Durum:** Onaylandı (01.01.2027). Bölüm A ve B bitti. C'de kod bitti, gerçek modelle deneme (C.5) kaldı.
+**Durum:** Onaylandı (01.01.2027). Bölüm A, B ve C bitti, sırada D.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `06-yetki-tablosu.md`, `07-traceability.md`, `08-test-plan.md`, `10-cicd-pipeline.md`, `11-ai-agent.md`
 **Karşıladığı gereksinimler:** AI-01 – AI-08, CI-05
 
@@ -159,8 +159,8 @@ Yapma:
 - [x] Repoda, logda ve raporda anahtar yok (pipeline logu D'de ayrıca denetlenir)
 
 **C**
-- [ ] Hata yokken de raporda analiz var, yapay zekâ yorumu olduğu belli
-- [ ] Takip senaryoları denendi, neden seçildikleri raporda
+- [x] Hata yokken de raporda analiz var, yapay zekâ yorumu olduğu belli
+- [x] Takip senaryoları denendi, neden seçildikleri raporda
 - [x] Bilerek bozulan yolun logu incelendi, olası neden raporda (yorumu sahte model yazdı)
 - [x] Yapay zekâya giden logda token, şifre ve e-posta yok
 
@@ -192,3 +192,4 @@ Yapma:
 | 01.01.2027 | B, 6 (dördüncü deneme) | Claude Code / Opus 5.6 | `medium` ile asıl model Hydrogen cevap verdi, agent 131 saniyede bitti. 15 senaryonun hepsi "yol biçimi hatalı" diye elendi, modelin yazdığı yol kaydedilmediği için kesin biçimi bilinmiyor. Yolun çevresi artık temizleniyor, elenen yol raporda yazıyor, cevap `target/agent/cevap.json`'a kaydediliyor. Agent yerelde sahte bir Gemini sunucusuyla baştan sona denendi: 24 geçti, uydurma yol elendi. 272/272 geçti. Yeniden denenecek | `f606d62` |
 | 01.01.2027 | B, 6 (son deneme) | Claude Code / Opus 5.6 | Hydrogen 101 saniyede cevap verdi, her yolun başına fazladan `{` koyduğu için 15 senaryo elendi. Temizlik eklendi, kayıtlı gerçek cevap değiştirilmeden yerelde yeniden denendi: 25/25 geçti. 15 "eksik"ten 5'i gerçekten denenmemişti (farklı metinle ikinci itiraz, boş açıklama, boş karar, `onaylandi: false`, BAY maçına baş hakem düzeltmesi), 1'i kısmen, 9'u zaten deneniyordu. Uygulamada hata çıkmadı. 273/273 geçti | `1f9f0a3` |
 | 01.01.2027 | C, 1-4 | Claude Code / Opus 5.6 | Analiz, en çok 5 takip senaryosu, takip bulgusu için üçüncü istek ve log inceleme eklendi. 20 yeni denetim önce boş sınıflarda kaldı. Sahte Gemini ile iki uygulamada denendi: sağlamda 28/28 geçti; geçmiş yolu 500 dönen kopyada aşama durdu, takip senaryosu aynı hatayı başka kişide de buldu, logdaki sahte e-posta ve token isteğe ve rapora girmedi. Plana ek: cevap vermeyen model aynı çalıştırmada yeniden beklenmez. 294/294 geçti. Gerçek modelle denenmedi | `8a6d42f`, `ebc95a4`, `f19b9cf` |
+| 01.01.2027 | C, 5 | Claude Code / Opus 5.6 | Gerçek modelle 30/30 geçti, 366 saniye sürdü. Hydrogen 503 döndü, bütün işi yedek Helium yaptı. İlk turun 15 senaryosundan 9'u daha önce denenmemişti. 5 takibin 5'i de ilk sonuçlara dayanıyordu ama MatOps testlerinde zaten vardı, çünkü analiz isteği bunu söylemiyordu. Metin düzeltildi, sonucu D'nin ilk çalışmasında görülecek. Hata çıkmadığı için gerçek model henüz olası neden yazmadı. 295/295 geçti | `4b25619` |

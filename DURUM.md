@@ -10,8 +10,8 @@ Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration 
 **Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent` (push yapılmadı). `06`, `11` ve prompt 08 onaylandı (01.01.2027).
 1. Bölüm A bitti: agent yapay zekâ olmadan 10 onaylı senaryoyu deniyor, karar veriyor, rapor yazıyor. Bilerek bozulan iki kopyada durdu.
 2. Bölüm B bitti: senaryoları Gemini yazıyor, asıl model çalışmazsa yedeğe geçiliyor. Hydrogen'in 15 senaryosu denendi, 25/25 geçti. 5'i gerçekten denenmemiş durumlardı.
-   Bölüm C'nin kodu bitti (analiz, takip senaryoları, log inceleme). Sahte modelle sağlam uygulamada 28/28 geçti, bilerek bozulan kopyada durdu.
-   **Sırada C.5:** kullanıcı gerçek modelle bir kez çalıştırır, takip senaryoları ilk sonuçlarla ilgili mi birlikte bakılır. Sonra bölüm D (pipeline).
+   Bölüm C bitti: agent sonuçları yorumlatıyor, en çok 5 takip senaryosu deniyor, 500 hatasının logunu inceliyor. Gerçek modelle 30/30 geçti (yedek Helium, 6 dakika).
+   **Sırada bölüm D:** agent'ı pipeline'a eklemek. Kullanıcı söyleyince başlanır, push ve `main` için ayrıca onay alınır.
 3. Modeller: `gemini-4-hydrogen` asıl, `gemini-helium` yedek. İkisinin sınırı ayrı ayrı günde 20, dakikada 5 istek.
 
 **Bilinenler:** Groq'un ücretsiz sınırı dakikada 8.000 jeton, düşünme de buna sayılır. Gemini'nin dakikalık jeton sınırı yalnız girdiyi sayar; ücretsiz planda gönderilen metin Google'ın ürünlerini geliştirmek için kullanılır, sayısal sınırlar AI Studio hesabında görünür (31.12.2026). Yedek Cloudflare. GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
@@ -50,12 +50,12 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`05`, `09`, `12`,
 ## Test durumu
 | Seviye | Sayı | Not |
 |---|---|---|
-| Unit | 186 | MatOps'tan 11, yeni 175 |
+| Unit | 187 | MatOps'tan 11, yeni 176 |
 | Integration | 108 | MatOps'tan 14, yeni 94. Pipeline'da MySQL 8.4, bilgisayarda H2 |
 | E2E | 34 | Bilgisayarda ve pipeline'da geçti (31.12.2026) |
 | AI Agent | 10 | Onaylı senaryolar. Yalnız bilgisayarda çalıştı, pipeline'a bölüm D'de girer (01.01.2027) |
 
-Unit ve integration: 294/294 bilgisayarda geçti (01.01.2027). GitHub Actions'ta üç test aşaması da yeşil (31.12.2026, `0b527af`).
+Unit ve integration: 295/295 bilgisayarda geçti (01.01.2027). GitHub Actions'ta üç test aşaması da yeşil (31.12.2026, `0b527af`).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.
