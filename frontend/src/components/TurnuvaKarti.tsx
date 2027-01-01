@@ -12,12 +12,12 @@ export function TurnuvaKarti({ turnuva, gorev }: { turnuva: Turnuva; gorev: Gore
     <a className="kart turnuva-karti" href={turnuvaAdresi(turnuva.id)} data-testid="turnuva">
       <span className={`turnuva-karti-ust durum-${turnuva.durum}`}>
         <span className="turnuva-karti-durumu">
+          <span>{DURUM_ADLARI[turnuva.durum]}</span>{' '}
           <span className="turnuva-karti-tarihi" data-testid="turnuva-tarihi">
             {tarihMetni(turnuva)}
           </span>
-          <span>{DURUM_ADLARI[turnuva.durum]}</span>
         </span>
-        <Tas tur={DURUM_TASLARI[turnuva.durum]} boyut={44} />
+        <Tas tur={DURUM_TASLARI[turnuva.durum]} boyut={36} />
       </span>
       <span className="turnuva-karti-ic">
         <strong data-testid="turnuva-adi">{turnuva.ad}</strong>

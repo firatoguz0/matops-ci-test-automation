@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { turBaslat, turnuvayiBitir, type TurDurumu } from '../services/maclar';
 import { bugun, uzunTarih } from '../services/tarih';
 import type { Turnuva } from '../services/turnuvalar';
+import { BolumSeridi } from './BolumSeridi';
 import type { Islem } from './useIslem';
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
 export function TurYonetimiBolumu({ turnuva, tur, islem }: Props) {
   return (
     <section className="kart bolum" aria-labelledby="tur-yonetimi-baslik">
-      <h2 id="tur-yonetimi-baslik">Tur yönetimi</h2>
+      <BolumSeridi id="tur-yonetimi-baslik" baslik="Tur yönetimi" />
       {tur ? <SurenTurnuva turnuva={turnuva} tur={tur} islem={islem} /> : <IlkTur turnuva={turnuva} islem={islem} />}
     </section>
   );

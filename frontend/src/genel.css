@@ -906,7 +906,9 @@ tr:nth-child(odd) .sira {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.75rem 1.25rem;
+  /* Uzun tarih alt satıra inse de bütün kartların şeridi aynı boyda kalır. */
+  min-height: 4.5rem;
+  padding: 0.5rem 1rem 0.5rem 1.25rem;
   background: var(--yesil);
   color: var(--kart);
   font-weight: 700;
@@ -914,17 +916,27 @@ tr:nth-child(odd) .sira {
 
 .turnuva-karti-durumu {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 0.5rem;
+  font-size: 1.125rem;
   line-height: 1.35;
 }
 
+/* Durumdan küçük, ince ve soluk: önce durum okunur. */
 .turnuva-karti-tarihi {
-  font-size: 1.125rem;
+  color: var(--acik-yesil);
+  font-size: 0.875rem;
+  font-weight: 400;
 }
 
 .turnuva-karti-ust.durum-TASLAK {
   background: var(--acik-yesil);
   color: var(--yesil);
+}
+
+.durum-TASLAK .turnuva-karti-tarihi {
+  color: var(--yazi-ikincil);
 }
 
 .turnuva-karti-ust.durum-BITTI {

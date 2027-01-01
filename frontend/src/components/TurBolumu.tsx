@@ -1,4 +1,5 @@
 import type { TurDurumu } from '../services/maclar';
+import { BolumSeridi } from './BolumSeridi';
 import { MacSatiri } from './MacSatiri';
 import { PuanDurumu } from './PuanDurumu';
 import type { Islem } from './useIslem';
@@ -20,14 +21,12 @@ export function TurBolumu({ tur, kullaniciId, sonucGirebilir, islem }: Props) {
   return (
     <div className="tur-duzeni">
       <section className="kart bolum" aria-labelledby="maclar-baslik">
-        <div className="baslik">
-          <h2 id="maclar-baslik" data-testid="tur-basligi">
-            {tur.turNo}. tur maçları
-          </h2>
-          <span className="ikincil">
-            {sonuclanan} / {tur.maclar.length} sonuçlandı
-          </span>
-        </div>
+        <BolumSeridi
+          id="maclar-baslik"
+          baslik={`${tur.turNo}. tur maçları`}
+          durum={`${sonuclanan} / ${tur.maclar.length} sonuçlandı`}
+          testId="tur-basligi"
+        />
         <div className="ilerleme" aria-hidden="true">
           <span style={{ width: `${(sonuclanan / tur.maclar.length) * 100}%` }} />
         </div>

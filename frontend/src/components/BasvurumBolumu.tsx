@@ -2,6 +2,7 @@ import { eloMetni } from '../metinler';
 import { basvur } from '../services/basvurular';
 import type { BasvuruDurumu } from '../services/izinler';
 import type { Turnuva } from '../services/turnuvalar';
+import { BolumSeridi } from './BolumSeridi';
 import type { Islem } from './useIslem';
 
 interface Props {
@@ -15,7 +16,7 @@ interface Props {
 export function BasvurumBolumu({ turnuva, durum, elo, islem: { calistir, suruyor } }: Props) {
   return (
     <section className="kart bolum" aria-labelledby="basvurum-baslik">
-      <h2 id="basvurum-baslik">Başvurunuz</h2>
+      <BolumSeridi id="basvurum-baslik" baslik="Başvurunuz" />
       <div className="bolum" role="status">
         {durum === 'ONAYLANDI' && (
           <>
