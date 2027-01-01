@@ -11,7 +11,8 @@ Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration 
 1. Bölüm A bitti: agent yapay zekâ olmadan 10 onaylı senaryoyu deniyor, karar veriyor, rapor yazıyor. Bilerek bozulan iki kopyada durdu.
 2. Bölüm B bitti: senaryoları Gemini yazıyor, asıl model çalışmazsa yedeğe geçiliyor. Hydrogen'in 15 senaryosu denendi, 25/25 geçti. 5'i gerçekten denenmemiş durumlardı.
    Bölüm C bitti: agent sonuçları yorumlatıyor, en çok 5 takip senaryosu deniyor, 500 hatasının logunu inceliyor. Gerçek modelle 30/30 geçti (yedek Helium, 6 dakika).
-   **Sırada bölüm D:** agent'ı pipeline'a eklemek. Kullanıcı söyleyince başlanır, push ve `main` için ayrıca onay alınır.
+   Bölüm D başladı: agent aşaması `ci.yml`'e eklendi, anahtarsız komut yerelde 10/10 geçti.
+   **Sırada:** kullanıcı `GEMINI_API_KEY`'i GitHub Secrets'a girer, onayla dal push edilir, pipeline yeşil görülür, anahtarsız durum denenir. `main` için ayrıca onay alınır.
 3. Modeller: `gemini-4-hydrogen` asıl, `gemini-helium` yedek. İkisinin sınırı ayrı ayrı günde 20, dakikada 5 istek.
 
 **Bilinenler:** Groq'un ücretsiz sınırı dakikada 8.000 jeton, düşünme de buna sayılır. Gemini'nin dakikalık jeton sınırı yalnız girdiyi sayar; ücretsiz planda gönderilen metin Google'ın ürünlerini geliştirmek için kullanılır, sayısal sınırlar AI Studio hesabında görünür (31.12.2026). Yedek Cloudflare. GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.

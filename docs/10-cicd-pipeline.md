@@ -25,7 +25,7 @@ Her kutu GitHub Actions'ta ayrı bir iştir (`job`). Bir iş `needs` ile önceki
 | **Unit** | `unit` etiketli testler | Bir test kalırsa | JUnit raporu |
 | **Integration** | `integration` etiketli testler, gerçek MySQL ile | Bir test kalırsa | JUnit raporu |
 | **E2E** | Docker paketini MySQL ve 512 MB bellekle açar, sürümünü ve canlı yayın bağlantısını denetler, `e2e` testlerini ekransız Chrome'da çalıştırır | Paket açılmaz veya bir test kalırsa | JUnit raporu ve hata anının ekran görüntüsü |
-| **AI Agent** | Aynı paketi açar, agent'ı çalıştırır (`11`) | Kesin hata bulunursa (AI-04) | Türkçe agent raporu |
+| **AI Agent** | Aynı paketi aynı ayarlarla açar, agent'ı çalıştırır (`11`) | Paket açılmaz veya kesin hata bulunursa (AI-04) | Türkçe agent raporu sayfada, indirilen dosyada ayrıca modelin cevapları ve uygulama logu |
 | **Deploy** | Aynı paketi yayına alır, siteyi kontrol eder | Site açılmaz veya sürüm eskiyse | Yayın adresi ve sürüm |
 
 **Paket bir kez üretilir.** E2E'de denenen, agent'ın denediği ve yayına çıkan aynı pakettir. Her aşamada yeniden derlense test edilenle yayınlanan farklı olabilirdi.
@@ -71,7 +71,7 @@ GitHub'da **Settings → Secrets and variables → Actions** bölümünde tutulu
 
 | İçerik | Kullanan aşama |
 |---|---|
-| Yapay zekâ servisinin anahtarı | AI Agent |
+| Gemini anahtarı (`GEMINI_API_KEY`). Yoksa yalnız onaylı senaryolar denenir | AI Agent |
 | Railway proje anahtarı (`RAILWAY_TOKEN`) | Deploy |
 
 Gizli olmayan iki ayar **Variables** sekmesindedir: `RAILWAY_SERVICE` (servis adı) ve `SITE_ADRESI`.
@@ -108,4 +108,4 @@ Nedeni: canlıda da testlerdeki gibi gerçek MySQL çalışır, WebSocket ve pip
 ## Bekleyen kararlar
 | Karar | Ne zaman |
 |---|---|
-| Yapay zekâ servisi: ücretsiz API veya yerel model | Adım 8'den önce, `11` ile |
+| Yok. Yapay zekâ servisi seçildi: Gemini ücretsiz plan (`11`) | |

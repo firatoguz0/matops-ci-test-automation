@@ -204,6 +204,14 @@ Laravel’deki statik `Facade` kullanımından farklı olarak burada controller,
 
 Örneğin `ScoreRequest` yalnızca `sonuc` ve `surum` alanlarını taşır. Hakem kimliği doğrulanmış oturumdan, maç kimliği URL’den gelir. [MatchResource.java](../src/main/java/com/yazilimtasarim/backend/app/http/resources/match/MatchResource.java#L7) içindeki `from()` metodu maç kaydını API yanıtına dönüştürür.
 
+## Test kodundaki desenler
+
+Aşağıdakiler uygulamada değil, AI Test Agent'ın kodundadır ([11](11-ai-agent.md)). Bu yüzden yukarıdaki tabloda sayılmaz.
+
+**Adapter: dış servisi kendi arayüzümüze uydurma.** Agent yalnız [YapayZeka.java](../src/test/java/com/yazilimtasarim/backend/agent/yapayzeka/YapayZeka.java) arayüzünü bilir ve `sor(soru, sema)` çağırır. [GeminiAdaptoru.java](../src/test/java/com/yazilimtasarim/backend/agent/yapayzeka/GeminiAdaptoru.java) bu çağrıyı Gemini'nin istek biçimine, gelen cevabı da `Cevap` kaydına çevirir. Servis değişirse yalnız yeni bir adaptör yazılır, testlerde yerine sahte bir servis konur. [YedekliYapayZeka.java](../src/test/java/com/yazilimtasarim/backend/agent/yapayzeka/YedekliYapayZeka.java) aynı arayüzle iki modeli sırayla dener, agent yedeğe geçildiğini fark etmez.
+
+**Strategy: sonuç kontrolleri.** Her kontrol [SonucKontrolu.java](../src/test/java/com/yazilimtasarim/backend/agent/kontrol/SonucKontrolu.java) arayüzünü uygulayan ayrı bir sınıftır. Yeni kontrol eklemek `if` zincirini uzatmaz.
+
 ## Testler
 
 | Kontrol etmek istediğin davranış | İlgili test |

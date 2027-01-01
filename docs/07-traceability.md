@@ -75,6 +75,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-16.5 | `e2e/Fr16EsitlikNotuTest` |
 | E2E-01: FR-04.1, FR-07.1, FR-08.1, FR-09.1, FR-10.1, FR-11.1, FR-16.1 (ekran) | `e2e/TurnuvaAkisiTest` |
 | CI-02.2 | `unit/EtiketDenetimiTest` |
+| CI-05, AI-05 (rapor sayfada) | `ci.yml`, AI Agent Test işi. Deploy bu işe bağlıdır |
 | CI-06.2 | `ci.yml`, E2E Test içindeki paket adımları |
 | CI-07.1 | `ci.yml`, Deploy içindeki `surum-dogrula.sh` adımı |
 | CI-07.2 | `integration/Ci07SurumTest` |
