@@ -154,7 +154,7 @@ Yapma:
 - [x] Mevcut unit ve integration testleri geçiyor
 
 **B**
-- [ ] Gerçek model senaryo yazdı, senaryolar denendi, kapattıkları eksikler raporda
+- [x] Gerçek model senaryo yazdı, senaryolar denendi, kapattıkları eksikler raporda
 - [x] Yedeğe geçiş ve iki modelin de çalışmaması testle denendi
 - [ ] Repoda, logda ve raporda anahtar yok
 
@@ -187,3 +187,4 @@ Yapma:
 | 01.01.2027 | A, 7-9 | Claude Code / Opus 5.6 | 10 onaylı senaryo eklendi, agent yerelde 10/10 geçti. Uygulamanın iki kopyası bilerek bozuldu: 500 dönen yol ve baş hakemin geri alabilmesi. Agent ikisinde de doğru senaryoda durdu. 12 hesap sırayla açılınca 40 saniye sürüyordu, aynı anda açılıyor. 237/237 geçti | `20fbe43`, `b8db675` |
 | 01.01.2027 | B, 2-5 | Claude Code / Opus 5.6 | Kaynak okuma, Gemini adaptörü, yedek model ve rapor bölümleri eklendi. Testler sahte servis kullanıyor, internete çıkmıyor. Bozuk anahtarın Java'nın hata mesajında görünmesi engellendi. 257/257 geçti. Gerçek modelle henüz denenmedi | `24e1a7e`, `82d78d4` |
 | 01.01.2027 | B, 6 (ilk deneme) | Claude Code / Opus 5.6 | İki model de isteği 400 ile reddetti: şema "too many states". Agent 10 onaylı senaryoyla sürdü, aşama geçti. Şemadan eleman sayısı, kod listesi ve gövde alanları çıkarıldı, gövde artık JSON metni olarak geliyor. 259/259 geçti. Gerçek modelle yeniden denenecek | `f09a0ae` |
+| 01.01.2027 | B, 6 (ikinci deneme) | Claude Code / Opus 5.6 | Senaryoları yedek model Helium yazdı, 268 saniye sürdü, 25/25 geçti, geçersiz ve incelenmeli yok. 15 "eksik"ten 11'i API üzerinden zaten deneniyordu, 4'ünün unit testi vardı, hiç test edilmemiş kural çıkmadı. Neden: istek metni en az 5 yetki senaryosu istiyordu ve yetki tablosunun denendiğini söylemiyordu. Metin düzeltildi, rapora asıl modelin neden cevap vermediği eklendi. 261/261 geçti. Yeni metin gerçek modelle denenecek | `71a5025`, `9a090d5` |

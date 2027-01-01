@@ -106,7 +106,7 @@ Kontroller yukarıdan aşağıya uygulanır, ilk uyan geçerlidir.
 Üç model aynı kurallarla denendi, senaryolar yerel uygulamada çalıştırıldı (31.12.2026). Groq'un `gpt-oss-120b` modeline 5 senaryoluk kısa metin verildi, yalnız 1'i uygundu. Gemini modelleri arasındaki bir senaryoluk fark tek denemeyle anlamlı değildir.
 
 - **Bir çalıştırmada 2 istek:** senaryolar, sonra analiz ve takip senaryoları. Yalnız ikinci turda bulgu çıkarsa üçüncü istek gönderilir. Günde 20 istek, model başına 6-10 çalıştırma eder.
-- **Yedeğe geçiş:** asıl model yanıt vermezse, sınırı dolmuşsa veya cevabı yarım kalmışsa yedek denenir. O da olmazsa yalnız onaylı senaryolar çalışır. Hangisinin kullanıldığı raporda yazar.
+- **Yedeğe geçiş:** asıl model yanıt vermezse, sınırı dolmuşsa veya cevabı yarım kalmışsa yedek denenir. O da olmazsa yalnız onaylı senaryolar çalışır. Hangisinin kullanıldığı ve asıl modelin neden cevap vermediği raporda yazar.
 - **Düşünme payı:** düşünme de çıktı sınırına sayılır. Sınır geniş tutulur, yarım kalan cevap kullanılmaz.
 - Model adları koda değil `src/test/resources/agent/ayarlar.properties` dosyasına, yapay zekâya giden metin `senaryo-istegi.md` dosyasına yazılır.
 
