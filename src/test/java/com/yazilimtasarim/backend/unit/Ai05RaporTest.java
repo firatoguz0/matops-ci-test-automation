@@ -1,5 +1,6 @@
 package com.yazilimtasarim.backend.unit;
 
+import com.yazilimtasarim.backend.agent.Analiz;
 import com.yazilimtasarim.backend.agent.Durum;
 import com.yazilimtasarim.backend.agent.Kisi;
 import com.yazilimtasarim.backend.agent.Rapor;
@@ -11,6 +12,7 @@ import com.yazilimtasarim.backend.agent.kontrol.Karar;
 import com.yazilimtasarim.backend.agent.kontrol.Karar.Sonuc;
 import com.yazilimtasarim.backend.agent.yapayzeka.YapayZeka.Cevap;
 import java.util.List;
+import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -27,9 +29,10 @@ class Ai05RaporTest {
     void kesinHataAyrintilidir() {
         rapor.ekle(sonuc("Baş hakem geri alamaz", 200, Sonuc.KESIN_HATA));
         rapor.ekle(sonuc("Başka senaryo", 403, Sonuc.GECTI));
+        rapor.analizYazdi(new Analiz("model", "Bir hata var.", Map.of(1, "Yetki denetimi eksik olabilir")));
 
         assertThat(rapor.metin()).contains("Aşama durdu", "| 1 | 1 | 0 | 0 |", "## Kesin hatalar")
-                .contains("| Baş hakem geri alamaz | BAS_HAKEM, SONUC_GIRILDI: `POST /api/maclar/{mac}/geri-al` | 403 | 200: mesaj | FR-12.1 | açıklama | neden |");
+                .contains("| Baş hakem geri alamaz | BAS_HAKEM, SONUC_GIRILDI: `POST /api/maclar/{mac}/geri-al` | 403 | 200: mesaj | FR-12.1 | açıklama | neden | Yetki denetimi eksik olabilir |");
     }
 
     @Test
@@ -60,6 +63,43 @@ class Ai05RaporTest {
     }
 
     @Test
+    @DisplayName("AI-05.1: Hata yokken de analiz yazar, yapay zekâ yorumu olduğu bellidir")
+    void hataYokkenAnalizVar() {
+        rapor.ekle(sonuc("Yeni senaryo", 403, Sonuc.GECTI));
+        rapor.analizYazdi(new Analiz("deneme-modeli", "Yetki kuralları sağlam.\n# Başlık değil", Map.of()));
+
+        assertThat(rapor.metin()).contains("## Yapay zekânın analizi\nYapay zekâ yorumu, kesin bilgi değildir. Yazan: deneme-modeli",
+                "> Yetki kuralları sağlam.").doesNotContain("\n# Başlık değil");
+    }
+
+    @Test
+    @DisplayName("AI-08.1: Takip senaryoları ayrı bölümdedir, neden seçildikleri yazar, kesin hatası aşamayı durdurur")
+    void takipSenaryolari() {
+        rapor.ekle(sonuc("Takip", Tur.TAKIP, 200, Sonuc.KESIN_HATA));
+
+        assertThat(rapor.metin()).contains("Aşama durdu", "## Takip senaryoları",
+                "| Takip | eksik | **Kesin hata** | 403 | 200: mesaj | FR-12.1 |").doesNotContain("## Testlerde bulunan eksikler");
+    }
+
+    @Test
+    @DisplayName("AI-08.2: Analiz yapılamadıysa neden yazar, kodun kararı değişmez")
+    void analizYapilamadi() {
+        rapor.ekle(sonuc("Yeni senaryo", 403, Sonuc.GECTI));
+        rapor.analizYok("sınır doldu");
+
+        assertThat(rapor.metin()).contains("Aşama geçti", "Analiz tamamlanamadı", "sınır doldu");
+    }
+
+    @Test
+    @DisplayName("AI-06.1: 500 alan isteğin temizlenmiş logu raporda yazar")
+    void logYazar() {
+        var s = sonuc("Geçmiş 500 veriyor", 500, Sonuc.KESIN_HATA);
+        rapor.ekle(new SenaryoSonucu(s.senaryo(), s.tur(), 500, "", s.karar(), "IllegalStateException: geçmiş yok"));
+
+        assertThat(rapor.metin()).contains("## Uygulama logu", "IllegalStateException: geçmiş yok");
+    }
+
+    @Test
     @DisplayName("AI-05: Senaryo adındaki işaretler tabloyu bozmaz")
     void isaretlerTabloyuBozmaz() {
         rapor.ekle(sonuc("Bir | iki\n## üç <b>", 403, Sonuc.GECTI));
@@ -68,8 +108,12 @@ class Ai05RaporTest {
     }
 
     private static SenaryoSonucu sonuc(String ad, int donen, Sonuc sonuc) {
+        return sonuc(ad, Tur.YAPAY_ZEKA, donen, sonuc);
+    }
+
+    private static SenaryoSonucu sonuc(String ad, Tur tur, int donen, Sonuc sonuc) {
         var senaryo = new Senaryo(ad, Durum.SONUC_GIRILDI, Kisi.BAS_HAKEM, "POST", "/api/maclar/{mac}/geri-al", null,
                 403, "FR-12.1", "neden", "eksik");
-        return new SenaryoSonucu(senaryo, Tur.YAPAY_ZEKA, donen, "mesaj", new Karar(sonuc, "açıklama"));
+        return new SenaryoSonucu(senaryo, tur, donen, "mesaj", new Karar(sonuc, "açıklama"));
     }
 }

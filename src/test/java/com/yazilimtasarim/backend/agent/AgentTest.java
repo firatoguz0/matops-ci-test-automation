@@ -7,6 +7,7 @@ import java.io.IOException;
 import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.DynamicTest;
@@ -19,35 +20,40 @@ import static org.junit.jupiter.api.DynamicTest.dynamicTest;
 /**
  * Pipeline'ın AI Agent aşaması. Uygulamayı kendisi açmaz, çalışan uygulamaya bağlanır:
  * mvnw test -Pagent -Dmatops.adres=http://localhost:8091
+ * -Dmatops.log=uygulama.log verilirse 500 hatasının nedeni o dosyada aranır.
  * GEMINI_API_KEY yoksa yalnız onaylı senaryoları dener.
  */
 @Tag("agent")
 @DisplayName("AI Agent")
 class AgentTest {
-    private static final Path RAPOR = Path.of("target", "agent", "rapor.md");
-    private static final Path CEVAP = Path.of("target", "agent", "cevap.json");
+    private static final Path KLASOR = Path.of("target", "agent");
 
     @TestFactory
     @DisplayName("Senaryolar")
     Stream<DynamicTest> senaryolar() throws IOException {
-        Files.createDirectories(RAPOR.getParent());
-        Files.deleteIfExists(CEVAP);
+        Files.createDirectories(KLASOR);
+        for (int no = 1; no <= 3; no++) Files.deleteIfExists(cevapDosyasi(no));
+        String log = System.getProperty("matops.log");
         var yapayZeka = kaydeden(YedekliYapayZeka.ayarlardan(System.getenv("GEMINI_API_KEY")));
-        var rapor = new Agent(System.getProperty("matops.adres", "http://localhost:8080"), yapayZeka).calistir();
+        var rapor = new Agent(System.getProperty("matops.adres", "http://localhost:8080"), yapayZeka,
+                new UygulamaLogu(log == null ? null : Path.of(log))).calistir();
 
         // Rapor kontrollerden önce yazılır: aşama kalsa da okunabilir.
-        Files.writeString(RAPOR, rapor.metin());
+        Files.writeString(KLASOR.resolve("rapor.md"), rapor.metin());
 
         var bitti = dynamicTest("Agent işini bitirdi", () -> assertThat(rapor.durmaNedeni()).isNull());
         return Stream.concat(Stream.of(bitti), rapor.sonuclar().stream().map(AgentTest::test));
     }
 
-    /** Modelin cevabını olduğu gibi saklar. Bir senaryo beklenmedik biçimde elenirse nedeni buradan görülür. */
+    private static Path cevapDosyasi(int no) { return KLASOR.resolve("cevap-" + no + ".json"); }
+
+    /** Modelin cevaplarını olduğu gibi saklar: 1 senaryolar, 2 analiz ve takipler, 3 takip bulgularının yorumu. Bir senaryo beklenmedik biçimde elenirse nedeni buradan görülür. */
     private static YapayZeka kaydeden(YapayZeka servis) {
+        var no = new AtomicInteger();
         return (soru, sema) -> {
             var cevap = servis.sor(soru, sema);
             try {
-                Files.writeString(CEVAP, cevap.icerik().toPrettyString());
+                Files.writeString(cevapDosyasi(no.incrementAndGet()), cevap.icerik().toPrettyString());
             } catch (IOException e) {
                 throw new UncheckedIOException("Modelin cevabı kaydedilemedi", e);
             }

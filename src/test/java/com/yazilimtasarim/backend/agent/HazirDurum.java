@@ -12,10 +12,11 @@ public record HazirDurum(ApiIstemcisi api, Map<Kisi, Hesap> hesaplar, Map<String
 
     /** Yer tutucuları doldurup isteği gönderir. GIRISSIZ'in hesabı yoktur, isteği oturumsuz gider. */
     public Yanit gonder(Kisi kisi, String yontem, String yol, JsonNode govde) {
-        return api.gonder(yontem, doldur(yol).replaceFirst("^/api", ""), hesaplar.get(kisi), doldur(govde));
+        return api.gonder(yontem, gercekYol(yol).replaceFirst("^/api", ""), hesaplar.get(kisi), doldur(govde));
     }
 
-    private String doldur(String yol) {
+    /** Yer tutucuların yerine numaralar konmuş yol. Uygulama logunda böyle görünür. */
+    public String gercekYol(String yol) {
         for (var numara : numaralar.entrySet()) yol = yol.replace(numara.getKey(), numara.getValue().toString());
         return yol;
     }
