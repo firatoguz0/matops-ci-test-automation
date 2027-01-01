@@ -8,6 +8,7 @@ import { SilmeBolumu } from '../components/SilmeBolumu';
 import { TurBolumu } from '../components/TurBolumu';
 import { TurnuvaBasligi } from '../components/TurnuvaBasligi';
 import { TurYonetimiBolumu } from '../components/TurYonetimiBolumu';
+import { useCanli } from '../components/useCanli';
 import { useIslem } from '../components/useIslem';
 import { useVeri } from '../components/useVeri';
 import { VeriBekleme } from '../components/VeriBekleme';
@@ -26,6 +27,9 @@ import { detayiGetir, type TurnuvaDetayi } from '../services/turnuvaDetayi';
 
 export function TurnuvaEkrani({ id, kullanici }: { id: number; kullanici: Kullanici }) {
   const veri = useVeri(() => detayiGetir(id, kullanici));
+  const { tur, turnuva } = veri.deger ?? {};
+  // Sunucu canlı yayını maçları görebilen kişiye açar. Biten turnuvada artık bir şey değişmez.
+  useCanli(id, Boolean(tur) && turnuva?.durum === 'DEVAM', veri.yenile);
 
   return (
     <>

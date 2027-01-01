@@ -187,6 +187,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-15.1 | Hakem sonuç girer, oyuncu puan sayfası açık | Sayfa yenilenmeden puan değişir | E |
 | FR-15.2 | İtiraz açılır | Olay hakemlere gider, oyuncuya gitmez | I |
 | FR-15.3 | Canlı izleyen varken 20 maça aynı anda sonuç girilir | Hepsi 200, abone bağlı kalır ve 20 olayı alır | I |
+| FR-15.4 | Canlı bağlantı kopar | Sayfa yeniden bağlanır ve aradaki değişikliği gösterir | E |
 | FR-16.1 | Bütün sonuçlar girilmiş, açık itiraz yok | Durum `BITTI` | I, E |
 | FR-16.2 | Sonuçsuz maç veya açık itiraz var ya da hiç tur açılmamış | 409 | I |
 | FR-16.3 | Biten turnuvada sonuç, itiraz veya ayar değiştirilir | 409 | I |

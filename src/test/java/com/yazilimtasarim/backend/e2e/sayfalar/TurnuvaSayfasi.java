@@ -1,9 +1,12 @@
 package com.yazilimtasarim.backend.e2e.sayfalar;
 
+import java.time.Duration;
 import java.util.List;
 import java.util.stream.IntStream;
 import org.openqa.selenium.By;
+import org.openqa.selenium.StaleElementReferenceException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 /** Turnuva detayı. */
 public class TurnuvaSayfasi extends ListeliSayfa {
@@ -118,6 +121,13 @@ public class TurnuvaSayfasi extends ListeliSayfa {
     }
 
     public String puan(String oyuncu) { return satirdaki("puan-satiri", oyuncu, "puan").getText(); }
+
+    /** Açık sayfada oyuncunun puanının bu değere gelmesini bekler. Sayfayı yenilemez. */
+    public void puanBekle(String oyuncu, String puan) {
+        new WebDriverWait(tarayici, Duration.ofSeconds(5)).ignoring(StaleElementReferenceException.class)
+                .withMessage(oyuncu + " oyuncusunun puanı " + puan + " olmadı")
+                .until(t -> puan(oyuncu).equals(puan));
+    }
 
     public void oyuncuAra(String metin) { yaz("oyuncu-ara", metin); }
 

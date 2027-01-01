@@ -25,5 +25,8 @@ export async function detayiGetir(id: number, kullanici: Kullanici): Promise<Tur
   ]);
   // Oyuncunun yetkisi başvurusuna bağlıdır, bu yüzden maçlar ondan sonra istenir.
   const tur = maclariGorebilir(kullanici, turnuva, basvurum) ? await turDurumunuGetir(id) : null;
-  return { turnuva, hakemler: [...atananlar, ...musaitler], basvurular, basvurum, tur };
+  // Turnuva okuma sürerken biterse hakemleri boşa çıkar ve iki listede birden gelir. Her hakem bir kez yazılır.
+  const atananIdleri = new Set(atananlar.map(({ id: hakemId }) => hakemId));
+  const digerleri = musaitler.filter((hakem) => !atananIdleri.has(hakem.id));
+  return { turnuva, hakemler: [...atananlar, ...digerleri], basvurular, basvurum, tur };
 }

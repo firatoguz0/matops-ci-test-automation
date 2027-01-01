@@ -24,6 +24,8 @@ export function MacSatiri({ mac, beyaz, siyah, sonucGirebilir, islem: { calistir
   useEffect(() => {
     if (islendi.current && document.activeElement === document.body) satir.current?.focus();
     islendi.current = false;
+    // Sonucu başka bir hakem girip geri alırsa seçenekler kendiliğinden yeniden açılmaz.
+    setAciliyor(false);
   }, [mac.surum]);
 
   function yap(is: () => Promise<Mac>) {

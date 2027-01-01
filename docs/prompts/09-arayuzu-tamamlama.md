@@ -49,12 +49,11 @@ Koşullar: FR-04.11, FR-04.12, FR-06.12 – FR-06.14.
 | Koşul | Durum | Beklenen | Seviye |
 |---|---|---|---|
 | FR-13.4 | Baş hakem geçmiş turdaki sonucu ekrandan düzeltir | Puan değişir, güncel turun eşleşmeleri aynı kalır | E |
-| FR-15.4 | Canlı bağlantı kopar | Sayfa yeniden bağlanır ve aradaki değişikliği gösterir | E |
 | FR-17.5 | Masa hakemi itiraz açıp iletir, baş hakem karar verir | Karar iki ekranda da yazar | E |
 | FR-17.6 | Turnuvanın itirazları istenir | Atanmış hakemler bütün turların itirazlarını görür, diğerleri 403 alır | I |
 | FR-18.4 | Turnuva sahibi biten turnuvada PDF ve CSV indirir | Dosya iner. Turnuva bitmeden ve başka rolde düğme görünmez | E |
 
-FR-15.1 zaten `02`'de, testi bu bölümde yazılır.
+FR-15.1 ve FR-15.4 `02`'dedir, ikisinin de testi yazıldı.
 
 ### Onaylanınca izin verilen değişiklikler
 Bunların dışındaki her mevcut dosya değişikliği yeniden sorulur. `schema.sql`, mevcut API yanıtları ve yeni paket yok.
@@ -67,7 +66,7 @@ Bunların dışındaki her mevcut dosya değişikliği yeniden sorulur. `schema.
 6. **Dokümanlar:** `02`, `06`, `07`, `DURUM.md` ve bu dosya.
 
 ### Kabul kriterleri
-- [ ] Oyuncunun açık sayfasında puan, yenilemeden değişti
+- [x] Oyuncunun açık sayfasında puan, yenilemeden değişti
 - [ ] PDF ve CSV indi, Türkçe harfler doğru
 - [ ] İtiraz açıldı, iletildi, karara bağlandı
 - [ ] Geçmiş turdaki sonuç düzeltildi, eşleşmeler değişmedi
@@ -102,4 +101,5 @@ Açık, koyu veya cihazın ayarı. Seçim tarayıcıda saklanır, veritabanına 
 |---|---|---|---|---|
 | 01.01.2027 | Ön bölüm | Claude Opus 5.6 | Unit ve integration 305/305, E2E 36/36, agent anahtarsız 10/10. Hakem kilidi kaldırılınca aynı hakemi 6 turnuva birden aldı, kilitle biri. Onayla değişen eski dosyalar: `MatOpsApiTest` (her test kendi hakemleri, 405 denemesi `/turnuvalar` adresinde), `turnuva_seeder.py` (önce biten örnek) | `f3550dd` |
 | 01.01.2027 | Ön bölüm, görünüm | Claude Opus 5.6 | E2E 37/37, 360 px'te taşma yok. Hakem değiştirme testi bir kez kaldı: açık seçim kutusundaki adı atanmış kart sanıyordu. Artık kutunun kapanmasını bekliyor | `3188d49` |
-| 01.01.2027 | Ön bölüm, bütün roller | Claude Opus 5.6 | E2E 37/37. Dört rolün turnuva sayfasına gözle bakıldı, 360 px'te taşma yok | `feat(arayuz)` |
+| 01.01.2027 | Ön bölüm, bütün roller | Claude Opus 5.6 | E2E 37/37. Dört rolün turnuva sayfasına gözle bakıldı, 360 px'te taşma yok | `8bbc638` |
+| 01.01.2027 | A1, canlı puan | Claude Opus 5.6 | İki yeni test önce kaldı, sonra geçti. Unit ve integration 305/305. E2E 39/39 (birinde Chrome yük altında açılamadı, yeniden çalışınca geçti). Denerken bulundu: turnuva okuma sürerken biterse hakem iki listede birden geliyordu, düzeltildi | `feat(arayuz)` |

@@ -10,10 +10,7 @@ Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son 
 | Testi tam olan | 35 | 73 |
 | Eksik veya yarım | 21 | 0 |
 
-E2E testi gereken 32 koşulun 31'i denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez. AI koşulları adım 8 bitince sayılır.
-
-## Tamamlanacak koşullar
-Yalnız FR-15.1, adım 9'da `e2e/Fr15CanliPuanTest` ile.
+E2E testi gereken bütün koşullar denendi. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez. AI koşulları adım 8 bitince sayılır.
 
 ## Yeni testler
 Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integration/` ve `e2e/` klasörlerindedir. Her sınıfın, denediği kural bozukken veya henüz yokken kaldığı görüldü (27.12.2026).
@@ -56,6 +53,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-13.2 (sürümsüz), FR-13.3 | `integration/Fr13DuzeltmeTest` |
 | FR-14.6 | `integration/Fr14PuanGorunurluguTest` |
 | FR-15.3 | `integration/Fr15CanliYayinTest` |
+| FR-15.1, FR-15.4 (ekran) | `e2e/Fr15CanliPuanTest` |
 | FR-17.1, BR-10 | `integration/Fr17ItirazTest` |
 | AI-03 (hazır durumlar) | `integration/Ai03HazirDurumlarTest` |
 | AI-04.5 | `integration/Ai04YetkiTablosuTest` |

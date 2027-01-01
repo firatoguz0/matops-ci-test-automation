@@ -128,7 +128,7 @@ MatOps'tan gelen 25 test `02`'deki koşullarla tek tek karşılaştırıldı (27
 | `Fr06HakemMusaitlikTest` | FR-06.12, FR-06.14 |
 | `Fr12GeriAlmaTest` | FR-12.1 |
 | `Fr14PuanDurumuTest` | FR-14.4, FR-14.5 |
-| `Fr15CanliPuanTest` (adım 9'da yazılacak) | FR-15.1 |
+| `Fr15CanliPuanTest` | FR-15.1, FR-15.4 |
 | `Fr16BitirmeTest` | FR-16.4 |
 | `Fr16EsitlikNotuTest` | FR-16.5 |
 | `TurnuvaAkisiTest` | E2E-01 ile birlikte FR-04.1, FR-07.1, FR-08.1, FR-09.1, FR-10.1, FR-11.1, FR-16.1 |
