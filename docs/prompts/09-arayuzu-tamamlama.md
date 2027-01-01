@@ -1,6 +1,6 @@
-# Prompt 09: Arayüzü Tamamlama (taslak)
+# Prompt 09: Arayüzü Tamamlama
 
-**Durum:** Ön bölüm (hakem müsaitliği ve turnuva silme) bitti (01.01.2027). Bölüm A'nın planı yazıldı, onay bekliyor. Profil planı onaylandı (30.12.2026), B ve C'nin ayrıntısı bölümün başında yazılır.
+**Durum:** Bitti (01.01.2027). Ön bölüm, A ve B `main`'de ve canlıda. C (karanlık mod) yapılmadı.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `06-yetki-tablosu.md`, `08-test-plan.md`, prompt 06'nın "Tasarım kuralları" bölümü
 
 ## Bölümler
@@ -11,7 +11,7 @@ Her bölüm kendi testleriyle biter, kullanıcı dener, sonra sıradakine geçil
 | Ön | Hakem müsaitliği ve taslak turnuva silme | Kullanıcı istedi (01.01.2027) |
 | A | Canlı puan, rapor indirme, itiraz, baş hakem düzeltmesi | Biri dışında API hazır |
 | B | Profil sayfası: turnuvalarım, ad, şifre, Elo | Yeni API yolları ister |
-| C | Karanlık mod | Süre yetmezse yapılmaz |
+| C | Karanlık mod | Yapılmadı (01.01.2027), süre adım 10'a ayrıldı |
 | – | Hesap silme | Yapılmayacak (kullanıcı kararı, 01.01.2027) |
 
 ## Ön bölüm: hakem müsaitliği ve turnuva silme
@@ -111,4 +111,5 @@ Açık, koyu veya cihazın ayarı. Seçim tarayıcıda saklanır, veritabanına 
 | 01.01.2027 | `main`'e birleştirme | Claude Opus 5.6 | `7179cb3`. GitHub'da Build, Unit, Integration (MySQL), E2E ve AI Agent geçti. Deploy, Railway'e gönderme adımında kaldı ([çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/53167299236)) | `7179cb3` |
 | 01.01.2027 | Profil: ad, Elo, şifre | Claude Opus 5.6 | Koşullar FR-19.1 – FR-19.5. Sunucu ve ekran testleri önce kaldı, sonra geçti. Unit ve integration 320/320, E2E 49/49, agent anahtarsız geçti. 360 px'te uzun e-posta etiketi bölüyordu, düzeltildi. Kalan: Turnuvalarım | `6f4262d` |
 | 01.01.2027 | Profil düğmesi, çıkışın taşınması | Claude Opus 5.6 | Kullanıcının isteği: ada basıldığı belli olmuyordu. Sağ üstte Profil düğmesi var, çıkış profil sayfasında (FR-19.6). Unit ve integration 320/320, E2E 50/50 | `95fe678` |
-| 01.01.2027 | Turnuvalarım | Claude Opus 5.6 | `GET /api/ben/turnuvalar` (FR-19.7). Testler önce kaldı, sonra geçti. Çıkış düğmesi kırmızı ve sayfanın sağ üstünde. Unit ve integration 323/323, E2E 51/51, agent anahtarsız 11 test geçti. Profil sayfası bitti | `feat(profil)` |
+| 01.01.2027 | Turnuvalarım | Claude Opus 5.6 | `GET /api/ben/turnuvalar` (FR-19.7). Testler önce kaldı, sonra geçti. Çıkış düğmesi kırmızı ve sayfanın sağ üstünde. Unit ve integration 323/323, E2E 51/51, agent anahtarsız 11 test geçti. Profil sayfası bitti | `a890f13` |
+| 01.01.2027 | `main`'e birleştirme, adım 9'un sonu | Claude Opus 5.6 | GitHub'da altı aşama da geçti, canlı sürüm `3dcc0fa` ([çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/53173727723)) | `3dcc0fa` |

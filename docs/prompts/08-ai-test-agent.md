@@ -1,6 +1,6 @@
 # Prompt 08: AI Test Agent (v2)
 
-**Durum:** Onaylandı (01.01.2027). Bölüm A, B ve C bitti. D'de agent `main`'de çalışıyor, canlı yayın Railway'i bekliyor.
+**Durum:** Onaylandı (01.01.2027). Bitti: agent `main`'de çalışıyor, canlı yayın da yapıldı (01.01.2027).
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `06-yetki-tablosu.md`, `07-traceability.md`, `08-test-plan.md`, `10-cicd-pipeline.md`, `11-ai-agent.md`
 **Karşıladığı gereksinimler:** AI-01 – AI-08, CI-05
 
@@ -195,3 +195,4 @@ Yapma:
 | 01.01.2027 | C, 5 | Claude Code / Opus 5.6 | Gerçek modelle 30/30 geçti, 366 saniye sürdü. Hydrogen 503 döndü, bütün işi yedek Helium yaptı. İlk turun 15 senaryosundan 9'u daha önce denenmemişti. 5 takibin 5'i de ilk sonuçlara dayanıyordu ama MatOps testlerinde zaten vardı, çünkü analiz isteği bunu söylemiyordu. Metin düzeltildi, sonucu D'nin ilk çalışmasında görülecek. Hata çıkmadığı için gerçek model henüz olası neden yazmadı. 295/295 geçti | `4b25619` |
 | 01.01.2027 | D, 1-3 | Claude Code / Opus 5.6 | Agent aşaması `ci.yml`'e eklendi. Anahtar girilmeden önce ve sonra denendi, böylece anahtarı silmek gerekmedi ([çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/53126269910)). Anahtarsız: 10/10, agent adımı 17 saniye. Anahtarlı: Hydrogen cevap verdi, 30/30, 4 dakika 35 saniye. Mevcut testlerle elle karşılaştırıldı: 15 senaryonun 8'i, 5 takibin 3'ü daha önce denenmemişti. Takiplerde C.5'te bu sayı 0'dı, istek metnindeki düzeltme işe yaradı. Deploy atlandı, `main`'e dokunulmadı | `0dc4d0a`, `234cf4a` |
 | 01.01.2027 | D, 4 | Claude Code / Opus 5.6 | `main`'e birleştirildi, agent dahil bütün test aşamaları geçti (agent adımı 6 dakika 51 saniye). Deploy iki denemede de "Paketi Railway'e gönder" adımında kaldı. İlkinin logu: `Deploys on free and trial plans are paused temporarily`, Railway panelinde "Limited Access" yazıyor. Canlı site eski sürümle açık. Canlı sürüm doğrulaması bekliyor ([çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/53131507757)) | `0ad3587` |
+| 01.01.2027 | D, canlı yayın | Claude Code / Opus 5.6 | Deploy geçti, canlı sürüm `3dcc0fa` ([çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/53173727723)) | `3dcc0fa` |
