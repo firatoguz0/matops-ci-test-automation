@@ -47,6 +47,12 @@ public class TurnuvaSayfasi extends ListeliSayfa {
     /** Tek masa hakemi olan turnuvada onun satırı. */
     public String masaHakemi() { return metin("atanmis-masa-hakemi"); }
 
+    /** Masa hakemi seçeneklerinde o anda yazanlar. Önce beklenen hakemin yüklenmesi beklenir. */
+    public List<String> masaHakemiSecenekleri(String beklenen) {
+        satir("masa-hakemi-secenegi", beklenen);
+        return metinler("masa-hakemi-secenegi");
+    }
+
     /** Çıkarır ve hakem seçiminin yeniden açılmasını bekler. */
     public void basHakemiCikar(String ad) {
         satirdaki("atanmis-bas-hakem", ad, "bas-hakem-cikar").click();
@@ -135,6 +141,22 @@ public class TurnuvaSayfasi extends ListeliSayfa {
         tikla("turnuvayi-bitir");
         tikla("bitirmeyi-onayla");
         satir("detay-durum", "Bitti");
+    }
+
+    /** Silmek ister, onaylamaz. Ekranda yazan uyarıyı döndürür. */
+    public String silmektenVazgec() {
+        tikla("turnuvayi-sil");
+        String uyari = metin("silme-uyarisi");
+        tikla("silmekten-vazgec");
+        bekle("turnuvayi-sil");
+        return uyari;
+    }
+
+    /** Onaylayarak siler, liste açılır. */
+    public TurnuvalarSayfasi sil() {
+        tikla("turnuvayi-sil");
+        tikla("silmeyi-onayla");
+        return new TurnuvalarSayfasi(tarayici).acilmasiniBekle();
     }
 
     public GirisSayfasi cikisYap() {

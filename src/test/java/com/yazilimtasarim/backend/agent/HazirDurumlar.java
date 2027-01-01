@@ -13,30 +13,32 @@ import java.util.EnumMap;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 /**
- * docs/11'deki hazır durumları kurar. Hesaplar bir kez açılır ve paylaşılır, çünkü şifre özeti hesaplamak yavaştır.
- * Turnuva her çağrıda yenidir: bir senaryonun yaptığı değişiklik sonrakini etkilemez.
+ * docs/11'deki hazır durumları kurar. Turnuva her çağrıda yenidir: bir senaryonun yaptığı değişiklik sonrakini etkilemez.
+ * Organizatör ve oyuncu hesapları bir kez açılır ve paylaşılır, çünkü şifre özeti hesaplamak yavaştır.
+ * Hakemler paylaşılmaz: önceki turnuva bitmediği için ikinci turnuvada meşgul sayılırlardı (FR-06.13).
  */
 public class HazirDurumlar {
     private static final long OLMAYAN_NUMARA = 99_999_999;
 
     private final ApiIstemcisi api;
-    private final Map<Kisi, Hesap> hesaplar = new EnumMap<>(Kisi.class);
+    private final Map<Kisi, Hesap> ortakHesaplar = new EnumMap<>(Kisi.class);
     private final List<Hesap> oyuncular = new ArrayList<>();
     private final Hesap basvuran;
 
     public HazirDurumlar(ApiIstemcisi api) {
         this.api = api;
-        var kisiler = Arrays.stream(Kisi.values()).filter(kisi -> kisi != Kisi.GIRISSIZ).toList();
+        var kisiler = Arrays.stream(Kisi.values()).filter(kisi -> kisi != Kisi.GIRISSIZ && !hakemMi(kisi)).toList();
         var roller = new ArrayList<>(kisiler.stream().map(Kisi::rol).toList());
         // Turnuvayı dolduran üç oyuncu ve onay bekleyen başvuran.
         roller.addAll(Collections.nCopies(4, Role.OYUNCU));
 
         // Sırayla açılsalar yerelde 40 saniye sürüyor. Liste yine roller sırasında gelir.
         var acilan = roller.parallelStream().map(this::hesapAc).toList();
-        for (int i = 0; i < kisiler.size(); i++) hesaplar.put(kisiler.get(i), acilan.get(i));
-        oyuncular.add(hesaplar.get(Kisi.OYUNCU));
+        for (int i = 0; i < kisiler.size(); i++) ortakHesaplar.put(kisiler.get(i), acilan.get(i));
+        oyuncular.add(ortakHesaplar.get(Kisi.OYUNCU));
         oyuncular.addAll(acilan.subList(kisiler.size(), kisiler.size() + 3));
         basvuran = acilan.get(kisiler.size() + 3);
     }
@@ -52,7 +54,18 @@ public class HazirDurumlar {
             case ITIRAZ_ILETILDI -> hazirlik.iletilenItiraz();
             case BITTI -> hazirlik.bitis();
         }
-        return new HazirDurum(api, hesaplar, hazirlik.numaralar);
+        return new HazirDurum(api, hazirlik.hesaplar, hazirlik.numaralar);
+    }
+
+    private static boolean hakemMi(Kisi kisi) { return kisi.rol() == Role.BAS_HAKEM || kisi.rol() == Role.MASA_HAKEMI; }
+
+    /** Ortak hesaplar ve bu turnuva için yeni açılan dört hakem. */
+    private Map<Kisi, Hesap> hakemlerleBirlikte() {
+        var hakemler = Arrays.stream(Kisi.values()).parallel().filter(HazirDurumlar::hakemMi)
+                .collect(Collectors.toMap(kisi -> kisi, kisi -> hesapAc(kisi.rol())));
+        var hepsi = new EnumMap<>(ortakHesaplar);
+        hepsi.putAll(hakemler);
+        return hepsi;
     }
 
     private Hesap hesapAc(Role rol) {
@@ -65,6 +78,7 @@ public class HazirDurumlar {
     /** Tek bir turnuvayı adım adım ilerletir. Her adım, kendinden önceki adımı da yapar. */
     private class Hazirlik {
         private final Map<String, Long> numaralar = new HashMap<>();
+        private final Map<Kisi, Hesap> hesaplar = hakemlerleBirlikte();
         private final HazirTurnuva turnuva;
         private final Hesap masaHakemi = hesaplar.get(Kisi.MASA_HAKEMI);
 

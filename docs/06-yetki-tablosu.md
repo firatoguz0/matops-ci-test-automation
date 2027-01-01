@@ -37,6 +37,7 @@ Rol tek başına yetmez, kişinin o turnuvayla ilişkisi de önemlidir (BR-01). 
 | POST | `/api/turnuvalar` | Turnuva açma | Her zaman | SAHIP, BASKA_ORGANIZATOR |
 | GET | `/api/turnuvalar/{id}` | Turnuva detayı | Her zaman | GIRISLI |
 | PUT | `/api/turnuvalar/{id}` | Ayar değiştirme | Her zaman | SAHIP |
+| DELETE | `/api/turnuvalar/{id}` | Taslak turnuvayı silme | Her zaman | SAHIP |
 | GET | `/api/turnuvalar/{id}/hakemler` | Atanmış hakemler | Her zaman | GIRISLI |
 | POST | `/api/turnuvalar/{id}/hakemler` | Hakem atama | Her zaman | SAHIP |
 | PUT | `/api/turnuvalar/{id}/hakemler/{hakemId}` | Hakem değiştirme | Her zaman | SAHIP |

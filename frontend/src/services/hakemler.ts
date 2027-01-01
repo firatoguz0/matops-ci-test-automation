@@ -7,8 +7,8 @@ export interface Hakem {
   rol: 'BAS_HAKEM' | 'MASA_HAKEMI';
 }
 
-/** Kayıtlı bütün hakemler. Yalnız organizatör görebilir (FR-06.2). */
-export const hakemleriGetir = () => oturumluIstek<Hakem[]>('GET', '/hakemler');
+/** Bitmemiş hiçbir turnuvada görevi olmayan hakemler (FR-06.12). Yalnız organizatör görebilir. */
+export const musaitHakemleriGetir = () => oturumluIstek<Hakem[]>('GET', '/hakemler?musait=true');
 
 /** Turnuvaya atanmış hakemler. Giriş yapan herkes görebilir (FR-06.11). */
 export const atananHakemleriGetir = (turnuvaId: number) =>

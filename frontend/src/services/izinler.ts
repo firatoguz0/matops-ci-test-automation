@@ -22,9 +22,10 @@ export function gorevi(kullanici: Kullanici, turnuva: Turnuva): Gorev | null {
 export const duzenleyebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
   gorevi(kullanici, turnuva) === 'SAHIP' && turnuva.durum === 'TASLAK';
 
-/** Hakem atama, çıkarma ve başvuru onayı da ayarlar gibi yalnız taslakta, sahibine açıktır (BR-03). */
+/** Hakem atama, çıkarma, başvuru onayı ve turnuvayı silme de ayarlar gibi yalnız taslakta, sahibine açıktır (BR-03). */
 export const hakemAtayabilir = duzenleyebilir;
 export const basvurulariYonetebilir = duzenleyebilir;
+export const silebilir = duzenleyebilir;
 
 /** Gelmeyen hakem turnuva sürerken de değiştirilebilir (FR-06.6). */
 export const hakemDegistirebilir = (kullanici: Kullanici, turnuva: Turnuva) =>

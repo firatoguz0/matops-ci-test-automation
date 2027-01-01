@@ -36,8 +36,15 @@ public class TournamentController {
         return ok().body(tournaments.update(user(request), id(request), input.read(request, TournamentRequest.class)));
     }
 
+    public ServerResponse destroy(ServerRequest request) {
+        tournaments.delete(user(request), id(request));
+        return noContent().build();
+    }
+
+    /** ?musait=true verilirse yalnız atanabilecek olanlar döner. */
     public ServerResponse referees(ServerRequest request) {
-        return ok().body(tournaments.referees(user(request)));
+        boolean available = request.param("musait").map(Boolean::parseBoolean).orElse(false);
+        return ok().body(available ? tournaments.availableReferees(user(request)) : tournaments.referees(user(request)));
     }
 
     public ServerResponse assigned(ServerRequest request) {

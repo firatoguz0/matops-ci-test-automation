@@ -47,8 +47,9 @@ def seed(file, request):
                         sonuc=sum(g["sonuc"] not in ("BAY", "OYNANMADI") for g in games),
                         bekleyen=sum(g["sonuc"] == "OYNANMADI" for g in games))
 
+        # Biten örnek önce kurulur: iki örneğin hakemleri aynıdır, bitmemiş turnuvadaki hakem başka yere atanamaz.
         for kind, count, planned, completed in [
-            ("HOLLANDA", 8, 2, False), ("DONER", 5, 5, True)
+            ("DONER", 5, 5, True), ("HOLLANDA", 8, 2, False)
         ]:
             title = f"MatOps Demo {kind} {local['grup']}"
             record = records.get(kind)

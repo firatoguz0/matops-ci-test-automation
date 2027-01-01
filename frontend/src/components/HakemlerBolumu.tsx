@@ -5,7 +5,7 @@ import type { Islem } from './useIslem';
 
 interface Props {
   turnuva: Turnuva;
-  /** Atanmışlar. Hakem seçebilen kişide seçilebilecek diğer hakemler de bulunur. */
+  /** Atanmışlar. Hakem seçebilen kişide müsait hakemler de bulunur, başka turnuvada görevli olan bulunmaz. */
   hakemler: Hakem[];
   /** Atama ve çıkarma yalnız taslakta, değiştirme turnuva sürerken de yapılır. */
   atayabilir: boolean;
@@ -105,7 +105,7 @@ function HakemGorevi({ turnuva, hakemler, atayabilir, degistirebilir, islem, ad,
                   etiket={`${hakem.ad} yerine`}
                   dugme="Değiştir"
                   hakemler={bostakiler}
-                  bosMesaj="Yerine geçebilecek kayıtlı hakem yok."
+                  bosMesaj="Yerine geçebilecek müsait hakem yok."
                   suruyor={islem.suruyor}
                   sec={degistir}
                 />
@@ -120,7 +120,7 @@ function HakemGorevi({ turnuva, hakemler, atayabilir, degistirebilir, islem, ad,
           etiket={ad === 'bas-hakem' ? 'Baş hakem seçin' : 'Masa hakemi seçin'}
           dugme="Ata"
           hakemler={bostakiler}
-          bosMesaj={ad === 'bas-hakem' ? 'Kayıtlı baş hakem yok.' : 'Atanabilecek başka masa hakemi yok.'}
+          bosMesaj={ad === 'bas-hakem' ? 'Müsait baş hakem yok.' : 'Müsait başka masa hakemi yok.'}
           suruyor={islem.suruyor}
           sec={(hakemId) => islem.calistir(() => hakemAta(turnuva.id, hakemId))}
         />

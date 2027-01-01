@@ -67,6 +67,15 @@ public class TournamentService {
         return TournamentResource.from(tournament);
     }
 
+    /** Yalnız taslak silinir. Başlamış turnuvanın maçları ve puanları kaybolmaz. */
+    public void delete(User actor, long id) {
+        Tournament tournament = tournaments.lockOrFail(id);
+        tournament.requireOwner(actor);
+        tournament.requireDraft();
+        registrations.deleteByTournamentId(id);
+        tournaments.delete(tournament);
+    }
+
     private void configure(Tournament t, TournamentRequest r) {
         t.configure(r.ad(), r.tempo(), r.eslestirmeTuru(), r.turSayisi(), r.minElo(), r.maxElo());
         t.schedule(r.baslangicTarihi(), Tournament.today());
@@ -77,6 +86,13 @@ public class TournamentService {
     public List<RefereeResource> referees(User actor) {
         actor.require(Role.ORGANIZATOR);
         return sorted(users.findByRoleIn(List.of(Role.BAS_HAKEM, Role.MASA_HAKEMI)));
+    }
+
+    /** Bitmemiş hiçbir turnuvada görevi olmayan hakemler. */
+    @Transactional(readOnly = true)
+    public List<RefereeResource> availableReferees(User actor) {
+        actor.require(Role.ORGANIZATOR);
+        return sorted(users.findAvailable(List.of(Role.BAS_HAKEM, Role.MASA_HAKEMI)));
     }
 
     /** Turnuvanın atanmış hakemleri. Turnuva bilgileri gibi, giriş yapan herkese açıktır. */
@@ -98,7 +114,7 @@ public class TournamentService {
     public TournamentResource assign(User actor, long id, long refereeId) {
         Tournament tournament = tournaments.lockOrFail(id);
         tournament.requireOwner(actor);
-        tournament.assign(referee(refereeId));
+        tournament.assign(availableReferee(refereeId, id));
         return TournamentResource.from(tournament);
     }
 
@@ -113,12 +129,17 @@ public class TournamentService {
     public TournamentResource replace(User actor, long id, long refereeId, long nextId) {
         Tournament tournament = tournaments.lockOrFail(id);
         tournament.requireOwner(actor);
-        tournament.replace(refereeId, referee(nextId));
+        tournament.replace(refereeId, availableReferee(nextId, id));
         events.refereeRemoved(id, refereeId);
         return TournamentResource.from(tournament);
     }
 
-    private User referee(long id) {
-        return users.findById(id).orElseThrow(() -> ApiException.missing("Hakem"));
+    /** Hakemin satırı kilitlenir: iki turnuva onu aynı anda isterse ikincisi bekler ve meşgul olduğunu görür. */
+    private User availableReferee(long id, long tournamentId) {
+        User referee = users.findForUpdateById(id).orElseThrow(() -> ApiException.missing("Hakem"));
+        if (users.isBusyOutside(id, tournamentId)) {
+            throw ApiException.conflict("Bu hakem bitmemiş başka bir turnuvada görevli.");
+        }
+        return referee;
     }
 }

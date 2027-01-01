@@ -41,7 +41,7 @@ Her senaryo için yeni bir turnuva kurulur. Turnuvalar Hollanda sistemi ve 2 tur
 ## Yer tutucular
 | Nerede | Yer tutucular |
 |---|---|
-| Her durumda | {turnuva}, {basvuru} (onay bekleyen başvuru), {basHakem} ve {masaHakemi} (atanmış), {baskaBasHakem} ve {baskaMasaHakemi} (atanmamış), {oyuncu} (OYUNCU'nun numarası), {yok} (hiçbir kayda ait olmayan numara) |
+| Her durumda | {turnuva}, {basvuru} (onay bekleyen başvuru), {basHakem} ve {masaHakemi} (atanmış), {baskaBasHakem} ve {baskaMasaHakemi} (atanmamış, başka turnuvada da görevi yok), {oyuncu} (OYUNCU'nun numarası), {yok} (hiçbir kayda ait olmayan numara) |
 | İlk tur başlayınca | {mac}, {surum} ({mac} maçının güncel sürümü) |
 | SONUC_GIRILDI, ITIRAZ_ACIK, ITIRAZ_ILETILDI, BITTI | {eskiSurum} ({mac} maçının artık geçersiz sürümü) |
 | IKINCI_TUR | {eskiMac}, {eskiMacSurum} ({eskiMac} maçının güncel sürümü) |
@@ -60,7 +60,7 @@ Numara uydurma. Bir yer tutucuyu yalnız o durumda varsa kullan.
 | İtiraz açma | aciklama (boş olamaz) |
 | İtiraza karar | karar (boş olamaz) |
 
-Diğer isteklerin gövdesi yoktur. Başarılı istek 200 döner. Turnuva açma, başvuru, tur başlatma ve itiraz açma 201 döner.
+Diğer isteklerin gövdesi yoktur. Başarılı istek 200 döner. Turnuva açma, başvuru, tur başlatma ve itiraz açma 201, turnuva silme 204 döner.
 
 # Yetki tablosu
 [[YETKILER]]

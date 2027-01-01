@@ -45,6 +45,8 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-02.2, FR-02.4 | `integration/Fr02OturumTest` |
 | FR-06.1, FR-06.2 | `integration/Fr06HakemListesiTest` |
 | FR-06.11 | `integration/Fr06AtananHakemlerTest` |
+| FR-06.12 – FR-06.14 | `integration/Fr06HakemMusaitlikTest` |
+| FR-04.11, FR-04.12 | `integration/Fr04TurnuvaSilmeTest` |
 | FR-06.5 – FR-06.7, FR-06.9, FR-06.10 | `integration/Fr06HakemDegistirmeTest` |
 | FR-09.1, FR-09.2 | `integration/Fr09BasvuruDurumuTest` |
 | FR-10.1 (Türkçe sıra, ID sırası), FR-10.3, FR-10.7 | `integration/Fr10TurBaslatmaTest` |
@@ -68,6 +70,8 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-05.4 | `e2e/Fr05TurnuvaAramaTest` |
 | FR-06.5, FR-06.6 (ekran) | `e2e/Fr06HakemDegistirmeTest` |
 | FR-06.11 (ekran) | `e2e/Fr06HakemAdlariTest` |
+| FR-06.12 (ekran) | `e2e/Fr06HakemMusaitlikTest` |
+| FR-04.11 (ekran) | `e2e/Fr04TurnuvaSilmeTest` |
 | FR-10.9 | `e2e/Fr10MasaNumarasiTest` |
 | FR-12.1 (ekran) | `e2e/Fr12GeriAlmaTest` |
 | FR-14.4, FR-14.5 | `e2e/Fr14PuanDurumuTest` |

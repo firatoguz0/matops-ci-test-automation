@@ -70,9 +70,14 @@ class MatOpsApiTest {
     void accounts() throws Exception {
         owner = register("ORGANIZATOR",null);
         other = register("ORGANIZATOR",null);
+        player = register("OYUNCU",1400);
+    }
+
+    /** Bitmemiş turnuvadaki hakem başka turnuvaya atanamaz (FR-06.13), her test kendi hakemlerini kullanır. */
+    @BeforeEach
+    void referees() throws Exception {
         chief = register("BAS_HAKEM",null);
         arbiter = register("MASA_HAKEMI",null);
-        player = register("OYUNCU",1400);
     }
 
     private String create() throws Exception {
@@ -153,7 +158,7 @@ class MatOpsApiTest {
         call("GET","/turnuvalar/x",owner,null,400);
         call("GET","/turnuvalar/9999",owner,null,404);
         call("GET","/bilinmeyen",null,null,404);
-        call("DELETE","/turnuvalar/1",owner,null,405);
+        call("DELETE","/turnuvalar",owner,null,405);
         call("POST","/giris",null,null,415);
         call("POST","/kayit",null,"{}",422);
     }

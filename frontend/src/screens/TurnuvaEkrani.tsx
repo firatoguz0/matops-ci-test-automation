@@ -4,6 +4,7 @@ import { HakemlerBolumu } from '../components/HakemlerBolumu';
 import { IslemHatasi } from '../components/IslemHatasi';
 import { ListeyeDon } from '../components/ListeyeDon';
 import { OneCikanlar } from '../components/OneCikanlar';
+import { SilmeBolumu } from '../components/SilmeBolumu';
 import { TurBolumu } from '../components/TurBolumu';
 import { TurnuvaBasligi } from '../components/TurnuvaBasligi';
 import { TurYonetimiBolumu } from '../components/TurYonetimiBolumu';
@@ -17,6 +18,7 @@ import {
   gorevi,
   hakemAtayabilir,
   hakemDegistirebilir,
+  silebilir,
   sonucGirebilir,
   turlariYonetebilir,
 } from '../services/izinler';
@@ -78,6 +80,7 @@ function Detay({ turnuva, hakemler, basvurular, basvurum, tur, kullanici, yenile
         islem={islem}
       />
       {basvurular && <BasvurularBolumu turnuva={turnuva} basvurular={basvurular} islem={islem} />}
+      {silebilir(kullanici, turnuva) && <SilmeBolumu turnuva={turnuva} islem={islem} />}
     </div>
   );
 }

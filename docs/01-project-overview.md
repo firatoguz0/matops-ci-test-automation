@@ -33,7 +33,7 @@ Bir aşama başarısızsa sonraki aşamalar **başlamaz**, uygulama yayına çı
 ## Kapsam
 **İçinde:** pipeline'ın tüm aşamaları, eksik testler, AI test agent'ı, React + TypeScript arayüz, arayüzün ihtiyaç duyduğu az sayıda yeni API yolu.
 
-**Dışında:** mobil uygulama, ödeme, e-posta gönderimi, satranç tahtası veya hamle takibi, MatOps'un mevcut kurallarını değiştirmek. Tek istisna FR-10.7'dir: masa hakemi olmadan başlayan turnuva kilitlendiği için tur başlatma kuralı sıkılaştırıldı.
+**Dışında:** mobil uygulama, ödeme, e-posta gönderimi, satranç tahtası veya hamle takibi, MatOps'un mevcut kurallarını değiştirmek. İki istisna vardır. FR-10.7: masa hakemi olmadan başlayan turnuva kilitlendiği için tur başlatma kuralı sıkılaştırıldı. FR-06.13: aynı hakem aynı anda iki turnuvada görev alamasın diye atama kuralı sıkılaştırıldı.
 
 ## Geliştirme yöntemi: PDD
 Gereksinim → prompt → test → kod sırası izlenir ([00](00-ai-working-rules.md)). Her testin bağlı olduğu gereksinim [02](02-functional-requirements.md)'dedir.

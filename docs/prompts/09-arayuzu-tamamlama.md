@@ -1,14 +1,76 @@
 # Prompt 09: Arayüzü Tamamlama (taslak)
 
-**Durum:** Taslak. Profil planı onaylandı (30.12.2026), diğer bölümler adımın başında yazılır.
-**Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `08-test-plan.md`, prompt 06'nın "Tasarım kuralları" bölümü
+**Durum:** Ön bölüm (hakem müsaitliği ve turnuva silme) bitti (01.01.2027). Bölüm A'nın planı yazıldı, onay bekliyor. Profil planı onaylandı (30.12.2026), B ve C'nin ayrıntısı bölümün başında yazılır.
+**Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `06-yetki-tablosu.md`, `08-test-plan.md`, prompt 06'nın "Tasarım kuralları" bölümü
 
 ## Bölümler
-| Sıra | İş | Not |
+Her bölüm kendi testleriyle biter, kullanıcı dener, sonra sıradakine geçilir.
+
+| Bölüm | İş | Not |
 |---|---|---|
-| 1 | İtiraz, rapor, canlı puan (FR-15.1), baş hakem düzeltmesi | API hazır, ayrıntı adımın başında yazılır |
-| 2 | Profil sayfası | Aşağıda |
-| 3 | Karanlık mod | En sona bırakılır, süre yetmezse yapılmaz |
+| Ön | Hakem müsaitliği ve taslak turnuva silme | Kullanıcı istedi (01.01.2027) |
+| A | Canlı puan, rapor indirme, itiraz, baş hakem düzeltmesi | Biri dışında API hazır |
+| B | Profil sayfası: turnuvalarım, ad, şifre, Elo | Yeni API yolları ister |
+| C | Karanlık mod | Süre yetmezse yapılmaz |
+| – | Hesap silme | Yapılmayacak (kullanıcı kararı, 01.01.2027) |
+
+## Ön bölüm: hakem müsaitliği ve turnuva silme
+**Neden:** Aynı hakem istenildiği kadar turnuvaya atanabiliyordu. Yanlış açılan turnuva da silinemiyordu.
+
+| Kural | Ayrıntı |
+|---|---|
+| Meşgul hakem | Bitmemiş (taslak veya süren) bir turnuvada görevli hakem. Seçeneklerde görünmez, atanmak istenirse 409 döner |
+| Yeniden müsait | Turnuvası bitince, taslağı silinince veya görevden çıkınca |
+| Turnuva silme | Yalnız sahibi, yalnız taslakta. Başvurular da silinir. Ekranda önce onay sorulur |
+
+- **Tarihe neden bakılmaz?** Turnuvanın bitiş tarihi yoktur, iki turnuvanın çakıştığı kesin bilinemez.
+- **Aynı anda iki atama:** sunucu hakemin satırını kilitler, ikinci istek ilkinin bitmesini bekler ve 409 alır.
+- **API:** `GET /api/hakemler` aynı kalır. `GET /api/hakemler?musait=true` yalnız müsait olanları verir.
+- **Eski veriler:** zaten iki turnuvada olan hakem yerinde kalır, kural yeni atamalara uygulanır.
+- **Agent:** her hazır durum kendi hakemlerini açar, yoksa ikinci senaryoda hakem meşgul olurdu.
+
+Koşullar: FR-04.11, FR-04.12, FR-06.12 – FR-06.14.
+
+## Bölüm A
+| Sıra | Ekranda ne olur | Nasıl |
+|---|---|---|
+| A1 | **Canlı puan:** biri sonuç girince açık sayfalar yenilenmeden değişir | Sayfa `/ws`'e bağlanır. Olay gelince veriyi sunucudan yeniden okur, böylece maç, puan ve durum hep aynı kaynaktan gelir. Bağlantı koparsa yeniden bağlanır, yetki yüzünden kapatıldıysa denemez |
+| A2 | **Rapor:** turnuva sahibi biten turnuvada "PDF indir" ve "CSV indir" görür | Dosya oturum bilgisiyle istenir. Anahtar adrese yazılmaz |
+| A3 | **İtiraz:** masa hakemi güncel turdaki maça itiraz açar, kendisi karar verir veya baş hakeme iletir. Baş hakem iletilene karar verir | İki hakem de turnuvanın itirazlarını tek listede görür. Oyuncu ve organizatör görmez |
+| A4 | **Düzeltme:** baş hakem girilmiş bir sonucu, geçmiş turda da olsa düzeltir | Maçların üstünde tur seçimi açılır, maçları görebilen herkes eski turlara bakabilir |
+
+**Yeni API yolu (A3):** `GET /api/turnuvalar/{id}/itirazlar`, turnuvanın bütün itirazlarını atanmış hakemlere verir. Bugün itirazlar yalnız tek tek maçtan okunuyor: 16 maçlık turda her yenilemede 16 istek gerekirdi ve geçmiş turda kalmış bir itiraz gözden kaçardı. O itiraz kapanmadan turnuva da bitmez (FR-16.2).
+
+**Bu bölümde yok:** sonuç geçmişinin ekranı. Onaylı oyuncu taslakta canlı yayına bağlanamaz (FR-14.6), ilk turun başladığını sayfayı yenileyince görür.
+
+### Onaylanınca `02`'ye eklenecek koşullar
+| Koşul | Durum | Beklenen | Seviye |
+|---|---|---|---|
+| FR-13.4 | Baş hakem geçmiş turdaki sonucu ekrandan düzeltir | Puan değişir, güncel turun eşleşmeleri aynı kalır | E |
+| FR-15.4 | Canlı bağlantı kopar | Sayfa yeniden bağlanır ve aradaki değişikliği gösterir | E |
+| FR-17.5 | Masa hakemi itiraz açıp iletir, baş hakem karar verir | Karar iki ekranda da yazar | E |
+| FR-17.6 | Turnuvanın itirazları istenir | Atanmış hakemler bütün turların itirazlarını görür, diğerleri 403 alır | I |
+| FR-18.4 | Turnuva sahibi biten turnuvada PDF ve CSV indirir | Dosya iner. Turnuva bitmeden ve başka rolde düğme görünmez | E |
+
+FR-15.1 zaten `02`'de, testi bu bölümde yazılır.
+
+### Onaylanınca izin verilen değişiklikler
+Bunların dışındaki her mevcut dosya değişikliği yeniden sorulur. `schema.sql`, mevcut API yanıtları ve yeni paket yok.
+
+1. **Backend, yalnız yeni yol için:** `ApiRoutes`'a bir satır, `AppealController`, `AppealService` ve `AppealRepository`'ye birer yeni metot. Mevcut metotlar değişmez.
+2. **`api-test.html`'e bir satır:** mevcut bir test her API yolunun bu sayfada olmasını ister.
+3. **`06`'ya bir satır:** agent'ın ve yetki testinin kullandığı tablo.
+4. **Arayüz:** `TurnuvaEkrani`, `TurBolumu`, `MacSatiri`, `TurYonetimiBolumu`, `api.ts`, `maclar.ts`, `izinler.ts`, `turnuvaDetayi.ts`, `metinler.ts`, `genel.css` ve yeni dosyalar.
+5. **Test desteği:** `TarayiciTesti`'ne indirme klasörü, `HazirTurnuva` ve `TurnuvaSayfasi`'na yeni metotlar. Mevcut testler değişmez.
+6. **Dokümanlar:** `02`, `06`, `07`, `DURUM.md` ve bu dosya.
+
+### Kabul kriterleri
+- [ ] Oyuncunun açık sayfasında puan, yenilemeden değişti
+- [ ] PDF ve CSV indi, Türkçe harfler doğru
+- [ ] İtiraz açıldı, iletildi, karara bağlandı
+- [ ] Geçmiş turdaki sonuç düzeltildi, eşleşmeler değişmedi
+- [ ] 360 px genişlikte taşma yok, klavyeyle kullanılabiliyor
+- [ ] Mevcut unit, integration ve E2E testleri geçiyor
 
 ## Profil sayfası
 **Neden:** Kullanıcı kendi bilgilerini ve turnuvalarını tek yerde göremiyor, yanlış yazdığı adı veya eskiyen Elo'yu düzeltemiyor. Üst çubuktaki ada basınca açılır.
@@ -19,25 +81,12 @@
 | Ad | Başlamış turnuvada eski ad kalır, çünkü oyuncu listesi ilk turda kaydedilir |
 | Şifre | Eski şifre sorulur. Değişince diğer cihazlardaki oturumlar kapanır, bu oturum açık kalır |
 | Elo | Yalnız oyuncuda görünür. Başlamış turnuvada eski Elo kalır, yeni başvurularda yeni Elo geçerlidir |
-| Hesap silme | Sayfanın en altındadır. Şifre sorulur, geri alınamayacağı yazılır |
 
 Koşullar adımın başında numaralanıp `02`'ye eklenir:
 - Oyuncu, taslak bir turnuvaya başvurmuşken Elo'sunu o turnuvanın aralığı dışına çıkarırsa 409 alır, eski Elo kalır. Yoksa düşük Elo'yla girip sonra yükseltebilirdi (FR-04.5'in oyuncu tarafı).
 - Oyuncu olmayan biri Elo gönderirse 422.
 - Eski şifre yanlışsa 422. 401 dönmez, çünkü arayüz 401'de oturumu kapatır.
 - Yeni şifre kayıttaki kurala uyar (en az 8 karakter).
-
-### Hesap silme (öneri, adımın başında onaylanır)
-Maç, sonuç geçmişi ve itiraz kayıtları hesaba bağlıdır. Hepsi silinirse rakiplerin puanı da bozulur, bu yüzden duruma göre davranılır:
-
-| Durum | Ne olur |
-|---|---|
-| Süren bir turnuvada sahip, hakem veya oyuncu | 409, hangi turnuva olduğu yazar. Hakemse önce organizatör onu değiştirir |
-| Yalnız taslak turnuvaya bağlı | Başvurusu ve hakemliği kalkar, kendi açtığı taslaklar da silinir. Silinecekler önceden yazar. Hesap tamamen silinir |
-| Bitmiş turnuvada yer almış | Maçlar ve puanlar kalır. Ad "Silinmiş hesap" olur, e-posta ve şifre silinir, bir daha giriş yapılamaz |
-| Hiç turnuvası yok | Hesap tamamen silinir |
-
-Hepsinde açık oturumlar kapanır ve aynı e-postayla yeniden kayıt olunabilir.
 
 `schema.sql` ve mevcut API yanıtları değişmez, yalnız yeni adresler eklenir.
 
@@ -49,3 +98,4 @@ Açık, koyu veya cihazın ayarı. Seçim tarayıcıda saklanır, veritabanına 
 ## Uygulama kaydı
 | Tarih | Sürüm | Araç/model | Sonuç | Commit |
 |---|---|---|---|---|
+| 01.01.2027 | Ön bölüm | Claude Opus 5.6 | Unit ve integration 305/305, E2E 36/36, agent anahtarsız 10/10. Hakem kilidi kaldırılınca aynı hakemi 6 turnuva birden aldı, kilitle biri. Onayla değişen eski dosyalar: `MatOpsApiTest` (her test kendi hakemleri, 405 denemesi `/turnuvalar` adresinde), `turnuva_seeder.py` (önce biten örnek) | `feat(turnuva)` |

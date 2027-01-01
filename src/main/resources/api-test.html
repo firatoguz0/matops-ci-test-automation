@@ -202,7 +202,8 @@ add('Turnuvalar','Turnuvaları listele','GET','/api/turnuvalar',signed,'Liste ·
 add('Turnuvalar','Turnuva oluştur','POST','/api/turnuvalar','Organizatör',tournament,example);
 add('Turnuvalar','Turnuvayı görüntüle','GET','/api/turnuvalar/{id}',signed,tournament);
 add('Turnuvalar','Ayarları güncelle','PUT','/api/turnuvalar/{id}',owner+' · TASLAK',tournament,example);
-add('Turnuvalar','Hakemleri listele','GET','/api/hakemler','Organizatör','Liste · id, ad, rol');
+add('Turnuvalar','Taslağı sil','DELETE','/api/turnuvalar/{id}',owner+' · TASLAK','204 · Gövde yok');
+add('Turnuvalar','Hakemleri listele','GET','/api/hakemler','Organizatör · ?musait=true yalnız atanabilecekleri verir','Liste · id, ad, rol');
 add('Turnuvalar','Atanmış hakemler','GET','/api/turnuvalar/{id}/hakemler',signed,'Liste · id, ad, rol');
 add('Turnuvalar','Hakem ata','POST','/api/turnuvalar/{id}/hakemler',owner+' · TASLAK',tournament,{hakemId:3});
 add('Turnuvalar','Hakemi değiştir','PUT','/api/turnuvalar/{id}/hakemler/{hakemId}',owner+' · TASLAK veya DEVAM · Yeni hakem aynı rolde olmalı',tournament,{hakemId:4});
@@ -250,6 +251,7 @@ let current, token = '', busy = false, activeUser = null, devData = null, contex
 const roleAccess = {
   'POST /api/turnuvalar':['ORGANIZATOR'],
   'PUT /api/turnuvalar/{id}':['ORGANIZATOR'],
+  'DELETE /api/turnuvalar/{id}':['ORGANIZATOR'],
   'GET /api/hakemler':['ORGANIZATOR'],
   'POST /api/turnuvalar/{id}/hakemler':['ORGANIZATOR'],
   'PUT /api/turnuvalar/{id}/hakemler/{hakemId}':['ORGANIZATOR'],
