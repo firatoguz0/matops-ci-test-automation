@@ -13,7 +13,7 @@ interface Props {
   gecmisTur: number | null;
   gecmisMaclar: Mac[];
   turSec: (turNo: number) => void;
-  /** Yalnız hakemlerde doludur. */
+  /** Kullanıcının görebildiği itirazlar. */
   itirazlar: Itiraz[];
   kullaniciId: number;
   sonucGirebilir: boolean;

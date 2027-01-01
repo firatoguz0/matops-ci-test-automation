@@ -54,11 +54,11 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`05`, `09`, `12`,
 | Seviye | Sayı | Not |
 |---|---|---|
 | Unit | 187 | MatOps'tan 11, yeni 176 |
-| Integration | 120 | MatOps'tan 14, yeni 106. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 45 | Bilgisayarda geçti (01.01.2027). Pipeline'da son geçen sayı 34 |
+| Integration | 122 | MatOps'tan 14, yeni 108. Pipeline'da MySQL 8.4, bilgisayarda H2 |
+| E2E | 46 | Bilgisayarda geçti (01.01.2027). Pipeline'da son geçen sayı 34 |
 | AI Agent | 10 | Onaylı senaryolar. Gemini her çalıştırmada 15, sonra en çok 5 takip senaryosu ekler. Pipeline'da geçti (01.01.2027) |
 
-Unit ve integration: 307/307 bilgisayarda geçti (01.01.2027). GitHub Actions'ta bütün test aşamaları yeşil (01.01.2027, `0ad3587`).
+Unit ve integration: 309/309 bilgisayarda geçti (01.01.2027). GitHub Actions'ta bütün test aşamaları yeşil (01.01.2027, `0ad3587`).
 
 ## Bekleyen kararlar
 Ayrıntısı `docs/02` "Açık sorular" bölümündedir. S-02 ve S-04 adım 6 prompt'uyla kesinleşti. S-01 ve S-03 için itiraz gelmedi, önerilerle ilerleniyor; açık onay alınmadı.

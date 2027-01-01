@@ -17,6 +17,10 @@ export interface Itiraz {
 export const itirazlariGetir = (turnuvaId: number) =>
   oturumluIstek<Itiraz[]>('GET', `/turnuvalar/${turnuvaId}/itirazlar`);
 
+/** Oyuncunun kendi maçlarındaki itirazlar. Başkasınınkini sunucu göndermez (FR-17.7). */
+export const kendiItirazlarimiGetir = (turnuvaId: number) =>
+  oturumluIstek<Itiraz[]>('GET', `/turnuvalar/${turnuvaId}/itirazlar/ben`);
+
 export const itirazAc = (macId: number, aciklama: string) =>
   oturumluIstek<Itiraz>('POST', `/maclar/${macId}/itirazlar`, { aciklama });
 

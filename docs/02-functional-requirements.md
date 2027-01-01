@@ -204,6 +204,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-17.4 | Aynı hakem aynı metinle ikinci itirazı açar | 409 | I |
 | FR-17.5 | Masa hakemi itiraz açıp iletir, baş hakem karar verir | Karar iki ekranda da yazar | E |
 | FR-17.6 | Turnuvanın itirazları istenir | Atanmış hakemler bütün turların itirazlarını görür, diğerleri 403 alır | I |
+| FR-17.7 | Oyuncu kendi maçlarındaki itirazları ister | Yalnız kendi maçlarının itirazlarını ve kararlarını görür, oyuncu olmayan 403 alır | I, E |
 | FR-18.1 | Turnuva sahibi biten turnuvanın raporunu indirir | PDF ve CSV'de Türkçe harfler, sıralama ve maçlar doğru. CSV Türkçe Excel'e göredir: sütunlar noktalı virgülle ayrılır, puan `2,5` yazılır | U, I |
 | FR-18.2 | Turnuva bitmeden rapor istenir | 409 | I |
 | FR-18.3 | Turnuva sahibi olmayan biri rapor ister | 403 | I |

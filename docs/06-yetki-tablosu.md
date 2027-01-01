@@ -60,6 +60,7 @@ Rol tek başına yetmez, kişinin o turnuvayla ilişkisi de önemlidir (BR-01). 
 | POST | `/api/maclar/{id}/itirazlar` | İtiraz açma | Her zaman | MASA_HAKEMI |
 | GET | `/api/maclar/{id}/itirazlar` | İtiraz listesi | Her zaman | BAS_HAKEM, MASA_HAKEMI |
 | GET | `/api/turnuvalar/{id}/itirazlar` | Turnuvanın bütün itirazları | Her zaman | BAS_HAKEM, MASA_HAKEMI |
+| GET | `/api/turnuvalar/{id}/itirazlar/ben` | Oyuncunun kendi maçlarındaki itirazlar | Her zaman | OYUNCU, BASKA_OYUNCU |
 | POST | `/api/itirazlar/{id}/ilet` | Baş hakeme iletme | Her zaman | MASA_HAKEMI |
 | PUT | `/api/itirazlar/{id}/karar` | İtiraza karar | İtiraz açıkken | MASA_HAKEMI |
 | PUT | `/api/itirazlar/{id}/karar` | İtiraza karar | İtiraz iletilince | BAS_HAKEM |

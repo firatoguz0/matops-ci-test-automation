@@ -125,7 +125,7 @@ Geçmiş `score_history` tablosunda saklanır. Uygulama yeniden başlatıldığ�
 
 ## Singleton
 
-**Tek bir olay yayıncısını paylaşma.** Spring, `@Component` ile tanımlanan [TournamentPublisher.java](../src/main/java/com/yazilimtasarim/backend/app/events/tournament/TournamentPublisher.java) için varsayılan olarak uygulama bağlamı başına tek bir bean örneği oluşturur. [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L31) ve [AppealService.java](../src/main/java/com/yazilimtasarim/backend/app/services/appeal/AppealService.java#L26) bu örneği kurucu metotlarından alır.
+**Tek bir olay yayıncısını paylaşma.** Spring, `@Component` ile tanımlanan [TournamentPublisher.java](../src/main/java/com/yazilimtasarim/backend/app/events/tournament/TournamentPublisher.java) için varsayılan olarak uygulama bağlamı başına tek bir bean örneği oluşturur. [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L31) ve [AppealService.java](../src/main/java/com/yazilimtasarim/backend/app/services/appeal/AppealService.java#L27) bu örneği kurucu metotlarından alır.
 
 Laravel’deki benzer kullanım `$app->singleton(...)` kaydıdır. Bu kapsam aynı uygulama bağlamı için geçerlidir. Ayrı çalışan iki sunucunun kendi yayıncı örnekleri vardır.
 

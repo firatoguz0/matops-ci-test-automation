@@ -4,6 +4,7 @@ import com.yazilimtasarim.backend.app.exceptions.ApiException;
 import com.yazilimtasarim.backend.app.events.tournament.TournamentPublisher;
 import com.yazilimtasarim.backend.app.http.resources.appeal.AppealResource;
 import com.yazilimtasarim.backend.app.models.appeal.Appeal;
+import com.yazilimtasarim.backend.app.models.auth.Role;
 import com.yazilimtasarim.backend.app.models.auth.User;
 import com.yazilimtasarim.backend.app.models.tournament.Tournament;
 import com.yazilimtasarim.backend.app.repositories.appeal.AppealRepository;
@@ -43,6 +44,14 @@ public class AppealService {
     public List<AppealResource> listByTournament(User actor, long tournamentId) {
         tournaments.findOrFail(tournamentId).requireOfficial(actor);
         return appeals.listByTournament(tournamentId).stream().map(AppealResource::from).toList();
+    }
+
+    /** Oyuncunun kendi maçlarındaki itirazlar. Başkasının maçındaki itiraz listeye girmez. */
+    @Transactional(readOnly = true)
+    public List<AppealResource> mine(User actor, long tournamentId) {
+        actor.require(Role.OYUNCU);
+        tournaments.findOrFail(tournamentId);
+        return appeals.listByPlayer(tournamentId, actor.getId()).stream().map(AppealResource::from).toList();
     }
 
     public AppealResource create(User actor, long matchId, String description) {

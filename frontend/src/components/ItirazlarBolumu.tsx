@@ -8,6 +8,7 @@ import { MetinFormu } from './MetinFormu';
 import type { Islem } from './useIslem';
 
 interface Props {
+  baslik: string;
   itirazlar: Itiraz[];
   maclar: Mac[];
   tur: TurDurumu;
@@ -17,8 +18,9 @@ interface Props {
   islem: Islem;
 }
 
-/** Turnuvanın bütün itirazları. Karar bekleyenler üsttedir, geçmiş turda kalanı da görünür. */
-export function ItirazlarBolumu({ itirazlar, maclar, tur, hakemler, iletebilir, kararVerebilir, islem }: Props) {
+/** Kullanıcının görebildiği itirazlar. Karar bekleyenler üsttedir, geçmiş turda kalanı da görünür. */
+export function ItirazlarBolumu(props: Props) {
+  const { baslik, itirazlar, maclar, tur, hakemler, iletebilir, kararVerebilir, islem } = props;
   const bekleyenler = itirazlar.filter(kararBekliyor);
   const sirali = [...bekleyenler, ...itirazlar.filter((itiraz) => !kararBekliyor(itiraz))];
 
@@ -37,7 +39,7 @@ export function ItirazlarBolumu({ itirazlar, maclar, tur, hakemler, iletebilir, 
     <section className="kart bolum" aria-labelledby="itirazlar-baslik">
       <BolumSeridi
         id="itirazlar-baslik"
-        baslik="İtirazlar"
+        baslik={baslik}
         durum={bekleyenler.length > 0 ? `${bekleyenler.length} karar bekliyor` : null}
       />
       {sirali.length === 0 ? (

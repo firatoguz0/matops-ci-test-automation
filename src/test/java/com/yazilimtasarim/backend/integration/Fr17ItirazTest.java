@@ -62,6 +62,24 @@ class Fr17ItirazTest extends EntegrasyonTesti {
         }
     }
 
+    @Test
+    @DisplayName("FR-17.7: Oyuncu yalnız kendi maçındaki itirazı görür, oyuncu olmayan 403 alır")
+    void oyuncuYalnizKendiItiraziniGorur() {
+        var turnuva = HazirTurnuva.kurulum(api).oyuncu("Ada", 1600).oyuncu("Bora", 1500).oyuncu("Nil", 1400).baslat();
+        // İlk turda Ada ile Bora oynar, Nil BAY geçer.
+        itirazAc(turnuva, 1, "Saat durdu");
+        String yol = turnuva.yol() + "/itirazlar/ben";
+
+        for (int oynayan : List.of(0, 1)) {
+            assertThat(api.basarili("GET", yol, turnuva.oyuncular().get(oynayan), null).findValuesAsText("aciklama"))
+                    .containsExactly("Saat durdu");
+        }
+        assertThat(api.basarili("GET", yol, turnuva.oyuncular().get(2), null)).isEmpty();
+        for (var yetkisiz : List.of(turnuva.organizator(), turnuva.basHakem(), turnuva.masaHakemi())) {
+            assertThat(api.gonder("GET", yol, yetkisiz, null).kod()).isEqualTo(403);
+        }
+    }
+
     private void itirazAc(HazirTurnuva turnuva, int tur, String aciklama) {
         for (var mac : turnuva.maclar()) {
             if (mac.get("turNo").asInt() != tur || mac.get("siyahId").isNull()) continue;

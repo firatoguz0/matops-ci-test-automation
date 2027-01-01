@@ -47,7 +47,7 @@ export const turlariYonetebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
 export const sonucGirebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
   gorevi(kullanici, turnuva) === 'MASA_HAKEMI' && turnuva.durum === 'DEVAM';
 
-/** İtirazları yalnız atanmış iki hakem görür, oyuncu ve organizatör görmez (FR-17.6). Taslakta maç yoktur. */
+/** Bütün itirazları yalnız atanmış hakemler görür (FR-17.6). Oyuncu kendi maçındakileri ayrı adresten okur. */
 export const itirazlariGorebilir = (kullanici: Kullanici, turnuva: Turnuva) => {
   const gorev = gorevi(kullanici, turnuva);
   return turnuva.durum !== 'TASLAK' && (gorev === 'BAS_HAKEM' || gorev === 'MASA_HAKEMI');

@@ -41,6 +41,13 @@ public class AppealRepository {
                 """, ROW, tournamentId);
     }
 
+    public List<Appeal> listByPlayer(long tournamentId, long playerId) {
+        return db.query("""
+                SELECT a.* FROM appeals a JOIN chess_matches m ON a.match_id=m.id
+                WHERE m.tournament_id=? AND ? IN (m.white_id, m.black_id) ORDER BY a.id
+                """, ROW, tournamentId, playerId);
+    }
+
     public Appeal create(long id, long actor, String description) {
         var key = new GeneratedKeyHolder();
         db.update(connection -> {

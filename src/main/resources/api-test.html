@@ -223,6 +223,7 @@ add('Maçlar','Skor geçmişi','GET','/api/maclar/{id}/gecmis','Atanmış hakeml
 add('İtirazlar','İtiraz kaydet','POST','/api/maclar/{id}/itirazlar',arbiter+' · Güncel tur',appeal,{aciklama:'Saat kontrolü talep edildi.'});
 add('İtirazlar','İtirazları listele','GET','/api/maclar/{id}/itirazlar','Atanmış hakemler','Liste · '+appeal);
 add('İtirazlar','Turnuvanın itirazları','GET','/api/turnuvalar/{id}/itirazlar','Atanmış hakemler','Liste · '+appeal);
+add('İtirazlar','Kendi itirazlarım','GET','/api/turnuvalar/{id}/itirazlar/ben','Oyuncu, yalnız kendi maçları','Liste · '+appeal);
 add('İtirazlar','Baş hakeme ilet','POST','/api/itirazlar/{id}/ilet',arbiter+' · Açık itiraz',appeal);
 add('İtirazlar','Karar ver','PUT','/api/itirazlar/{id}/karar','Açık itirazda masa hakemi, iletilen itirazda baş hakem',appeal,{karar:'Saat kontrol edildi.'});
 add('Raporlar','PDF / CSV indir','GET','/api/turnuvalar/{id}/rapor',owner+' · BITTI','Dosya · application/pdf veya text/csv',null,'format');
@@ -270,6 +271,7 @@ const roleAccess = {
   'GET /api/maclar/{id}/gecmis':['BAS_HAKEM','MASA_HAKEMI'],
   'GET /api/maclar/{id}/itirazlar':['BAS_HAKEM','MASA_HAKEMI'],
   'GET /api/turnuvalar/{id}/itirazlar':['BAS_HAKEM','MASA_HAKEMI'],
+  'GET /api/turnuvalar/{id}/itirazlar/ben':['OYUNCU'],
   'POST /api/maclar/{id}/itirazlar':['MASA_HAKEMI'],
   'POST /api/itirazlar/{id}/ilet':['MASA_HAKEMI'],
   'PUT /api/itirazlar/{id}/karar':['BAS_HAKEM','MASA_HAKEMI']

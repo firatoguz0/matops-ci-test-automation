@@ -1,7 +1,7 @@
 import { basvurulariGetir, kendiBasvurumuGetir, type Basvuru } from './basvurular';
 import { atananHakemleriGetir, musaitHakemleriGetir, type Hakem } from './hakemler';
 import type { Kullanici } from './hesap';
-import { itirazlariGetir, type Itiraz } from './itirazlar';
+import { itirazlariGetir, kendiItirazlarimiGetir, type Itiraz } from './itirazlar';
 import { basvurulariYonetebilir, hakemDegistirebilir, itirazlariGorebilir, maclariGorebilir } from './izinler';
 import { maclariGetir, turDurumunuGetir, type Mac, type TurDurumu } from './maclar';
 import { turnuvayiGetir, type Turnuva } from './turnuvalar';
@@ -16,7 +16,13 @@ export interface TurnuvaDetayi {
   tur: TurDurumu | null;
   /** Bütün turların maçları. Geçmiş tur seçilince buradan gösterilir. */
   maclar: Mac[];
+  /** Hakemde turnuvanın bütün itirazları, oyuncuda yalnız kendi maçlarındakiler. */
   itirazlar: Itiraz[] | null;
+}
+
+async function itirazlariOku(kullanici: Kullanici, turnuva: Turnuva) {
+  if (itirazlariGorebilir(kullanici, turnuva)) return itirazlariGetir(turnuva.id);
+  return kullanici.rol === 'OYUNCU' ? kendiItirazlarimiGetir(turnuva.id) : null;
 }
 
 export async function detayiGetir(id: number, kullanici: Kullanici): Promise<TurnuvaDetayi> {
@@ -32,7 +38,7 @@ export async function detayiGetir(id: number, kullanici: Kullanici): Promise<Tur
     ? await Promise.all([
         turDurumunuGetir(id),
         maclariGetir(id),
-        itirazlariGorebilir(kullanici, turnuva) ? itirazlariGetir(id) : null,
+        itirazlariOku(kullanici, turnuva),
       ])
     : [null, [], null];
   // Turnuva okuma sürerken biterse hakemleri boşa çıkar ve iki listede birden gelir. Her hakem bir kez yazılır.

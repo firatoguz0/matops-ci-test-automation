@@ -54,8 +54,8 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-14.6 | `integration/Fr14PuanGorunurluguTest` |
 | FR-15.3 | `integration/Fr15CanliYayinTest` |
 | FR-15.1, FR-15.4 (ekran) | `e2e/Fr15CanliPuanTest` |
-| FR-17.1, FR-17.6, BR-10 | `integration/Fr17ItirazTest` |
-| FR-16.2 (ekran), FR-17.5 | `e2e/Fr17ItirazEkraniTest` |
+| FR-17.1, FR-17.6, FR-17.7, BR-10 | `integration/Fr17ItirazTest` |
+| FR-16.2 (ekran), FR-17.5, FR-17.7 | `e2e/Fr17ItirazEkraniTest` |
 | AI-03 (hazır durumlar) | `integration/Ai03HazirDurumlarTest` |
 | AI-04.5 | `integration/Ai04YetkiTablosuTest` |
 | AI-05.1, AI-08.1, AI-08.2 | `integration/Ai08TakipSenaryolariTest` |

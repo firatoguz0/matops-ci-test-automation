@@ -194,6 +194,11 @@ public class TurnuvaSayfasi extends ListeliSayfa {
     /** İtirazın kartında yazan her şey. */
     public String itiraz(String aciklama) { return satir("itiraz", aciklama).getText(); }
 
+    /** O anda görünen bütün itiraz kartları. */
+    public List<String> itirazlar() { return metinler("itiraz"); }
+
+    public boolean itirazVarMi() { return varMi("itiraz"); }
+
     /** Açık sayfada itirazın bu duruma gelmesini bekler. Sayfayı yenilemez. */
     public void itirazDurumuBekle(String aciklama, String durum) {
         new WebDriverWait(tarayici, Duration.ofSeconds(5)).ignoring(StaleElementReferenceException.class)

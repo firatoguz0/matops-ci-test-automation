@@ -108,8 +108,10 @@ function Detay({ kullanici, yenile, ...detay }: DetayProps) {
           islem={islem}
         />
       )}
-      {tur && itirazlar && (
+      {/* Oyuncuda bölüm yalnız itirazı varsa açılır, hakemde boşken de yerini gösterir. */}
+      {tur && itirazlar && (gorev !== null || itirazlar.length > 0) && (
         <ItirazlarBolumu
+          baslik={gorev === null ? 'Maçlarınızdaki itirazlar' : 'İtirazlar'}
           itirazlar={itirazlar}
           maclar={maclar}
           tur={tur}

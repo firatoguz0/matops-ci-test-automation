@@ -68,6 +68,35 @@ class Fr17ItirazEkraniTest extends TarayiciTesti {
         assertThat(sayfa.bitirilebilirMi()).isTrue();
     }
 
+    @Test
+    @DisplayName("FR-17.7: Oyuncu kendi maçındaki itirazı ve kararını görür, işlem yapamaz")
+    void oyuncuKendiItiraziniGorur() {
+        var can = kayitliOyuncu("Can", 1800);
+        ad = benzersiz("Oyuncu Kupası");
+        // İlk turda Can ile Nil, Derya ile Su oynar.
+        hazir = HazirTurnuva.kurulum(api).ad(ad).oyuncu(hesap(can)).oyuncu("Derya", 1700).oyuncu("Nil", 1600)
+                .oyuncu("Su", 1500).baslat();
+        var sayfa = sayfayiAc(can);
+        sayfa.puanBekle("Can", "0");
+        assertThat(sayfa.itirazVarMi()).isFalse();
+
+        for (var mac : hazir.maclar()) {
+            boolean caninMaci = mac.get("beyazId").asLong() == hazir.oyuncular().get(0).id()
+                    || mac.get("siyahId").asLong() == hazir.oyuncular().get(0).id();
+            var itiraz = api.basarili("POST", "/maclar/" + mac.get("id") + "/itirazlar", hazir.masaHakemi(),
+                    Map.of("aciklama", caninMaci ? "Saat durdu" : "Başka masanın itirazı"));
+            if (caninMaci) {
+                api.basarili("PUT", "/itirazlar/" + itiraz.get("id") + "/karar", hazir.masaHakemi(),
+                        Map.of("karar", "Saat değiştirildi"));
+            }
+        }
+        tarayici.navigate().refresh();
+
+        sayfa.itirazDurumuBekle("Saat durdu", "Karar verildi");
+        assertThat(sayfa.itirazlar()).singleElement().asString().contains("Can", "Saat değiştirildi");
+        assertThat(sayfa.itirazaKararVerilebilirMi()).isFalse();
+    }
+
     private TurnuvaSayfasi sayfayiAc(Kullanici kisi) {
         return GirisSayfasi.ac(tarayici, adres).girisYap(kisi).turnuvayaGir(ad);
     }

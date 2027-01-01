@@ -141,6 +141,7 @@ WebSocket istemcisi `ws://localhost:8080/ws` adresine bağlandıktan sonra ilk m
 | POST | `/api/maclar/{id}/itirazlar` | Atanmış masa hakemi, `{"aciklama":"Saat durdu"}` |
 | GET | `/api/maclar/{id}/itirazlar` | Atanmış hakemler |
 | GET | `/api/turnuvalar/{id}/itirazlar` | Atanmış hakemler, bütün turların itirazları |
+| GET | `/api/turnuvalar/{id}/itirazlar/ben` | Oyuncu, yalnız kendi maçlarındaki itirazlar |
 | POST | `/api/itirazlar/{id}/ilet` | Atanmış masa hakemi, açık itirazı baş hakeme iletir |
 | PUT | `/api/itirazlar/{id}/karar` | Açık itirazda masa hakemi, iletilmiş itirazda baş hakem, `{"karar":"Saat değiştirildi"}` |
 | POST | `/api/turnuvalar/{id}/bitir` | Atanmış baş hakem, gövdesiz |
