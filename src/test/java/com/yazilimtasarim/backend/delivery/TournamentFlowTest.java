@@ -169,7 +169,7 @@ class TournamentFlowTest {
                         content = new PDFTextStripper().getText(pdf);
                     }
                 } else content = new String(file.body(),StandardCharsets.UTF_8);
-                assertThat(content).contains("İzmir Kış Kupası","Çağrı Öztürk","İpek Şen","Puan","Beyaz","1-0","1.0");
+                assertThat(content).contains("İzmir Kış Kupası","Çağrı Öztürk","İpek Şen","Puan","Beyaz","1-0",ext.equals("pdf") ? "1.0" : "1,0");
             }
         }
     }
