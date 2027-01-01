@@ -1,6 +1,6 @@
 # Prompt 08: AI Test Agent (v2)
 
-**Durum:** Onaylandı (01.01.2027). Bölüm A, B ve C bitti. D'de pipeline dosyası hazır, push bekliyor.
+**Durum:** Onaylandı (01.01.2027). Bölüm A, B ve C bitti. D'de agent pipeline'da iki kez yeşil çalıştı, `main`'e birleştirme bekliyor.
 **Ekle:** `00-ai-working-rules.md`, `02-functional-requirements.md`, `06-yetki-tablosu.md`, `07-traceability.md`, `08-test-plan.md`, `10-cicd-pipeline.md`, `11-ai-agent.md`
 **Karşıladığı gereksinimler:** AI-01 – AI-08, CI-05
 
@@ -165,9 +165,9 @@ Yapma:
 - [x] Yapay zekâya giden logda token, şifre ve e-posta yok
 
 **D**
-- [ ] Agent aşaması E2E'den sonra çalışıyor, Deploy ona bağlı
-- [ ] Rapor pipeline sayfasında okunuyor ve indirilebiliyor
-- [ ] Anahtar yokken aşama onaylı senaryolarla geçiyor
+- [x] Agent aşaması E2E'den sonra çalışıyor, Deploy ona bağlı
+- [x] Rapor pipeline sayfasında okunuyor ve indirilebiliyor
+- [x] Anahtar yokken aşama onaylı senaryolarla geçiyor
 
 ## Riskler
 | Risk | Önlem |
@@ -193,3 +193,4 @@ Yapma:
 | 01.01.2027 | B, 6 (son deneme) | Claude Code / Opus 5.6 | Hydrogen 101 saniyede cevap verdi, her yolun başına fazladan `{` koyduğu için 15 senaryo elendi. Temizlik eklendi, kayıtlı gerçek cevap değiştirilmeden yerelde yeniden denendi: 25/25 geçti. 15 "eksik"ten 5'i gerçekten denenmemişti (farklı metinle ikinci itiraz, boş açıklama, boş karar, `onaylandi: false`, BAY maçına baş hakem düzeltmesi), 1'i kısmen, 9'u zaten deneniyordu. Uygulamada hata çıkmadı. 273/273 geçti | `1f9f0a3` |
 | 01.01.2027 | C, 1-4 | Claude Code / Opus 5.6 | Analiz, en çok 5 takip senaryosu, takip bulgusu için üçüncü istek ve log inceleme eklendi. 20 yeni denetim önce boş sınıflarda kaldı. Sahte Gemini ile iki uygulamada denendi: sağlamda 28/28 geçti; geçmiş yolu 500 dönen kopyada aşama durdu, takip senaryosu aynı hatayı başka kişide de buldu, logdaki sahte e-posta ve token isteğe ve rapora girmedi. Plana ek: cevap vermeyen model aynı çalıştırmada yeniden beklenmez. 294/294 geçti. Gerçek modelle denenmedi | `8a6d42f`, `ebc95a4`, `f19b9cf` |
 | 01.01.2027 | C, 5 | Claude Code / Opus 5.6 | Gerçek modelle 30/30 geçti, 366 saniye sürdü. Hydrogen 503 döndü, bütün işi yedek Helium yaptı. İlk turun 15 senaryosundan 9'u daha önce denenmemişti. 5 takibin 5'i de ilk sonuçlara dayanıyordu ama MatOps testlerinde zaten vardı, çünkü analiz isteği bunu söylemiyordu. Metin düzeltildi, sonucu D'nin ilk çalışmasında görülecek. Hata çıkmadığı için gerçek model henüz olası neden yazmadı. 295/295 geçti | `4b25619` |
+| 01.01.2027 | D, 1-3 | Claude Code / Opus 5.6 | Agent aşaması `ci.yml`'e eklendi. Anahtar girilmeden önce ve sonra denendi, böylece anahtarı silmek gerekmedi ([çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/53126269910)). Anahtarsız: 10/10, agent adımı 17 saniye. Anahtarlı: Hydrogen cevap verdi, 30/30, 4 dakika 35 saniye. Mevcut testlerle elle karşılaştırıldı: 15 senaryonun 8'i, 5 takibin 3'ü daha önce denenmemişti. Takiplerde C.5'te bu sayı 0'dı, istek metnindeki düzeltme işe yaradı. Deploy atlandı, `main`'e dokunulmadı | `0dc4d0a`, `234cf4a` |

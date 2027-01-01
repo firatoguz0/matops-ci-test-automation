@@ -7,12 +7,12 @@ Bu dosya kısa tutulur: nerede olduğumuz, sıradaki iş ve bekleyenler. Biten a
 ## Neredeyiz
 Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration → E2E → Deploy` yeşil. Canlıda turnuva açılıştan bitişe kadar ekrandan oynanıyor: https://matops-production.up.railway.app (sürüm `0b527af`, 31.12.2026). `00`, `01`, `02`, `08`, `10` taslakları onay bekliyor.
 
-**Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent` (push yapılmadı). `06`, `11` ve prompt 08 onaylandı (01.01.2027).
+**Buradan devam:** adım 8, AI Test Agent, dal `feat/ai-agent` (push edildi, `main`'de değil). `06`, `11` ve prompt 08 onaylandı (01.01.2027).
 1. Bölüm A bitti: agent yapay zekâ olmadan 10 onaylı senaryoyu deniyor, karar veriyor, rapor yazıyor. Bilerek bozulan iki kopyada durdu.
 2. Bölüm B bitti: senaryoları Gemini yazıyor, asıl model çalışmazsa yedeğe geçiliyor. Hydrogen'in 15 senaryosu denendi, 25/25 geçti. 5'i gerçekten denenmemiş durumlardı.
    Bölüm C bitti: agent sonuçları yorumlatıyor, en çok 5 takip senaryosu deniyor, 500 hatasının logunu inceliyor. Gerçek modelle 30/30 geçti (yedek Helium, 6 dakika).
-   Bölüm D başladı: agent aşaması `ci.yml`'e eklendi, anahtarsız komut yerelde 10/10 geçti.
-   **Sırada:** kullanıcı `GEMINI_API_KEY`'i GitHub Secrets'a girer, onayla dal push edilir, pipeline yeşil görülür, anahtarsız durum denenir. `main` için ayrıca onay alınır.
+   Bölüm D: agent pipeline'da çalışıyor ([çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/53126269910)). Anahtarsız 10/10, anahtarlı (Hydrogen) 30/30 geçti. Anahtar GitHub Secrets'ta.
+   **Sırada D.4:** kullanıcı onayıyla `main`'e birleştirmek ve canlı sürümü doğrulamak.
 3. Modeller: `gemini-4-hydrogen` asıl, `gemini-helium` yedek. İkisinin sınırı ayrı ayrı günde 20, dakikada 5 istek.
 
 **Bilinenler:** Groq'un ücretsiz sınırı dakikada 8.000 jeton, düşünme de buna sayılır. Gemini'nin dakikalık jeton sınırı yalnız girdiyi sayar; ücretsiz planda gönderilen metin Google'ın ürünlerini geliştirmek için kullanılır, sayısal sınırlar AI Studio hesabında görünür (31.12.2026). Yedek Cloudflare. GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
