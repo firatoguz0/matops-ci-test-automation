@@ -67,7 +67,7 @@ Bunların dışındaki her mevcut dosya değişikliği yeniden sorulur. `schema.
 ### Kabul kriterleri
 - [x] Oyuncunun açık sayfasında puan, yenilemeden değişti
 - [x] PDF ve CSV indi, Türkçe harfler doğru
-- [ ] İtiraz açıldı, iletildi, karara bağlandı
+- [x] İtiraz açıldı, iletildi, karara bağlandı
 - [ ] Geçmiş turdaki sonuç düzeltildi, eşleşmeler değişmedi
 - [ ] 360 px genişlikte taşma yok, klavyeyle kullanılabiliyor
 - [ ] Mevcut unit, integration ve E2E testleri geçiyor
@@ -104,4 +104,5 @@ Açık, koyu veya cihazın ayarı. Seçim tarayıcıda saklanır, veritabanına 
 | 01.01.2027 | A1, canlı puan | Claude Opus 5.6 | İki yeni test önce kaldı, sonra geçti. Unit ve integration 305/305. E2E 39/39 (birinde Chrome yük altında açılamadı, yeniden çalışınca geçti). Denerken bulundu: turnuva okuma sürerken biterse hakem iki listede birden geliyordu, düzeltildi | `f87156d` |
 | 01.01.2027 | A2, rapor indirme | Claude Opus 5.6 | Test önce kaldı, sonra geçti. Yetki bilerek bozulunca baş hakem testi kaldı. Unit ve integration 305/305, E2E 41/41 | `6a70a2b` |
 | 01.01.2027 | A2, CSV biçimi ve düğme rengi | Claude Opus 5.6 | Kullanıcı CSV'yi Excel'de açınca her satır tek sütuna düştü. Onayla sütunlar `;`, puan `2,5` oldu, üç eski test yeni biçime çevrildi (önce kaldı, sonra geçti). Türkçe Excel'de açıldı: 5 sütun, puanlar sayı. Beyaz düğmeler basılınca yeşile döner | `575de42`, `28806b6` |
-| 01.01.2027 | Geçmiş turlar ve BAY yazısı | Claude Opus 5.6 | Kullanıcının önerisi: tur çizgisine basınca o turun maçları gelir. İki test önce kaldı, sonra geçti. Unit 187/187, E2E 43/43, 360 px'te taşma yok. Backend değişmedi | `feat(arayuz)` |
+| 01.01.2027 | Geçmiş turlar ve BAY yazısı | Claude Opus 5.6 | Kullanıcının önerisi: tur çizgisine basınca o turun maçları gelir. İki test önce kaldı, sonra geçti. Unit 187/187, E2E 43/43, 360 px'te taşma yok. Backend değişmedi | `178f3ef` |
+| 01.01.2027 | A3, itiraz | Claude Opus 5.6 | Sunucu testi önce 404 ile, iki ekran testi düğme olmadığı için kaldı, sonra geçtiler. Unit ve integration 307/307, agent anahtarsız geçti. E2E 45/45 (birinde Chrome yük altında açılamadı, yeniden çalışınca geçti). Karar bekleyen itiraz varken "Turnuvayı bitir" kapalıdır ve nedeni yazar. 360 px'te taşma yok | `feat(itiraz)` |

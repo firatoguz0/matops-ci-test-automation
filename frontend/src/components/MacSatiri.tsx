@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { SONUC_METINLERI } from '../metinler';
+import { itirazAc } from '../services/itirazlar';
 import { sonucGir, sonucuGeriAl, type GirilenSonuc, type Mac } from '../services/maclar';
+import { MetinFormu } from './MetinFormu';
 import { Tas } from './Tas';
 import type { Islem } from './useIslem';
 
@@ -9,11 +11,16 @@ interface Props {
   beyaz: string;
   /** BAY geçen oyuncuda null olur. */
   siyah: string | null;
+  /** Maçın karar bekleyen itirazı var. */
+  itirazBekliyor: boolean;
+  /** Masa hakemi güncel turda hem sonuç girer hem itiraz açar. */
   sonucGirebilir: boolean;
   islem: Islem;
 }
 
-export function MacSatiri({ mac, beyaz, siyah, sonucGirebilir, islem: { calistir, suruyor } }: Props) {
+export function MacSatiri({ mac, beyaz, siyah, itirazBekliyor, sonucGirebilir, islem }: Props) {
+  const { calistir, suruyor } = islem;
+  const [itirazYaziliyor, setItirazYaziliyor] = useState(false);
   const [aciliyor, setAciliyor] = useState(false);
   const satir = useRef<HTMLLIElement>(null);
   const islendi = useRef(false);
@@ -34,6 +41,14 @@ export function MacSatiri({ mac, beyaz, siyah, sonucGirebilir, islem: { calistir
     void calistir(is);
   }
 
+  function itirazEt(aciklama: string) {
+    void calistir(async () => {
+      await itirazAc(mac.id, aciklama);
+      setItirazYaziliyor(false);
+      satir.current?.focus();
+    });
+  }
+
   const secenekler: { sonuc: GirilenSonuc; anlami: string }[] = [
     { sonuc: 'BEYAZ', anlami: `${beyaz} kazandı` },
     { sonuc: 'BERABERE', anlami: 'berabere' },
@@ -44,8 +59,21 @@ export function MacSatiri({ mac, beyaz, siyah, sonucGirebilir, islem: { calistir
     <li ref={satir} tabIndex={-1} className="mac" data-testid="mac" aria-label={siyah === null ? 'BAY' : `Masa ${mac.masaNo}`}>
       {/* BAY geçen oyuncu masaya oturmaz. */}
       {siyah !== null && (
-        <span className="mac-masa" data-testid="masa-no">
-          Masa {mac.masaNo}
+        <span className="mac-masa">
+          <span data-testid="masa-no">Masa {mac.masaNo}</span>
+          {itirazBekliyor && <span className="etiket-bekliyor">İtiraz var</span>}
+          {sonucGirebilir && (
+            <button
+              type="button"
+              className="dugme-baglanti"
+              data-testid="itiraz-et"
+              aria-expanded={itirazYaziliyor}
+              disabled={suruyor}
+              onClick={() => setItirazYaziliyor(!itirazYaziliyor)}
+            >
+              {itirazYaziliyor ? 'Vazgeç' : 'İtiraz aç'}
+            </button>
+          )}
         </span>
       )}
       <span className="mac-beyaz">
@@ -101,6 +129,18 @@ export function MacSatiri({ mac, beyaz, siyah, sonucGirebilir, islem: { calistir
               {SONUC_METINLERI[sonuc]}
             </button>
           ))}
+        </div>
+      )}
+      {itirazYaziliyor && sonucGirebilir && (
+        <div className="mac-itirazi">
+          <MetinFormu
+            testId="itiraz-metni"
+            etiket="İtirazın nedeni"
+            ipucu="Kaydedince aşağıdaki İtirazlar bölümüne eklenir. Orada karar verir veya baş hakeme iletirsiniz."
+            dugme="İtirazı kaydet"
+            suruyor={suruyor}
+            gonder={itirazEt}
+          />
         </div>
       )}
     </li>

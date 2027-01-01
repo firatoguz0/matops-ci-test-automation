@@ -77,6 +77,7 @@ public class ApiRoutes {
 
                 .POST("/api/maclar/{id}/itirazlar", appeals::store)
                 .GET("/api/maclar/{id}/itirazlar", appeals::index)
+                .GET("/api/turnuvalar/{id}/itirazlar", appeals::tournament)
                 .POST("/api/itirazlar/{id}/ilet", appeals::forward)
                 .PUT("/api/itirazlar/{id}/karar", appeals::decide)
                 .filter(authenticate)

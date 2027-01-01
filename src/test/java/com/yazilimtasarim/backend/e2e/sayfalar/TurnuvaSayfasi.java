@@ -178,6 +178,39 @@ public class TurnuvaSayfasi extends ListeliSayfa {
         satir("detay-durum", "Bitti");
     }
 
+    /** Baş hakeme neyin beklendiğini söyleyen yazı. */
+    public String turDurumu() { return metin("tur-durumu"); }
+
+    public boolean bitirilebilirMi() { return bekle("turnuvayi-bitir").isEnabled(); }
+
+    /** Oyuncunun güncel turdaki maçına itiraz açar. */
+    public void itirazAc(String oyuncu, String aciklama) {
+        satirdaki("mac", oyuncu, "itiraz-et").click();
+        yaz("itiraz-metni", aciklama);
+        tikla("itiraz-metni-kaydet");
+        satir("itiraz", aciklama);
+    }
+
+    /** İtirazın kartında yazan her şey. */
+    public String itiraz(String aciklama) { return satir("itiraz", aciklama).getText(); }
+
+    /** Açık sayfada itirazın bu duruma gelmesini bekler. Sayfayı yenilemez. */
+    public void itirazDurumuBekle(String aciklama, String durum) {
+        new WebDriverWait(tarayici, Duration.ofSeconds(5)).ignoring(StaleElementReferenceException.class)
+                .withMessage("\"" + aciklama + "\" itirazının durumu " + durum + " olmadı")
+                .until(t -> satirdaki("itiraz", aciklama, "itiraz-durumu").getText().equals(durum));
+    }
+
+    public void itirazIlet(String aciklama) { satirdaki("itiraz", aciklama, "itiraz-ilet").click(); }
+
+    public boolean itirazaKararVerilebilirMi() { return varMi("karar-ver"); }
+
+    public void itirazaKararVer(String aciklama, String karar) {
+        satirdaki("itiraz", aciklama, "karar-ver").click();
+        yaz("karar-metni", karar);
+        tikla("karar-metni-kaydet");
+    }
+
     public boolean raporVarMi() { return varMi("pdf-indir") || varMi("csv-indir"); }
 
     public void pdfIndir() { tikla("pdf-indir"); }

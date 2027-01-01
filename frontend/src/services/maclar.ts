@@ -29,6 +29,10 @@ export interface TurDurumu {
   maclar: Mac[];
 }
 
+/** Maçlarda ve itirazlarda yalnız oyuncu ID'si gelir, adlar puan tablosundadır. */
+export const oyuncuAdi = (tur: TurDurumu, oyuncuId: number) =>
+  tur.puanDurumu.find((satir) => satir.oyuncuId === oyuncuId)?.ad ?? `Oyuncu ${oyuncuId}`;
+
 export const turDurumunuGetir = (turnuvaId: number) =>
   oturumluIstek<TurDurumu>('GET', `/turnuvalar/${turnuvaId}/durum`);
 

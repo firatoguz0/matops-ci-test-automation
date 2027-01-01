@@ -2,6 +2,7 @@ package com.yazilimtasarim.backend.integration;
 
 import com.yazilimtasarim.backend.destek.EntegrasyonTesti;
 import com.yazilimtasarim.backend.destek.HazirTurnuva;
+import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
@@ -38,5 +39,35 @@ class Fr17ItirazTest extends EntegrasyonTesti {
 
         assertThat(karar.govde().get("durum").asText()).isEqualTo("COZULDU");
         assertThat(turnuva.ilkMac()).isEqualTo(once);
+    }
+
+    @Test
+    @DisplayName("FR-17.6: Hakemler turnuvanın bütün turlarındaki itirazları tek listede görür, diğerleri 403 alır")
+    void hakemlerButunItirazlariGorur() {
+        var turnuva = HazirTurnuva.kurulum(api).oyuncu("Ada", 1600).oyuncu("Bora", 1500).oyuncu("Nil", 1400).baslat();
+        var diger = HazirTurnuva.kurulum(api).oyuncu("Can", 1600).oyuncu("Ece", 1500).baslat();
+        itirazAc(diger, 1, "Başka turnuvanın itirazı");
+        itirazAc(turnuva, 1, "Birinci tur itirazı");
+        turnuva.sonucGir("BEYAZ");
+        turnuva.turBaslat();
+        itirazAc(turnuva, 2, "İkinci tur itirazı");
+        String yol = turnuva.yol() + "/itirazlar";
+
+        for (var hakem : List.of(turnuva.basHakem(), turnuva.masaHakemi())) {
+            assertThat(api.basarili("GET", yol, hakem, null).findValuesAsText("aciklama"))
+                    .containsExactly("Birinci tur itirazı", "İkinci tur itirazı");
+        }
+        for (var yetkisiz : List.of(turnuva.organizator(), turnuva.oyuncular().get(0), diger.basHakem(), diger.masaHakemi())) {
+            assertThat(api.gonder("GET", yol, yetkisiz, null).kod()).isEqualTo(403);
+        }
+    }
+
+    private void itirazAc(HazirTurnuva turnuva, int tur, String aciklama) {
+        for (var mac : turnuva.maclar()) {
+            if (mac.get("turNo").asInt() != tur || mac.get("siyahId").isNull()) continue;
+            api.basarili("POST", "/maclar/" + mac.get("id") + "/itirazlar", turnuva.masaHakemi(), Map.of("aciklama", aciklama));
+            return;
+        }
+        throw new AssertionError(tur + ". turda maç yok");
     }
 }

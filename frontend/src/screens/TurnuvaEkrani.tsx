@@ -3,6 +3,7 @@ import { BasvurularBolumu } from '../components/BasvurularBolumu';
 import { BasvurumBolumu } from '../components/BasvurumBolumu';
 import { HakemlerBolumu } from '../components/HakemlerBolumu';
 import { IslemHatasi } from '../components/IslemHatasi';
+import { ItirazlarBolumu } from '../components/ItirazlarBolumu';
 import { ListeyeDon } from '../components/ListeyeDon';
 import { OneCikanlar } from '../components/OneCikanlar';
 import { RaporBolumu } from '../components/RaporBolumu';
@@ -15,12 +16,15 @@ import { useIslem } from '../components/useIslem';
 import { useVeri } from '../components/useVeri';
 import { VeriBekleme } from '../components/VeriBekleme';
 import type { Kullanici } from '../services/hesap';
+import { kararBekliyor } from '../services/itirazlar';
 import {
   basvuruDurumu,
   duzenleyebilir,
   gorevi,
   hakemAtayabilir,
   hakemDegistirebilir,
+  itirazaKararVerebilir,
+  itirazIletebilir,
   raporAlabilir,
   silebilir,
   sonucGirebilir,
@@ -51,7 +55,8 @@ interface DetayProps extends TurnuvaDetayi {
   yenile: () => Promise<void>;
 }
 
-function Detay({ turnuva, hakemler, basvurular, basvurum, tur, maclar, kullanici, yenile }: DetayProps) {
+function Detay({ kullanici, yenile, ...detay }: DetayProps) {
+  const { turnuva, hakemler, basvurular, basvurum, tur, maclar, itirazlar } = detay;
   // Hata sayfanın üstünde durur. Bölümde dursaydı, yenilenince kapanan bölümle birlikte kaybolurdu.
   const islem = useIslem(yenile);
   // null iken güncel tur gösterilir, yeni tur başlayınca sayfa kendiliğinden ona geçer.
@@ -83,15 +88,34 @@ function Detay({ turnuva, hakemler, basvurular, basvurum, tur, maclar, kullanici
       {gorev === 'MASA_HAKEMI' && turnuva.durum === 'TASLAK' && (
         <p className="bilgi-kutusu">Baş hakem ilk turu başlatınca maçlar burada görünür, sonuçları siz girersiniz.</p>
       )}
-      {turlariYonetebilir(kullanici, turnuva) && <TurYonetimiBolumu turnuva={turnuva} tur={tur} islem={islem} />}
+      {turlariYonetebilir(kullanici, turnuva) && (
+        <TurYonetimiBolumu
+          turnuva={turnuva}
+          tur={tur}
+          bekleyenItiraz={itirazlar?.filter(kararBekliyor).length ?? 0}
+          islem={islem}
+        />
+      )}
       {tur && (
         <TurBolumu
           tur={tur}
           gecmisTur={gecmisTur}
           gecmisMaclar={maclar.filter((mac) => mac.turNo === gecmisTur)}
           turSec={turSec}
+          itirazlar={itirazlar ?? []}
           kullaniciId={kullanici.id}
           sonucGirebilir={sonucGirebilir(kullanici, turnuva)}
+          islem={islem}
+        />
+      )}
+      {tur && itirazlar && (
+        <ItirazlarBolumu
+          itirazlar={itirazlar}
+          maclar={maclar}
+          tur={tur}
+          hakemler={hakemler}
+          iletebilir={(itiraz) => itirazIletebilir(kullanici, turnuva, itiraz)}
+          kararVerebilir={(itiraz) => itirazaKararVerebilir(kullanici, turnuva, itiraz)}
           islem={islem}
         />
       )}

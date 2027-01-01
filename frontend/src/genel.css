@@ -184,6 +184,7 @@ h3 {
 }
 
 .alan input,
+.alan textarea,
 .alan select {
   width: 100%;
   padding: 0.6rem 0.75rem;
@@ -552,6 +553,10 @@ a.dugme-ana,
 }
 
 .mac-masa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
   grid-column: 1 / -1;
   padding: 0.2rem 0.6rem;
   border-bottom: 1px solid var(--cizgi);
@@ -629,6 +634,54 @@ a.dugme-ana,
 
 .mac-secenekleri .dugme-ikincil {
   padding: 0.6rem 0.25rem;
+}
+
+.mac-masa .dugme-baglanti {
+  margin-left: auto;
+}
+
+.mac-itirazi {
+  order: 3;
+  grid-column: 1 / -1;
+  padding: 0.6rem;
+  border-top: 1px solid var(--cizgi);
+}
+
+/* İtirazlar */
+.itirazlar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.itiraz {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--cizgi);
+  border-radius: 0.5rem;
+  overflow-wrap: anywhere;
+}
+
+.itiraz-ust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+}
+
+/* Birinin işini bekleyen kayıt */
+.etiket-bekliyor {
+  padding: 0.1rem 0.6rem;
+  border-radius: 0.25rem;
+  background: var(--yesil);
+  color: var(--kart);
+  font-weight: 600;
 }
 
 .dugme-kucuk {

@@ -2,6 +2,7 @@ import type { TasTuru } from './components/Tas';
 import { enAzTur, enCokTur, type TurSorunu } from './services/turSayisi';
 import { uzunTarih } from './services/tarih';
 import type { Rol } from './services/hesap';
+import type { ItirazDurumu } from './services/itirazlar';
 import type { Gorev } from './services/izinler';
 import type { Sonuc } from './services/maclar';
 import type { EslestirmeTuru, Turnuva, TurnuvaDurumu } from './services/turnuvalar';
@@ -37,6 +38,12 @@ export const SONUC_METINLERI: Record<Sonuc, string> = {
   SIYAH: '0 – 1',
   BAY: '1 puan',
   OYNANMADI: 'Bekleniyor',
+};
+
+export const ITIRAZ_DURUMLARI: Record<ItirazDurumu, string> = {
+  ACIK: 'Açık',
+  BAS_HAKEMDE: 'Baş hakemde',
+  COZULDU: 'Karar verildi',
 };
 
 /** "Işık Su Demir" için "ID". Tek kelimelik adda tek harf döner. */

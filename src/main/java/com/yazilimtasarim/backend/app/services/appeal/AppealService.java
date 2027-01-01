@@ -38,6 +38,13 @@ public class AppealService {
         return appeals.list(matchId).stream().map(AppealResource::from).toList();
     }
 
+    /** Turnuvanın bütün turlarındaki itirazlar. Geçmiş turda kalan açık itiraz da görünür, o kapanmadan turnuva bitmez. */
+    @Transactional(readOnly = true)
+    public List<AppealResource> listByTournament(User actor, long tournamentId) {
+        tournaments.findOrFail(tournamentId).requireOfficial(actor);
+        return appeals.listByTournament(tournamentId).stream().map(AppealResource::from).toList();
+    }
+
     public AppealResource create(User actor, long matchId, String description) {
         var game = matches.find(matchId);
         var t = tournaments.lockOrFail(game.tournamentId());

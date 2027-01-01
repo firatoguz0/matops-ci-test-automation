@@ -1,5 +1,6 @@
 import type { Basvuru } from './basvurular';
 import type { Kullanici } from './hesap';
+import type { Itiraz } from './itirazlar';
 import type { Turnuva } from './turnuvalar';
 
 /**
@@ -45,6 +46,21 @@ export const turlariYonetebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
 
 export const sonucGirebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
   gorevi(kullanici, turnuva) === 'MASA_HAKEMI' && turnuva.durum === 'DEVAM';
+
+/** İtirazları yalnız atanmış iki hakem görür, oyuncu ve organizatör görmez (FR-17.6). Taslakta maç yoktur. */
+export const itirazlariGorebilir = (kullanici: Kullanici, turnuva: Turnuva) => {
+  const gorev = gorevi(kullanici, turnuva);
+  return turnuva.durum !== 'TASLAK' && (gorev === 'BAS_HAKEM' || gorev === 'MASA_HAKEMI');
+};
+
+/** Açık itirazı masa hakemi baş hakeme iletebilir. */
+export const itirazIletebilir = (kullanici: Kullanici, turnuva: Turnuva, itiraz: Itiraz) =>
+  turnuva.durum === 'DEVAM' && itiraz.durum === 'ACIK' && gorevi(kullanici, turnuva) === 'MASA_HAKEMI';
+
+/** Açık itiraza masa hakemi, iletilene yalnız baş hakem karar verir (FR-17.2). */
+export const itirazaKararVerebilir = (kullanici: Kullanici, turnuva: Turnuva, itiraz: Itiraz) =>
+  itirazIletebilir(kullanici, turnuva, itiraz) ||
+  (turnuva.durum === 'DEVAM' && itiraz.durum === 'BAS_HAKEMDE' && gorevi(kullanici, turnuva) === 'BAS_HAKEM');
 
 export type BasvuruDurumu = 'ONAYLANDI' | 'BEKLIYOR' | 'ONAYLANMADI' | 'BASVURABILIR' | 'ELO_UYGUN_DEGIL' | 'KAPANDI';
 

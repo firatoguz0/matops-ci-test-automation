@@ -129,6 +129,7 @@ MatOps'tan gelen 25 test `02`'deki koşullarla tek tek karşılaştırıldı (27
 | `Fr12GeriAlmaTest` | FR-12.1 |
 | `Fr14PuanDurumuTest` | FR-14.4, FR-14.5 |
 | `Fr14GecmisTurTest` | FR-10.9, FR-14.7 |
+| `Fr17ItirazEkraniTest` | FR-16.2, FR-17.5 |
 | `Fr15CanliPuanTest` | FR-15.1, FR-15.4 |
 | `Fr16BitirmeTest` | FR-16.4 |
 | `Fr16EsitlikNotuTest` | FR-16.5 |

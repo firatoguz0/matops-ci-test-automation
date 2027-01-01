@@ -9,20 +9,26 @@ interface Props {
   turnuva: Turnuva;
   /** Taslakta henüz tur yoktur. */
   tur: TurDurumu | null;
+  /** Karar bekleyen itiraz varken turnuva bitmez (FR-16.2). */
+  bekleyenItiraz: number;
   islem: Islem;
 }
 
 /** Baş hakemin işleri: tur başlatma ve turnuvayı bitirme. */
-export function TurYonetimiBolumu({ turnuva, tur, islem }: Props) {
+export function TurYonetimiBolumu({ turnuva, tur, bekleyenItiraz, islem }: Props) {
   return (
     <section className="kart bolum" aria-labelledby="tur-yonetimi-baslik">
       <BolumSeridi id="tur-yonetimi-baslik" baslik="Tur yönetimi" />
-      {tur ? <SurenTurnuva turnuva={turnuva} tur={tur} islem={islem} /> : <IlkTur turnuva={turnuva} islem={islem} />}
+      {tur ? (
+        <SurenTurnuva turnuva={turnuva} tur={tur} bekleyenItiraz={bekleyenItiraz} islem={islem} />
+      ) : (
+        <IlkTur turnuva={turnuva} islem={islem} />
+      )}
     </section>
   );
 }
 
-function IlkTur({ turnuva, islem: { calistir, suruyor } }: Omit<Props, 'tur'>) {
+function IlkTur({ turnuva, islem: { calistir, suruyor } }: Pick<Props, 'turnuva' | 'islem'>) {
   const masaHakemiVar = turnuva.masaHakemiIdleri.length > 0;
   const { baslangicTarihi } = turnuva;
   const gunuGelmedi = baslangicTarihi !== null && baslangicTarihi > bugun();
@@ -51,12 +57,14 @@ function IlkTur({ turnuva, islem: { calistir, suruyor } }: Omit<Props, 'tur'>) {
   );
 }
 
-function SurenTurnuva({ turnuva, tur, islem: { calistir, suruyor } }: Props & { tur: TurDurumu }) {
+function SurenTurnuva({ turnuva, tur, bekleyenItiraz, islem }: Props & { tur: TurDurumu }) {
+  const { calistir, suruyor } = islem;
   const [bitiriliyor, setBitiriliyor] = useState(false);
   const { turNo, turSayisi } = tur;
   const bekleyen = tur.maclar.filter((mac) => mac.sonuc === 'OYNANMADI').length;
   const sonTur = turSayisi !== null && turNo >= turSayisi;
   const kapali = suruyor || bekleyen > 0;
+  const bitirmeKapali = kapali || bekleyenItiraz > 0;
 
   return (
     <>
@@ -64,8 +72,9 @@ function SurenTurnuva({ turnuva, tur, islem: { calistir, suruyor } }: Props & { 
         {bekleyen > 0
           ? `${bekleyen} maçın sonucu bekleniyor. Hepsi girilince ${sonTur ? 'turnuvayı bitirebilirsiniz' : 'sıradaki turu başlatabilirsiniz'}.`
           : sonTur
-            ? 'Bütün turlar oynandı. Turnuvayı bitirebilirsiniz.'
+            ? `Bütün turlar oynandı.${bekleyenItiraz > 0 ? '' : ' Turnuvayı bitirebilirsiniz.'}`
             : `${turNo}. turun bütün sonuçları girildi.`}
+        {bekleyenItiraz > 0 && ` ${bekleyenItiraz} itiraz karar bekliyor. Karar verilmeden turnuva bitirilemez.`}
       </p>
       <div className="dugmeler">
         {!sonTur && (
@@ -88,7 +97,7 @@ function SurenTurnuva({ turnuva, tur, islem: { calistir, suruyor } }: Props & { 
           className="dugme-ikincil"
           data-testid={bitiriliyor ? 'bitirmekten-vazgec' : 'turnuvayi-bitir'}
           aria-expanded={bitiriliyor}
-          disabled={kapali}
+          disabled={bitirmeKapali}
           onClick={() => setBitiriliyor(!bitiriliyor)}
         >
           {bitiriliyor ? 'Vazgeç' : 'Turnuvayı bitir'}
@@ -105,7 +114,7 @@ function SurenTurnuva({ turnuva, tur, islem: { calistir, suruyor } }: Props & { 
             type="button"
             className="dugme-ana dugme-tek"
             data-testid="bitirmeyi-onayla"
-            disabled={kapali}
+            disabled={bitirmeKapali}
             onClick={() => calistir(() => turnuvayiBitir(turnuva.id))}
           >
             Evet, turnuvayı bitir

@@ -1,4 +1,5 @@
-import type { Mac, TurDurumu } from '../services/maclar';
+import { kararBekliyor, type Itiraz } from '../services/itirazlar';
+import { oyuncuAdi, type Mac, type TurDurumu } from '../services/maclar';
 import { BolumSeridi } from './BolumSeridi';
 import { MacSatiri } from './MacSatiri';
 import { PuanDurumu } from './PuanDurumu';
@@ -12,18 +13,18 @@ interface Props {
   gecmisTur: number | null;
   gecmisMaclar: Mac[];
   turSec: (turNo: number) => void;
+  /** Yalnız hakemlerde doludur. */
+  itirazlar: Itiraz[];
   kullaniciId: number;
   sonucGirebilir: boolean;
   islem: Islem;
 }
 
 /** Seçilen turun maçları ve yanında güncel puan durumu. */
-export function TurBolumu({ tur, gecmisTur, gecmisMaclar, turSec, kullaniciId, sonucGirebilir, islem }: Props) {
-  // Maçlarda yalnız oyuncu ID'si gelir, adlar puan tablosundadır.
-  const adlar = new Map(tur.puanDurumu.map((satir) => [satir.oyuncuId, satir.ad]));
+export function TurBolumu(props: Props) {
+  const { tur, gecmisTur, gecmisMaclar, turSec, itirazlar, kullaniciId, sonucGirebilir, islem } = props;
   const maclar = gecmisTur === null ? tur.maclar : gecmisMaclar;
   const sonuclanan = maclar.filter((mac) => mac.sonuc !== 'OYNANMADI').length;
-  const adi = (oyuncuId: number) => adlar.get(oyuncuId) ?? `Oyuncu ${oyuncuId}`;
 
   return (
     <div className="tur-duzeni">
@@ -52,9 +53,10 @@ export function TurBolumu({ tur, gecmisTur, gecmisMaclar, turSec, kullaniciId, s
             <MacSatiri
               key={mac.id}
               mac={mac}
-              beyaz={adi(mac.beyazId)}
-              siyah={mac.siyahId === null ? null : adi(mac.siyahId)}
-              // Geçmiş turun sonucu geri alınamaz (FR-12.2).
+              beyaz={oyuncuAdi(tur, mac.beyazId)}
+              siyah={mac.siyahId === null ? null : oyuncuAdi(tur, mac.siyahId)}
+              itirazBekliyor={itirazlar.some((itiraz) => itiraz.macId === mac.id && kararBekliyor(itiraz))}
+              // Geçmiş turun sonucu geri alınamaz (FR-12.2), maçına itiraz da açılamaz (FR-17.1).
               sonucGirebilir={sonucGirebilir && gecmisTur === null}
               islem={islem}
             />
