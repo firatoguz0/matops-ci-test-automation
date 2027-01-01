@@ -31,6 +31,10 @@ export const silebilir = duzenleyebilir;
 export const hakemDegistirebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
   gorevi(kullanici, turnuva) === 'SAHIP' && turnuva.durum !== 'BITTI';
 
+/** Rapor, sonuçlar kesinleşince yalnız turnuvanın sahibine açılır (FR-18). */
+export const raporAlabilir = (kullanici: Kullanici, turnuva: Turnuva) =>
+  gorevi(kullanici, turnuva) === 'SAHIP' && turnuva.durum === 'BITTI';
+
 /** Maçları ve puanları turnuvanın görevlileri ve onaylı oyuncuları görür. Taslakta henüz maç yoktur. */
 export const maclariGorebilir = (kullanici: Kullanici, turnuva: Turnuva, basvurum: Basvuru | null) =>
   turnuva.durum !== 'TASLAK' && (gorevi(kullanici, turnuva) !== null || basvurum?.onaylandi === true);

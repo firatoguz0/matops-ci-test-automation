@@ -4,6 +4,7 @@ import { HakemlerBolumu } from '../components/HakemlerBolumu';
 import { IslemHatasi } from '../components/IslemHatasi';
 import { ListeyeDon } from '../components/ListeyeDon';
 import { OneCikanlar } from '../components/OneCikanlar';
+import { RaporBolumu } from '../components/RaporBolumu';
 import { SilmeBolumu } from '../components/SilmeBolumu';
 import { TurBolumu } from '../components/TurBolumu';
 import { TurnuvaBasligi } from '../components/TurnuvaBasligi';
@@ -19,6 +20,7 @@ import {
   gorevi,
   hakemAtayabilir,
   hakemDegistirebilir,
+  raporAlabilir,
   silebilir,
   sonucGirebilir,
   turlariYonetebilir,
@@ -63,6 +65,7 @@ function Detay({ turnuva, hakemler, basvurular, basvurum, tur, kullanici, yenile
       />
       {islem.hata && <IslemHatasi mesaj={islem.hata} />}
       {tur && turnuva.durum === 'BITTI' && <OneCikanlar puanDurumu={tur.puanDurumu} />}
+      {raporAlabilir(kullanici, turnuva) && <RaporBolumu turnuvaId={turnuva.id} islem={islem} />}
       {gorev === 'MASA_HAKEMI' && turnuva.durum === 'TASLAK' && (
         <p className="bilgi-kutusu">Baş hakem ilk turu başlatınca maçlar burada görünür, sonuçları siz girersiniz.</p>
       )}

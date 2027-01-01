@@ -158,6 +158,12 @@ public class TurnuvaSayfasi extends ListeliSayfa {
         satir("detay-durum", "Bitti");
     }
 
+    public boolean raporVarMi() { return varMi("pdf-indir") || varMi("csv-indir"); }
+
+    public void pdfIndir() { tikla("pdf-indir"); }
+
+    public void csvIndir() { tikla("csv-indir"); }
+
     /** Silmek ister, onaylamaz. Ekranda yazan uyarıyı döndürür. */
     public String silmektenVazgec() {
         tikla("turnuvayi-sil");

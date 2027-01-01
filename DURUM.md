@@ -14,7 +14,7 @@ Adım 0 ve 3-7 bitti, hepsi `main`'de. Pipeline `Build → Unit → Integration 
    Bölüm D: agent pipeline'da çalışıyor ([çalışma](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/53126269910)). Anahtarsız 10/10, anahtarlı (Hydrogen) 30/30 geçti. Anahtar GitHub Secrets'ta.
    `main`'e birleştirildi (`0ad3587`), agent orada da geçti. **Yalnız Deploy bekliyor:** Railway ücretsiz planlarda yayını geçici olarak durdurdu ("Limited Access"). Canlıda hâlâ `0b527af` var, uygulama kodu aynı.
    **Adım 8'de kalan:** sarı uyarı kalkınca [bu çalışmada](https://github.com/firatoguz0/matops-ci-test-automation/actions/runs/53131507757) yalnız Deploy yeniden başlatılır, canlı sürümün `0ad3587` olduğu doğrulanır. O zamana kadar Railway'de Restart/Redeploy yapılmaz.
-   **Şimdi:** adım 9, `feat/arayuz-tamamlama` dalında (push edilmedi). Hakem müsaitliği, taslak silme, yeni tasarım ve canlı puan bitti. Sırada rapor indirme, itiraz, sonuç düzeltme (her biri onayla), sonra adım 10'un durdurma denemeleri (kullanıcı onayıyla).
+   **Şimdi:** adım 9, `feat/arayuz-tamamlama` dalında (push edilmedi). Hakem müsaitliği, taslak silme, yeni tasarım, canlı puan ve rapor indirme bitti. Sırada itiraz, sonuç düzeltme (her biri onayla), sonra adım 10'un durdurma denemeleri (kullanıcı onayıyla).
 3. Modeller: `gemini-4-hydrogen` asıl, `gemini-helium` yedek. İkisinin sınırı ayrı ayrı günde 20, dakikada 5 istek.
 
 **Bilinenler:** Groq'un ücretsiz sınırı dakikada 8.000 jeton, düşünme de buna sayılır. Gemini'nin dakikalık jeton sınırı yalnız girdiyi sayar; ücretsiz planda gönderilen metin Google'ın ürünlerini geliştirmek için kullanılır, sayısal sınırlar AI Studio hesabında görünür (31.12.2026). Yedek Cloudflare. GitHub Models kapandı. Mistral ve DeepSeek API'sinde ücretsiz plan bulunamadı.
@@ -55,7 +55,7 @@ Gecikirsek önce adım 9 kısılır. Kalan dokümanlar (`03`–`05`, `09`, `12`,
 |---|---|---|
 | Unit | 187 | MatOps'tan 11, yeni 176 |
 | Integration | 118 | MatOps'tan 14, yeni 104. Pipeline'da MySQL 8.4, bilgisayarda H2 |
-| E2E | 39 | Bilgisayarda geçti (01.01.2027). Pipeline'da son geçen sayı 34 |
+| E2E | 41 | Bilgisayarda geçti (01.01.2027). Pipeline'da son geçen sayı 34 |
 | AI Agent | 10 | Onaylı senaryolar. Gemini her çalıştırmada 15, sonra en çok 5 takip senaryosu ekler. Pipeline'da geçti (01.01.2027) |
 
 Unit ve integration: 305/305 bilgisayarda geçti (01.01.2027). GitHub Actions'ta bütün test aşamaları yeşil (01.01.2027, `0ad3587`).

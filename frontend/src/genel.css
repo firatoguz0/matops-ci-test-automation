@@ -493,6 +493,12 @@ a.dugme-ana,
   min-width: 0;
 }
 
+.rapor-dugmeleri {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .dugme-tek,
 .etiket-tek {
   align-self: flex-start;

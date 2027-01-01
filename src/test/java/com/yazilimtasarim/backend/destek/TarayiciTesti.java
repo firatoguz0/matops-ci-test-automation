@@ -5,6 +5,7 @@ import com.yazilimtasarim.backend.destek.ApiIstemcisi.Hesap;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.time.Duration;
 import java.util.Map;
 import java.util.UUID;
 import org.junit.jupiter.api.BeforeEach;
@@ -16,6 +17,7 @@ import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 /**
  * Her testte boş profilli yeni bir Chrome açar. Uygulamayı kendisi açmaz, çalışan uygulamaya bağlanır.
@@ -23,12 +25,14 @@ import org.openqa.selenium.chrome.ChromeOptions;
  */
 public abstract class TarayiciTesti {
     private static final Path GORUNTULER = Path.of("target", "e2e-goruntuleri");
+    private static final Path INDIRILENLER = Path.of("target", "e2e-indirilenler").toAbsolutePath();
 
     public record Kullanici(String ad, String eposta, String sifre) {}
 
     protected final String adres = System.getProperty("matops.adres", "http://localhost:5173");
     protected final ApiIstemcisi api = new ApiIstemcisi(adres);
     protected WebDriver tarayici;
+    private final Path indirmeKlasoru = INDIRILENLER.resolve(UUID.randomUUID().toString());
 
     /** Testten sonra çalışır. Test kaldıysa tarayıcı kapanmadan önce ekranın görüntüsünü alır. */
     @RegisterExtension
@@ -44,7 +48,8 @@ public abstract class TarayiciTesti {
     @BeforeEach
     void tarayiciyiAc() {
         // Profil verilmediği için Chrome geçici bir profil kullanır: testler birbirinin oturumunu görmez.
-        var ayarlar = new ChromeOptions().addArguments("--window-size=1280,900");
+        var ayarlar = new ChromeOptions().addArguments("--window-size=1280,900")
+                .setExperimentalOption("prefs", Map.of("download.default_directory", indirmeKlasoru.toString()));
         if (!"gorunur".equals(System.getProperty("matops.tarayici"))) ayarlar.addArguments("--headless=new");
         tarayici = new ChromeDriver(ayarlar);
     }
@@ -67,6 +72,14 @@ public abstract class TarayiciTesti {
     protected Hesap hesap(Kullanici kisi) {
         var giris = api.girisYap(kisi.eposta(), kisi.sifre()).govde();
         return new Hesap(giris.path("kullanici").path("id").asLong(), giris.path("token").asText());
+    }
+
+    /** Tarayıcının bu testte indirdiği dosya. İnmesi bitene kadar beklenir, Chrome asıl adı en son verir. */
+    protected Path indirilen(String dosyaAdi) {
+        var dosya = indirmeKlasoru.resolve(dosyaAdi);
+        new WebDriverWait(tarayici, Duration.ofSeconds(10)).withMessage("İnmedi: " + dosyaAdi)
+                .until(t -> dosya.toFile().length() > 0);
+        return dosya;
     }
 
     /** Listelerde başka testlerin turnuvaları ve hakemleri de vardır. Test kendininkini bu adla bulur. */
