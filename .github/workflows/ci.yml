@@ -198,9 +198,75 @@ jobs:
           name: e2e-raporu
           path: target/surefire-reports/
 
+  agent:
+    name: AI Agent Test
+    needs: e2e
+    runs-on: ubuntu-latest
+    # Yapay zekâ en fazla 4 istek bekletir, istek başına en çok 4 dakika.
+    timeout-minutes: 25
+    # Paketin kendi boş veritabanı. İş bitince silinir, bu yüzden şifresi yok.
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 24
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: maven
+      # Yeniden derlenmez: E2E'den geçen, yayına çıkacak paket denenir.
+      - name: Paketi indir
+        uses: actions/download-artifact@v8
+        with:
+          name: matops-jar
+          path: paket
+      - name: Docker paketini hazırla
+        run: |
+          mv paket/*.jar paket/matops.jar
+          cp Dockerfile paket/
+          docker build -t matops paket
+      - name: Paketi canlıdaki gibi aç (MySQL, 512 MB bellek)
+        # Log dosyaya da yazılır, agent 500 hatasının nedenini orada arar.
+        run: |
+          docker run -d --name matops --memory 512m --memory-swap 512m \
+            --add-host veritabani:host-gateway -p 8080:9090 -e PORT=9090 \
+            -e DB_URL="jdbc:mysql://veritabani:3306/matops_paket?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC" \
+            -e DB_USERNAME=root matops
+          nohup docker logs -f matops > uygulama.log 2>&1 &
+          bash scripts/surum-dogrula.sh http://localhost:8080 "${GITHUB_SHA::7}" 120
+      - name: AI Agent'ı çalıştır
+        # Anahtar yalnız bu adıma verilir. Anahtar yoksa yalnız onaylı senaryolar denenir.
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: ./mvnw -B test -Pagent -Dmatops.adres=http://localhost:8080 -Dmatops.log=uygulama.log -DfailIfNoTests=true
+      - name: Sonucu ve raporu sayfaya yaz
+        if: always()
+        run: |
+          bash scripts/test-ozeti.sh "AI Agent Test" >> "$GITHUB_STEP_SUMMARY"
+          if [ -f target/agent/rapor.md ]; then cat target/agent/rapor.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Raporu ve logu yükle
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: agent-raporu
+          path: |
+            target/agent/
+            target/surefire-reports/
+            uygulama.log
+
   deploy:
     name: Deploy
-    needs: e2e
+    needs: agent
     # Yalnız main'e gelen kod yayına çıkar. Diğer dallarda ve pull request'te "atlandı" görünür.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
