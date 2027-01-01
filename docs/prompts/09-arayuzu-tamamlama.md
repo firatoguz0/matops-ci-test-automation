@@ -39,7 +39,7 @@ Koşullar: FR-04.11, FR-04.12, FR-06.12 – FR-06.14.
 | A1 | **Canlı puan:** biri sonuç girince açık sayfalar yenilenmeden değişir | Sayfa `/ws`'e bağlanır. Olay gelince veriyi sunucudan yeniden okur, böylece maç, puan ve durum hep aynı kaynaktan gelir. Bağlantı koparsa yeniden bağlanır, yetki yüzünden kapatıldıysa denemez |
 | A2 | **Rapor:** turnuva sahibi biten turnuvada "PDF indir" ve "CSV indir" görür | Dosya oturum bilgisiyle istenir. Anahtar adrese yazılmaz |
 | A3 | **İtiraz:** masa hakemi güncel turdaki maça itiraz açar, kendisi karar verir veya baş hakeme iletir. Baş hakem iletilene karar verir | İki hakem de turnuvanın itirazlarını tek listede görür. Oyuncu ve organizatör görmez |
-| A4 | **Düzeltme:** baş hakem girilmiş bir sonucu, geçmiş turda da olsa düzeltir | Maçların üstünde tur seçimi açılır, maçları görebilen herkes eski turlara bakabilir |
+| A4 | **Düzeltme:** baş hakem girilmiş bir sonucu, geçmiş turda da olsa düzeltir | Eski tur, tur çizgisine basılarak açılır (FR-14.7, yapıldı) |
 
 **Yeni API yolu (A3):** `GET /api/turnuvalar/{id}/itirazlar`, turnuvanın bütün itirazlarını atanmış hakemlere verir. Bugün itirazlar yalnız tek tek maçtan okunuyor: 16 maçlık turda her yenilemede 16 istek gerekirdi ve geçmiş turda kalmış bir itiraz gözden kaçardı. O itiraz kapanmadan turnuva da bitmez (FR-16.2).
 
@@ -103,4 +103,5 @@ Açık, koyu veya cihazın ayarı. Seçim tarayıcıda saklanır, veritabanına 
 | 01.01.2027 | Ön bölüm, bütün roller | Claude Opus 5.6 | E2E 37/37. Dört rolün turnuva sayfasına gözle bakıldı, 360 px'te taşma yok | `8bbc638` |
 | 01.01.2027 | A1, canlı puan | Claude Opus 5.6 | İki yeni test önce kaldı, sonra geçti. Unit ve integration 305/305. E2E 39/39 (birinde Chrome yük altında açılamadı, yeniden çalışınca geçti). Denerken bulundu: turnuva okuma sürerken biterse hakem iki listede birden geliyordu, düzeltildi | `f87156d` |
 | 01.01.2027 | A2, rapor indirme | Claude Opus 5.6 | Test önce kaldı, sonra geçti. Yetki bilerek bozulunca baş hakem testi kaldı. Unit ve integration 305/305, E2E 41/41 | `6a70a2b` |
-| 01.01.2027 | A2, CSV biçimi ve düğme rengi | Claude Opus 5.6 | Kullanıcı CSV'yi Excel'de açınca her satır tek sütuna düştü. Onayla sütunlar `;`, puan `2,5` oldu, üç eski test yeni biçime çevrildi (önce kaldı, sonra geçti). Türkçe Excel'de açıldı: 5 sütun, puanlar sayı. Beyaz düğmeler basılınca yeşile döner | `fix(rapor)`, `feat(arayuz)` |
+| 01.01.2027 | A2, CSV biçimi ve düğme rengi | Claude Opus 5.6 | Kullanıcı CSV'yi Excel'de açınca her satır tek sütuna düştü. Onayla sütunlar `;`, puan `2,5` oldu, üç eski test yeni biçime çevrildi (önce kaldı, sonra geçti). Türkçe Excel'de açıldı: 5 sütun, puanlar sayı. Beyaz düğmeler basılınca yeşile döner | `575de42`, `28806b6` |
+| 01.01.2027 | Geçmiş turlar ve BAY yazısı | Claude Opus 5.6 | Kullanıcının önerisi: tur çizgisine basınca o turun maçları gelir. İki test önce kaldı, sonra geçti. Unit 187/187, E2E 43/43, 360 px'te taşma yok. Backend değişmedi | `feat(arayuz)` |

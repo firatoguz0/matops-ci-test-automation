@@ -163,7 +163,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-10.6 | Planlanan son turdan sonra tur açılır | 409 | U, I |
 | FR-10.7 | Masa hakemi atanmadan ilk tur başlatılır | 409, turnuva `TASLAK` kalır | U, I |
 | FR-10.8 | Bir eşleştirme yönteminin stratejisi yok veya iki tane | Uygulama açılmaz, hata yöntemin adını yazar | U |
-| FR-10.9 | Tur başlar, maçlar listelenir | Her maçta masa numarası yazar. BAY geçen oyuncuda yazmaz | E |
+| FR-10.9 | Tur başlar, maçlar listelenir | Her maçta masa numarası yazar. BAY geçen oyuncuda masa numarası değil "BAY", 1 puan ve "Rakip yok" yazar | E |
 | FR-10.10 | Oyuncu sayısı tekken tur eşleştirilir | İki yöntemde de BAY son sıradadır, maçlar Masa 1'den başlar | U |
 | FR-10.11 | Başlangıç günü gelmeden ilk tur başlatılır | 409, turnuva `TASLAK` kalır. Baş hakem hangi gün başlatabileceğini görür. Gün Türkiye saatine göredir | U, I, E |
 | FR-11.1 | Atanmış masa hakemi sonuç girer | Sonuç kaydolur, puan durumu değişir | I, E |
@@ -184,6 +184,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-14.4 | Puan durumunda oyuncu adı yazılır | Yalnız eşleşen oyuncular, turnuvadaki gerçek sıralarıyla görünür. Kaç oyuncu bulunduğu veya bulunamadığı yazar | E |
 | FR-14.5 | Oyuncu, oynadığı turnuvanın puan durumunu açar | Kendi satırında "Siz" yazar | E |
 | FR-14.6 | Onaylı oyuncu, ilk tur başlamadan puan durumunu veya maç listesini ister | 403, ilk tur başlayınca görür | I |
+| FR-14.7 | Tur çizgisinde açılmış bir tura basılır | O turun maçları ve sonuçları gelir. Geçmiş turda sonuç düğmesi yoktur, puan durumu güncel kalır. "Son tura dön" güncel turu getirir | E |
 | FR-15.1 | Hakem sonuç girer, oyuncu puan sayfası açık | Sayfa yenilenmeden puan değişir | E |
 | FR-15.2 | İtiraz açılır | Olay hakemlere gider, oyuncuya gitmez | I |
 | FR-15.3 | Canlı izleyen varken 20 maça aynı anda sonuç girilir | Hepsi 200, abone bağlı kalır ve 20 olayı alır | I |

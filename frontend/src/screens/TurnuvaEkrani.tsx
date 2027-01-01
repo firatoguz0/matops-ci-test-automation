@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { BasvurularBolumu } from '../components/BasvurularBolumu';
 import { BasvurumBolumu } from '../components/BasvurumBolumu';
 import { HakemlerBolumu } from '../components/HakemlerBolumu';
@@ -6,7 +7,7 @@ import { ListeyeDon } from '../components/ListeyeDon';
 import { OneCikanlar } from '../components/OneCikanlar';
 import { RaporBolumu } from '../components/RaporBolumu';
 import { SilmeBolumu } from '../components/SilmeBolumu';
-import { TurBolumu } from '../components/TurBolumu';
+import { MACLAR_BASLIGI, TurBolumu } from '../components/TurBolumu';
 import { TurnuvaBasligi } from '../components/TurnuvaBasligi';
 import { TurYonetimiBolumu } from '../components/TurYonetimiBolumu';
 import { useCanli } from '../components/useCanli';
@@ -50,16 +51,29 @@ interface DetayProps extends TurnuvaDetayi {
   yenile: () => Promise<void>;
 }
 
-function Detay({ turnuva, hakemler, basvurular, basvurum, tur, kullanici, yenile }: DetayProps) {
+function Detay({ turnuva, hakemler, basvurular, basvurum, tur, maclar, kullanici, yenile }: DetayProps) {
   // Hata sayfanın üstünde durur. Bölümde dursaydı, yenilenince kapanan bölümle birlikte kaybolurdu.
   const islem = useIslem(yenile);
+  // null iken güncel tur gösterilir, yeni tur başlayınca sayfa kendiliğinden ona geçer.
+  const [gecmisTur, setGecmisTur] = useState<number | null>(null);
   const gorev = gorevi(kullanici, turnuva);
   const basvuru = basvuruDurumu(kullanici, turnuva, basvurum);
+
+  /** Maçlar çizginin aşağısındadır. Sayfa oraya iner, klavye ve ekran okuyucu da oradan devam eder. */
+  function turSec(turNo: number) {
+    setGecmisTur(turNo === tur?.turNo ? null : turNo);
+    const baslik = document.getElementById(MACLAR_BASLIGI);
+    baslik?.focus({ preventScroll: true });
+    baslik?.closest('section')?.scrollIntoView();
+  }
+
   return (
     <div className="bolum" data-testid="turnuva-detayi">
       <TurnuvaBasligi
         turnuva={turnuva}
         tur={tur}
+        gosterilenTur={gecmisTur ?? tur?.turNo ?? null}
+        turSec={turSec}
         gorev={gorev}
         duzenlenebilir={duzenleyebilir(kullanici, turnuva)}
       />
@@ -73,6 +87,9 @@ function Detay({ turnuva, hakemler, basvurular, basvurum, tur, kullanici, yenile
       {tur && (
         <TurBolumu
           tur={tur}
+          gecmisTur={gecmisTur}
+          gecmisMaclar={maclar.filter((mac) => mac.turNo === gecmisTur)}
+          turSec={turSec}
           kullaniciId={kullanici.id}
           sonucGirebilir={sonucGirebilir(kullanici, turnuva)}
           islem={islem}

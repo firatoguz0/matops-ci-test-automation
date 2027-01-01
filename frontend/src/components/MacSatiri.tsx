@@ -54,6 +54,7 @@ export function MacSatiri({ mac, beyaz, siyah, sonucGirebilir, islem: { calistir
         <span>{beyaz}</span>
       </span>
       <span className="mac-orta">
+        {siyah === null && <strong>BAY</strong>}
         <span className={oynanmadi ? 'ikincil' : 'mac-sonucu'} data-testid="mac-sonucu">
           {SONUC_METINLERI[mac.sonuc]}
         </span>
@@ -83,7 +84,7 @@ export function MacSatiri({ mac, beyaz, siyah, sonucGirebilir, islem: { calistir
       </span>
       <span className="mac-siyah">
         {siyah !== null && <span className="gizli-yazi">Siyah: </span>}
-        <span>{siyah ?? 'BAY'}</span>
+        <span>{siyah ?? 'Rakip yok'}</span>
         {siyah !== null && <Tas tur="piyon" boyut={24} />}
       </span>
       {seceneklerAcik && (

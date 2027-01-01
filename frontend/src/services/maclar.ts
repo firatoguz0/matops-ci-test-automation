@@ -5,6 +5,7 @@ export type Sonuc = GirilenSonuc | 'OYNANMADI' | 'BAY';
 
 export interface Mac {
   id: number;
+  turNo: number;
   masaNo: number;
   beyazId: number;
   /** BAY geçen oyuncunun rakibi yoktur. */
@@ -30,6 +31,9 @@ export interface TurDurumu {
 
 export const turDurumunuGetir = (turnuvaId: number) =>
   oturumluIstek<TurDurumu>('GET', `/turnuvalar/${turnuvaId}/durum`);
+
+/** Açılmış bütün turların maçları, tur ve masa sırasıyla. */
+export const maclariGetir = (turnuvaId: number) => oturumluIstek<Mac[]>('GET', `/turnuvalar/${turnuvaId}/maclar`);
 
 /** Tur numarası da gönderilir: başkası aynı turu başlattıysa sunucu ikinci bir tur açmaz. */
 export const turBaslat = (turnuvaId: number, turNo: number) =>

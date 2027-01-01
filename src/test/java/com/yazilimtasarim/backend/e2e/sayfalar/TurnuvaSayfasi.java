@@ -105,6 +105,26 @@ public class TurnuvaSayfasi extends ListeliSayfa {
     /** Oyuncunun maçında yazan sonuç, örneğin "1 – 0". Oynanmamış maçta "Bekleniyor". */
     public String sonuc(String oyuncu) { return satirdaki("mac", oyuncu, "mac-sonucu").getText(); }
 
+    /** Oyuncunun maç satırında yazan her şey. */
+    public String mac(String oyuncu) { return satir("mac", oyuncu).getText(); }
+
+    /** Maçları gösterilen tur, örneğin "2. tur maçları". */
+    public String turBasligi() { return metin("tur-basligi"); }
+
+    /** Tur çizgisinde bir tura basar ve o turun maçlarının gelmesini bekler. */
+    public void turSec(int tur) {
+        tikla("tur-sec-" + tur);
+        satir("tur-basligi", tur + ". tur");
+    }
+
+    public void sonTuraDon() {
+        tikla("son-tura-don");
+        kapanmasiniBekle("son-tura-don");
+    }
+
+    /** Gösterilen maçlarda sonuç girme veya geri alma düğmesi var mı? */
+    public boolean sonucGirilebilirMi() { return varMi("sonuc-gir") || varMi("geri-al"); }
+
     /** Oyuncunun güncel turda oynadığı masa, örneğin "Masa 2". */
     public String masa(String oyuncu) { return satirdaki("mac", oyuncu, "masa-no").getText(); }
 

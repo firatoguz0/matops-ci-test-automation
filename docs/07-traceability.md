@@ -71,6 +71,7 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-06.12, FR-06.14 (ekran) | `e2e/Fr06HakemMusaitlikTest` |
 | FR-04.11 (ekran) | `e2e/Fr04TurnuvaSilmeTest` |
 | FR-10.9 | `e2e/Fr10MasaNumarasiTest` |
+| FR-10.9 (BAY yazısı), FR-14.7 | `e2e/Fr14GecmisTurTest` |
 | FR-12.1 (ekran) | `e2e/Fr12GeriAlmaTest` |
 | FR-14.4, FR-14.5 | `e2e/Fr14PuanDurumuTest` |
 | FR-16.4 | `e2e/Fr16BitirmeTest` |
