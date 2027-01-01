@@ -1,8 +1,10 @@
 package com.yazilimtasarim.backend.agent;
 
 import com.yazilimtasarim.backend.agent.kontrol.Karar.Sonuc;
+import com.yazilimtasarim.backend.agent.yapayzeka.YapayZeka;
 import com.yazilimtasarim.backend.agent.yapayzeka.YedekliYapayZeka;
 import java.io.IOException;
+import java.io.UncheckedIOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.stream.Stream;
@@ -23,19 +25,34 @@ import static org.junit.jupiter.api.DynamicTest.dynamicTest;
 @DisplayName("AI Agent")
 class AgentTest {
     private static final Path RAPOR = Path.of("target", "agent", "rapor.md");
+    private static final Path CEVAP = Path.of("target", "agent", "cevap.json");
 
     @TestFactory
     @DisplayName("Senaryolar")
     Stream<DynamicTest> senaryolar() throws IOException {
-        var yapayZeka = YedekliYapayZeka.ayarlardan(System.getenv("GEMINI_API_KEY"));
+        Files.createDirectories(RAPOR.getParent());
+        Files.deleteIfExists(CEVAP);
+        var yapayZeka = kaydeden(YedekliYapayZeka.ayarlardan(System.getenv("GEMINI_API_KEY")));
         var rapor = new Agent(System.getProperty("matops.adres", "http://localhost:8080"), yapayZeka).calistir();
 
         // Rapor kontrollerden önce yazılır: aşama kalsa da okunabilir.
-        Files.createDirectories(RAPOR.getParent());
         Files.writeString(RAPOR, rapor.metin());
 
         var bitti = dynamicTest("Agent işini bitirdi", () -> assertThat(rapor.durmaNedeni()).isNull());
         return Stream.concat(Stream.of(bitti), rapor.sonuclar().stream().map(AgentTest::test));
+    }
+
+    /** Modelin cevabını olduğu gibi saklar. Bir senaryo beklenmedik biçimde elenirse nedeni buradan görülür. */
+    private static YapayZeka kaydeden(YapayZeka servis) {
+        return (soru, sema) -> {
+            var cevap = servis.sor(soru, sema);
+            try {
+                Files.writeString(CEVAP, cevap.icerik().toPrettyString());
+            } catch (IOException e) {
+                throw new UncheckedIOException("Modelin cevabı kaydedilemedi", e);
+            }
+            return cevap;
+        };
     }
 
     /** İncelenmeli sonuç "atlandı" görünür: aşamayı durdurmaz ama gözden de kaçmaz. */

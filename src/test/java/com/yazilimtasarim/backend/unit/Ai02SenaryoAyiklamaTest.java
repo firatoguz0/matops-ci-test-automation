@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import static org.assertj.core.api.Assertions.assertThat;
 
 @Tag("unit")
@@ -33,6 +34,26 @@ class Ai02SenaryoAyiklamaTest {
             assertThat(senaryo.govde().get("sonuc").asText()).isEqualTo("BEYAZ");
             assertThat(senaryo.beklenen()).isEqualTo(409);
         });
+    }
+
+    @ParameterizedTest(name = "[{0}]")
+    @ValueSource(strings = {"PUT /api/maclar/{mac}/sonuc", "`/api/maclar/{mac}/sonuc`", "PUT `/api/maclar/{mac}/sonuc`",
+            " /api/maclar/{mac}/sonuc ", "\"/api/maclar/{mac}/sonuc\"", "/maclar/{mac}/sonuc", "api/maclar/{mac}/sonuc"})
+    @DisplayName("AI-02: Yolun çevresindeki yöntem, tırnak ve boşluk silinir, unutulan /api eklenir")
+    void yolunCevresiTemizlenir(String yol) throws Exception {
+        assertThat(ayiklama.ayikla(liste(gecerli().put("yol", yol))).gecerliler())
+                .singleElement().satisfies(s -> assertThat(s.yol()).isEqualTo("/api/maclar/{mac}/sonuc"));
+    }
+
+    @ParameterizedTest(name = "[{0}]")
+    @ValueSource(strings = {"PUT http://example.com/api/maclar/{mac}/sonuc", "//example.com/api/maclar/{mac}/sonuc",
+            "/api/../ws", "DELETE /api/maclar/{mac}/sonuc"})
+    @DisplayName("AI-02.1: Başka adrese giden veya yöntemi tutmayan yol yine elenir, yazılan yol nedende görünür")
+    void yabanciYolElenir(String yol) throws Exception {
+        var sonuc = ayiklama.ayikla(liste(gecerli().put("yol", yol)));
+
+        assertThat(sonuc.gecerliler()).isEmpty();
+        assertThat(sonuc.gecersizler()).singleElement().satisfies(g -> assertThat(g.neden()).contains(yol));
     }
 
     @Test

@@ -28,7 +28,7 @@ final class SenaryoSemasi {
                           "durum": {"type": "string", "enum": %s},
                           "kisi": {"type": "string", "enum": %s},
                           "yontem": {"type": "string", "enum": ["GET", "POST", "PUT", "PATCH", "DELETE"]},
-                          "yol": {"type": "string"},
+                          "yol": {"type": "string", "description": "Yalnız yol, /api/ ile başlar. Yöntem ve tırnak yazılmaz"},
                           "govde": {"type": ["string", "null"], "description": "İstek gövdesi, JSON metni olarak"},
                           "beklenen": {"type": "integer"}}}}}}
                     """.formatted(JSON.writeValueAsString(Durum.values()), JSON.writeValueAsString(Kisi.values())));

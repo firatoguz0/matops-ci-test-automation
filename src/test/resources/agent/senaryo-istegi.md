@@ -20,7 +20,7 @@ Sen bir test uzmanısın. Aşağıda bir satranç turnuvası uygulamasının kur
 - `kural`: ilgili kuralın numarası, örneğin FR-13.3. Kural yetki tablosundan geliyorsa 06.
 - `ad`: ne olması gerektiğini söyleyen kısa bir Türkçe cümle, örneğin "Oyuncu sonuç giremez".
 - `durum`: aşağıdaki hazır durumlardan biri. `kisi`: yetki tablosundaki dokuz kişiden biri.
-- `yol`: yetki tablosundaki bir yol. Numara yerine yer tutucu yaz, örneğin /api/maclar/{mac}/sonuc.
+- `yol`: yetki tablosundaki bir yol, örneğin /api/maclar/{mac}/sonuc. Yalnız yolu yaz, başına yöntem veya tırnak koyma. Numara yerine yer tutucu yaz.
 - `govde`: istek gövdesi, JSON metni olarak. Örneğin "{\"sonuc\": \"BEYAZ\", \"surum\": \"{surum}\"}". Gövde gerekmiyorsa null.
 - `beklenen`: dönmesi gereken HTTP kodu.
 

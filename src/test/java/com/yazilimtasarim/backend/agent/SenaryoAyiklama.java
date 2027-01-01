@@ -70,9 +70,23 @@ public class SenaryoAyiklama {
         kosul(aday.path("beklenen").isInt() && KODLAR.contains(aday.path("beklenen").asInt()),
                 "beklenen kod uygulamanın bilinçli döndürdüğü bir kod değil");
         return new Senaryo(metin(aday, "ad"), secenek(aday, "durum", Durum.class), secenek(aday, "kisi", Kisi.class),
-                metin(aday, "yontem"), metin(aday, "yol"), govde, aday.path("beklenen").asInt(),
+                metin(aday, "yontem"), yol(aday), govde, aday.path("beklenen").asInt(),
                 metin(aday, "kural"), metin(aday, "neden"), metin(aday, "eksik"));
     }
+
+    /** Yapay zekâ yolu "PUT `/api/...`" gibi yazabilir. Çevresi temizlenir, kalan yol bütün denetimlerden yine geçer. */
+    private static String yol(JsonNode aday) {
+        String ham = metin(aday, "yol");
+        String yol = cevresiz(ham);
+        if (yol.startsWith(metin(aday, "yontem"))) yol = cevresiz(yol.substring(metin(aday, "yontem").length()));
+        if (!yol.startsWith("/")) yol = "/" + yol;
+        if (!yol.startsWith("/api/")) yol = "/api" + yol;
+        kosul(YOL.matcher(yol).matches(), "yol biçimi hatalı: " + ham.substring(0, Math.min(100, ham.length())));
+        return yol;
+    }
+
+    /** Baştaki ve sondaki boşluk ile tırnakları siler, ortadakilere dokunmaz. */
+    private static String cevresiz(String metin) { return metin.replaceAll("^[\\s`'\"]+|[\\s`'\"]+$", ""); }
 
     /** Gemini gövdeyi JSON metni olarak yazar, onaylı listede doğrudan nesnedir. Gövde yoksa null. */
     private static JsonNode govde(JsonNode ham) {
@@ -87,11 +101,10 @@ public class SenaryoAyiklama {
     }
 
     private void yoluDenetle(Senaryo senaryo) {
-        kosul(YOL.matcher(senaryo.yol()).matches(), "yol biçimi hatalı");
         String[] yol = senaryo.yol().split("\\?")[0].split("/");
         kosul(!DENENMEYEN_YOLLAR.contains(String.join("/", yol)), "agent'ın denenmeyen yollarından biri");
         String[] sablon = tablo.sablon(senaryo.yontem(), senaryo.yol())
-                .orElseThrow(() -> new GecersizSenaryo("istek 06'daki tabloda yok")).split("/");
+                .orElseThrow(() -> new GecersizSenaryo("istek 06'daki tabloda yok: " + senaryo.yontem() + " " + senaryo.yol())).split("/");
         for (int i = 0; i < yol.length; i++) {
             boolean numaraYeri = sablon[i].startsWith("{");
             kosul(!numaraYeri || NUMARALAR.get(sablon[i - 1]).contains(yol[i]), "yolda bu numara kullanılamaz: " + yol[i]);
