@@ -23,7 +23,7 @@ Projede sekiz klasik GoF (Gang of Four) deseni ile iki kurumsal uygulama kalıb�
 
 ## Sonuç akışı
 
-Masa hakemi, sürümü `0` olan bir maçta beyazın kazandığını bildiriyor. [ApiRoutes.java](../src/main/java/com/yazilimtasarim/backend/routes/ApiRoutes.java#L71) bu isteği `MatchController.score()` metoduna yönlendirir.
+Masa hakemi, sürümü `0` olan bir maçta beyazın kazandığını bildiriyor. [ApiRoutes.java](../src/main/java/com/yazilimtasarim/backend/routes/ApiRoutes.java#L73) bu isteği `MatchController.score()` metoduna yönlendirir.
 
 ```http
 PUT /api/maclar/42/sonuc HTTP/1.1
@@ -94,7 +94,7 @@ Yönteme göre değişen küçük kurallar [Pairing.java](../src/main/java/com/y
 
 | Durum | İzin verilen işlemler | Örnek kural |
 |---|---|---|
-| `TASLAK` | Ayarları güncelleme, hakem atama, çıkarma ve değiştirme, başvuru ve onay, ilk turu açma | İlk tur açılınca durum `DEVAM` olur. |
+| `TASLAK` | Ayarları güncelleme, turnuvayı silme, hakem atama, çıkarma ve değiştirme, başvuru ve onay, ilk turu açma | İlk tur açılınca durum `DEVAM` olur. |
 | `DEVAM` | Sonuç girişi, itiraz işlemleri, hakem değiştirme, yeni tur ve kapanış | `requireDraft()` ayar değişikliğini ve hakem çıkarmayı engeller. |
 | `BITTI` | Yetki kapsamında görüntüleme ve rapor indirme | `startRound()` yeni tur açılmasını, `requireRefereeChange()` hakem değişikliğini engeller. |
 
@@ -125,7 +125,7 @@ Geçmiş `score_history` tablosunda saklanır. Uygulama yeniden başlatıldığ�
 
 ## Singleton
 
-**Tek bir olay yayıncısını paylaşma.** Spring, `@Component` ile tanımlanan [TournamentPublisher.java](../src/main/java/com/yazilimtasarim/backend/app/events/tournament/TournamentPublisher.java) için varsayılan olarak uygulama bağlamı başına tek bir bean örneği oluşturur. [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L31) ve [AppealService.java](../src/main/java/com/yazilimtasarim/backend/app/services/appeal/AppealService.java#L26) bu örneği kurucu metotlarından alır.
+**Tek bir olay yayıncısını paylaşma.** Spring, `@Component` ile tanımlanan [TournamentPublisher.java](../src/main/java/com/yazilimtasarim/backend/app/events/tournament/TournamentPublisher.java) için varsayılan olarak uygulama bağlamı başına tek bir bean örneği oluşturur. [TournamentFacade.java](../src/main/java/com/yazilimtasarim/backend/app/services/tournament/TournamentFacade.java#L31) ve [AppealService.java](../src/main/java/com/yazilimtasarim/backend/app/services/appeal/AppealService.java#L27) bu örneği kurucu metotlarından alır.
 
 Laravel’deki benzer kullanım `$app->singleton(...)` kaydıdır. Bu kapsam aynı uygulama bağlamı için geçerlidir. Ayrı çalışan iki sunucunun kendi yayıncı örnekleri vardır.
 
@@ -220,7 +220,7 @@ Aşağıdakiler uygulamada değil, AI Test Agent'ın kodundadır ([11](11-ai-age
 | Yönteme bağlı kurallar: tur sayısı ve görünen ad | [PairingKurallariTest.java](../src/test/java/com/yazilimtasarim/backend/unit/PairingKurallariTest.java) |
 | Hakem çıkarma ve değiştirme: hangi durumda, hangi rolle | [Fr06HakemDegistirmeTest.java](../src/test/java/com/yazilimtasarim/backend/unit/Fr06HakemDegistirmeTest.java) |
 | Eksik veya çift strateji varken uygulamanın açılmaması | [Fr10StratejiDenetimiTest.java](../src/test/java/com/yazilimtasarim/backend/unit/Fr10StratejiDenetimiTest.java) |
-| Kapalı durumlar, yetki, sonuç düzeltme ve eşzamanlı kayıtlar | [MatOpsApiTest.java](../src/test/java/com/yazilimtasarim/backend/MatOpsApiTest.java#L130) |
+| Kapalı durumlar, yetki, sonuç düzeltme ve eşzamanlı kayıtlar | [MatOpsApiTest.java](../src/test/java/com/yazilimtasarim/backend/MatOpsApiTest.java#L139) |
 | Uygulama yeniden başlatıldığında geri alma | [RestartUndoTest.java](../src/test/java/com/yazilimtasarim/backend/match/RestartUndoTest.java#L27) |
 | Özel WebSocket olayları ve uçtan uca turnuva akışı | [TournamentFlowTest.java](../src/test/java/com/yazilimtasarim/backend/delivery/TournamentFlowTest.java#L99) |
 | Çok sayfalı PDF, BAY gösterimi ve CSV alanlarının kaçış kuralları | [ReportTest.java](../src/test/java/com/yazilimtasarim/backend/report/ReportTest.java#L19) |

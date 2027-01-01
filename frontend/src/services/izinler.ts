@@ -1,5 +1,6 @@
 import type { Basvuru } from './basvurular';
 import type { Kullanici } from './hesap';
+import type { Itiraz } from './itirazlar';
 import type { Turnuva } from './turnuvalar';
 
 /**
@@ -22,13 +23,18 @@ export function gorevi(kullanici: Kullanici, turnuva: Turnuva): Gorev | null {
 export const duzenleyebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
   gorevi(kullanici, turnuva) === 'SAHIP' && turnuva.durum === 'TASLAK';
 
-/** Hakem atama, çıkarma ve başvuru onayı da ayarlar gibi yalnız taslakta, sahibine açıktır (BR-03). */
+/** Hakem atama, çıkarma, başvuru onayı ve turnuvayı silme de ayarlar gibi yalnız taslakta, sahibine açıktır (BR-03). */
 export const hakemAtayabilir = duzenleyebilir;
 export const basvurulariYonetebilir = duzenleyebilir;
+export const silebilir = duzenleyebilir;
 
 /** Gelmeyen hakem turnuva sürerken de değiştirilebilir (FR-06.6). */
 export const hakemDegistirebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
   gorevi(kullanici, turnuva) === 'SAHIP' && turnuva.durum !== 'BITTI';
+
+/** Rapor, sonuçlar kesinleşince yalnız turnuvanın sahibine açılır (FR-18). */
+export const raporAlabilir = (kullanici: Kullanici, turnuva: Turnuva) =>
+  gorevi(kullanici, turnuva) === 'SAHIP' && turnuva.durum === 'BITTI';
 
 /** Maçları ve puanları turnuvanın görevlileri ve onaylı oyuncuları görür. Taslakta henüz maç yoktur. */
 export const maclariGorebilir = (kullanici: Kullanici, turnuva: Turnuva, basvurum: Basvuru | null) =>
@@ -40,6 +46,25 @@ export const turlariYonetebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
 
 export const sonucGirebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
   gorevi(kullanici, turnuva) === 'MASA_HAKEMI' && turnuva.durum === 'DEVAM';
+
+/** Girilmiş sonucu, geçmiş turda da olsa, yalnız baş hakem düzeltir (BR-09). */
+export const sonucDuzeltebilir = (kullanici: Kullanici, turnuva: Turnuva) =>
+  gorevi(kullanici, turnuva) === 'BAS_HAKEM' && turnuva.durum === 'DEVAM';
+
+/** Bütün itirazları yalnız atanmış hakemler görür (FR-17.6). Oyuncu kendi maçındakileri ayrı adresten okur. */
+export const itirazlariGorebilir = (kullanici: Kullanici, turnuva: Turnuva) => {
+  const gorev = gorevi(kullanici, turnuva);
+  return turnuva.durum !== 'TASLAK' && (gorev === 'BAS_HAKEM' || gorev === 'MASA_HAKEMI');
+};
+
+/** Açık itirazı masa hakemi baş hakeme iletebilir. */
+export const itirazIletebilir = (kullanici: Kullanici, turnuva: Turnuva, itiraz: Itiraz) =>
+  turnuva.durum === 'DEVAM' && itiraz.durum === 'ACIK' && gorevi(kullanici, turnuva) === 'MASA_HAKEMI';
+
+/** Açık itiraza masa hakemi, iletilene yalnız baş hakem karar verir (FR-17.2). */
+export const itirazaKararVerebilir = (kullanici: Kullanici, turnuva: Turnuva, itiraz: Itiraz) =>
+  itirazIletebilir(kullanici, turnuva, itiraz) ||
+  (turnuva.durum === 'DEVAM' && itiraz.durum === 'BAS_HAKEMDE' && gorevi(kullanici, turnuva) === 'BAS_HAKEM');
 
 export type BasvuruDurumu = 'ONAYLANDI' | 'BEKLIYOR' | 'ONAYLANMADI' | 'BASVURABILIR' | 'ELO_UYGUN_DEGIL' | 'KAPANDI';
 

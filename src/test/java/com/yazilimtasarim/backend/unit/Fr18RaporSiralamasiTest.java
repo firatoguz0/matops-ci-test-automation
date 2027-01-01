@@ -34,7 +34,7 @@ class Fr18RaporSiralamasiTest {
         byte[] csv = new CsvReportCreator().generate(new ReportData(turnuva, puanDurumu, maclar)).bytes();
 
         assertThat(new String(csv, StandardCharsets.UTF_8)).containsSubsequence(
-                "\"1\",\"Şule\",\"1700\",\"2\",\"1.0\"",
-                "\"2\",\"Çağrı\",\"1800\",\"1\",\"0.0\"");
+                "\"1\";\"Şule\";\"1700\";\"2\";\"1,0\"",
+                "\"2\";\"Çağrı\";\"1800\";\"1\";\"0,0\"");
     }
 }

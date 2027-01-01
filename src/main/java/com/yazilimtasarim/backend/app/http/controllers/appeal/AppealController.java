@@ -29,6 +29,14 @@ public class AppealController {
         return ok().body(appeals.list(user(r), id(r)));
     }
 
+    public ServerResponse tournament(ServerRequest r) {
+        return ok().body(appeals.listByTournament(user(r), id(r)));
+    }
+
+    public ServerResponse mine(ServerRequest r) {
+        return ok().body(appeals.mine(user(r), id(r)));
+    }
+
     public ServerResponse forward(ServerRequest r) {
         return ok().body(appeals.forward(user(r), id(r)));
     }

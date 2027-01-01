@@ -2,6 +2,8 @@ import { TUR_UYARILARI } from '../metinler';
 import { basvuruyuOnayla, type Basvuru } from '../services/basvurular';
 import { turSorunu } from '../services/turSayisi';
 import type { Turnuva } from '../services/turnuvalar';
+import { BolumSeridi } from './BolumSeridi';
+import { KisiKarti } from './KisiKarti';
 import type { Islem } from './useIslem';
 
 interface Props {
@@ -17,14 +19,11 @@ export function BasvurularBolumu({ turnuva, basvurular, islem: { calistir, suruy
 
   return (
     <section className="kart bolum" aria-labelledby="basvurular-baslik">
-      <div className="baslik">
-        <h2 id="basvurular-baslik">Başvurular</h2>
-        {basvurular.length > 0 && (
-          <span className="ikincil" role="status">
-            {basvurular.length} başvuru, {onayli} onaylı
-          </span>
-        )}
-      </div>
+      <BolumSeridi
+        id="basvurular-baslik"
+        baslik="Başvurular"
+        durum={basvurular.length > 0 ? `${basvurular.length} başvuru, ${onayli} onaylı` : null}
+      />
       {sorun && (
         <p className="bilgi-kutusu" role="status" data-testid="tur-uyarisi">
           {TUR_UYARILARI[sorun](onayli, turnuva.turSayisi)}
@@ -33,30 +32,30 @@ export function BasvurularBolumu({ turnuva, basvurular, islem: { calistir, suruy
       {basvurular.length === 0 ? (
         <p className="ikincil">Henüz başvuru yok. Oyuncular başvurunca burada onaylarsınız.</p>
       ) : (
-        <ul className="satirlar">
+        <ul className="kisiler">
           {basvurular.map((basvuru) => (
-            <li key={basvuru.id} data-testid={basvuru.onaylandi ? 'onayli-basvuru' : 'basvuru'}>
-              <span>
-                {basvuru.ad} <span className="ikincil">Elo {basvuru.elo}</span>
-              </span>
+            <KisiKarti
+              key={basvuru.id}
+              ad={basvuru.ad}
+              bilgi={`Elo ${basvuru.elo}${basvuru.onaylandi ? '' : ', onay bekliyor'}`}
+              bekliyor={!basvuru.onaylandi}
+              testId={basvuru.onaylandi ? 'onayli-basvuru' : 'basvuru'}
+            >
               {basvuru.onaylandi ? (
-                <span className="etiket">Onaylandı</span>
+                <span className="onay-etiketi">Onaylandı</span>
               ) : (
-                <span className="satir-islemi">
-                  <span className="ikincil">Onay bekliyor</span>
-                  <button
-                    type="button"
-                    className="dugme-ikincil"
-                    data-testid="basvuru-onayla"
-                    aria-label={`${basvuru.ad}, başvuruyu onayla`}
-                    disabled={suruyor}
-                    onClick={() => calistir(() => basvuruyuOnayla(basvuru.id))}
-                  >
-                    Onayla
-                  </button>
-                </span>
+                <button
+                  type="button"
+                  className="dugme-ikincil dugme-kucuk"
+                  data-testid="basvuru-onayla"
+                  aria-label={`${basvuru.ad}, başvuruyu onayla`}
+                  disabled={suruyor}
+                  onClick={() => calistir(() => basvuruyuOnayla(basvuru.id))}
+                >
+                  Onayla
+                </button>
               )}
-            </li>
+            </KisiKarti>
           ))}
         </ul>
       )}

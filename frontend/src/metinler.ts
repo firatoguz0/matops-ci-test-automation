@@ -2,6 +2,7 @@ import type { TasTuru } from './components/Tas';
 import { enAzTur, enCokTur, type TurSorunu } from './services/turSayisi';
 import { uzunTarih } from './services/tarih';
 import type { Rol } from './services/hesap';
+import type { ItirazDurumu } from './services/itirazlar';
 import type { Gorev } from './services/izinler';
 import type { Sonuc } from './services/maclar';
 import type { EslestirmeTuru, Turnuva, TurnuvaDurumu } from './services/turnuvalar';
@@ -38,6 +39,26 @@ export const SONUC_METINLERI: Record<Sonuc, string> = {
   BAY: '1 puan',
   OYNANMADI: 'Bekleniyor',
 };
+
+export const ITIRAZ_DURUMLARI: Record<ItirazDurumu, string> = {
+  ACIK: 'Açık',
+  BAS_HAKEMDE: 'Baş hakemde',
+  COZULDU: 'Karar verildi',
+};
+
+/** "Işık Su Demir" için "ID". Tek kelimelik adda tek harf döner. */
+export function basHarfler(ad: string) {
+  const [ilk = '', ...digerleri] = ad.trim().split(/\s+/);
+  const son = digerleri.at(-1) ?? '';
+  return (ilk.charAt(0) + son.charAt(0)).toLocaleUpperCase('tr-TR');
+}
+
+/** Taslakta ilk tur için hangi hakemin eksik olduğu. */
+export function hakemDurumu({ durum, basHakemId, masaHakemiIdleri }: Turnuva) {
+  if (durum !== 'TASLAK') return null;
+  if (basHakemId === null) return masaHakemiIdleri.length === 0 ? 'Hakemler eksik' : 'Baş hakem eksik';
+  return masaHakemiIdleri.length === 0 ? 'Masa hakemi eksik' : 'Hakemler tamam';
+}
 
 /** 1.5 yerine 1,5 yazar. */
 export const puanMetni = (puan: number) => puan.toLocaleString('tr-TR');

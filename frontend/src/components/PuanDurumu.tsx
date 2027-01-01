@@ -3,6 +3,7 @@ import { puanMetni } from '../metinler';
 import { adEslesir } from '../services/arama';
 import type { TurDurumu } from '../services/maclar';
 import { AramaKutusu } from './AramaKutusu';
+import { BolumSeridi } from './BolumSeridi';
 
 interface Props {
   puanDurumu: TurDurumu['puanDurumu'];
@@ -18,7 +19,7 @@ export function PuanDurumu({ puanDurumu, kullaniciId }: Props) {
 
   return (
     <section className="kart bolum" aria-labelledby="puan-baslik">
-      <h2 id="puan-baslik">Puan durumu</h2>
+      <BolumSeridi id="puan-baslik" baslik="Puan durumu" />
       <AramaKutusu
         id="oyuncu-ara"
         etiket="Oyuncu ara"

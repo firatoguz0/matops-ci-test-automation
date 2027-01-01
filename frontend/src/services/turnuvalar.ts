@@ -27,5 +27,7 @@ export interface Turnuva extends TurnuvaAyarlari {
 export const turnuvalariGetir = () => oturumluIstek<Turnuva[]>('GET', '/turnuvalar');
 export const turnuvayiGetir = (id: number) => oturumluIstek<Turnuva>('GET', `/turnuvalar/${id}`);
 export const turnuvaAc = (ayarlar: TurnuvaAyarlari) => oturumluIstek<Turnuva>('POST', '/turnuvalar', ayarlar);
+/** Yalnız taslak silinir, başvuruları da birlikte gider. */
+export const turnuvayiSil = (id: number) => oturumluIstek<void>('DELETE', `/turnuvalar/${id}`);
 export const turnuvayiDuzenle = (id: number, ayarlar: TurnuvaAyarlari) =>
   oturumluIstek<Turnuva>('PUT', `/turnuvalar/${id}`, ayarlar);

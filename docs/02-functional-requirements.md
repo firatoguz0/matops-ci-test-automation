@@ -123,6 +123,8 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-04.8 | Organizatör bugünü veya ileri bir günü başlangıç tarihi seçer | Tarih kaydolur, listede ve turnuva sayfasında yazar. Tarihsiz eski turnuvada "Tarih belirtilmedi" yazar | U, I, E |
 | FR-04.9 | Geçmiş, 5 yıldan uzak veya anlamsız tarih gönderilir | 422 (tarih olmayan yazıda 400), eski tarih kalır | U, I |
 | FR-04.10 | Günü geçmiş taslağın başka bir ayarı değişir | Tarih aynı kalabilir, başka bir geçmiş tarih seçilemez | U |
+| FR-04.11 | Turnuva sahibi taslak turnuvasını siler | 204. Turnuva ve başvuruları silinir, detayı 404 döner | I, E |
+| FR-04.12 | Başlamış veya bitmiş turnuva silinir / sahibi olmayan biri siler | 409 / 403, turnuva kalır | I |
 | FR-05.1 | Hiç turnuva yok | Liste yerine role göre boş durum mesajı | E |
 | FR-05.2 | Olmayan turnuva açılır | 404, arayüzde anlaşılır mesaj | I |
 | FR-05.3 | Turnuva detayı açıkken sayfa yenilenir | Aynı turnuva açılır | E |
@@ -138,6 +140,9 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-06.9 | Turnuva sahibi olmayan biri hakem çıkarır veya değiştirir | 403 | I |
 | FR-06.10 | Görevi biten hakem turnuvayı canlı izliyor | Canlı bağlantısı kesilir | I |
 | FR-06.11 | Giriş yapmış herhangi biri turnuvanın atanmış hakemlerini açar | Hakemlerin adı ve görevi görünür, e-posta görünmez | I, E |
+| FR-06.12 | Organizatör atamak için hakem seçer | Bitmemiş bir turnuvada görevli hakem seçeneklerde yoktur | I, E |
+| FR-06.13 | Bitmemiş başka bir turnuvada görevli hakem atanır veya birinin yerine geçirilir | 409. İki turnuva aynı hakemi aynı anda isterse yalnız biri alır | I |
+| FR-06.14 | Hakemin turnuvası biter, taslağı silinir veya hakem görevden çıkar | Hakem yeniden atanabilir. Açık sayfada "Listeyi yenile" ile seçeneklere gelir | I, E |
 | FR-07.1 | Oyuncu uygun turnuvaya başvurur | 201, onay bekliyor | I, E |
 | FR-07.2 | Elo tam sınırda / sınırın 1 dışında | 201 / 422 | U, I |
 | FR-07.3 | Aynı turnuvaya ikinci başvuru | 409 | I |
@@ -158,7 +163,7 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-10.6 | Planlanan son turdan sonra tur açılır | 409 | U, I |
 | FR-10.7 | Masa hakemi atanmadan ilk tur başlatılır | 409, turnuva `TASLAK` kalır | U, I |
 | FR-10.8 | Bir eşleştirme yönteminin stratejisi yok veya iki tane | Uygulama açılmaz, hata yöntemin adını yazar | U |
-| FR-10.9 | Tur başlar, maçlar listelenir | Her maçta masa numarası yazar. BAY geçen oyuncuda yazmaz | E |
+| FR-10.9 | Tur başlar, maçlar listelenir | Her maçta masa numarası yazar. BAY geçen oyuncuda masa numarası değil "BAY", 1 puan ve "Rakip yok" yazar | E |
 | FR-10.10 | Oyuncu sayısı tekken tur eşleştirilir | İki yöntemde de BAY son sıradadır, maçlar Masa 1'den başlar | U |
 | FR-10.11 | Başlangıç günü gelmeden ilk tur başlatılır | 409, turnuva `TASLAK` kalır. Baş hakem hangi gün başlatabileceğini görür. Gün Türkiye saatine göredir | U, I, E |
 | FR-11.1 | Atanmış masa hakemi sonuç girer | Sonuç kaydolur, puan durumu değişir | I, E |
@@ -173,15 +178,18 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-13.1 | Baş hakem geçmiş turdaki sonucu düzeltir | Puanlar yeniden hesaplanır, açılmış eşleşmeler değişmez | I |
 | FR-13.2 | Sürüm gönderilmez / eski sürüm gönderilir | 422 / 409 | I |
 | FR-13.3 | Sonucu girilmemiş maça düzeltme yapılır | 409 | I |
+| FR-13.4 | Baş hakem geçmiş turdaki sonucu ekrandan düzeltir | Puan değişir, güncel turun eşleşmeleri aynı kalır | E |
 | FR-14.1 | Galibiyet, BAY, beraberlik, yenilgi | 1 / 1 / 0,5 / 0 puan | U |
 | FR-14.2 | İki oyuncunun puanı eşit | Başlangıç sırası küçük olan üstte | I |
 | FR-14.3 | Turnuvada olmayan oyuncu puan durumunu ister | 403 | I |
 | FR-14.4 | Puan durumunda oyuncu adı yazılır | Yalnız eşleşen oyuncular, turnuvadaki gerçek sıralarıyla görünür. Kaç oyuncu bulunduğu veya bulunamadığı yazar | E |
 | FR-14.5 | Oyuncu, oynadığı turnuvanın puan durumunu açar | Kendi satırında "Siz" yazar | E |
 | FR-14.6 | Onaylı oyuncu, ilk tur başlamadan puan durumunu veya maç listesini ister | 403, ilk tur başlayınca görür | I |
+| FR-14.7 | Tur çizgisinde açılmış bir tura basılır | O turun maçları ve sonuçları gelir. Geçmiş turda sonuç düğmesi yoktur, puan durumu güncel kalır. "Son tura dön" güncel turu getirir | E |
 | FR-15.1 | Hakem sonuç girer, oyuncu puan sayfası açık | Sayfa yenilenmeden puan değişir | E |
 | FR-15.2 | İtiraz açılır | Olay hakemlere gider, oyuncuya gitmez | I |
 | FR-15.3 | Canlı izleyen varken 20 maça aynı anda sonuç girilir | Hepsi 200, abone bağlı kalır ve 20 olayı alır | I |
+| FR-15.4 | Canlı bağlantı kopar | Sayfa yeniden bağlanır ve aradaki değişikliği gösterir | E |
 | FR-16.1 | Bütün sonuçlar girilmiş, açık itiraz yok | Durum `BITTI` | I, E |
 | FR-16.2 | Sonuçsuz maç veya açık itiraz var ya da hiç tur açılmamış | 409 | I |
 | FR-16.3 | Biten turnuvada sonuç, itiraz veya ayar değiştirilir | 409 | I |
@@ -195,9 +203,13 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | FR-17.2 | İletilmiş itiraza masa hakemi karar verir | 403, kararı yalnız baş hakem verir | I |
 | FR-17.3 | Karar verilmiş itiraza yeniden karar verilir | 409 | I |
 | FR-17.4 | Aynı hakem aynı metinle ikinci itirazı açar | 409 | I |
-| FR-18.1 | Turnuva sahibi biten turnuvanın raporunu indirir | PDF ve CSV'de Türkçe harfler, sıralama ve maçlar doğru | U, I |
+| FR-17.5 | Masa hakemi itiraz açıp iletir, baş hakem karar verir | Karar iki ekranda da yazar | E |
+| FR-17.6 | Turnuvanın itirazları istenir | Atanmış hakemler bütün turların itirazlarını görür, diğerleri 403 alır | I |
+| FR-17.7 | Oyuncu kendi maçlarındaki itirazları ister | Yalnız kendi maçlarının itirazlarını ve kararlarını görür, oyuncu olmayan 403 alır | I, E |
+| FR-18.1 | Turnuva sahibi biten turnuvanın raporunu indirir | PDF ve CSV'de Türkçe harfler, sıralama ve maçlar doğru. CSV Türkçe Excel'e göredir: sütunlar noktalı virgülle ayrılır, puan `2,5` yazılır | U, I |
 | FR-18.2 | Turnuva bitmeden rapor istenir | 409 | I |
 | FR-18.3 | Turnuva sahibi olmayan biri rapor ister | 403 | I |
+| FR-18.4 | Turnuva sahibi biten turnuvada PDF ve CSV indirir | Dosya iner. Turnuva bitmeden ve başka rolde düğme görünmez | E |
 
 ### Uçtan uca ana senaryo
 | Koşul | Akış | Seviye |
@@ -205,14 +217,14 @@ AI-04.3'ün nedeni: beklenen kodu yapay zekâ yanlış yazmış olabilir. İnsan
 | E2E-01 | Organizatör turnuva açar ve hakem atar → oyuncular başvurur → organizatör onaylar → baş hakem tur başlatır → masa hakemi sonuç girer → puan durumu değişir → baş hakem turnuvayı bitirir | E |
 
 ## İş kuralları
-Hepsi MatOps kodundan gelir. BR-04'teki en az bir masa hakemi şartını (FR-10.7) ve BR-03'teki hakem değiştirmeyi (FR-06.6) biz ekledik.
+Hepsi MatOps kodundan gelir. BR-04'teki en az bir masa hakemi şartını (FR-10.7) ve aynı anda tek turnuva kuralını (FR-06.13), BR-03'teki hakem değiştirmeyi (FR-06.6) ve turnuva silmeyi (FR-04.11) biz ekledik.
 
 | ID | Kural |
 |---|---|
 | BR-01 | Her hesabın tek rolü vardır ve kayıtta seçilir. Hakem rolü tek başına yetki vermez, turnuvaya atanmak gerekir |
 | BR-02 | Turnuva yalnız `TASLAK → DEVAM → BITTI` yönünde ilerler. İlk tur `DEVAM`'a geçirir, `BITTI` geri alınamaz |
-| BR-03 | Ayar, tarih, hakem atama ve çıkarma, başvuru ve onay yalnız `TASLAK` durumunda yapılır. Atanmış hakem `DEVAM` durumunda da değiştirilebilir |
-| BR-04 | Bir turnuvada tek baş hakem, birden çok masa hakemi olabilir. İlk tur için en az bir masa hakemi gerekir |
+| BR-03 | Ayar, tarih, hakem atama ve çıkarma, başvuru, onay ve turnuvayı silme yalnız `TASLAK` durumunda yapılır. Atanmış hakem `DEVAM` durumunda da değiştirilebilir |
+| BR-04 | Bir turnuvada tek baş hakem, birden çok masa hakemi olabilir. İlk tur için en az bir masa hakemi gerekir. Bir hakem aynı anda yalnız bir bitmemiş turnuvada görev alır |
 | BR-05 | Başlangıç sırası: azalan Elo, sonra Türkçe ada göre, sonra kullanıcı ID'si |
 | BR-06 | Aynı iki oyuncu aynı turnuvada ikinci kez eşleşmez |
 | BR-07 | Oyuncu sayısı tekse her turda bir kişi BAY geçer. Kimse iki kez BAY geçmez |

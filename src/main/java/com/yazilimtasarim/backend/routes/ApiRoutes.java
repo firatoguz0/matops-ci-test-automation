@@ -54,6 +54,7 @@ public class ApiRoutes {
                 .POST("/api/turnuvalar", tournaments::store)
                 .GET("/api/turnuvalar/{id}", tournaments::show)
                 .PUT("/api/turnuvalar/{id}", tournaments::update)
+                .DELETE("/api/turnuvalar/{id}", tournaments::destroy)
                 .GET("/api/turnuvalar/{id}/hakemler", tournaments::assigned)
                 .POST("/api/turnuvalar/{id}/hakemler", tournaments::assign)
                 .PUT("/api/turnuvalar/{id}/hakemler/{hakemId}", tournaments::replace)
@@ -76,6 +77,8 @@ public class ApiRoutes {
 
                 .POST("/api/maclar/{id}/itirazlar", appeals::store)
                 .GET("/api/maclar/{id}/itirazlar", appeals::index)
+                .GET("/api/turnuvalar/{id}/itirazlar", appeals::tournament)
+                .GET("/api/turnuvalar/{id}/itirazlar/ben", appeals::mine)
                 .POST("/api/itirazlar/{id}/ilet", appeals::forward)
                 .PUT("/api/itirazlar/{id}/karar", appeals::decide)
                 .filter(authenticate)

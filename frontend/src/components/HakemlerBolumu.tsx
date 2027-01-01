@@ -1,11 +1,14 @@
 import { useState } from 'react';
+import { hakemDurumu } from '../metinler';
 import { hakemAta, hakemCikar, hakemDegistir, type Hakem } from '../services/hakemler';
 import type { Turnuva } from '../services/turnuvalar';
+import { BolumSeridi } from './BolumSeridi';
+import { KisiKarti } from './KisiKarti';
 import type { Islem } from './useIslem';
 
 interface Props {
   turnuva: Turnuva;
-  /** Atanmışlar. Hakem seçebilen kişide seçilebilecek diğer hakemler de bulunur. */
+  /** Atanmışlar. Hakem seçebilen kişide müsait hakemler de bulunur, başka turnuvada görevli olan bulunmaz. */
   hakemler: Hakem[];
   /** Atama ve çıkarma yalnız taslakta, değiştirme turnuva sürerken de yapılır. */
   atayabilir: boolean;
@@ -18,7 +21,7 @@ export function HakemlerBolumu({ turnuva, hakemler, atayabilir, degistirebilir, 
 
   return (
     <section className="kart bolum" aria-labelledby="hakemler-baslik">
-      <h2 id="hakemler-baslik">Hakemler</h2>
+      <BolumSeridi id="hakemler-baslik" baslik="Hakemler" durum={hakemDurumu(turnuva)} />
       {atayabilir && <p className="ikincil">İlk tur için bir baş hakem ve en az bir masa hakemi gerekir.</p>}
       {degistirebilir && !atayabilir && (
         <p className="ikincil">
@@ -65,14 +68,15 @@ function HakemGorevi({ turnuva, hakemler, atayabilir, degistirebilir, islem, ad,
       {atanmislar.length === 0 ? (
         <p className="ikincil">Henüz atanmadı.</p>
       ) : (
-        <ul className="satirlar">
+        <ul className="kisiler">
           {atanmislar.map((hakem) => (
-            <li key={hakem.id} data-testid={`atanmis-${ad}`}>
-              <span>
-                <strong>{hakem.ad}</strong>
-                {/* Hakem seçen kişi aynı adlı iki hakemi ID ile ayırt eder (FR-06.1). */}
-                {degistirebilir && <span className="ikincil"> (ID {hakem.id})</span>}
-              </span>
+            // Hakem seçen kişi aynı adlı iki hakemi ID ile ayırt eder (FR-06.1).
+            <KisiKarti
+              key={hakem.id}
+              ad={hakem.ad}
+              bilgi={degistirebilir ? `ID ${hakem.id}` : undefined}
+              testId={`atanmis-${ad}`}
+            >
               <span className="satir-islemi">
                 {degistirebilir && (
                   <button
@@ -105,12 +109,12 @@ function HakemGorevi({ turnuva, hakemler, atayabilir, degistirebilir, islem, ad,
                   etiket={`${hakem.ad} yerine`}
                   dugme="Değiştir"
                   hakemler={bostakiler}
-                  bosMesaj="Yerine geçebilecek kayıtlı hakem yok."
-                  suruyor={islem.suruyor}
+                  bosMesaj="Yerine geçebilecek müsait hakem yok."
+                  islem={islem}
                   sec={degistir}
                 />
               )}
-            </li>
+            </KisiKarti>
           ))}
         </ul>
       )}
@@ -120,8 +124,8 @@ function HakemGorevi({ turnuva, hakemler, atayabilir, degistirebilir, islem, ad,
           etiket={ad === 'bas-hakem' ? 'Baş hakem seçin' : 'Masa hakemi seçin'}
           dugme="Ata"
           hakemler={bostakiler}
-          bosMesaj={ad === 'bas-hakem' ? 'Kayıtlı baş hakem yok.' : 'Atanabilecek başka masa hakemi yok.'}
-          suruyor={islem.suruyor}
+          bosMesaj={ad === 'bas-hakem' ? 'Şu an müsait baş hakem yok.' : 'Şu an müsait başka masa hakemi yok.'}
+          islem={islem}
           sec={(hakemId) => islem.calistir(() => hakemAta(turnuva.id, hakemId))}
         />
       )}
@@ -135,14 +139,12 @@ interface SecimProps {
   dugme: string;
   hakemler: Hakem[];
   bosMesaj: string;
-  suruyor: boolean;
+  islem: Islem;
   sec: (hakemId: number) => Promise<void>;
 }
 
-function HakemSecimi({ id, etiket, dugme, hakemler, bosMesaj, suruyor, sec }: SecimProps) {
+function HakemSecimi({ id, etiket, dugme, hakemler, bosMesaj, islem, sec }: SecimProps) {
   const [secilen, setSecilen] = useState('');
-
-  if (hakemler.length === 0) return <p className="ikincil">{bosMesaj}</p>;
 
   async function gonder() {
     await sec(Number(secilen));
@@ -151,26 +153,45 @@ function HakemSecimi({ id, etiket, dugme, hakemler, bosMesaj, suruyor, sec }: Se
 
   return (
     <div className="hakem-secimi">
-      <div className="alan">
-        <label htmlFor={`${id}-secimi`}>{etiket}</label>
-        <select id={`${id}-secimi`} value={secilen} onChange={(olay) => setSecilen(olay.target.value)}>
-          <option value="">Seçin…</option>
-          {hakemler.map((hakem) => (
-            <option key={hakem.id} value={hakem.id} data-testid={`${id}-secenegi`}>
-              {hakem.ad} (ID {hakem.id})
-            </option>
-          ))}
-        </select>
-      </div>
-      <button
-        type="button"
-        className="dugme-ikincil"
-        data-testid={`${id}-ata`}
-        disabled={suruyor || !secilen}
-        onClick={gonder}
-      >
-        {dugme}
-      </button>
+      {hakemler.length === 0 ? (
+        <p>{bosMesaj}</p>
+      ) : (
+        <div className="secim-satiri">
+          <div className="alan">
+            <label htmlFor={`${id}-secimi`}>{etiket}</label>
+            <select id={`${id}-secimi`} value={secilen} onChange={(olay) => setSecilen(olay.target.value)}>
+              <option value="">Seçin…</option>
+              {hakemler.map((hakem) => (
+                <option key={hakem.id} value={hakem.id} data-testid={`${id}-secenegi`}>
+                  {hakem.ad} (ID {hakem.id})
+                </option>
+              ))}
+            </select>
+          </div>
+          <button
+            type="button"
+            className="dugme-ikincil"
+            data-testid={`${id}-ata`}
+            disabled={islem.suruyor || !secilen}
+            onClick={gonder}
+          >
+            {dugme}
+          </button>
+        </div>
+      )}
+      <p className="ikincil">
+        Başka turnuvada görevli hakemler listelenmez.{' '}
+        {/* Yapılacak iş yoktur: her işlemden sonra ekran zaten sunucudan yeniden okunur. */}
+        <button
+          type="button"
+          className="dugme-baglanti"
+          data-testid={`${id}-yenile`}
+          disabled={islem.suruyor}
+          onClick={() => islem.calistir(() => Promise.resolve())}
+        >
+          Listeyi yenile
+        </button>
+      </p>
     </div>
   );
 }

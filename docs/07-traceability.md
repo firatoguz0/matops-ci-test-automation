@@ -10,10 +10,7 @@ Hangi kabul koşulunu hangi test deniyor? Koşulların tanımı `02`'dedir. Son 
 | Testi tam olan | 35 | 73 |
 | Eksik veya yarım | 21 | 0 |
 
-E2E testi gereken 32 koşulun 31'i denendi. Kalan FR-15.1 (canlı puan) adım 9'dadır. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez. AI koşulları adım 8 bitince sayılır.
-
-## Tamamlanacak koşullar
-Yalnız FR-15.1, adım 9'da `e2e/Fr15CanliPuanTest` ile.
+E2E testi gereken bütün koşullar denendi. Yalnız ekranda denenen koşullar yukarıdaki tabloya girmez. AI koşulları adım 8 bitince sayılır.
 
 ## Yeni testler
 Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integration/` ve `e2e/` klasörlerindedir. Her sınıfın, denediği kural bozukken veya henüz yokken kaldığı görüldü (27.12.2026).
@@ -45,6 +42,8 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-02.2, FR-02.4 | `integration/Fr02OturumTest` |
 | FR-06.1, FR-06.2 | `integration/Fr06HakemListesiTest` |
 | FR-06.11 | `integration/Fr06AtananHakemlerTest` |
+| FR-06.12 – FR-06.14 | `integration/Fr06HakemMusaitlikTest` |
+| FR-04.11, FR-04.12 | `integration/Fr04TurnuvaSilmeTest` |
 | FR-06.5 – FR-06.7, FR-06.9, FR-06.10 | `integration/Fr06HakemDegistirmeTest` |
 | FR-09.1, FR-09.2 | `integration/Fr09BasvuruDurumuTest` |
 | FR-10.1 (Türkçe sıra, ID sırası), FR-10.3, FR-10.7 | `integration/Fr10TurBaslatmaTest` |
@@ -52,9 +51,12 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-11.7 | `integration/Fr11SonucGirmeTest` |
 | FR-12.2 (baş hakem düzeltmesi) | `integration/Fr12GeriAlmaTest` |
 | FR-13.2 (sürümsüz), FR-13.3 | `integration/Fr13DuzeltmeTest` |
+| FR-13.4 | `e2e/Fr13DuzeltmeEkraniTest` |
 | FR-14.6 | `integration/Fr14PuanGorunurluguTest` |
 | FR-15.3 | `integration/Fr15CanliYayinTest` |
-| FR-17.1, BR-10 | `integration/Fr17ItirazTest` |
+| FR-15.1, FR-15.4 (ekran) | `e2e/Fr15CanliPuanTest` |
+| FR-17.1, FR-17.6, FR-17.7, BR-10 | `integration/Fr17ItirazTest` |
+| FR-16.2 (ekran), FR-17.5, FR-17.7 | `e2e/Fr17ItirazEkraniTest` |
 | AI-03 (hazır durumlar) | `integration/Ai03HazirDurumlarTest` |
 | AI-04.5 | `integration/Ai04YetkiTablosuTest` |
 | AI-05.1, AI-08.1, AI-08.2 | `integration/Ai08TakipSenaryolariTest` |
@@ -68,11 +70,15 @@ Dosyalar `src/test/java/com/yazilimtasarim/backend/` altındaki `unit/`, `integr
 | FR-05.4 | `e2e/Fr05TurnuvaAramaTest` |
 | FR-06.5, FR-06.6 (ekran) | `e2e/Fr06HakemDegistirmeTest` |
 | FR-06.11 (ekran) | `e2e/Fr06HakemAdlariTest` |
+| FR-06.12, FR-06.14 (ekran) | `e2e/Fr06HakemMusaitlikTest` |
+| FR-04.11 (ekran) | `e2e/Fr04TurnuvaSilmeTest` |
 | FR-10.9 | `e2e/Fr10MasaNumarasiTest` |
+| FR-10.9 (BAY yazısı), FR-14.7 | `e2e/Fr14GecmisTurTest` |
 | FR-12.1 (ekran) | `e2e/Fr12GeriAlmaTest` |
 | FR-14.4, FR-14.5 | `e2e/Fr14PuanDurumuTest` |
 | FR-16.4 | `e2e/Fr16BitirmeTest` |
 | FR-16.5 | `e2e/Fr16EsitlikNotuTest` |
+| FR-18.4 | `e2e/Fr18RaporIndirmeTest` |
 | E2E-01: FR-04.1, FR-07.1, FR-08.1, FR-09.1, FR-10.1, FR-11.1, FR-16.1 (ekran) | `e2e/TurnuvaAkisiTest` |
 | CI-02.2 | `unit/EtiketDenetimiTest` |
 | CI-05, AI-05 (rapor sayfada) | `ci.yml`, AI Agent Test işi. Deploy bu işe bağlıdır |

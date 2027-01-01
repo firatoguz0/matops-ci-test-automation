@@ -67,7 +67,7 @@ Takip senaryoları 3, 4 ve 5. adımlardan aynı kurallarla geçer. İlk turdan f
 
 Yapay zekâ numara uyduramaz: elle yazılmış numara taşıyan senaryo geçersizdir.
 
-Kişiler `06`'daki dokuz kişidir. Hesaplar bir kez açılır ve ortak kullanılır, turnuva her senaryoda ayrıdır. Şifre özeti hesaplamak yavaş olduğu için denemede hesapları her senaryoda yeniden açmak dakikalar aldı.
+Kişiler `06`'daki dokuz kişidir. Organizatör ve oyuncu hesapları bir kez açılır ve ortak kullanılır, turnuva her senaryoda ayrıdır. Şifre özeti hesaplamak yavaş olduğu için denemede bütün hesapları her senaryoda yeniden açmak dakikalar aldı. Yalnız dört hakem her senaryoda yeniden açılır, çünkü bitmemiş turnuvadaki hakem başka turnuvaya atanamaz (FR-06.13).
 
 ### Agent'ın denemediği yollar
 | Yol | Neden |

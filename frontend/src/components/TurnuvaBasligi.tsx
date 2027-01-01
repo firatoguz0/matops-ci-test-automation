@@ -9,12 +9,14 @@ import { TurGostergesi } from './TurGostergesi';
 interface Props {
   turnuva: Turnuva;
   tur: TurDurumu | null;
+  gosterilenTur: number | null;
+  turSec: (turNo: number) => void;
   gorev: Gorev | null;
   duzenlenebilir: boolean;
 }
 
 /** Turnuva ekranının üstü: ad, durum, ayarlar ve hangi turda olunduğu. */
-export function TurnuvaBasligi({ turnuva, tur, gorev, duzenlenebilir }: Props) {
+export function TurnuvaBasligi({ turnuva, tur, gosterilenTur, turSec, gorev, duzenlenebilir }: Props) {
   return (
     <KoyuBaslik>
       <div className="baslik-ustu">
@@ -47,7 +49,13 @@ export function TurnuvaBasligi({ turnuva, tur, gorev, duzenlenebilir }: Props) {
         </div>
       </dl>
       {tur !== null && tur.turSayisi !== null && (
-        <TurGostergesi turNo={tur.turNo} turSayisi={tur.turSayisi} bitti={turnuva.durum === 'BITTI'} />
+        <TurGostergesi
+          turNo={tur.turNo}
+          turSayisi={tur.turSayisi}
+          bitti={turnuva.durum === 'BITTI'}
+          gosterilenTur={gosterilenTur}
+          turSec={turSec}
+        />
       )}
       {duzenlenebilir && (
         <a className="dugme-parlak" href={duzenlemeAdresi(turnuva.id)} data-testid="turnuva-duzenle">

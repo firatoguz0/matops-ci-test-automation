@@ -44,7 +44,7 @@ class PairingKurallariTest {
         byte[] csv = new CsvReportCreator().generate(new ReportData(turnuva, puanDurumu, maclar)).bytes();
 
         assertThat(new String(csv, StandardCharsets.UTF_8))
-                .contains("\"Kış Kupası\",\"15+10\",\"" + gorunenAd + "\",\"1\",\"1\"");
+                .contains("\"Kış Kupası\";\"15+10\";\"" + gorunenAd + "\";\"1\";\"1\"");
     }
 
     @ParameterizedTest(name = "{0}, tur sayısı {1}")
